@@ -1,3 +1,14 @@
+import {partialLab, rubricVersion} from './ursRubrics';
+import {hardwareConditions} from './ursMeasurements';
+import {sensorConditions} from './ursSensors';
+import {sensorLab} from './sensorLabs';
+import {comparisonConditions,timingConditions} from '../network/httpLab';
+import {stationConditions} from '../network/stationCourse';
+import {replayStation} from '../network/httpExperiment';
+import {mqttConditions} from '../network/mqttCourse';
+import {replayMqtt,replayHttp} from '../network/httpExperiment';
+import { measureLed } from './ledRubric';
+import { step } from './replay';
 import { practiceScenario } from './practiceReplay';
 import { labScenario } from './labReplay';
 import { replay, type MPResources } from './replay';
@@ -13,10 +24,64 @@ export async function runTrial(
 ): Promise<CheckResult> {
   const [track, id] = trial.key.split('/'),
     lab = track === 'urs-lv';
-  const checkB = trial.index === 1 && ['V4.2', 'V4.3'].includes(id) && trial.libraryB !== false;
+  if(trial.station && trial.key.endsWith('/'+trial.station.exercise)){
+    const lab=await replayStation(trial.project,artifact,resources,trial.station);
+    const conditions=stationConditions(lab.view,trial.index);
+    return {passed:conditions.every(Boolean),conditions,explanation:'Ponovljeni su spremljeni program, radnje na nadzornoj stranici i mjerenje izlaza.'};
+  }
+  if (trial.mqtt && trial.key.endsWith('/'+trial.mqtt.exercise)) {
+    const lab=await replayMqtt(trial.project,artifact,resources,trial.mqtt);
+    const conditions=mqttConditions(lab.view);
+    return {passed:conditions.every(Boolean),conditions,explanation:'Ponovno su izvedeni program, razmjena s brokerom i mjerenje izlaza.'};
+  }
+  if ((trial.version===2 || trial.version===3) && trial.network && trial.key==='iot/'+trial.network.exercise) {
+    const lab=await replayHttp(trial.project,artifact,resources,trial.network);
+    const conditions=id==='V2.2' ? timingConditions(lab.view,trial.index) : id==='V2.3' ? comparisonConditions(lab.view) : lab.conditions();
+    return {passed:conditions.every(Boolean),conditions,explanation:'Ponovljene su spremljene razmjene i izmjereni izlazi sklopa.'};
+  }
+  const partial = partialLab(trial.key);
+  if (partial && trial.version === rubricVersion(partial)) {
+    const level = trial.index + 1;
+    const perform = (steps: ReturnType<typeof step>[]) => replay(trial.project,artifact,steps,resources);
+    let conditions: boolean[];
+    if (partial === 'LV03' || partial === 'LV04' || partial === 'LV05') {
+      const plan = sensorLab(partial,level,seed,true);
+      conditions = sensorConditions(partial,level,await perform(plan.steps),plan.targets);
+    } else {
+      const plan = (n: number, active = false) => labScenario(partial,n,trial.project,seed,trial.label,active).steps;
+      const release = [step(350,{component: 'tipka2', pressed: false}),step(1350,{component: 'pot',position: 100})];
+      const stop = partial === 'LV14' && level >= 2;
+      const steps = plan(level);
+      if (stop) steps.push(...release);
+      if (partial === 'LV12' && level === 2) steps.push(step(350,{component:'tipka4',pressed:true}));
+      if (partial === 'LV16' && level === 3) {
+        // After a successful restart, try Reset with ProtectionOK absent and Start released.
+        steps.push(step(350,{component:'tipka4',pressed:false},{component:'tipka6',pressed:true},{component:'tipka7',pressed:true}));
+      }
+      const stages = await perform(steps);
+      let alternate;
+      if (level === 3 && stop) alternate = await perform([...plan(3,true),...release]);
+      if (level === 3 && (partial === 'LV15' || partial === 'LV15B')) alternate = await perform(plan(1));
+      conditions = hardwareConditions(partial,level,stages,seed,trial.label,alternate);
+    }
+    return {passed: conditions.every(Boolean), conditions, explanation: 'Simulator je ponovno izveo spremljeni program P' + level + '.'};
+  }
+  if (id === 'LV01' && lab && trial.version === 2) {
+    const [stage] = await replay(trial.project, artifact, [step(6800)], resources);
+    const {flags, observed} = measureLed(stage.readings, trial.index + 1, trial.ledProbe ? 2 : trial.index + 1);
+    return {passed: trial.ledProbe ? flags[2] : flags.every(Boolean), conditions: flags, explanation: observed};
+  }
+  if (trial.functionProbe) {
+    const [result]=await replay(trial.project,artifact,[step(650)],resources);
+    const rows=result.lines.map(l=>l.text.trim()).filter(l=>l.startsWith('LV42 '));
+    const expected=['LV42 0 0','LV42 1 1','LV42 2 0','LV42 3 1'];
+    const passed=expected.every((line,i)=>rows[i]===line);
+    return {passed,explanation:passed?'Funkcija zatvara, otvara i između pragova zadržava oba moguća prethodna stanja.':'Ispitaj odluka(27, zatvoreno) i odluka(27, otvoreno) te promjene na pragovima 26 i 28 °C.'};
+  }
+  const checkB = trial.index === 1 && ['V4.2', 'V4.3'].includes(id) && trial.libraryB !== false && !(id==='V4.2' && trial.version===2);
   const plan = lab
     ? labScenario(id as LabId, trial.index + 1, trial.project, seed, trial.label)
-    : practiceScenario(id as ExerciseId, trial.index === 1, trial.project, trial.inputs, seed, checkB);
+    : practiceScenario(id as ExerciseId, trial.index === 1, trial.project, trial.inputs, seed, checkB, trial.version);
   const stages = await replay(trial.project, artifact, plan.steps, resources);
   let passed = plan.check(stages);
   if (passed && lab && id === 'LV14' && trial.index === 2) {

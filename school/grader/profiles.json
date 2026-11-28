@@ -11215,6 +11215,3113 @@
           "Provjera prekida zaštitu te iskušava reset s pritisnutim Startom, bez dopuštenja i na kraju s ispunjenim uvjetima."
         ]
       }
+    },
+    {
+      "id": "26C-urs-lv-LV01@2",
+      "taskKey": "urs-lv/LV01",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV01 · pojedinačni bodovi za D13",
+      "instructions": "Spremi P1, P2 i P3. Svaki potvrđeni uvjet vrijedi jedan bod. Provjeravač mjeri D13. Za zadnji bod u probnoj kopiji mijenja broj treptaja s tri na dva i ponovno izvodi program.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · D13 ostaje uključen 200 ms."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · D13 ostaje isključen 200 ms."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Ritam 200/200 ms traje najmanje tri ciklusa."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Skupina sadrži dva kratka bljeska od 200 ms s razmakom od 200 ms."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Nakon para slijedi stanka od 1000 ms."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Ista skupina od dva kratka bljeska ponavlja se."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Skupina sadrži tri kratka bljeska od 200 ms s razmakom od 200 ms."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Nakon trojke slijedi stanka od 1000 ms."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Ista skupina od tri kratka bljeska ponavlja se."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Konstanta BROJ_TREPTAJA vrijednosti 3 upravlja brojem bljeskova u izvršenoj for-petlji."
+        }
+      ],
+      "checkerVersion": "26D.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV01",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "D13 ostaje uključen 200 ms. D13 ostaje isključen 200 ms. Ritam 200/200 ms traje najmanje tri ciklusa.",
+          "Skupina sadrži dva kratka bljeska od 200 ms s razmakom od 200 ms. Nakon para slijedi stanka od 1000 ms. Ista skupina od dva kratka bljeska ponavlja se.",
+          "Skupina sadrži tri kratka bljeska od 200 ms s razmakom od 200 ms. Nakon trojke slijedi stanka od 1000 ms. Ista skupina od tri kratka bljeska ponavlja se. Konstanta BROJ_TREPTAJA vrijednosti 3 upravlja brojem bljeskova u izvršenoj for-petlji."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV02@2",
+      "taskKey": "urs-lv/LV02",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "Provjera P1–P3 sa spremljenom oznakom",
+      "instructions": "Upiši ime od 2 do 20 znakova. U programu ispiši oznaku točno kao u pregledu. Oznaka za provjeru sprema se uz P1.",
+      "criteria": [
+        {
+          "id": "P1",
+          "maxPoints": 3,
+          "description": "P1 · Promijeni tekst URS - OLED u svoje ime i u sljedećem retku prikaži oznaku razreda 4.f."
+        },
+        {
+          "id": "P2",
+          "maxPoints": 3,
+          "description": "P2 · Napiši uvjet koji svake parne sekunde prikazuje znak * u gornjem desnom kutu zaslona, a tijekom neparne sekunde znak ne prikazuje."
+        },
+        {
+          "id": "P3",
+          "maxPoints": 4,
+          "description": "P3 · Na dnu zaslona nacrtaj okvir i traku napretka sekunde 0-59. Duljinu ispune izračunaj funkcijom map(), a prikaz osvježavaj bez titranja."
+        }
+      ],
+      "checkerVersion": "26D.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV02",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Prikaži ime i 4.f u dvama recima fontom početnog programa. Upiši ime od 2 do 20 znakova. U programu ispiši oznaku točno kao u pregledu.",
+          "Provjera očitava znak * u gornjoj desnoj četvrtini prikaza tijekom parnih i neparnih sekundi.",
+          "Na dnu nacrtaj okvir širok najmanje 40 piksela. Provjera uspoređuje ispunu u nekoliko sekundi."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV07@2",
+      "taskKey": "urs-lv/LV07",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "Provjera P1–P3 sa spremljenom oznakom",
+      "instructions": "Upiši dva ili tri inicijala. U programu ispiši prikazanu oznaku velikim slovima. Oznaka za provjeru sprema se uz P1.",
+      "criteria": [
+        {
+          "id": "P1",
+          "maxPoints": 3,
+          "description": "P1 · Promijeni boje i dodaj svoje inicijale, uz zadržavanje jasnih poruka UKLJUCEN i ISKLJUCEN."
+        },
+        {
+          "id": "P2",
+          "maxPoints": 3,
+          "description": "P2 · Dodaj brojač promjena stanja i prikaži ga na TFT-u. Broji promjenu, ne prolazak kroz loop()."
+        },
+        {
+          "id": "P3",
+          "maxPoints": 4,
+          "description": "P3 · Dodaj automatsko isključivanje nakon pet sekundi pomoću millis(). Ažuriraj relej, tekst, boju i brojač istim događajem."
+        }
+      ],
+      "checkerVersion": "26D.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV07",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Inicijale od dva ili tri slova ispiši u zasebnom retku na TFT-u. Odaberi dvije različite nove boje pokaznika. Upiši dva ili tri inicijala. U programu ispiši prikazanu oznaku velikim slovima.",
+          "Na TFT-u prikaži broj promjena nakon oznake N= ili u zasebnom retku. Provjera uključuje držanje i otpuštanje tipke.",
+          "Provjera čita relej, stanje i broj promjena na TFT-u prije i nakon automatskog isključenja."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V4.2@2",
+      "taskKey": "iot/V4.2",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "Provjera funkcije u biblioteci",
+      "instructions": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
+      "criteria": [
+        {
+          "description": "Program A koristi zajedničku odluku s početnim pragom.",
+          "id": "pocetni",
+          "maxPoints": 3
+        },
+        {
+          "description": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
+          "id": "izmjena",
+          "maxPoints": 5
+        },
+        {
+          "description": "Gdje treba održavati pravilo kojeg se koriste oba programa?",
+          "id": "tumacenje",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26D.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V4.2",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Program A koristi zajedničku odluku s početnim pragom.",
+          "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
+          "Gdje treba održavati pravilo kojeg se koriste oba programa?",
+          "U trećoj kopiji glavnog programa",
+          "U svakoj petlji zasebno",
+          "U zajedničkoj biblioteci"
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V4.3@2",
+      "taskKey": "iot/V4.3",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "Ponovna uporaba biblioteke u A i B",
+      "instructions": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
+      "criteria": [
+        {
+          "description": "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
+          "id": "pocetni",
+          "maxPoints": 3
+        },
+        {
+          "description": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
+          "id": "izmjena",
+          "maxPoints": 5
+        },
+        {
+          "description": "Što programu B daje ponovljivost?",
+          "id": "tumacenje",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26D.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V4.3",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
+          "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
+          "Što programu B daje ponovljivost?",
+          "Unaprijed zadani niz ulaza",
+          "Nova slučajna temperatura",
+          "Promjena napajanja"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V4.2@2",
+      "taskKey": "us/V4.2",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "Provjera funkcije u biblioteci",
+      "instructions": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
+      "criteria": [
+        {
+          "description": "Program A koristi zajedničku odluku s početnim pragom.",
+          "id": "pocetni",
+          "maxPoints": 3
+        },
+        {
+          "description": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
+          "id": "izmjena",
+          "maxPoints": 5
+        },
+        {
+          "description": "Gdje treba održavati pravilo kojeg se koriste oba programa?",
+          "id": "tumacenje",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26D.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V4.2",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Program A koristi zajedničku odluku s početnim pragom.",
+          "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
+          "Gdje treba održavati pravilo kojeg se koriste oba programa?",
+          "U trećoj kopiji glavnog programa",
+          "U svakoj petlji zasebno",
+          "U zajedničkoj biblioteci"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V4.3@2",
+      "taskKey": "us/V4.3",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "Ponovna uporaba biblioteke u A i B",
+      "instructions": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
+      "criteria": [
+        {
+          "description": "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
+          "id": "pocetni",
+          "maxPoints": 3
+        },
+        {
+          "description": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
+          "id": "izmjena",
+          "maxPoints": 5
+        },
+        {
+          "description": "Što programu B daje ponovljivost?",
+          "id": "tumacenje",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26D.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V4.3",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
+          "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
+          "Što programu B daje ponovljivost?",
+          "Unaprijed zadani niz ulaza",
+          "Nova slučajna temperatura",
+          "Promjena napajanja"
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V2.1@2",
+      "taskKey": "iot/V2.1",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V2.1 · mjerenje, naredba i potvrda u HTTP-u",
+      "instructions": "U Mreži poveži tri uzorka, pošalji OPEN, CLOSE i AUTO te spremi pokus. Provjeravač izvodi spremljeni program s istim radnjama i ulazima.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "maxPoints": 1,
+          "description": "Uspoređen je prvi valjani uzorak uređaja i preglednika."
+        },
+        {
+          "id": "pocetni.2",
+          "maxPoints": 1,
+          "description": "Uspoređen je drugi različiti uzorak istog pokretanja."
+        },
+        {
+          "id": "pocetni.3",
+          "maxPoints": 1,
+          "description": "Uspoređen je treći različiti uzorak istog pokretanja."
+        },
+        {
+          "id": "izmjena.1",
+          "maxPoints": 1,
+          "description": "Pločica je preuzela i obradila OPEN te poslala odgovarajući ACK."
+        },
+        {
+          "id": "izmjena.2",
+          "maxPoints": 1,
+          "description": "Pločica je preuzela i obradila CLOSE te poslala odgovarajući ACK."
+        },
+        {
+          "id": "izmjena.3",
+          "maxPoints": 1,
+          "description": "Pločica je preuzela i obradila AUTO te poslala odgovarajući ACK."
+        },
+        {
+          "id": "izmjena.4",
+          "maxPoints": 1,
+          "description": "U oba ručna položaja izmjereni LED21 i servo odgovaraju cilju."
+        },
+        {
+          "id": "izmjena.5",
+          "maxPoints": 1,
+          "description": "Nakon ručnog rada AUTO postavlja cilj prema temperaturi."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Što dokazuje da je pločica obradila naredbu?"
+        }
+      ],
+      "checkerVersion": "26E.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V2.1",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Uspoređen je prvi valjani uzorak uređaja i preglednika.",
+          "Uspoređen je drugi različiti uzorak istog pokretanja.",
+          "Uspoređen je treći različiti uzorak istog pokretanja.",
+          "Pločica je preuzela i obradila OPEN te poslala odgovarajući ACK.",
+          "Pločica je preuzela i obradila CLOSE te poslala odgovarajući ACK.",
+          "Pločica je preuzela i obradila AUTO te poslala odgovarajući ACK.",
+          "U oba ručna položaja izmjereni LED21 i servo odgovaraju cilju.",
+          "Nakon ručnog rada AUTO postavlja cilj prema temperaturi.",
+          "Što dokazuje da je pločica obradila naredbu?",
+          "HTTP 200 pri kliku na OPEN",
+          "Novi broj uzorka na stranici",
+          "Uređaj vraća prihvaćeni ACK s istim brojem naredbe i odgovarajućim stanjem."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V2.2@2",
+      "taskKey": "iot/V2.2",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V2.2 · Razmak između novih mjerenja",
+      "instructions": "Spremi tri pokretanja s intervalima 2000, 3000 i ponovno 2000 ms. Za svako označi tri uzastopna uzorka i izračunaj dva razmaka. Ispitaj osvježavanje stranice i četiri temperature u načinu AUTO.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "description": "Početna serija sadrži tri uzastopna valjana uzorka istog pokretanja.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.2",
+          "description": "Ispravno je izračunan prvi početni razmak od približno 2000 ms.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.3",
+          "description": "Ispravno je izračunan drugi početni razmak od približno 2000 ms.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.1",
+          "description": "U izmijenjenom programu prvi izmjereni razmak iznosi približno 3000 ms.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.2",
+          "description": "U izmijenjenom programu drugi izmjereni razmak iznosi približno 3000 ms.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.3",
+          "description": "U novom pokretanju nakon vraćanja oba izmjerena razmaka ponovno su približno 2000 ms.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.4",
+          "description": "Dva ručna osvježavanja prikazala su isti broj i isto vrijeme uzorka.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.5",
+          "description": "U jednom pokretanju 26,5 → 27 → 26,5 → 26 °C daje zatvoreno, otvoreno, otvoreno, zatvoreno uz odgovarajući LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Iz kojih vrijednosti možeš izračunati razmak dvaju uzastopnih mjerenja?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26F.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V2.2",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Početna serija sadrži tri uzastopna valjana uzorka istog pokretanja.",
+          "Ispravno je izračunan prvi početni razmak od približno 2000 ms.",
+          "Ispravno je izračunan drugi početni razmak od približno 2000 ms.",
+          "U izmijenjenom programu prvi izmjereni razmak iznosi približno 3000 ms.",
+          "U izmijenjenom programu drugi izmjereni razmak iznosi približno 3000 ms.",
+          "U novom pokretanju nakon vraćanja oba izmjerena razmaka ponovno su približno 2000 ms.",
+          "Dva ručna osvježavanja prikazala su isti broj i isto vrijeme uzorka.",
+          "U jednom pokretanju 26,5 → 27 → 26,5 → 26 °C daje zatvoreno, otvoreno, otvoreno, zatvoreno uz odgovarajući LED21.",
+          "Iz kojih vrijednosti možeš izračunati razmak dvaju uzastopnih mjerenja?",
+          "Iz vremena dvaju uzastopnih uzoraka istog pokretanja pločice.",
+          "Iz vremena dvaju klikova na Osvježi.",
+          "Iz prvog vremena prije i prvog vremena poslije ponovnog pokretanja."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V2.3@2",
+      "taskKey": "iot/V2.3",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V2.3 · Od HTTP zahtjeva do potvrde na uređaju",
+      "instructions": "U Mreži usporedi uzorak, pošalji OPEN, označi traženi HTTP zahtjev s odgovorom, pronađi potvrdu i vrati AUTO. Provjeri promatranu oznaku. Zatim pokreni postojeći lokalni model MQTT-a i spremi drugi pokus.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "description": "Označen je isti svježi uzorak u izlazu pločice i na mrežnoj stranici.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.2",
+          "description": "Učenik je odabrao zahtjev i uspješni odgovor svoje izvedbe koji nose OPEN ili njegovu potvrdu.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.3",
+          "description": "Broj odabrane razmjene odgovara potvrđenom OPEN s otvorenim ciljem i izmjerenim izlazima.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.1",
+          "description": "Pločica je nakon OPEN potvrdila AUTO i vratila cilj u skladu s temperaturom.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.2",
+          "description": "Za drugu oznaku nema podataka, lokalno je nastao novi uzorak, a povratkom je ponovno prikazan u07.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.3",
+          "description": "Spremljeni lokalni MQTT program obrađuje poruke, potvrde i stvarne izlaze sklopa.",
+          "maxPoints": 3
+        },
+        {
+          "id": "tumacenje",
+          "description": "Kako broker usmjerava MQTT poruku prema odgovarajućem pretplatniku?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26F.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V2.3",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Označen je isti svježi uzorak u izlazu pločice i na mrežnoj stranici.",
+          "Učenik je odabrao zahtjev i uspješni odgovor svoje izvedbe koji nose OPEN ili njegovu potvrdu.",
+          "Broj odabrane razmjene odgovara potvrđenom OPEN s otvorenim ciljem i izmjerenim izlazima.",
+          "Pločica je nakon OPEN potvrdila AUTO i vratila cilj u skladu s temperaturom.",
+          "Za drugu oznaku nema podataka, lokalno je nastao novi uzorak, a povratkom je ponovno prikazan u07.",
+          "Spremljeni lokalni MQTT program obrađuje poruke, potvrde i stvarne izlaze sklopa.",
+          "Kako broker usmjerava MQTT poruku prema odgovarajućem pretplatniku?",
+          "Prema broju mjerenja u poruci.",
+          "Prema temi na koju je primatelj pretplaćen.",
+          "Prema HTTP statusu 200."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V2.3@3",
+      "taskKey": "iot/V2.3",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V2.3 · Usporedba HTTP zahtjeva i MQTT objave",
+      "instructions": "Najprije u HTTP pokusu označi isti uzorak i razmjenu za OPEN. Vrati AUTO, provjeri prikaz u99 i ponovno u07 te spremi HTTP pokus. Uključi MQTT program i pokreni pločicu. Dvaput pomakni sat, označi isti uzorak, pošalji OPEN i pomakni sat. U Prometu označi par command–ack. Pošalji AUTO, pričekaj potvrdu i spremi MQTT pokus.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "description": "Označen je isti svježi uzorak u izlazu pločice i na mrežnoj stranici.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.2",
+          "description": "Učenik je odabrao zahtjev i uspješni odgovor svoje izvedbe koji nose OPEN ili njegovu potvrdu.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.3",
+          "description": "Broj odabrane razmjene odgovara potvrđenom OPEN s otvorenim ciljem i izmjerenim izlazima.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.1",
+          "description": "Pločica je nakon OPEN potvrdila AUTO i vratila cilj u skladu s temperaturom.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.2",
+          "description": "Za drugu oznaku nema podataka, lokalno je nastao novi uzorak, a povratkom je ponovno prikazan u07.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.3",
+          "description": "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.4",
+          "description": "Označen je par MQTT objava command–ack za potvrđeni OPEN s izmjerenim otvorenim ciljem.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.5",
+          "description": "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Kako broker usmjerava MQTT poruku prema odgovarajućem pretplatniku?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26G.1",
+      "contract": {
+        "family": "collection",
+        "version": 3,
+        "taskKey": "iot/V2.3",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Označen je isti svježi uzorak u izlazu pločice i na mrežnoj stranici.",
+          "Učenik je odabrao zahtjev i uspješni odgovor svoje izvedbe koji nose OPEN ili njegovu potvrdu.",
+          "Broj odabrane razmjene odgovara potvrđenom OPEN s otvorenim ciljem i izmjerenim izlazima.",
+          "Pločica je nakon OPEN potvrdila AUTO i vratila cilj u skladu s temperaturom.",
+          "Za drugu oznaku nema podataka, lokalno je nastao novi uzorak, a povratkom je ponovno prikazan u07.",
+          "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "Označen je par MQTT objava command–ack za potvrđeni OPEN s izmjerenim otvorenim ciljem.",
+          "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "Kako broker usmjerava MQTT poruku prema odgovarajućem pretplatniku?",
+          "Prema broju mjerenja u poruci.",
+          "Prema temi na koju je primatelj pretplaćen.",
+          "Prema HTTP statusu 200."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V2.S@2",
+      "taskKey": "iot/V2.S",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V2.S · Dopuštene i odbijene naredbe",
+      "instructions": "Pri 25,8 °C pričekaj ONLINE, označi uzorak AUTO/CLOSED i pošalji OPEN. Nakon ACK-a odmah ponovi istu naredbu. Usporedi brojeve i razlog odbijanja. Vrati AUTO. Pošalji odgođenu naredbu, pomakni sat četiri puta i pronađi odbijeni ACK. Pošalji novi OPEN, pričekaj potvrdu pa pauziraj nadzor. Pomakni sat najmanje četiri puta do OFFLINE/AUTO/CLOSED. Obnovi nadzor i pričekaj ONLINE/AUTO.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "description": "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.2",
+          "description": "Označeni početni uzorak pri 25,8 °C pokazuje AUTO/CLOSED uz ugašeni LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.3",
+          "description": "Pločica je potvrdila OPEN s istim cmd_id, ručnim ciljem OPEN i uključenim LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.1",
+          "description": "Ponovljeni cmd_id ima izričit odbijeni ACK, uz očuvani cilj i LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.2",
+          "description": "Dostava nakon 6,5 s dobila je izričiti odbijeni ACK za istek roka, uz očuvan cilj.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.3",
+          "description": "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.4",
+          "description": "Nakon potvrđenog ručnog OPEN tijekom pauze dulje od 6 s nova mjerenja pokazuju OFFLINE i AUTO/CLOSED pri 25,8 °C.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.5",
+          "description": "Nakon obnove stiže ONLINE u novoj sesiji, u AUTO i bez ponavljanja stare naredbe.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Koji zapis pokazuje da je uređaj odbio poslanu naredbu?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26G.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V2.S",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "Označeni početni uzorak pri 25,8 °C pokazuje AUTO/CLOSED uz ugašeni LED21.",
+          "Pločica je potvrdila OPEN s istim cmd_id, ručnim ciljem OPEN i uključenim LED21.",
+          "Ponovljeni cmd_id ima izričit odbijeni ACK, uz očuvani cilj i LED21.",
+          "Dostava nakon 6,5 s dobila je izričiti odbijeni ACK za istek roka, uz očuvan cilj.",
+          "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "Nakon potvrđenog ručnog OPEN tijekom pauze dulje od 6 s nova mjerenja pokazuju OFFLINE i AUTO/CLOSED pri 25,8 °C.",
+          "Nakon obnove stiže ONLINE u novoj sesiji, u AUTO i bez ponavljanja stare naredbe.",
+          "Koji zapis pokazuje da je uređaj odbio poslanu naredbu?",
+          "Nedostaje redak na stranici.",
+          "ACK s istim cmd_id, odbijanjem i razlogom.",
+          "Broker je zaprimio objavu na temi command."
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V2.S@2",
+      "taskKey": "us/V2.S",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V2.S · Dopuštene i odbijene naredbe",
+      "instructions": "Pri 25,8 °C pričekaj ONLINE, označi uzorak AUTO/CLOSED i pošalji OPEN. Nakon ACK-a odmah ponovi istu naredbu. Usporedi brojeve i razlog odbijanja. Vrati AUTO. Pošalji odgođenu naredbu, pomakni sat četiri puta i pronađi odbijeni ACK. Pošalji novi OPEN, pričekaj potvrdu pa pauziraj nadzor. Pomakni sat najmanje četiri puta do OFFLINE/AUTO/CLOSED. Obnovi nadzor i pričekaj ONLINE/AUTO.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "description": "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.2",
+          "description": "Označeni početni uzorak pri 25,8 °C pokazuje AUTO/CLOSED uz ugašeni LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.3",
+          "description": "Pločica je potvrdila OPEN s istim cmd_id, ručnim ciljem OPEN i uključenim LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.1",
+          "description": "Ponovljeni cmd_id ima izričit odbijeni ACK, uz očuvani cilj i LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.2",
+          "description": "Dostava nakon 6,5 s dobila je izričiti odbijeni ACK za istek roka, uz očuvan cilj.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.3",
+          "description": "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.4",
+          "description": "Nakon potvrđenog ručnog OPEN tijekom pauze dulje od 6 s nova mjerenja pokazuju OFFLINE i AUTO/CLOSED pri 25,8 °C.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.5",
+          "description": "Nakon obnove stiže ONLINE u novoj sesiji, u AUTO i bez ponavljanja stare naredbe.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Koji zapis pokazuje da je uređaj odbio poslanu naredbu?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26G.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V2.S",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "Označeni početni uzorak pri 25,8 °C pokazuje AUTO/CLOSED uz ugašeni LED21.",
+          "Pločica je potvrdila OPEN s istim cmd_id, ručnim ciljem OPEN i uključenim LED21.",
+          "Ponovljeni cmd_id ima izričit odbijeni ACK, uz očuvani cilj i LED21.",
+          "Dostava nakon 6,5 s dobila je izričiti odbijeni ACK za istek roka, uz očuvan cilj.",
+          "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "Nakon potvrđenog ručnog OPEN tijekom pauze dulje od 6 s nova mjerenja pokazuju OFFLINE i AUTO/CLOSED pri 25,8 °C.",
+          "Nakon obnove stiže ONLINE u novoj sesiji, u AUTO i bez ponavljanja stare naredbe.",
+          "Koji zapis pokazuje da je uređaj odbio poslanu naredbu?",
+          "Nedostaje redak na stranici.",
+          "ACK s istim cmd_id, odbijanjem i razlogom.",
+          "Broker je zaprimio objavu na temi command."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V2.4@2",
+      "taskKey": "iot/V2.4",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V2.4 · Udaljene naredbe i prekid nadzora",
+      "instructions": "Pri 29 °C pričekaj ONLINE, označi uzorak pa pošalji OPEN, CLOSE i AUTO. Nakon svake naredbe pomakni sat, pronađi njezin ACK i provjeri LED21. Pošalji novi OPEN, odmah nakon ACK-a ponovi istu naredbu i zatim ispitaj nepoznatu radnju. Vrati AUTO pa pošalji novi CLOSE. Tek nakon potvrde pauziraj nadzor, pričekaj više od 6 s i provjeri AUTO/OPEN. Obnovi nadzor i pričekaj ONLINE.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "description": "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.2",
+          "description": "Pločica je potvrdila OPEN s istim cmd_id, ručnim ciljem OPEN i uključenim LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.3",
+          "description": "Pločica je potvrdila CLOSE s istim cmd_id, ručnim ciljem CLOSED i ugašenim LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.1",
+          "description": "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.2",
+          "description": "Ponovljeni cmd_id ima izričit odbijeni ACK, uz očuvani cilj i LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.3",
+          "description": "Nepoznata radnja ima zaseban odbijeni ACK uz očuvan cilj i LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.4",
+          "description": "Pri 29 °C potvrđeni MANUAL/CLOSED prelazi u OFFLINE i AUTO/OPEN uz nova mjerenja i uključen LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.5",
+          "description": "Nakon obnove stiže ONLINE u novoj sesiji, u AUTO i bez ponavljanja stare naredbe.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Zašto pri 29 °C pločica nakon pauze nadzora može sama ponovno otvoriti cilj?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26G.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V2.4",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "Pločica je potvrdila OPEN s istim cmd_id, ručnim ciljem OPEN i uključenim LED21.",
+          "Pločica je potvrdila CLOSE s istim cmd_id, ručnim ciljem CLOSED i ugašenim LED21.",
+          "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "Ponovljeni cmd_id ima izričit odbijeni ACK, uz očuvani cilj i LED21.",
+          "Nepoznata radnja ima zaseban odbijeni ACK uz očuvan cilj i LED21.",
+          "Pri 29 °C potvrđeni MANUAL/CLOSED prelazi u OFFLINE i AUTO/OPEN uz nova mjerenja i uključen LED21.",
+          "Nakon obnove stiže ONLINE u novoj sesiji, u AUTO i bez ponavljanja stare naredbe.",
+          "Zašto pri 29 °C pločica nakon pauze nadzora može sama ponovno otvoriti cilj?",
+          "Zato što se ponovio stari OPEN.",
+          "Zato što je prestalo mjerenje.",
+          "Lokalni AUTO koristi novi valjani uzorak i prag otvaranja."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V2.5@2",
+      "taskKey": "iot/V2.5",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V2.5 · Pragovi alarma i pogreška mjerenja",
+      "instructions": "U istom pokretanju redom zadaj 28 → 29,9 → 30 → 29 → 28 °C. Na svakom ulazu pomakni sat do novog mjerenja. Označi barem prvi uzorak. Usporedi alarm na stranici s crvenim LED47 na sklopu. Ponovno zadaj 30 °C i pričekaj ON. Odspoji senzor, pomakni sat i prati UNKNOWN i treptanje. Prije obnove zadaj 29 °C. Obnovi senzor, pričekaj dva nova valjana uzorka i provjeri pamćenje alarma.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "description": "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.2",
+          "description": "U ispitnom nizu pri 28 °C alarm i LED47 su isključeni.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.3",
+          "description": "Pri 29,9 °C alarm i LED47 još su isključeni.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.1",
+          "description": "Na 30 °C alarm prelazi u ON uz uključen LED47.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.2",
+          "description": "Pri spuštanju na 29 °C alarm i LED47 ostaju uključeni.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.3",
+          "description": "Na kraju niza pri 28 °C alarm se isključuje i LED47 se gasi.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.4",
+          "description": "Nakon novog ON na 30 °C stvarna pogreška simuliranog senzora daje UNKNOWN i vidljivo treptanje LED47.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.5",
+          "description": "Nakon pogreške izmjerena su dva nova valjana uzorka pri 29 °C sa zapamćenim ON i uključenim LED47.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Što će se dogoditi na 29 °C nakon uključenja alarma na 30 °C, kratke pogreške senzora i oporavka?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26G.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V2.5",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "U ispitnom nizu pri 28 °C alarm i LED47 su isključeni.",
+          "Pri 29,9 °C alarm i LED47 još su isključeni.",
+          "Na 30 °C alarm prelazi u ON uz uključen LED47.",
+          "Pri spuštanju na 29 °C alarm i LED47 ostaju uključeni.",
+          "Na kraju niza pri 28 °C alarm se isključuje i LED47 se gasi.",
+          "Nakon novog ON na 30 °C stvarna pogreška simuliranog senzora daje UNKNOWN i vidljivo treptanje LED47.",
+          "Nakon pogreške izmjerena su dva nova valjana uzorka pri 29 °C sa zapamćenim ON i uključenim LED47.",
+          "Što će se dogoditi na 29 °C nakon uključenja alarma na 30 °C, kratke pogreške senzora i oporavka?",
+          "Alarm se vraća na ON jer 29 °C još nije doseglo prag isključenja.",
+          "Pogreška trajno briše memoriju alarma.",
+          "Alarm mora ostati UNKNOWN."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V2.6@2",
+      "taskKey": "iot/V2.6",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V2.6 · Završni pokus nadzora uređaja",
+      "instructions": "Označi dva različita uzastopna valjana uzorka. Pošalji OPEN, CLOSE i AUTO te za svaku naredbu prati cmd_id, ACK i LED21. Pri 30 °C potvrdi uključeni alarm i pri 28 °C isključeni. Zadaj 29 °C, pričekaj novi uzorak i pošalji CLOSE. Nakon potvrde pauziraj nadzor. Prati nove uzorke do OFFLINE/AUTO. Obnovi nadzor, pričekaj ONLINE/AUTO i tek tada pošalji novu ručnu naredbu.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "description": "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.2",
+          "description": "Označena su dva uzastopna različita valjana mjerenja istog pokretanja.",
+          "maxPoints": 1
+        },
+        {
+          "id": "pocetni.3",
+          "description": "Pločica je potvrdila OPEN s istim cmd_id, ručnim ciljem OPEN i uključenim LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.1",
+          "description": "Pločica je potvrdila CLOSE s istim cmd_id, ručnim ciljem CLOSED i ugašenim LED21.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.2",
+          "description": "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.3",
+          "description": "Pri 30 °C opažen je ON i uključen LED47, a zatim na 28 °C OFF i ugašen LED47.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.4",
+          "description": "Nakon ručnog CLOSE u pauzi se nastavljaju mjerenja i prijelaz na lokalni AUTO/OPEN pri 29 °C.",
+          "maxPoints": 1
+        },
+        {
+          "id": "izmjena.5",
+          "description": "Obnova najprije daje ONLINE/AUTO, a zatim pločica potvrđuje novu ručnu naredbu s novim cmd_id.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Koji slijed pokazuje siguran povratak nakon prekida nadzora?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26G.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V2.6",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "Označena su dva uzastopna različita valjana mjerenja istog pokretanja.",
+          "Pločica je potvrdila OPEN s istim cmd_id, ručnim ciljem OPEN i uključenim LED21.",
+          "Pločica je potvrdila CLOSE s istim cmd_id, ručnim ciljem CLOSED i ugašenim LED21.",
+          "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "Pri 30 °C opažen je ON i uključen LED47, a zatim na 28 °C OFF i ugašen LED47.",
+          "Nakon ručnog CLOSE u pauzi se nastavljaju mjerenja i prijelaz na lokalni AUTO/OPEN pri 29 °C.",
+          "Obnova najprije daje ONLINE/AUTO, a zatim pločica potvrđuje novu ručnu naredbu s novim cmd_id.",
+          "Koji slijed pokazuje siguran povratak nakon prekida nadzora?",
+          "Stari CLOSE automatski se ponovi pri obnovi.",
+          "Pločica ostaje u AUTO do nove potvrđene ručne naredbe.",
+          "Sam PUBLISH na state obnavlja ručni način."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V4.4@2",
+      "taskKey": "iot/V4.4",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V4.4 · Naredbe i mjerenje tijekom odgođenog odgovora",
+      "instructions": "U datoteci ucenik dopuni provjeru naredbe. Dopusti točno OPEN, CLOSE i AUTO. Pokreni pločicu pri 29 °C, pričekaj ONLINE i označi isti uzorak. Šalji pojedinačno OPEN, CLOSE, AUTO pa FLY. Nakon svake naredbe pomakni sat do potvrde i novog uzorka. Usporedi cmd_id, cilj i LED21. Postavi odgodu na 3 s. U Prometu pronađi početak, novo završeno mjerenje i odgovor na satu iste pločice. U izvedbi Arduino pričekaj sljedeću probu koja se šalje svakih 15 s. Vrati odgodu na 0 s. Pošalji novi CLOSE i pričekaj MANUAL/CLOSED. Pauziraj nadzor dulje od 6 s, zatim obnovi nadzor i provjeri slijed OFFLINE/AUTO → ONLINE/AUTO. Spremi pokus.",
+      "criteria": [
+        {
+          "id": "postaja.1",
+          "description": "Označen je valjani DS18B20 uzorak na pločici i stranici.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.2",
+          "description": "OPEN ima prihvaćen odgovor i LED21 svijetli.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.3",
+          "description": "CLOSE ima prihvaćen odgovor i LED21 se ugasio.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.4",
+          "description": "AUTO vraća upravljanje prema temperaturi.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.5",
+          "description": "FLY dobiva BAD_ACTION s istim cmd_id, uz očuvan način i cilj.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.6",
+          "description": "Između slanja i odgovora s odgodom 3 s dovršen je novi neovisni DS18B20 uzorak.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.7",
+          "description": "Nakon ručnog CLOSE tijekom pauze nastavljaju se mjerenja i nastupa OFFLINE/AUTO/OPEN.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.8",
+          "description": "Nadzor je obnovljen u ONLINE/AUTO bez ponavljanja stare naredbe, a odgoda vraćena na 0 s.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Koji dokaz pokazuje da odgođeni mrežni odgovor nije zaustavio lokalno mjerenje?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26H.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V4.4",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Označen je valjani DS18B20 uzorak na pločici i stranici.",
+          "OPEN ima prihvaćen odgovor i LED21 svijetli.",
+          "CLOSE ima prihvaćen odgovor i LED21 se ugasio.",
+          "AUTO vraća upravljanje prema temperaturi.",
+          "FLY dobiva BAD_ACTION s istim cmd_id, uz očuvan način i cilj.",
+          "Između slanja i odgovora s odgodom 3 s dovršen je novi neovisni DS18B20 uzorak.",
+          "Nakon ručnog CLOSE tijekom pauze nastavljaju se mjerenja i nastupa OFFLINE/AUTO/OPEN.",
+          "Nadzor je obnovljen u ONLINE/AUTO bez ponavljanja stare naredbe, a odgoda vraćena na 0 s.",
+          "Koji dokaz pokazuje da odgođeni mrežni odgovor nije zaustavio lokalno mjerenje?",
+          "Tri vremena iste pločice pokazuju slanje, novi završeni uzorak i zatim odgovor.",
+          "Na stranici su prikazana tri retka primljena istodobno.",
+          "LED21 je nakon povratka veze ugašen."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V4.5@2",
+      "taskKey": "iot/V4.5",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V4.5 · Cilj, alarm i pogreška mjerenja",
+      "instructions": "U datoteci ucenik dopuni funkciju alarma. Na 30 °C uključi alarm, na 28 °C isključi ga, a između pragova zadrži prethodno stanje. Pokreni pločicu, odaberi SIM i prati 26 → 27 → 30 → pogreška → 29 → 28 °C. Svako stanje traje 8 s. Na 30 °C pošalji CLOSE pa AUTO i provjeri obje potvrde dok alarm ostaje uključen. Kod pogreške prati UNKNOWN i treptanje LED47. Nakon pogreške na 29 °C provjeri zapamćeni ON, a na 28 °C OFF. Vrati izvor DS18B20 i označi dva uzastopna valjana mjerenja. Pošalji OPEN pa AUTO i pričekaj potvrdu i novi uzorak nakon svake naredbe. Spremi pokus.",
+      "criteria": [
+        {
+          "id": "postaja.1",
+          "description": "U nizu SIM opaženi su 26 °C/CLOSED/OFF i 27 °C/OPEN/OFF na izlazima.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.2",
+          "description": "Na 30 °C alarm i LED47 se uključuju.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.3",
+          "description": "Na 30 °C prihvaćeni CLOSE zatvara cilj uz uključen alarm.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.4",
+          "description": "Sljedeći AUTO ponovno otvara cilj uz isti aktivni alarm.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.5",
+          "description": "Pogreška nakon ON daje UNKNOWN i treptanje LED47 uz sačuvanu memoriju.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.6",
+          "description": "Na 29 °C ponovno je ON, zatim na 28 °C OFF.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.7",
+          "description": "Nakon niza označene su dvije uzastopne pretvorbe simuliranog spojenog DS18B20.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.8",
+          "description": "Na izvoru DS18B20 potvrđeni su OPEN pa AUTO uz pripadne izlaze.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Zašto se nakon pogreške pri 29 °C vrati uključen alarm?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26H.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V4.5",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "U nizu SIM opaženi su 26 °C/CLOSED/OFF i 27 °C/OPEN/OFF na izlazima.",
+          "Na 30 °C alarm i LED47 se uključuju.",
+          "Na 30 °C prihvaćeni CLOSE zatvara cilj uz uključen alarm.",
+          "Sljedeći AUTO ponovno otvara cilj uz isti aktivni alarm.",
+          "Pogreška nakon ON daje UNKNOWN i treptanje LED47 uz sačuvanu memoriju.",
+          "Na 29 °C ponovno je ON, zatim na 28 °C OFF.",
+          "Nakon niza označene su dvije uzastopne pretvorbe simuliranog spojenog DS18B20.",
+          "Na izvoru DS18B20 potvrđeni su OPEN pa AUTO uz pripadne izlaze.",
+          "Zašto se nakon pogreške pri 29 °C vrati uključen alarm?",
+          "Svaka valjana temperatura automatski uključuje alarm.",
+          "Prethodno je dosegnuto 30 °C, a prag isključenja od 28 °C još nije dosegnut.",
+          "Naredba AUTO uvijek uključuje alarm."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V4.6@2",
+      "taskKey": "iot/V4.6",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V4.6 · Završna demonstracija i promjena praga otvaranja",
+      "instructions": "A · S pragom 27 °C označi novi DS18B20 uzorak te pošalji OPEN i AUTO. Uključi SIM i prati OFF, ON i UNKNOWN. Vrati DS18B20. Za provjeru iz CLOSED zadaj 26 pa 27 °C i pričekaj po jedno novo mjerenje. Spremi A. B · U datoteci ucenik promijeni samo PRAG_OTVARANJA_C s 27 na 28. Ponovno pokreni pločicu. Na izvoru DS18B20 ispitaj 26 → 27 → 26 → 28 °C. Svaki put pričekaj novi uzorak u AUTO. Spremi B. C · Vrati prag na 27, ponovo pokreni, provjeri 26 → 27 °C i označi novi uzorak. Pošalji AUTO, pričekaj potvrdu i spremi C.",
+      "criteria": [
+        {
+          "id": "postaja.1",
+          "description": "A · Označen je uzorak DS18B20 i potvrđeni su OPEN pa AUTO.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.2",
+          "description": "A · SIM pokazuje OFF i ON uz odgovarajući LED47.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.3",
+          "description": "A · Nevaljani uzorak nakon ON daje UNKNOWN i treptanje LED47.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.4",
+          "description": "A · Početna inačica iz CLOSED na 27 °C otvara cilj.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.5",
+          "description": "B · Nakon jedine izmjene praga, iz CLOSED na 27 °C cilj ostaje zatvoren.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.6",
+          "description": "B · Nakon ponovnog zatvaranja na 26 °C, na 28 °C cilj se otvara.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.7",
+          "description": "C · U obnovljenoj inačici cilj se iz CLOSED opet otvara na 27 °C.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.8",
+          "description": "C · Završni uzorak DS18B20 je označen i završetak potvrđen u AUTO.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Zašto prije zasebnih proba na 27 i 28 °C vraćamo temperaturu na 26 °C?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26H.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V4.6",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "A · Označen je uzorak DS18B20 i potvrđeni su OPEN pa AUTO.",
+          "A · SIM pokazuje OFF i ON uz odgovarajući LED47.",
+          "A · Nevaljani uzorak nakon ON daje UNKNOWN i treptanje LED47.",
+          "A · Početna inačica iz CLOSED na 27 °C otvara cilj.",
+          "B · Nakon jedine izmjene praga, iz CLOSED na 27 °C cilj ostaje zatvoren.",
+          "B · Nakon ponovnog zatvaranja na 26 °C, na 28 °C cilj se otvara.",
+          "C · U obnovljenoj inačici cilj se iz CLOSED opet otvara na 27 °C.",
+          "C · Završni uzorak DS18B20 je označen i završetak potvrđen u AUTO.",
+          "Zašto prije zasebnih proba na 27 i 28 °C vraćamo temperaturu na 26 °C?",
+          "Time ponovno pokrećemo broker.",
+          "Time se mijenja i prag alarma.",
+          "Tako oba pokusa počinju sa zatvorenim ciljem i možemo usporediti učinak praga otvaranja."
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V4.4@2",
+      "taskKey": "us/V4.4",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V4.4 · Naredbe i mjerenje tijekom odgođenog odgovora",
+      "instructions": "U datoteci ucenik dopuni provjeru naredbe. Dopusti točno OPEN, CLOSE i AUTO. Pokreni pločicu pri 29 °C, pričekaj ONLINE i označi isti uzorak. Šalji pojedinačno OPEN, CLOSE, AUTO pa FLY. Nakon svake naredbe pomakni sat do potvrde i novog uzorka. Usporedi cmd_id, cilj i LED21. Postavi odgodu na 3 s. U Prometu pronađi početak, novo završeno mjerenje i odgovor na satu iste pločice. U izvedbi Arduino pričekaj sljedeću probu koja se šalje svakih 15 s. Vrati odgodu na 0 s. Pošalji novi CLOSE i pričekaj MANUAL/CLOSED. Pauziraj nadzor dulje od 6 s, zatim obnovi nadzor i provjeri slijed OFFLINE/AUTO → ONLINE/AUTO. Spremi pokus.",
+      "criteria": [
+        {
+          "id": "postaja.1",
+          "description": "Označen je valjani DS18B20 uzorak na pločici i stranici.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.2",
+          "description": "OPEN ima prihvaćen odgovor i LED21 svijetli.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.3",
+          "description": "CLOSE ima prihvaćen odgovor i LED21 se ugasio.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.4",
+          "description": "AUTO vraća upravljanje prema temperaturi.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.5",
+          "description": "FLY dobiva BAD_ACTION s istim cmd_id, uz očuvan način i cilj.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.6",
+          "description": "Između slanja i odgovora s odgodom 3 s dovršen je novi neovisni DS18B20 uzorak.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.7",
+          "description": "Nakon ručnog CLOSE tijekom pauze nastavljaju se mjerenja i nastupa OFFLINE/AUTO/OPEN.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.8",
+          "description": "Nadzor je obnovljen u ONLINE/AUTO bez ponavljanja stare naredbe, a odgoda vraćena na 0 s.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Koji dokaz pokazuje da odgođeni mrežni odgovor nije zaustavio lokalno mjerenje?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26H.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V4.4",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Označen je valjani DS18B20 uzorak na pločici i stranici.",
+          "OPEN ima prihvaćen odgovor i LED21 svijetli.",
+          "CLOSE ima prihvaćen odgovor i LED21 se ugasio.",
+          "AUTO vraća upravljanje prema temperaturi.",
+          "FLY dobiva BAD_ACTION s istim cmd_id, uz očuvan način i cilj.",
+          "Između slanja i odgovora s odgodom 3 s dovršen je novi neovisni DS18B20 uzorak.",
+          "Nakon ručnog CLOSE tijekom pauze nastavljaju se mjerenja i nastupa OFFLINE/AUTO/OPEN.",
+          "Nadzor je obnovljen u ONLINE/AUTO bez ponavljanja stare naredbe, a odgoda vraćena na 0 s.",
+          "Koji dokaz pokazuje da odgođeni mrežni odgovor nije zaustavio lokalno mjerenje?",
+          "Tri vremena iste pločice pokazuju slanje, novi završeni uzorak i zatim odgovor.",
+          "Na stranici su prikazana tri retka primljena istodobno.",
+          "LED21 je nakon povratka veze ugašen."
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V4.5@2",
+      "taskKey": "us/V4.5",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V4.5 · Cilj, alarm i pogreška mjerenja",
+      "instructions": "U datoteci ucenik dopuni funkciju alarma. Na 30 °C uključi alarm, na 28 °C isključi ga, a između pragova zadrži prethodno stanje. Pokreni pločicu, odaberi SIM i prati 26 → 27 → 30 → pogreška → 29 → 28 °C. Svako stanje traje 8 s. Na 30 °C pošalji CLOSE pa AUTO i provjeri obje potvrde dok alarm ostaje uključen. Kod pogreške prati UNKNOWN i treptanje LED47. Nakon pogreške na 29 °C provjeri zapamćeni ON, a na 28 °C OFF. Vrati izvor DS18B20 i označi dva uzastopna valjana mjerenja. Pošalji OPEN pa AUTO i pričekaj potvrdu i novi uzorak nakon svake naredbe. Spremi pokus.",
+      "criteria": [
+        {
+          "id": "postaja.1",
+          "description": "U nizu SIM opaženi su 26 °C/CLOSED/OFF i 27 °C/OPEN/OFF na izlazima.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.2",
+          "description": "Na 30 °C alarm i LED47 se uključuju.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.3",
+          "description": "Na 30 °C prihvaćeni CLOSE zatvara cilj uz uključen alarm.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.4",
+          "description": "Sljedeći AUTO ponovno otvara cilj uz isti aktivni alarm.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.5",
+          "description": "Pogreška nakon ON daje UNKNOWN i treptanje LED47 uz sačuvanu memoriju.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.6",
+          "description": "Na 29 °C ponovno je ON, zatim na 28 °C OFF.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.7",
+          "description": "Nakon niza označene su dvije uzastopne pretvorbe simuliranog spojenog DS18B20.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.8",
+          "description": "Na izvoru DS18B20 potvrđeni su OPEN pa AUTO uz pripadne izlaze.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Zašto se nakon pogreške pri 29 °C vrati uključen alarm?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26H.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V4.5",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "U nizu SIM opaženi su 26 °C/CLOSED/OFF i 27 °C/OPEN/OFF na izlazima.",
+          "Na 30 °C alarm i LED47 se uključuju.",
+          "Na 30 °C prihvaćeni CLOSE zatvara cilj uz uključen alarm.",
+          "Sljedeći AUTO ponovno otvara cilj uz isti aktivni alarm.",
+          "Pogreška nakon ON daje UNKNOWN i treptanje LED47 uz sačuvanu memoriju.",
+          "Na 29 °C ponovno je ON, zatim na 28 °C OFF.",
+          "Nakon niza označene su dvije uzastopne pretvorbe simuliranog spojenog DS18B20.",
+          "Na izvoru DS18B20 potvrđeni su OPEN pa AUTO uz pripadne izlaze.",
+          "Zašto se nakon pogreške pri 29 °C vrati uključen alarm?",
+          "Svaka valjana temperatura automatski uključuje alarm.",
+          "Prethodno je dosegnuto 30 °C, a prag isključenja od 28 °C još nije dosegnut.",
+          "Naredba AUTO uvijek uključuje alarm."
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V4.6@2",
+      "taskKey": "us/V4.6",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V4.6 · Završna demonstracija i promjena praga otvaranja",
+      "instructions": "A · S pragom 27 °C označi novi DS18B20 uzorak te pošalji OPEN i AUTO. Uključi SIM i prati OFF, ON i UNKNOWN. Vrati DS18B20. Za provjeru iz CLOSED zadaj 26 pa 27 °C i pričekaj po jedno novo mjerenje. Spremi A. B · U datoteci ucenik promijeni samo PRAG_OTVARANJA_C s 27 na 28. Ponovno pokreni pločicu. Na izvoru DS18B20 ispitaj 26 → 27 → 26 → 28 °C. Svaki put pričekaj novi uzorak u AUTO. Spremi B. C · Vrati prag na 27, ponovo pokreni, provjeri 26 → 27 °C i označi novi uzorak. Pošalji AUTO, pričekaj potvrdu i spremi C.",
+      "criteria": [
+        {
+          "id": "postaja.1",
+          "description": "A · Označen je uzorak DS18B20 i potvrđeni su OPEN pa AUTO.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.2",
+          "description": "A · SIM pokazuje OFF i ON uz odgovarajući LED47.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.3",
+          "description": "A · Nevaljani uzorak nakon ON daje UNKNOWN i treptanje LED47.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.4",
+          "description": "A · Početna inačica iz CLOSED na 27 °C otvara cilj.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.5",
+          "description": "B · Nakon jedine izmjene praga, iz CLOSED na 27 °C cilj ostaje zatvoren.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.6",
+          "description": "B · Nakon ponovnog zatvaranja na 26 °C, na 28 °C cilj se otvara.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.7",
+          "description": "C · U obnovljenoj inačici cilj se iz CLOSED opet otvara na 27 °C.",
+          "maxPoints": 1
+        },
+        {
+          "id": "postaja.8",
+          "description": "C · Završni uzorak DS18B20 je označen i završetak potvrđen u AUTO.",
+          "maxPoints": 1
+        },
+        {
+          "id": "tumacenje",
+          "description": "Zašto prije zasebnih proba na 27 i 28 °C vraćamo temperaturu na 26 °C?",
+          "maxPoints": 2
+        }
+      ],
+      "checkerVersion": "26H.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V4.6",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "A · Označen je uzorak DS18B20 i potvrđeni su OPEN pa AUTO.",
+          "A · SIM pokazuje OFF i ON uz odgovarajući LED47.",
+          "A · Nevaljani uzorak nakon ON daje UNKNOWN i treptanje LED47.",
+          "A · Početna inačica iz CLOSED na 27 °C otvara cilj.",
+          "B · Nakon jedine izmjene praga, iz CLOSED na 27 °C cilj ostaje zatvoren.",
+          "B · Nakon ponovnog zatvaranja na 26 °C, na 28 °C cilj se otvara.",
+          "C · U obnovljenoj inačici cilj se iz CLOSED opet otvara na 27 °C.",
+          "C · Završni uzorak DS18B20 je označen i završetak potvrđen u AUTO.",
+          "Zašto prije zasebnih proba na 27 i 28 °C vraćamo temperaturu na 26 °C?",
+          "Time ponovno pokrećemo broker.",
+          "Time se mijenja i prag alarma.",
+          "Tako oba pokusa počinju sa zatvorenim ciljem i možemo usporediti učinak praga otvaranja."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV02@3",
+      "taskKey": "urs-lv/LV02",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV02 · Prikaz podataka na OLED zaslonu 0,91 inča",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · OLED prikazuje ime spremljeno uz P1."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · OLED prikazuje oznaku 4.f."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Ime je u prvom retku, a 4.f u sljedećem."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · U parnoj sekundi pojavljuje se zvjezdica u gornjem desnom kutu."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · U sljedećoj neparnoj sekundi prikazana zvjezdica nestaje."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Zvjezdica se ponovno pojavi i nestane u idućem paru sekundi."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Okvir pri dnu širok je najmanje 40 piksela i zadržava širinu."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Ispuna raste između tri očitanja vremena."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Rana ispuna odgovara proteklim sekundama na ljestvici 0–59."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Na kasnijem očitanju ispuna i dalje odgovara proteklom dijelu minute."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 3,
+        "taskKey": "urs-lv/LV02",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Prikaži ime i 4.f u dvama recima fontom početnog programa.",
+          "Provjera očitava znak * u gornjoj desnoj četvrtini prikaza tijekom parnih i neparnih sekundi.",
+          "Na dnu nacrtaj okvir širok najmanje 40 piksela. Provjera uspoređuje ispunu u nekoliko sekundi.",
+          "P1 · OLED prikazuje ime spremljeno uz P1.",
+          "P1 · OLED prikazuje oznaku 4.f.",
+          "P1 · Ime je u prvom retku, a 4.f u sljedećem.",
+          "P2 · U parnoj sekundi pojavljuje se zvjezdica u gornjem desnom kutu.",
+          "P2 · U sljedećoj neparnoj sekundi prikazana zvjezdica nestaje.",
+          "P2 · Zvjezdica se ponovno pojavi i nestane u idućem paru sekundi.",
+          "P3 · Okvir pri dnu širok je najmanje 40 piksela i zadržava širinu.",
+          "P3 · Ispuna raste između tri očitanja vremena.",
+          "P3 · Rana ispuna odgovara proteklim sekundama na ljestvici 0–59.",
+          "P3 · Na kasnijem očitanju ispuna i dalje odgovara proteklom dijelu minute."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV03@2",
+      "taskKey": "urs-lv/LV03",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV03 · LM35 i Dallas DS18B20",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Kad je LM35 hladniji, ispisuje se točna negativna razlika temperatura."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Kad je LM35 topliji, ispisuje se točna pozitivna razlika."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Pri prekidu DS18B20 ispisuje se GRESKA, a nakon povratka ponovno broj."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Minimum i maksimum LM35 prate stvarna očitanja."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Minimum DS18B20 počinje valjanim mjerenjem i zadržava se tijekom prekida."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Maksimum DS18B20 prati valjane uzorke i nakon ponovnog spajanja."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Sažetak slijedi nakon svakih deset očitanja UZ."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Prosjek LM35 odgovara očitanjima u seriji."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Prosjek DS18B20 uključuje samo valjana očitanja."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Oba broja valjanih uzoraka odgovaraju svojem senzoru i seriji."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV03",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "U zasebnom retku ispiši P1 pa razliku ili GRESKA. Primjer formata je P1 2.4.",
+          "Pri svakom mjerenju ispiši UZ pa dvije temperature redom LM35 i DS18B20. Za nedostupan senzor upiši ERR. U retku P2 ispiši min i maks prvog, zatim drugog senzora.",
+          "Ispiši UZ kao u P2. Nakon svakih deset očitanja u retku P3 ispiši prosjek i broj valjanih uzoraka svakog senzora redom. Za nedostupan prosjek upiši ERR.",
+          "P1 · Kad je LM35 hladniji, ispisuje se točna negativna razlika temperatura.",
+          "P1 · Kad je LM35 topliji, ispisuje se točna pozitivna razlika.",
+          "P1 · Pri prekidu DS18B20 ispisuje se GRESKA, a nakon povratka ponovno broj.",
+          "P2 · Minimum i maksimum LM35 prate stvarna očitanja.",
+          "P2 · Minimum DS18B20 počinje valjanim mjerenjem i zadržava se tijekom prekida.",
+          "P2 · Maksimum DS18B20 prati valjane uzorke i nakon ponovnog spajanja.",
+          "P3 · Sažetak slijedi nakon svakih deset očitanja UZ.",
+          "P3 · Prosjek LM35 odgovara očitanjima u seriji.",
+          "P3 · Prosjek DS18B20 uključuje samo valjana očitanja.",
+          "P3 · Oba broja valjanih uzoraka odgovaraju svojem senzoru i seriji."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV04@2",
+      "taskKey": "urs-lv/LV04",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV04 · DHT11 i DHT22",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Za valjani par točno se računa T11 − T22."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Za valjani par točno se računa RH11 − RH22."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Pogreška bilo kojeg senzora daje GRESKA, a povratak obaju daje brojčani rezultat."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Brojač DHT11 poraste pri pogrešci DHT11."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Brojač DHT22 poraste pri pogrešci DHT22."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Svaki brojač miruje pri tuđoj pogrešci i pri valjanim mjerenjima."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Za deset ciklusa točni su prosjek i broj valjanih temperatura DHT11."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Za istu seriju točni su prosjek i broj valjanih temperatura DHT22."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Za istu seriju točni su prosjek i broj valjanih vlažnosti DHT11."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Za istu seriju točni su prosjek i broj valjanih vlažnosti DHT22."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV04",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "U retku P1 ispiši razliku temperatura i razliku vlažnosti ili GRESKA kad par nije valjan. U izvještaju navedi jedinice.",
+          "Za svaki ciklus u retku P2 ispiši dva zasebna ukupna broja pogrešaka redom za DHT11 i DHT22.",
+          "Ispiši UZ pa T11, T22, RH11, RH22. Za pogrešku upiši ERR. Nakon deset ciklusa u retku P3 za svaku veličinu tim redom ispiši njezin prosjek i broj valjanih uzoraka.",
+          "P1 · Za valjani par točno se računa T11 − T22.",
+          "P1 · Za valjani par točno se računa RH11 − RH22.",
+          "P1 · Pogreška bilo kojeg senzora daje GRESKA, a povratak obaju daje brojčani rezultat.",
+          "P2 · Brojač DHT11 poraste pri pogrešci DHT11.",
+          "P2 · Brojač DHT22 poraste pri pogrešci DHT22.",
+          "P2 · Svaki brojač miruje pri tuđoj pogrešci i pri valjanim mjerenjima.",
+          "P3 · Za deset ciklusa točni su prosjek i broj valjanih temperatura DHT11.",
+          "P3 · Za istu seriju točni su prosjek i broj valjanih temperatura DHT22.",
+          "P3 · Za istu seriju točni su prosjek i broj valjanih vlažnosti DHT11.",
+          "P3 · Za istu seriju točni su prosjek i broj valjanih vlažnosti DHT22."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV05@2",
+      "taskKey": "urs-lv/LV05",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV05 · AHT10 i usporedba svih pet senzora",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Broj valjanih temperatura prati dostupnost pet senzora."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Minimum i maksimum odgovaraju valjanim temperaturama."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Raspon je razlika najveće i najmanje valjane temperature."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Nakon deset ciklusa točni su prosjeci i brojevi uzoraka LM35 i DS18B20."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Točni su temperaturni prosjeci i brojevi uzoraka DHT11, DHT22 i AHT10."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Točni su prosjeci i brojevi valjanih uzoraka za sve tri vlažnosti."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Iz deset ciklusa točno je odstupanje prosjeka LM35 od zajedničkog prosjeka."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Odstupanje DS18B20 računa se iz valjanih uzoraka."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Točna su odstupanja obaju DHT senzora."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Točno je odstupanje AHT10 od zajedničkog prosjeka dostupnih temperaturnih prosjeka."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV05",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "U retku P1 ispiši broj valjanih temperatura, minimum, maksimum i raspon.",
+          "U svakom ciklusu ispiši UZ pa pet temperatura i tri vlažnosti u redoslijedu iz zaglavlja, uz ERR za pogrešku. Nakon deset ciklusa u retku P2 za svaku veličinu ispiši prosjek i broj valjanih uzoraka.",
+          "Zadrži retke UZ iz P2. Nakon deset ciklusa u retku P3 ispiši pet odstupanja temperaturnih prosjeka od zajedničkog prosjeka. Za nedostupno odstupanje upiši ERR.",
+          "P1 · Broj valjanih temperatura prati dostupnost pet senzora.",
+          "P1 · Minimum i maksimum odgovaraju valjanim temperaturama.",
+          "P1 · Raspon je razlika najveće i najmanje valjane temperature.",
+          "P2 · Nakon deset ciklusa točni su prosjeci i brojevi uzoraka LM35 i DS18B20.",
+          "P2 · Točni su temperaturni prosjeci i brojevi uzoraka DHT11, DHT22 i AHT10.",
+          "P2 · Točni su prosjeci i brojevi valjanih uzoraka za sve tri vlažnosti.",
+          "P3 · Iz deset ciklusa točno je odstupanje prosjeka LM35 od zajedničkog prosjeka.",
+          "P3 · Odstupanje DS18B20 računa se iz valjanih uzoraka.",
+          "P3 · Točna su odstupanja obaju DHT senzora.",
+          "P3 · Točno je odstupanje AHT10 od zajedničkog prosjeka dostupnih temperaturnih prosjeka."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV06@2",
+      "taskKey": "urs-lv/LV06",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV06 · Servo motor i zadavanje položaja",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Na početku hoda impuls odgovara kutu 30°."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Na kraju hoda impuls odgovara kutu 150°."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Na sredini hoda impuls odgovara kutu 90°."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Prvi izmjereni impuls postavlja početni položaj."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Nakon pomaka do sredine servo zadržava položaj pri promjeni od 1°."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Sljedeća promjena veća od 2° pomiče servo."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Servo se pomiče prema višem zadanom kutu."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Nakon promjene ulaza okreće smjer kretanja."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Prema višem kutu impulsi se mijenjaju postupno, brzinom oko 1° u 20 ms."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · I pri povratku impulsi se mijenjaju postupno istom brzinom."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV06",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Provjera postavlja potenciometar na početak, kraj i sredinu te mjeri impulse.",
+          "Za provjeru zadrži raspon iz P1. Provjeravaju se prvi položaj, promjena za 1° i zatim promjena za više stupnjeva.",
+          "Provjera mijenja zadani položaj tijekom kretanja i mjeri redoslijed i brzinu promjene impulsa.",
+          "P1 · Na početku hoda impuls odgovara kutu 30°.",
+          "P1 · Na kraju hoda impuls odgovara kutu 150°.",
+          "P1 · Na sredini hoda impuls odgovara kutu 90°.",
+          "P2 · Prvi izmjereni impuls postavlja početni položaj.",
+          "P2 · Nakon pomaka do sredine servo zadržava položaj pri promjeni od 1°.",
+          "P2 · Sljedeća promjena veća od 2° pomiče servo.",
+          "P3 · Servo se pomiče prema višem zadanom kutu.",
+          "P3 · Nakon promjene ulaza okreće smjer kretanja.",
+          "P3 · Prema višem kutu impulsi se mijenjaju postupno, brzinom oko 1° u 20 ms.",
+          "P3 · I pri povratku impulsi se mijenjaju postupno istom brzinom."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV07@3",
+      "taskKey": "urs-lv/LV07",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV07 · Relej i prikaz stanja na TFT zaslonu",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Na TFT-u su inicijali spremljeni uz P1."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Poruke UKLJUCEN i ISKLJUCEN odgovaraju stvarnom releju."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Pokaznik ima dvije različite nove boje za uključeno i isključeno stanje."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Brojač na TFT-u kreće od 0 i pokazuje 1 pri prvom uključenju."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Držanje i otpuštanje tipke zadržavaju relej i broj 1."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Drugi pritisak isključuje relej i prikazuje broj 2."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Pritisak uključuje relej i relej ostaje uključen prije isteka pet sekundi."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Nakon pet sekundi relej se automatski isključi."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Poruka i boja TFT-a prate uključivanje i automatsko isključenje."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Brojač na TFT-u pokazuje 0, 1 i 2 pri tim promjenama."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 3,
+        "taskKey": "urs-lv/LV07",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Inicijale od dva ili tri slova ispiši u zasebnom retku na TFT-u. Odaberi dvije različite nove boje pokaznika.",
+          "Na TFT-u prikaži broj promjena nakon oznake N= ili u zasebnom retku. Provjera uključuje držanje i otpuštanje tipke.",
+          "Provjera čita relej, stanje i broj promjena na TFT-u prije i nakon automatskog isključenja.",
+          "P1 · Na TFT-u su inicijali spremljeni uz P1.",
+          "P1 · Poruke UKLJUCEN i ISKLJUCEN odgovaraju stvarnom releju.",
+          "P1 · Pokaznik ima dvije različite nove boje za uključeno i isključeno stanje.",
+          "P2 · Brojač na TFT-u kreće od 0 i pokazuje 1 pri prvom uključenju.",
+          "P2 · Držanje i otpuštanje tipke zadržavaju relej i broj 1.",
+          "P2 · Drugi pritisak isključuje relej i prikazuje broj 2.",
+          "P3 · Pritisak uključuje relej i relej ostaje uključen prije isteka pet sekundi.",
+          "P3 · Nakon pet sekundi relej se automatski isključi.",
+          "P3 · Poruka i boja TFT-a prate uključivanje i automatsko isključenje.",
+          "P3 · Brojač na TFT-u pokazuje 0, 1 i 2 pri tim promjenama."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV08@2",
+      "taskKey": "urs-lv/LV08",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV08 · Nadzor temperature tlaka i modela razine",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Ispod 20 % pojavljuje se NISKA RAZINA."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · U sredini raspona pojavljuje se NORMALNO."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Iznad 80 % pojavljuje se VISOKA RAZINA."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Prvo mjerenje daje odstupanje 0 hPa."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Povećanje tlaka daje točan pozitivan pomak u hPa."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Pri spuštanju tlaka odstupanje se i dalje računa od prvog mjerenja."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Na OLED-u pojavljuje se stranica s razinom."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Stranica ekstrema prikazuje točan najmanji tlak."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Stranica ekstrema prikazuje točan najveći tlak."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Stranica mjerenja i stranica ekstrema izmjenjuju se i vraćaju bez promjene ulaza."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV08",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Oznaku razine ispiši na serijsku konzolu ili na OLED.",
+          "U retku P2 ispiši odstupanje tlaka u hPa od prve valjane vrijednosti.",
+          "Na stranicu ekstrema upiši MIN i MAX te njihove vrijednosti u hPa. Provjera mijenja tlak dok se stranice izmjenjuju.",
+          "P1 · Ispod 20 % pojavljuje se NISKA RAZINA.",
+          "P1 · U sredini raspona pojavljuje se NORMALNO.",
+          "P1 · Iznad 80 % pojavljuje se VISOKA RAZINA.",
+          "P2 · Prvo mjerenje daje odstupanje 0 hPa.",
+          "P2 · Povećanje tlaka daje točan pozitivan pomak u hPa.",
+          "P2 · Pri spuštanju tlaka odstupanje se i dalje računa od prvog mjerenja.",
+          "P3 · Na OLED-u pojavljuje se stranica s razinom.",
+          "P3 · Stranica ekstrema prikazuje točan najmanji tlak.",
+          "P3 · Stranica ekstrema prikazuje točan najveći tlak.",
+          "P3 · Stranica mjerenja i stranica ekstrema izmjenjuju se i vraćaju bez promjene ulaza."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV09@2",
+      "taskKey": "urs-lv/LV09",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV09 · Automatsko upravljanje rasvjetom",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Pri padu ispod 200 ADC relej se uključi, a iznad tog praga prethodno miruje."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · U sredini pojasa relej zadržava uključeno stanje."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Iznad 650 ADC relej se nakon mraka isključi."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · U retku P2 vidi se pet uzastopnih ADC očitanja, uključujući prijelaz osvjetljenja."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Ispisani prosjek odgovara petorci očitanja."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Relej preklapa kada prosjek prijeđe prag pri zatamnjenju i pri povratku svjetla."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Nakon dvije sekunde trajnog mraka relej se uključi."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Kratko zatamnjenje završava bez uključivanja."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Nakon prekida svjetlom novi mrak dobiva pune dvije sekunde čekanja."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Nakon završenog uključivanja povratak svjetla isključi relej."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV09",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Za ponovljivu provjeru simulatora odaberi prag mraka 200 i prag svjetla 650 ADC jedinica. Na postaji obrazloži vlastite pragove.",
+          "U retku P2 prikaži zadnjih pet očitanja ADC-a od najstarijeg do najnovijeg i njihov prosjek. Njime upravljaj relejem s pragovima iz P1.",
+          "Provjera simulira dva kratka zatamnjenja odvojena svjetlom pa jedan neprekinuti mrak dulji od 2 s.",
+          "P1 · Pri padu ispod 200 ADC relej se uključi, a iznad tog praga prethodno miruje.",
+          "P1 · U sredini pojasa relej zadržava uključeno stanje.",
+          "P1 · Iznad 650 ADC relej se nakon mraka isključi.",
+          "P2 · U retku P2 vidi se pet uzastopnih ADC očitanja, uključujući prijelaz osvjetljenja.",
+          "P2 · Ispisani prosjek odgovara petorci očitanja.",
+          "P2 · Relej preklapa kada prosjek prijeđe prag pri zatamnjenju i pri povratku svjetla.",
+          "P3 · Nakon dvije sekunde trajnog mraka relej se uključi.",
+          "P3 · Kratko zatamnjenje završava bez uključivanja.",
+          "P3 · Nakon prekida svjetlom novi mrak dobiva pune dvije sekunde čekanja.",
+          "P3 · Nakon završenog uključivanja povratak svjetla isključi relej."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV10@2",
+      "taskKey": "urs-lv/LV10",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV10 · IR daljinsko upravljanje relejem",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Potvrđena ON naredba uključi relej uz ispis stanja."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Ponavljanje i nepoznata tipka zadržavaju uključeno stanje."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Potvrđena OFF naredba isključi relej uz ispis stanja."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Prvo stvarno uključenje podigne brojač na 1."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Ponovljena ON i nepoznata tipka zadrže relej i broj promjena."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Nakon OFF relej je isključen, a brojač pokazuje 2."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Prva valjana ON naređuje uključivanje releja."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Bez nove naredbe relej radi tijekom prve tri sekunde."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Druga ON produljuje rad preko roka koji bi vrijedio za prvu ON."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Relej se isključi pet sekundi nakon posljednje ON."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV10",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Na virtualnom daljinskom koristi adresu 0, ON 0x45 i OFF 0x46. Ispiši ON ili OFF nakon obrade.",
+          "Nakon svake obrađene poruke u retku P2 ispiši kumulativni broj stvarnih promjena.",
+          "Provjera ponavlja valjanu ON naredbu i mjeri vrijeme od posljednje ON naredbe.",
+          "P1 · Potvrđena ON naredba uključi relej uz ispis stanja.",
+          "P1 · Ponavljanje i nepoznata tipka zadržavaju uključeno stanje.",
+          "P1 · Potvrđena OFF naredba isključi relej uz ispis stanja.",
+          "P2 · Prvo stvarno uključenje podigne brojač na 1.",
+          "P2 · Ponovljena ON i nepoznata tipka zadrže relej i broj promjena.",
+          "P2 · Nakon OFF relej je isključen, a brojač pokazuje 2.",
+          "P3 · Prva valjana ON naređuje uključivanje releja.",
+          "P3 · Bez nove naredbe relej radi tijekom prve tri sekunde.",
+          "P3 · Druga ON produljuje rad preko roka koji bi vrijedio za prvu ON.",
+          "P3 · Relej se isključi pet sekundi nakon posljednje ON."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV11@2",
+      "taskKey": "urs-lv/LV11",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV11 · Dvopoložajna regulacija modela razine",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Pri padu razine pumpa se uključi na 25 %, nakon mirovanja na 26 %."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Pumpa ostaje uključena u pojasu sve do 74 %."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Na 75 % pumpa se isključi i ostane ugašena pri povratku na 74 %."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Prvo stvarno uključenje prati broj 1."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Dok je pumpa uključena i pri isključenju brojač zadržava 1."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Drugo stvarno uključenje povećava brojač na 2."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Pri niskoj razini pumpa radi prije isteka roka."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Nakon pet sekundi neprekinutog rada pumpa se ugasi."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Nakon isteka u konzoli se prikazuje KVAR."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Pumpa ostaje ugašena i na novi zahtjev nakon kvara."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV11",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Provjeravaju se pragovi 25 % i 75 % pri porastu i padu razine.",
+          "U retku P2 ispiši broj stvarnih uključivanja pumpe. Provjera drži razinu niskom i ponavlja ciklus.",
+          "Provjera očitava relej i poruku KVAR, uključujući novi zahtjev nakon isteka vremena.",
+          "P1 · Pri padu razine pumpa se uključi na 25 %, nakon mirovanja na 26 %.",
+          "P1 · Pumpa ostaje uključena u pojasu sve do 74 %.",
+          "P1 · Na 75 % pumpa se isključi i ostane ugašena pri povratku na 74 %.",
+          "P2 · Prvo stvarno uključenje prati broj 1.",
+          "P2 · Dok je pumpa uključena i pri isključenju brojač zadržava 1.",
+          "P2 · Drugo stvarno uključenje povećava brojač na 2.",
+          "P3 · Pri niskoj razini pumpa radi prije isteka roka.",
+          "P3 · Nakon pet sekundi neprekinutog rada pumpa se ugasi.",
+          "P3 · Nakon isteka u konzoli se prikazuje KVAR.",
+          "P3 · Pumpa ostaje ugašena i na novi zahtjev nakon kvara."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV12@2",
+      "taskKey": "urs-lv/LV12",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV12 · Sekvencijsko upravljanje s odbrojavanjem",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Start uključuje relej, a rad traje i neposredno prije isteka pet sekundi."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Po isteku pet sekundi relej se ugasi i pokaznik prikaže 0000."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Pri prijelazima se RAD i GOTOVO ispišu po jednom."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Start pokrene odbrojavanje i relej ostaje uključen do drugog pritiska."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Pritisak usred rada ugasi relej i on ostaje ugašen nakon otpuštanja."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Prekid vrati prikaz 0000, a novi pritisak pokreće novi ciklus."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Start pokrene odbrojavanje, a sljedeći pritisak ugasi relej tijekom pauze."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Broj preostalih sekundi tijekom pauze ostaje isti i veći od nule."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Nastavak uključi relej i kreće od sačuvanog vremena."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Nakon preostalog vremena relej se ugasi i pokaznik prikaže 0000."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV12",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Pri prijelazu ispiši SPREMNO, RAD ili GOTOVO. Provjera prati pet sekundi rada i broj ispisa.",
+          "Provjera ponovno pritišće tipku usred ciklusa te očitava relej i 0000 na pokazniku.",
+          "Provjera uspoređuje preostalo vrijeme prije pauze i nakon nastavka te stanje releja.",
+          "P1 · Start uključuje relej, a rad traje i neposredno prije isteka pet sekundi.",
+          "P1 · Po isteku pet sekundi relej se ugasi i pokaznik prikaže 0000.",
+          "P1 · Pri prijelazima se RAD i GOTOVO ispišu po jednom.",
+          "P2 · Start pokrene odbrojavanje i relej ostaje uključen do drugog pritiska.",
+          "P2 · Pritisak usred rada ugasi relej i on ostaje ugašen nakon otpuštanja.",
+          "P2 · Prekid vrati prikaz 0000, a novi pritisak pokreće novi ciklus.",
+          "P3 · Start pokrene odbrojavanje, a sljedeći pritisak ugasi relej tijekom pauze.",
+          "P3 · Broj preostalih sekundi tijekom pauze ostaje isti i veći od nule.",
+          "P3 · Nastavak uključi relej i kreće od sačuvanog vremena.",
+          "P3 · Nakon preostalog vremena relej se ugasi i pokaznik prikaže 0000."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV13@2",
+      "taskKey": "urs-lv/LV13",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV13 · Regulacija temperature s DS18B20",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Hladniji uzorak uključi grijanje tek nakon prelaska donjeg praga."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Pri porastu unutar pojasa grijanje zadrži uključeno stanje."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Iznad gornjeg praga grijanje se isključi i pri novom zahlađenju vrati."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Ispis P2 uz novo očitanje daje njegovo vrijeme u milisekundama."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Prvo uključivanje grijanja prati broj 1 koji ostaje kroz pojas i isključenje."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Kod drugog stvarnog uključivanja broj naraste na 2."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Valjana niska temperatura prije pogreške uključi grijanje."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Prekid veze s aktivnim senzorom isključi grijanje."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Pri prekidu senzora pojavljuje se poruka ZAKLJUCANO."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Nakon povratka valjane niske temperature grijanje ostaje zaključano."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV13",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Provjera uz stalnu zadanu temperaturu mijenja temperaturu oko oba nova praga.",
+          "U retku P2 pri novom valjanom mjerenju ispiši vrijeme tog očitanja u ms od početka i broj stvarnih uključenja grijanja.",
+          "Provjera prekida podatkovnu vezu i vraća valjanu nisku temperaturu. U zaključanom stanju ispiši ZAKLJUCANO.",
+          "P1 · Hladniji uzorak uključi grijanje tek nakon prelaska donjeg praga.",
+          "P1 · Pri porastu unutar pojasa grijanje zadrži uključeno stanje.",
+          "P1 · Iznad gornjeg praga grijanje se isključi i pri novom zahlađenju vrati.",
+          "P2 · Ispis P2 uz novo očitanje daje njegovo vrijeme u milisekundama.",
+          "P2 · Prvo uključivanje grijanja prati broj 1 koji ostaje kroz pojas i isključenje.",
+          "P2 · Kod drugog stvarnog uključivanja broj naraste na 2.",
+          "P3 · Valjana niska temperatura prije pogreške uključi grijanje.",
+          "P3 · Prekid veze s aktivnim senzorom isključi grijanje.",
+          "P3 · Pri prekidu senzora pojavljuje se poruka ZAKLJUCANO.",
+          "P3 · Nakon povratka valjane niske temperature grijanje ostaje zaključano."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV14@2",
+      "taskKey": "urs-lv/LV14",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV14 · PWM upravljanje DC motorom i prekid",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Ispod 200 ADC izlaz je ugašen, a na višem zahtjevu daje PWM."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Na početku aktivnog raspona PWM je oko 80, a na vrhu 200."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · U sredini aktivnog raspona PWM prati linearno preslikavanje."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Od nule PWM postupno poraste i nakon 300 ms ostaje unutar dopuštene rampe."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Daljnji porast prati ograničenje od 5 jedinica svakih 50 ms."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · STOP prekida aktivni PWM i nakon otpuštanja izlaz ostaje ugašen."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Pogon ulazi u radni dio i nakon dvije sekunde prelazi u mirovanje."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Nakon sekunde mirovanja rad se ponovi i ponovno završi mirovanjem."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · STOP u radu gasi aktivni izlaz, koji ostaje ugašen i nakon otpuštanja."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · STOP u mirovanju spriječi novo uključivanje i nakon otpuštanja."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV14",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Provjera prvo zadaje nulu pa niz vrijednosti ADC-a te mjeri radni omjer na D5.",
+          "Provjera mjeri porast PWM-a kroz vrijeme i aktivira STOP tijekom porasta.",
+          "Provjera mjeri dva puna radna ciklusa i zatim aktivira STOP.",
+          "P1 · Ispod 200 ADC izlaz je ugašen, a na višem zahtjevu daje PWM.",
+          "P1 · Na početku aktivnog raspona PWM je oko 80, a na vrhu 200.",
+          "P1 · U sredini aktivnog raspona PWM prati linearno preslikavanje.",
+          "P2 · Od nule PWM postupno poraste i nakon 300 ms ostaje unutar dopuštene rampe.",
+          "P2 · Daljnji porast prati ograničenje od 5 jedinica svakih 50 ms.",
+          "P2 · STOP prekida aktivni PWM i nakon otpuštanja izlaz ostaje ugašen.",
+          "P3 · Pogon ulazi u radni dio i nakon dvije sekunde prelazi u mirovanje.",
+          "P3 · Nakon sekunde mirovanja rad se ponovi i ponovno završi mirovanjem.",
+          "P3 · STOP u radu gasi aktivni izlaz, koji ostaje ugašen i nakon otpuštanja.",
+          "P3 · STOP u mirovanju spriječi novo uključivanje i nakon otpuštanja."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV15@2",
+      "taskKey": "urs-lv/LV15",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV15 · Koračni motor 28BYJ 48 i ULN2003",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Start pokrene valjani slijed polukoraka."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Završeni pomak ima točno 256 polukoraka."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Nakon pomaka sva četiri izlaza su ugašena."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Prvi pritisak dovrši pomak u jednom smjeru."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Drugi dovršeni pomak ima isti broj polukoraka."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Obrnuti slijed vraća model u početni položaj bez pogreške pobude."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Novi pritisak tijekom pomaka zaustavlja brojanje prije kraja."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Nakon prekida sva su četiri izlaza ugašena."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Ispis P3 odgovara stvarno poslanim polukoracima do prekida."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Sljedeći pritisak pokreće i dovršava novi puni pomak."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV15",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Provjera broji pravilne električne polukorake i završno gašenje izlaza.",
+          "Provjera pokreće dva dovršena pomaka i uspoređuje broj i smjer polukoraka.",
+          "U retku P3 pri prekidu ispiši broj poslanih polukoraka. Provjera uspoređuje brojilo s izlazima i ponovno pokreće pomak.",
+          "P1 · Start pokrene valjani slijed polukoraka.",
+          "P1 · Završeni pomak ima točno 256 polukoraka.",
+          "P1 · Nakon pomaka sva četiri izlaza su ugašena.",
+          "P2 · Prvi pritisak dovrši pomak u jednom smjeru.",
+          "P2 · Drugi dovršeni pomak ima isti broj polukoraka.",
+          "P2 · Obrnuti slijed vraća model u početni položaj bez pogreške pobude.",
+          "P3 · Novi pritisak tijekom pomaka zaustavlja brojanje prije kraja.",
+          "P3 · Nakon prekida sva su četiri izlaza ugašena.",
+          "P3 · Ispis P3 odgovara stvarno poslanim polukoracima do prekida.",
+          "P3 · Sljedeći pritisak pokreće i dovršava novi puni pomak."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV15B@2",
+      "taskKey": "urs-lv/LV15B",
+      "kind": "collection",
+      "targets": [
+        "nano"
+      ],
+      "title": "LV15B · Dodatna izvedba s NEMA 17 i A4988",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Start pokreće prihvaćene STEP impulse."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · Broj impulsa odgovara četvrtini okretaja pri zadanoj rezoluciji."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Nakon pomaka pogon se isključi bez odbačenih impulsa."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Prvi pritisak dovrši pomak s prihvaćenim impulsima."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Povratni pomak ima isti broj impulsa."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Suprotni smjer vraća model na početni položaj bez odbačenih impulsa."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Novi pritisak zaustavlja slanje impulsa prije kraja."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Nakon prekida pogon se isključi bez odbačenih impulsa."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Ispis P3 odgovara prihvaćenim impulsima do prekida."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Nakon novog pritiska pogon dovrši cijeli zadani pomak."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV15B",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Simulirani motor ima 200 punih koraka po okretaju. Provjera računa četvrtinu okretaja prema postavci motora i pogona.",
+          "Provjera mjeri dva jednaka pomaka suprotnog smjera i traži čiste STEP impulse.",
+          "U retku P3 pri prekidu ispiši broj poslanih impulsa. Provjera broji prihvaćene impulse i ponovno pokreće pomak.",
+          "P1 · Start pokreće prihvaćene STEP impulse.",
+          "P1 · Broj impulsa odgovara četvrtini okretaja pri zadanoj rezoluciji.",
+          "P1 · Nakon pomaka pogon se isključi bez odbačenih impulsa.",
+          "P2 · Prvi pritisak dovrši pomak s prihvaćenim impulsima.",
+          "P2 · Povratni pomak ima isti broj impulsa.",
+          "P2 · Suprotni smjer vraća model na početni položaj bez odbačenih impulsa.",
+          "P3 · Novi pritisak zaustavlja slanje impulsa prije kraja.",
+          "P3 · Nakon prekida pogon se isključi bez odbačenih impulsa.",
+          "P3 · Ispis P3 odgovara prihvaćenim impulsima do prekida.",
+          "P3 · Nakon novog pritiska pogon dovrši cijeli zadani pomak."
+        ]
+      }
+    },
+    {
+      "id": "26C-urs-lv-LV16@2",
+      "taskKey": "urs-lv/LV16",
+      "kind": "collection",
+      "targets": [
+        "micropython"
+      ],
+      "title": "LV16 · PLC upravljanje motorom u simulatoru",
+      "instructions": "Spremi svaku inačicu zasebno. Simulator provjerava tri uvjeta za P1, tri za P2 i četiri za P3. Svaki potvrđeni uvjet donosi jedan bod.",
+      "criteria": [
+        {
+          "id": "P1.1",
+          "maxPoints": 1,
+          "description": "P1 · Uz oba dopuštenja i ugašen motor Ready je 1."
+        },
+        {
+          "id": "P1.2",
+          "maxPoints": 1,
+          "description": "P1 · U sve tri kombinacije kojima nedostaje dopuštenje Ready je 0."
+        },
+        {
+          "id": "P1.3",
+          "maxPoints": 1,
+          "description": "P1 · Nakon valjanog Start motor radi i Ready je 0."
+        },
+        {
+          "id": "P2.1",
+          "maxPoints": 1,
+          "description": "P2 · Motor se uključi tek po isteku dvije sekunde od novog Start."
+        },
+        {
+          "id": "P2.2",
+          "maxPoints": 1,
+          "description": "P2 · Prekid StopOK tijekom čekanja poništi zahtjev i vrijeme."
+        },
+        {
+          "id": "P2.3",
+          "maxPoints": 1,
+          "description": "P2 · Prekid ProtectionOK ugasi motor i povrat dopuštenja sam ga ne pokreće."
+        },
+        {
+          "id": "P3.1",
+          "maxPoints": 1,
+          "description": "P3 · Prekid zaštite zaustavi motor i postavi FaultLatched."
+        },
+        {
+          "id": "P3.2",
+          "maxPoints": 1,
+          "description": "P3 · Reset uz pritisnut Start ili bez dopuštenja zadržava kvar."
+        },
+        {
+          "id": "P3.3",
+          "maxPoints": 1,
+          "description": "P3 · Valjani Reset briše kvar dok motor ostaje ugašen."
+        },
+        {
+          "id": "P3.4",
+          "maxPoints": 1,
+          "description": "P3 · Nakon valjanog reseta novi Start ponovno pokrene motor."
+        }
+      ],
+      "checkerVersion": "26M.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "urs-lv/LV16",
+        "scenario": {
+          "source": "saved-trials"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Provjera čita Ready i izlaz Motor za sva četiri spoja dopuštenja te nakon starta.",
+          "Provjera mjeri odgodu TON, prekida dopuštenje tijekom čekanja i ponovno zadaje Start.",
+          "Provjera prekida zaštitu te iskušava reset s pritisnutim Startom, bez dopuštenja i na kraju s ispunjenim uvjetima.",
+          "P1 · Uz oba dopuštenja i ugašen motor Ready je 1.",
+          "P1 · U sve tri kombinacije kojima nedostaje dopuštenje Ready je 0.",
+          "P1 · Nakon valjanog Start motor radi i Ready je 0.",
+          "P2 · Motor se uključi tek po isteku dvije sekunde od novog Start.",
+          "P2 · Prekid StopOK tijekom čekanja poništi zahtjev i vrijeme.",
+          "P2 · Prekid ProtectionOK ugasi motor i povrat dopuštenja sam ga ne pokreće.",
+          "P3 · Prekid zaštite zaustavi motor i postavi FaultLatched.",
+          "P3 · Reset uz pritisnut Start ili bez dopuštenja zadržava kvar.",
+          "P3 · Valjani Reset briše kvar dok motor ostaje ugašen.",
+          "P3 · Nakon valjanog reseta novi Start ponovno pokrene motor."
+        ]
+      }
     }
   ]
 }

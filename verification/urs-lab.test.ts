@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {Worker} from 'node:worker_threads';
-import {labForProject, labIds, createUrsLab, stationCode, ursLabSheets, type LabId} from '../src/lessons/ursLab';
+import {lastSensorRow} from '../src/lessons/LabReadings';
+import {labGuideVersion,labWord,labForProject, labIds, createUrsLab, stationCode, ursLabSheets, type LabId} from '../src/lessons/ursLab';
 import {parseProject} from '../src/project/model';
 import type {ProjectCircuit} from '../src/circuit/model';
 import {checkCircuit} from '../src/circuit/netlist';
@@ -22,6 +23,11 @@ test('17 independent lab worksheets retain the three original tasks, Word, sourc
     const project = parseProject(await createUrsLab(id));
     const sheet = ursLabSheets[id];
     assert.equal(labForProject(project), id);
+    const edition=labGuideVersion(id,project);
+    assert.equal(edition,id==='LV01'?'v8':'v9');
+    assert.equal(read('/zbirke/urs-lv/'+id+'/'+labWord(id,edition)).subarray(0,2).toString(),'PK');
+    const older={...project,files:{...project.files,'zbirka.json':JSON.stringify({track:'urs-lv',exercise:id,instructions:'v7'})}};
+    assert.equal(labForProject(older),id);assert.equal(labWord(id,labGuideVersion(id,older)),sheet.word);
     assert.equal(sheet.tasks.filter(Boolean).length, 3);
     assert.equal(read('/zbirke/urs-lv/' + id + '/' + sheet.word).subarray(0,2).toString(), 'PK');
     assert.deepEqual(checkCircuit(editable(project.circuit)).diagnostics.filter(d => d.severity === 'error'), [], id);
@@ -49,6 +55,19 @@ async function nano(id:LabId) {
   return {engine, advance, text:() => serial};
 }
 
+test('LV05 maps a disconnected DS18B20 to its own column and shows recovery',async()=>{
+  const rig=await nano('LV05');
+  try{
+    const input=(fault:'none'|'disconnected')=>rig.engine.input({component:'ds1',oneWireFault:fault,temperature:25});
+    input('none');rig.advance(4200);const good=lastSensorRow(rig.text());
+    assert(good&&Number(good[1])===25);
+    input('disconnected');rig.advance(4200);const lost=lastSensorRow(rig.text());
+    assert.equal(lost?.[1],'ERR');assert(lost?.filter(x=>x==='ERR').length===1);
+    input('none');rig.advance(4200);assert.equal(lastSensorRow(rig.text())?.[1],good[1]);
+    assert.deepEqual(lastSensorRow('UZ;'+good.join(';')+'\nUZ;1;'),good);
+  }finally{rig.engine.dispose();}
+});
+
 test('LV10 receives the virtual NEC command and LV12 drives the display and relay on the worksheet pins', async () => {
   const ir = await nano('LV10');
   try {
@@ -68,7 +87,7 @@ test('LV10 receives the virtual NEC command and LV12 drives the display and rela
   } finally {counter.engine.dispose();}
 });
 
-test('LV14 potentiometer and STOP change the motor command', async () => {
+test('LV14 latches STOP through release, zero and rising input; a new run starts from zero', async () => {
   const motor = await nano('LV14');
   try {
     motor.advance(260);
@@ -78,7 +97,24 @@ test('LV14 potentiometer and STOP change the motor command', async () => {
     motor.engine.input({component:'tipka2',pressed:true});
     motor.advance(300);
     assert.match(motor.text(),/PWM=0 STOP/);
+    const stoppedAt=motor.text().length;
+    motor.engine.input({component:'tipka2',pressed:false});
+    motor.engine.input({component:'pot',position:0});
+    motor.advance(300);
+    motor.engine.input({component:'pot',position:100});
+    motor.advance(350);
+    const afterRelease=motor.text().slice(stoppedAt);
+    assert.match(afterRelease,/PWM=0 STOP/);
+    assert.doesNotMatch(afterRelease,/PWM=[1-9]/);
   } finally {motor.engine.dispose();}
+  const restarted=await nano('LV14');
+  try {
+    restarted.engine.input({component:'pot',position:0});
+    restarted.advance(270);
+    restarted.engine.input({component:'pot',position:100});
+    restarted.advance(270);
+    assert.match(restarted.text(),/PWM=255 RAD/);
+  } finally {restarted.engine.dispose();}
 });
 
 test('LV15 and LV15B count electrical steps from the compiled worksheet sketch', async () => {

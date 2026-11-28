@@ -1,3 +1,7 @@
+import {AssignedStationEvidence, SchoolNetworkEvidence} from './SchoolNetworkEvidence';
+import {LabStationEvidence} from '../lessons/LabStationEvidence';
+import labSheets from '../lessons/ursLabSheets.json';
+import type {LabId} from '../lessons/ursLab';
 import {WordReceipt} from './CollectionSubmission';
 import {useEffect,useRef,useState} from 'react';
 import {parseProject,type Project} from '../project/model';
@@ -21,6 +25,14 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
   const [showReports,setShowReports]=useState(false),[selectionReason,setSelectionReason]=useState('');
   const assessmentRequest=useRef<{body:string;key:string}|undefined>(undefined);
   const reopenRequest=useRef<{attemptId:number;reason:string;key:string}|undefined>(undefined);
+  const opener=useRef<HTMLElement|null>(null), detailTitle=useRef<HTMLHeadingElement>(null), search=useRef<HTMLInputElement>(null);
+  useEffect(()=>{if(detail)detailTitle.current?.focus();},[detail?.attempt.id]);
+  function closeDetail(){
+    ++selection.current;
+    setDetail(undefined);setBusy(false);
+    const previous=opener.current;
+    requestAnimationFrame(()=>{(previous?.isConnected?previous:search.current)?.focus();});
+  }
   const desired=new URL(location.href).searchParams;
   useEffect(()=>{
     let cancelled=false;
@@ -83,6 +95,7 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
       if(tick===selection.current)setReopenMessage('Dopušten je pokušaj '+work.attempt.number+'. Predaja #'+detail.submission.id+' ostaje zaključana. Učenik otvara najnoviji pokušaj.');
     }catch(e){if(tick===selection.current)setError((e as Error).message);}finally{if(tick===selection.current)setBusy(false);}
   }
+  const definition=detail?.assignment.task.definition;
   const visible=rows.filter(r=>(!status||r.status===status)&&(r.student.displayName+' '+r.student.username).toLocaleLowerCase('hr').includes(query.toLocaleLowerCase('hr')));
   return <section className="school-class-review" aria-label="Školski pregled spremljenih radova"><h3>Školski pregled rada</h3>
     {message&&<p>{message} <a href={appAsset('school.html#account')}>Školski račun</a></p>}
@@ -92,24 +105,29 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
       {showReports&&<SchoolReports classId={classId} assignments={assignments} user={user} inspect={inspect}/>}
       <p aria-live="off">{checked?'Pregled osvježen prije '+age+' s · poslužitelj: '+schoolTime(serverTime):'Odaberi razred i vježbu za pregled.'} Osvježavanje svakih 5 s prikazuje posljednje spremljene snimke.</p>
       {error&&<p role="alert" className="review-warning">{error}</p>}
-      <div className="school-sync-actions"><label>Pronađi učenika<input value={query} onChange={e=>setQuery(e.target.value)}/></label><label>Status<select value={status} onChange={e=>setStatus(e.target.value)}><option value="">Svi statusi</option>{Object.entries(statuses).map(([id,label])=><option value={id} key={id}>{label}</option>)}</select></label></div>
-      <div className="school-work-table"><table><thead><tr><th>Učenik</th><th>Status</th><th>Pokušaj / revizija / spremljeno</th><th>Bodovanje</th><th>Rad</th></tr></thead><tbody>{visible.map(r=><tr key={r.student.id}><td>{r.student.displayName}<br/><small>{r.student.username}{r.student.active?'':' · neaktivan račun'}</small></td><td>{statuses[r.status]??r.status}</td><td>{r.attempt?<>Pokušaj {r.attempt.number} · r{r.attempt.revision}<br/>{schoolTime(r.attempt.savedAt)}</>:'—'}</td><td>{gradingLabel(r.attempt?.grading)}{r.lastSubmission&&<p>Posljednja zaključana: #{r.lastSubmission.id} · {gradingLabel(r.lastSubmission.grading)}</p>}</td><td>{r.attempt&&<button disabled={busy} onClick={()=>void inspect(r.attempt.id)}>Pregledaj snimku</button>}</td></tr>)}</tbody></table></div>
+      <div className="school-sync-actions"><label>Pronađi učenika<input ref={search} value={query} onChange={e=>setQuery(e.target.value)}/></label><label>Status<select value={status} onChange={e=>setStatus(e.target.value)}><option value="">Svi statusi</option>{Object.entries(statuses).map(([id,label])=><option value={id} key={id}>{label}</option>)}</select></label></div>
+      <div className="school-work-table student-work-list"><table><thead><tr><th>Učenik</th><th>Status</th><th>Pokušaj / revizija / spremljeno</th><th>Bodovanje</th><th>Rad</th></tr></thead><tbody>{visible.map(r=><tr key={r.student.id}><td>{r.student.displayName}<br/><small>{r.student.username}{r.student.active?'':' · neaktivan račun'}</small></td><td data-label="Status">{statuses[r.status]??r.status}</td><td data-label="Pokušaj i revizija">{r.attempt?<>Pokušaj {r.attempt.number} · r{r.attempt.revision}<br/>{schoolTime(r.attempt.savedAt)}</>:'—'}</td><td data-label="Bodovanje">{gradingLabel(r.attempt?.grading)}{r.lastSubmission&&<p>Posljednja zaključana: #{r.lastSubmission.id} · {gradingLabel(r.lastSubmission.grading)}</p>}</td><td>{r.attempt&&<button disabled={busy} onClick={event=>{opener.current=event.currentTarget;void inspect(r.attempt.id);}}>Pregledaj snimku</button>}</td></tr>)}</tbody></table></div>
       {checked&&!visible.length&&<p>Nema učenika za odabrani prikaz.</p>}
       <div className="school-sync-actions">{!!previous.length&&<button onClick={()=>{const copy=[...previous];setAfter(copy.pop()!);setPrevious(copy);}}>Prethodnih 200</button>}{hasMore&&<button onClick={()=>{setPrevious([...previous,after]);setAfter(next);}}>Sljedećih 200</button>}</div>
-      {detail&&<article className="school-work-detail"><h4>{detail.student.displayName} · pokušaj {detail.attempt.number} · revizija {detail.snapshot.revision}</h4><p>{schoolTime(detail.snapshot.savedAt)} · identitet iz prijavljenog računa · upute v{detail.assignment.task.version}</p>
+      {detail&&<article className="school-work-detail"><h4 ref={detailTitle} tabIndex={-1}>{detail.student.displayName} · pokušaj {detail.attempt.number} · revizija {detail.snapshot.revision}</h4><p>{schoolTime(detail.snapshot.savedAt)} · identitet iz prijavljenog računa · upute v{detail.assignment.task.version}</p>
         {detail.submission&&<p>Zaključana predaja #{detail.submission.id} · r{detail.submission.revision} · {schoolTime(detail.submission.submittedAt)}</p>}
         {detail.reopening&&<p>Dorada predaje #{detail.reopening.submissionId}: {detail.reopening.reason} · {schoolTime(detail.reopening.openedAt)}</p>}
+        <button onClick={closeDetail}>Zatvori snimku</button>
+        <WordReceipt work={detail}/>
+        <SchoolNetworkEvidence work={detail}/>
+        <AssignedStationEvidence work={detail}/>
+        {definition?.set==='urs-lv'&&Object.hasOwn(labSheets,definition.lessonId)&&<LabStationEvidence id={definition.lessonId as LabId}/>}
         <p>Ovo je snimka odabrane revizije. Otvaranje pregleda ne pokreće učenikov program; popis učenika nastavlja se osvježavati.</p>
         <label>Sačuvane revizije (posljednjih 100)<select value={detail.snapshot.revision} disabled={busy} onChange={e=>void inspect(detail.attempt.id,Number(e.target.value))}>{revisions.map(r=><option key={r.revision} value={r.revision}>r{r.revision} · {schoolTime(r.savedAt)}</option>)}</select></label>
         <details><summary>Objavljene upute i kriteriji ove dodjele</summary><p>{detail.assignment.task.definition.goal}</p><p>{detail.assignment.task.definition.teacherNotes}</p><ul>{detail.assignment.task.rubric.criteria.map((c:any)=><li key={c.id}>{c.description}{c.maxPoints===null?'':' · najviše '+c.maxPoints+' bodova'}</li>)}</ul></details>
         <GradingReport grading={detail.snapshot.grading}/>
         <SchoolFeedback key={detail.attempt.id+':'+detail.snapshot.revision} attemptId={detail.attempt.id} revision={detail.snapshot.revision} staff archived={detail.assignment.archived} changed={()=>{void inspect(detail.attempt.id,detail.snapshot.revision);}}/>
-        <WordReceipt work={detail}/><SchoolSnapshot project={parseProject(detail.snapshot.project)} label="Posljednja odabrana snimka"/>
+        <SchoolSnapshot project={parseProject(detail.snapshot.project)} label="Posljednja odabrana snimka"/>
         {detail.submission&&!detail.assignment.archived&&<div className="school-reopen"><label>Razlog dopuštanja dorade<textarea value={reason} maxLength={1000} onInput={e=>setReason(e.currentTarget.value)}/></label>
           <button disabled={busy||!reason.trim()||!!reopenMessage} onClick={()=>void reopen()}>Dopusti doradu kao novi pokušaj</button>{reopenMessage&&<p role="status">{reopenMessage}</p>}</div>}
         {detail.submission&&!detail.assignment.archived&&<details><summary>Odabir predaje za izvještaje</summary><p>Zadano se koristi posljednja zaključana predaja. Drugu možeš odabrati uz razlog; raniji odabir ostaje u evidenciji.</p><label>Razlog odabira<textarea value={selectionReason} maxLength={1000} onChange={e=>setSelectionReason(e.target.value)}/></label><button disabled={busy||!selectionReason.trim()} onClick={()=>void selectAssessment()}>Koristi ovu zaključanu predaju</button><button disabled={busy||!selectionReason.trim()} onClick={()=>void selectAssessment(true)}>Vrati posljednju zaključanu predaju</button></details>}
         <SchoolAttemptHistory key={detail.attempt.id} api={api.current} attemptId={detail.attempt.id} select={async id=>{await inspect(id);}}/>
-        <div className="school-sync-actions"><button onClick={()=>void inspect(detail.attempt.id)}>Učitaj najnoviju snimku</button><button onClick={exportSnapshot}>Preuzmi ovu reviziju kao JSON</button><button disabled={busy} onClick={()=>{setBusy(true);void open(detachedSchoolProject(parseProject(detail.snapshot.project))).catch(e=>setError(e.message)).finally(()=>setBusy(false));}}>Otvori zasebnu kopiju za pokus</button><button onClick={()=>{++selection.current;setDetail(undefined);setBusy(false);}}>Zatvori snimku</button></div>
+        <div className="school-sync-actions"><button onClick={()=>void inspect(detail.attempt.id)}>Učitaj najnoviju snimku</button><button onClick={exportSnapshot}>Preuzmi ovu reviziju kao JSON</button><button disabled={busy} onClick={()=>{setBusy(true);void open(detachedSchoolProject(parseProject(detail.snapshot.project))).catch(e=>setError(e.message)).finally(()=>setBusy(false));}}>Otvori zasebnu kopiju za pokus</button></div>
       </article>}
     </>}
   </section>;

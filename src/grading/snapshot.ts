@@ -1,7 +1,7 @@
 import { byteLength, LIMITS, parseProject, type Project } from '../project/model';
 import type { LiveInput } from '../circuit/model';
 
-export const trialFile = (i: number) => ['pokus-prije.json', 'pokus-poslije.json'][i];
+export const trialFile = (i: number) => ['pokus-prije.json', 'pokus-poslije.json', 'pokus-povratak.json'][i];
 export const responseFile = 'odgovor-provjere.txt';
 const executable = (name: string) =>
   /\.(?:ino|py|c|cpp|h|hpp)$/.test(name) || name === 'arduino-libraries.json';
@@ -53,12 +53,12 @@ export function labSnapshot(p: Project, level: number, plc: boolean) {
     settings: { ...p.settings, activeFile: p.entryFile }
   });
 }
-export function labSupportSnapshot(p: Project) {
+export function labSupportSnapshot(p: Project, displayLabel?: string) {
   const files = Object.fromEntries(
     Object.entries(p.files).filter(([name]) => executable(name) && name !== p.entryFile)
   );
   if (p.language === 'micropython') files[p.entryFile] = p.files[p.entryFile];
-  const text = JSON.stringify({ files, circuit: p.circuit });
+  const text = JSON.stringify({ files, circuit: p.circuit, displayLabel });
   if (byteLength(text) > LIMITS.fileBytes) throw Error('Sklop i pomoćne datoteke prelaze 128 KiB.');
   return text;
 }

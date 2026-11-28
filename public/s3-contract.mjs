@@ -29,7 +29,7 @@ export function browserInput(project, version=3) {
  return {...input, toolchain: {...input.toolchain, compiler: 'yowasp-clang@21.1.4-3', ...(version===3 ? {libraryPack:1} : {})}};
 }
 export const inputHash=p=>sha256(JSON.stringify(buildInput(p)));
-export const S3_IMPORTS=Object.freeze(['lab_gpio_mode','lab_gpio_write','lab_gpio_read','lab_adc','lab_pwm','lab_clock','lab_delay','lab_fault','lab_serial','lab_i2c_config','lab_i2c_tx','lab_i2c_rx','lab_spi_config','lab_spi_transfer','lab_spi_bytes','lab_pulse','sqrt','pow','log','exp','sin','cos','floor','ceil','round','fabs']);
+export const S3_IMPORTS=Object.freeze(['lab_gpio_mode','lab_gpio_write','lab_gpio_read','lab_adc','lab_pwm','lab_clock','lab_delay','lab_fault','lab_serial','lab_station_source','lab_station_subscribe','lab_station_local','lab_station_telemetry','lab_station_lease','lab_station_probe','lab_station_read','lab_station_field','lab_station_result','lab_mqtt_boot','lab_mqtt_subscribe','lab_mqtt_state','lab_mqtt_read','lab_mqtt_field','lab_mqtt_ack','lab_http_state','lab_http_poll','lab_http_boot','lab_i2c_config','lab_i2c_tx','lab_i2c_rx','lab_spi_config','lab_spi_transfer','lab_spi_bytes','lab_pulse','sqrt','pow','log','exp','sin','cos','floor','ceil','round','fabs']);
 export function wasmBytes(base64){
  if(typeof base64!=='string'||base64.length>106668||!base64.length||base64.length%4||!/^[A-Za-z0-9+/]+={0,2}$/.test(base64))throw Error('Neispravan ili prevelik WASM program.');
  const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));if(bytes.length>80000)throw Error('WASM program prelazi 80 000 B.');return bytes;

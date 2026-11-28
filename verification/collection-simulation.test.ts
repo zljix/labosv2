@@ -1,3 +1,8 @@
+import {isHttpProject,newRecipe,httpProfile} from '../src/network/httpLab';
+import {stationExercise,stationProfile} from '../src/network/stationLab';
+import {isMqttProject,mqttProfile,mqttExercise} from '../src/network/mqttLab';
+import {replayHttp,replayMqtt,replayStation} from '../src/network/httpExperiment';
+import {loadMicroPython} from '../public/runtime/micropython.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
@@ -36,6 +41,21 @@ for(const entry of catalog.filter((e:any)=>['iot','us'].includes(e.set))){
     if(exercised.has(source))continue;
     exercised.add(source);
     test(entry.key+' '+edition+' executes '+rig,async()=>{
+      const station=stationExercise(p), artifact=p.files['s3-build.json']&&JSON.parse(p.files['s3-build.json']);
+      if(station){
+        const lab=await replayStation(p,artifact,{load:loadMicroPython,machine},{version:1,exercise:station,profile:stationProfile(p),boot:'0000000000000001',actions:[{kind:'next'},{kind:'next'}]});
+        assert(lab.view.samples.some(s=>s.paired && s.pins));assert.equal(lab.view.tickets.length,0);return;
+      }
+      if(isMqttProject(p)){
+        const lab=await replayMqtt(p,artifact,{load:loadMicroPython,machine},{version:1,exercise:mqttExercise(p)!,profile:mqttProfile(p),boot:'0000000000000001',actions:[{kind:'next'},{kind:'next'}]});
+        assert(lab.view.observations.some(s=>s.paired && s.pins));assert.equal(lab.view.tickets.length,0);return;
+      }
+      if(isHttpProject(p)){
+        const r=newRecipe(httpProfile(p),'0000000000000001');
+        r.actions=[{kind:'next'}];
+        const lab=await replayHttp(p,p.files['s3-build.json']&&JSON.parse(p.files['s3-build.json']),{load:loadMicroPython,machine},r);
+        assert.equal(lab.view.latest?.seq,1);assert.equal(lab.view.tickets.length,0);return;
+      }
       const expected=markers[rig];
       if(edition==='micropython'){
         const s=new Session(worker,machine,source,{circuit},()=>{},p.files);

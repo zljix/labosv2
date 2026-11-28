@@ -1,3 +1,5 @@
+import {partialLab} from '../grading/ursRubrics';
+import {currentCollectionVersion} from '../grading/collections';
 import sheets from './ursLabSheets.json';
 import {NANO, S3} from '../boards/profiles';
 import {appAsset} from '../platform/assets';
@@ -15,10 +17,27 @@ export const labTitle = 'URS';
 export const levelNames = ['Lakši', 'Srednji', 'Napredni'] as const;
 export const plcFiles = ['deklaracije.txt', 'program.txt'];
 export const labAsset = (path:string) => appAsset('zbirke/urs-lv/' + path);
+const revisedSheets:LabId[]=['LV01','LV05','LV14'];
+export function labGuideVersion(id:LabId,project?:Project) {
+  const partial = partialLab('urs-lv/'+id);
+  if (partial && !project) return 'v9';
+  if (partial && project) {
+    try { if (JSON.parse(project.files['zbirka.json']).instructions === 'v9') return 'v9'; } catch {}
+  }
+  if(!revisedSheets.includes(id))return 'v7';
+  if(!project)return 'v8';
+  try { return JSON.parse(project.files['zbirka.json']).instructions==='v8'?'v8':'v7'; }
+  catch { return 'v7'; }
+}
+export function labWord(id:LabId,version:string) {
+  const name=sheets[id].word;
+  if (version === 'v9' && partialLab('urs-lv/'+id)) return name.replace(/\.docx$/, '_v9.docx');
+  return version==='v8'&&revisedSheets.includes(id)?name.replace(/\.docx$/,'_v8.docx'):name;
+}
 export function labForProject(p: Project): LabId | undefined {
   try {
     const k = JSON.parse(p.files['zbirka.json']);
-    if (k.track === 'urs-lv' && k.instructions === 'v7' && Object.hasOwn(sheets, k.exercise) &&
+    if (k.track === 'urs-lv' && (k.instructions === 'v7' || k.instructions === 'v9' && partialLab('urs-lv/'+k.exercise) || k.instructions === 'v8' && revisedSheets.includes(k.exercise)) && Object.hasOwn(sheets, k.exercise) &&
         (k.exercise === 'LV16' ? p.language === 'micropython' && p.board.id === S3 : p.language === 'arduino-cpp' && p.board.id === NANO)) return k.exercise;
   } catch { /* Ordinary projects have no worksheet. */ }
 }
@@ -52,7 +71,7 @@ export async function createUrsLab(id:LabId, compiled = true) {
   const source = await getText(plc ? 'podrska/plc.py' : id + '/' + sheet.files[0]);
   const p = newProject(source.replace(/\r\n/g, '\n'), id + ' · ' + sheet.title, plc ? S3 : NANO, plc ? 'micropython' : 'arduino-cpp');
   p.circuit = ursLabCircuit(id);
-  p.files['zbirka.json'] = JSON.stringify({track:'urs-lv', exercise:id, instructions:'v7'});
+  p.files['zbirka.json'] = JSON.stringify({track:'urs-lv', exercise:id, instructions:labGuideVersion(id), gradingVersion:currentCollectionVersion('urs-lv/'+id)});
   if (plc) {
     const [variables, body, interpreter] = await Promise.all([
       getText(id + '/' + sheet.files[0]), getText(id + '/' + sheet.files[1]), getText('podrska/plc_st.py')

@@ -7,8 +7,8 @@ export function cleanCollectionSources(project:Project) {
   const redact=(value:string)=>value.replace(settings,(whole,prefix:string,literal:string)=>
     literal.length===2||/^["']UPISI_/.test(literal)?whole:prefix+literal[0]+'UKLONJENO'+literal[0]);
   for(const [key,value] of Object.entries(project.files)){
-    if(/^(pokus-(prije|poslije)|P[123])-build\.json$/.test(key)){delete project.files[key];continue;}
-    if(/^(pokus-(prije|poslije)|P[123]-sklop)\.json$/.test(key)){
+    if(/^(pokus-(prije|poslije|povratak)|P[123])-build\.json$/.test(key)){delete project.files[key];continue;}
+    if(/^(pokus-(prije|poslije|povratak)|P[123]-sklop)\.json$/.test(key)){
       try{
         const snapshot=JSON.parse(value);
         if(snapshot.files&&typeof snapshot.files==='object'){

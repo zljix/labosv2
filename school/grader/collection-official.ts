@@ -1,3 +1,7 @@
+import {stationVersion,stationBuildPaths} from '../../src/network/stationLab';
+import {mqttVersion} from '../../src/network/mqttLab';
+import {courseBuildPaths} from '../../src/network/coursePrograms';
+import {isHttpExercise} from '../../src/network/httpLab';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { assessCollection, type Trial, type CheckResult } from '../../src/grading/collections';
@@ -16,15 +20,15 @@ interface Options {
   opt?: string;
   timeoutMs?: number;
 }
-export async function gradeCollection(key: string, project: Project, seed: string, options: Options) {
+export async function gradeCollection(key: string, project: Project, seed: string, options: Options, version: number) {
   const { root } = options,
     [set, id] = key.split('/');
   const cache = new Map<string, any>();
-  async function trustedArtifact(p: Project, hash: string) {
+  async function trustedArtifact(p: Project, hash: string, index: number) {
     if (cache.has(hash)) return cache.get(hash);
     const rig = set === 'urs-lv' ? null : practices[id as ExerciseId].rig;
     const paths =
-      rig === 'network'
+      stationVersion(key)===version ? stationBuildPaths(id) : mqttVersion(key)===version && (id!=='V2.3' || index===1) ? ['pokusi/mqtt/pocetni.json'] : isHttpExercise(id) && (version===2 || version===3) ? courseBuildPaths(id,index,version) : rig === 'network'
         ? ['', '-mqtt', '-tcp'].map((s) => 'pokusi/network/pocetni' + s + '.json')
         : rig
           ? ['pokusi/' + rig + '/pocetni.json']
@@ -47,7 +51,7 @@ export async function gradeCollection(key: string, project: Project, seed: strin
     let artifact;
     if (p.language === 'arduino-cpp') {
       const hash = await inputHash(p);
-      artifact = await trustedArtifact(p, hash);
+      artifact = await trustedArtifact(p, hash, trial.index);
       if (!artifact) {
         if (!options.compile)
           throw Error(
@@ -91,7 +95,7 @@ export async function gradeCollection(key: string, project: Project, seed: strin
     )) as CheckResult;
   }
   try {
-    return await assessCollection(key, project, check);
+    return await assessCollection(key, project, check, version);
   } catch (e) {
     const limit = ['EXECUTION_LIMIT', 'OUTPUT_LIMIT', 'MEMORY_LIMIT'].includes((e as any).code);
     return {

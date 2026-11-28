@@ -1,4 +1,6 @@
-# Labos 0.16.0-beta.4 · Automatsko ocjenjivanje vježbi
+# Labos 0.16.0-beta.14 · Automatsko ocjenjivanje vježbi
+
+Svih 17 laboratorijskih izvedbi URS, uključujući LV15B, sada daje do 10 pojedinačnih bodova. U vježbi otvori uvjete uz P1, P2 ili P3. Učenička i službena školska provjera izvode spremljene programe prema rubrici koja pripada zadatku.
 
 Školski katalog ima 138 vježbi i varijanti u 388 izvedbi. Pri objavi nove vježbe nastavniku se odabire automatska provjera. Učeniku se uz rezultat prikazuju ostvareni bodovi po kriteriju i ocjena od 1 do 5. Najmanje 50 %, 65 %, 80 % i 90 % redom daju ocjene 2, 3, 4 i 5. Nastavnik može promijeniti pragove pri objavi.
 

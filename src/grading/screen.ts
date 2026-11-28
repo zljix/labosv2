@@ -35,11 +35,11 @@ export function screen(stage: Stage, tft = false): Screen | undefined {
 }
 // Use the visible pixels of the pinned worksheet fonts. The text may move and
 // may use either text size supported by the OLED adapter.
-export function hasText(d: Screen | undefined, text: string, area?: [number, number, number, number]) {
-  if (!d || !text) return false;
+export function textBounds(d: Screen | undefined, text: string, area?: [number, number, number, number]) {
+  if (!d || !text) return undefined;
   const [left, top, right, bottom] = area ?? [0, 0, d.width, d.height];
   const glyphs = [...text].map((c) => d.font[c]);
-  if (glyphs.some((g) => !g)) return false;
+  if (glyphs.some((g) => !g)) return undefined;
   for (const scale of [1, 2]) {
     const grid = glyphs.flatMap((g, i) =>
       g.flatMap((bits, col) =>
@@ -69,10 +69,13 @@ export function hasText(d: Screen | undefined, text: string, area?: [number, num
         if (
           points.every((p) => y + p.y >= bottom || d.pixel(x + p.x, y + p.y) === (p.ink ? ink : background))
         )
-          return true;
+          return {top: y + yMin, bottom: y + yMax};
       }
   }
-  return false;
+  return undefined;
+}
+export function hasText(d: Screen | undefined, text: string, area?: [number,number,number,number]) {
+  return !!textBounds(d,text,area);
 }
 export function bottomBar(d: Screen | undefined) {
   if (!d) return;

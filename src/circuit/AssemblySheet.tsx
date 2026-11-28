@@ -103,14 +103,15 @@ function captions(plan:BreadboardPlan,c:Circuit){
   });
 }
 const pinText=(p:MountPin,labels:Map<string,string>)=>
-  p.component?(labels.get(p.component)+(p.sockets.length===1&&p.at.hole?'':' · '+p.label)+((p.pin.startsWith('J')||p.pin.startsWith('GND')||p.pin.startsWith('RST'))&&p.pin!==p.label?' ('+p.pin+')':'')):p.label;
-const socketText=(s:Socket)=>s.hole??'';
+  p.component?(labels.get(p.component)+(' · pin '+p.label)+((p.pin.startsWith('J')||p.pin.startsWith('GND')||p.pin.startsWith('RST'))&&p.pin!==p.label?' ('+p.pin+')':'')):p.label;
+const socketText=(s:Socket)=>s.hole?' · rupica '+s.hole:'';
 export function AssemblySheet({plan,circuit,simulation}:{plan:BreadboardPlan;circuit:Circuit;simulation?:SimulationFrame}){
   const pattern=useId(),[zoom,setZoom]=useState(1),[whole,setWhole]=useState(false),[selected,setSelected]=useState<number|null>(null),[signal,setSignal]=useState<string|null>(null);
   const labelKey=JSON.stringify(circuit.components.map(p=>[p.label,p.properties.resistance]));
   const printedLabels=useMemo(()=>captions(plan,circuit),[plan,labelKey]);
   const labels=new Map(circuit.components.map(p=>[p.id,p.label]));
   const data=plan.jumpers.map(j=>({...j,fromText:pinText(j.from,labels),toText:pinText(j.to,labels)}));
+  const highlighted=selected===null?undefined:data[selected];
   const activeX=Math.max(...plan.mounts.map(m=>m.right),...plan.jumpers.flatMap(j=>j.path.map(p=>p.x)))+5;
   const width=(whole?plan.width:Math.min(plan.width,Math.max(activeX,40)))*10;
   const legend=[...new Map(plan.jumpers.map(j=>[j.signal,j.color])).entries()];
@@ -122,7 +123,7 @@ export function AssemblySheet({plan,circuit,simulation}:{plan:BreadboardPlan;cir
       <button aria-label="Povećaj montažnu shemu" disabled={zoom>=4} onClick={()=>setZoom(Math.min(4,zoom+.5))}>+</button>
     </div></div>
     <div className="sheet-scroll" tabIndex={0} aria-label="Montažna shema, pomicanje uvećanog prikaza">
-      <svg viewBox={`0 ${plan.minY*10} ${width} ${plan.height*10}`} style={{width:`${zoom*100}%`}} role="img" aria-label={'Montažna shema spojeva · '+boardOf(plan.mounts[0].part).short}>
+      <svg viewBox={`0 ${plan.minY*10} ${width} ${plan.height*10}`} style={{width:`${zoom*100}%`}} role="img" aria-label={'Montažna shema spojeva · '+boardOf(plan.mounts[0].part).short+(highlighted?' · '+highlighted.fromText+' → '+highlighted.toText:'')}>
         {plan.showBreadboard&&<Breadboard firstX={plan.firstX} columns={plan.columns} pattern={pattern}/>}
         {plan.mounts.map(m=><ModuleBody key={m.part.id} mount={{...m,part:circuit.components.find(p=>p.id===m.part.id)!}} simulation={simulation}/>)}
         {data.map((j,i)=>{
@@ -137,6 +138,7 @@ export function AssemblySheet({plan,circuit,simulation}:{plan:BreadboardPlan;cir
       </svg>
     </div>
     <figcaption>
+      {highlighted&&<p role="status"><b>Istaknuti vod.</b> {highlighted.fromText}{socketText(highlighted.start)} → {highlighted.toText}{socketText(highlighted.end)}</p>}
       <div className="sheet-key">{legend.map(([name,color])=><button key={name} aria-pressed={signal===name} aria-label={"Istakni vodove "+name} onClick={()=>{setSelected(null);setSignal(signal===name?null:name);}}><i style={{background:color}}/>{name}</button>)}</div>
       <p>Puna točka označuje kraj vodiča. Mostić ili prekid crte označuje križanje bez spoja.{plan.showBreadboard&&' U svakom stupcu povezane su rupice A–E i zasebno F–J.'}</p>
     </figcaption>
@@ -145,7 +147,7 @@ export function AssemblySheet({plan,circuit,simulation}:{plan:BreadboardPlan;cir
       <table><thead><tr><th>Vod</th><th>Od priključka</th><th>Do priključka</th></tr></thead>
         <tbody>{data.map((j,i)=><tr key={i} className={selected===i?'chosen':''}><td><button onClick={()=>select(i)} aria-pressed={selected===i} aria-label={'Istakni vodič '+(i+1)+' · '+j.signal}><i style={{background:j.color}}/>{j.signal}</button></td>
           <td>{j.fromText} <b>{socketText(j.start)}</b></td><td>{j.toText} <b>{socketText(j.end)}</b></td></tr>)}</tbody></table>
-      {plan.showBreadboard&&<dl>{plan.mounts.filter(m=>m.pins[0]?.at.hole).map(m=><div key={m.part.id}><dt>{labels.get(m.part.id)}</dt><dd>{m.part.kind==='board'?'D1–D15 i H1–H15 · USB prema stupcu 1':m.pins.map(p=>p.pin+' '+p.at.hole).join(' · ')}</dd></div>)}</dl>}
+      {plan.showBreadboard&&<dl>{plan.mounts.filter(m=>m.pins[0]?.at.hole).map(m=><div key={m.part.id}><dt>{labels.get(m.part.id)}</dt><dd>{m.part.kind==='board'?'D1–D15 i H1–H15 · USB prema stupcu 1':m.pins.map(p=>'pin '+p.pin+' · rupica '+p.at.hole).join(' · ')}</dd></div>)}</dl>}
     </details>
   </figure>;
 }

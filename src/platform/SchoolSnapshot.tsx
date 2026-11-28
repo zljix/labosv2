@@ -8,7 +8,7 @@ export default function SchoolSnapshot({project,label}:{project:Project;label:st
   const [chosen,setChosen]=useState('');const file=files.find(f=>f.key===chosen)??files.find(f=>f.key.endsWith('/'+project.entryFile))??files[0];
   const work=readUrsWork(project);
   return <section className="school-snapshot" aria-label={label}><h4>{label}</h4><p>{project.title} · {project.board.id}</p>
-    {work&&<details><summary>Odgovori i opažanja</summary><dl><dt>Početni pokus</dt><dd>{work.observations.baseline||'Nije upisano'}</dd><dt>Promjena</dt><dd>{work.observations.change||'Nije upisano'}</dd><dt>Kvar i oporavak</dt><dd>{work.observations.fault||'Nije upisano'}</dd>{work.answers.map((a,i)=><div key={i}><dt>Odgovor {i+1}</dt><dd>{a||'Nije upisano'}</dd></div>)}</dl></details>}
+    {work&&<details><summary>Odgovori i opažanja</summary><dl>{work.prediction&&<><dt>Predviđanje prije pokusa</dt><dd>{work.prediction}</dd></>}<dt>Početni pokus</dt><dd>{work.observations.baseline||'Nije upisano'}</dd><dt>Promjena</dt><dd>{work.observations.change||'Nije upisano'}</dd><dt>Kvar i oporavak</dt><dd>{work.observations.fault||'Nije upisano'}</dd>{work.answers.map((a,i)=><div key={i}><dt>Odgovor {i+1}</dt><dd>{a||'Nije upisano'}</dd></div>)}</dl></details>}
     <label>Izvorne datoteke<select value={file?.key??''} onChange={e=>setChosen(e.target.value)}>{files.map(f=><option key={f.key} value={f.key}>{f.name}</option>)}</select></label>
     <pre tabIndex={0} aria-label={'Sadržaj datoteke · '+label}>{file?.text}</pre>
     {nodes.map(([name,p])=><details key={name}><summary>{name} · sklop: {p.circuit.components.length} komponenti i {p.circuit.wires.length} vodiča</summary>

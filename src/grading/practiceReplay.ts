@@ -9,7 +9,7 @@ export function practiceScenario(
   p: Project,
   captured: Record<string, LiveInput>,
   seed: number,
-  libraryB = false
+  libraryB = false, version = 1
 ) {
   const rig = practices[id].rig;
   const parts = p.circuit.components;
@@ -109,7 +109,7 @@ export function practiceScenario(
       check: (s: Stage[]) =>
         s.every((v, i) => {
           const t = temps[i];
-          if (!sampled(v, t)) return false;
+        if (!sampled(v, t)) return false;
           if (rig === 'temperature') {
             const rows = v.lines.filter(
               (l) => near(field(l.text, 'T_C'), t, 0.2) && Number.isFinite(field(l.text, 'uzorak'))
@@ -197,6 +197,10 @@ export function practiceScenario(
       steps: Array.from({ length: 4 }, (_, i) => step(i ? 2000 : 1850)),
       check: (s: Stage[]) => {
         const rows = s.map((v) => v.lines.find((l) => Number.isFinite(field(l.text, 'T_C')))?.text ?? '');
+        if(version===2&&id==='V4.3'){
+          const temperatures=[25,29,27,26],outputs=[false,true,true,false];
+          return temperatures.every((t,i)=>near(field(rows[i],'T_C'),t)&&target(s[i],outputs[i])&&/program:\s*B/i.test(lines(s[i])));
+        }
         // The worksheet's B sequence is 25, 27, 26.5, 26. With the new
         // threshold at 28, reaching 27 from below must leave the valve closed.
         return [25, 27, 26.5, 26].every(
@@ -246,6 +250,7 @@ export function practiceScenario(
           open = false;
           return !sampled(v, t) && /GRESKA DQ/i.test(lines(v)) && target(v, false);
         }
+        if (version===2&&changed&&rig==='library'&&!/program:\s*A/i.test(lines(v)))return false;
         if (!sampled(v, t)) return false;
         if (t >= (rig === 'library' && changed ? 28 : 27)) open = true;
         if (t <= 26) open = false;

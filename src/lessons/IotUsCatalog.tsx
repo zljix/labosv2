@@ -1,3 +1,8 @@
+import {stationVersion,type StationId} from '../network/stationLab';
+import {stationDetails} from '../network/stationCourse';
+import {mqttVersion,type MqttId} from '../network/mqttLab';
+import {mqttDetails} from '../network/mqttCourse';
+import {advancedExercise,courseDetails} from '../network/httpCourse';
 import {CollectionDownload} from './CollectionDownload';
 import {CollectionMaterials, type ExerciseId} from './CollectionMaterials';
 import {practices} from './collectionPlans';
@@ -44,6 +49,8 @@ export function IotUsCatalog({track, busy, open, simulate, initialEdition, initi
     const saved=prior('exercise') as ExerciseId;
     return initialExercise ?? (available.includes(saved)?saved:'P0');
   });
+  const station=stationVersion(track+'/'+id)?stationDetails[id as StationId]:undefined;
+  const course=advancedExercise(track+'/'+id), mqtt=mqttVersion(track+'/'+id)?mqttDetails[id as MqttId]:undefined;
   const pilot=id==='P0'||id==='V1.4'||id==='V2.1'||id==='V3.1';
   return <section className="urs-catalog" aria-label={tracks[track]}>
     <h3>{tracks[track]} · 3. razred</h3>
@@ -52,8 +59,10 @@ export function IotUsCatalog({track, busy, open, simulate, initialEdition, initi
     </select></label>
     <label>Vježba <select value={id} onChange={e=>{setId(e.target.value as ExerciseId);remember('exercise',e.target.value)}}>{available.map(code=><option key={code} value={code}>{code} · {titles[code]}</option>)}</select></label></div>
     <h4>{id} · {titles[id]}</h4>
-    <p>{practices[id].task}</p>
+    <p>{station?station.steps[0]:mqtt?mqtt.steps[0]:course?courseDetails[course].instructions:id==='V2.1'?'U virtualnom pregledniku usporedi tri mjerenja, pošalji OPEN, CLOSE i AUTO te pronađi potvrde pločice.':practices[id].task}</p>
     <button className="primary" disabled={busy} onClick={()=>simulate({track,exercise:id,edition})}>Otvori vježbu i simulaciju</button>
+    {track==='us' && id==='V3.7' && <button disabled={busy} onClick={()=>simulate({track:'iot',exercise:'V2.1',edition})}>Otvori HTTP pripremu iz V2.1</button>}
+    {track==='us' && id==='V3.7' && <button disabled={busy} onClick={()=>simulate({track:'iot',exercise:'V2.3',edition})}>Usporedi HTTP i MQTT u V2.3</button>}
     <details><summary>Radni list, programi za školsku postaju i dodatne upute</summary>
     {id==='P0' ? <>
     <p>Učitaj program, promijeni poruku i nakon ponovnog pokretanja prepoznaj vlastiti ispis. Za uvod je predviđen jedan sat VPUP-a u temi 1.1.</p>

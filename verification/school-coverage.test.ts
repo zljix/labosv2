@@ -50,16 +50,18 @@ test('23G real support page filters by target, family, status and text; injected
   try{
     const doc=dom.window.document,matrix=gradingCoverage('test');mountGradingCoverage(matrix,doc);
     const change=(id:string,value:string,event='change')=>{const el=doc.querySelector(id) as HTMLInputElement;el.value=value;el.dispatchEvent(new dom.window.Event(event,{bubbles:true}));};
-    const count=()=>doc.querySelectorAll('#rows tr').length;
-    assert.equal(count(),383);assert.match(doc.querySelector('#summary')!.textContent!,/388/);
-    change('#support','supported');assert.equal(count(),383);
-    change('#target','s3-cpp');assert.equal(count(),116);assert.match(doc.querySelector('#result')!.textContent!,/Prikazano 116/);
+    const count=()=>doc.querySelectorAll('#rows > details').length;
+    assert.equal(count(),138);assert.match(doc.querySelector('#summary')!.textContent!,/388/);
+    change('#support','supported');assert.equal(count(),138);
+    change('#target','s3-cpp');assert.equal(count(),116);assert.match(doc.querySelector('#result')!.textContent!,/Izvedbe: 116 od 388/);
     change('#support','unsupported');assert.equal(count(),0);
     change('#target','micropython');change('#support','supported');change('#query','LM35','input');assert.equal(count(),2);
     assert.match(doc.querySelector('#rows')!.textContent!,/24B-lm35@1/);
     change('#query','','input');change('#family','radio');assert.equal(count(),1);
     change('#support','unsupported');assert.equal(count(),0);
-    assert.equal(doc.querySelectorAll('#introductory details').length,5);
+    change('#family','intro');change('#target','micropython');change('#support','supported');assert.equal(count(),5);
+    change('#query','LED i vrijeme','input');assert.equal(count(),1);
+    assert.match(doc.querySelector('#rows')!.textContent!,/24O-v1-led-time@1/);change('#query','','input');
     matrix.rows[0].variantTitle='<img src=x onerror=alert(1)>';
     mountGradingCoverage(matrix,doc);change('#family','');change('#target','');change('#support','');
     assert.equal(doc.querySelector('#rows img'),null);assert.match(doc.querySelector('#rows')!.textContent!,/<img src=x/);

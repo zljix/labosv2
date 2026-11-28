@@ -1,4 +1,10 @@
-import {createUrsLab, labIds, labTitle, ursLabSheets} from '../src/lessons/ursLab';
+import {stationVersion,type StationId} from '../src/network/stationLab';
+import {stationDetails} from '../src/network/stationCourse';
+import {mqttVersion,type MqttId} from '../src/network/mqttLab';
+import {mqttDetails} from '../src/network/mqttCourse';
+import {advancedExercise,courseDetails} from '../src/network/httpCourse';
+import {isHttpExercise} from '../src/network/httpLab';
+import {labGuideVersion, labWord, createUrsLab, labIds, labTitle, ursLabSheets} from '../src/lessons/ursLab';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createPractice} from '../src/lessons/collectionSimulation';
@@ -32,9 +38,10 @@ export async function* schoolCollections() {
       yield {starter:{filename,project,key:key+'/'+target}};
     }
     const sheet=JSON.parse(readFileSync('public/zbirke/'+folder+'/MicroPython.json','utf8'));
+    const course=advancedExercise(key), st=stationVersion(key)?stationDetails[id as StationId]:undefined, md=st??(mqttVersion(key)?mqttDetails[id as MqttId]:undefined), details=md?{instructions:md.steps.join(' '),question:md.question}:course && courseDetails[course];
     yield {entry:{set:track,key,lessonId:id,variantId:track,code:id,title:titles[id as keyof typeof titles],variantTitle:tracks[track],
-      guideVersion:'v14',wordHashes:words,goal:sheet.goal,before:sheet.hours,change:practices[id as keyof typeof titles].change,fault:'',
-      expected:'Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. U Word upiši opažanja sa školske postaje.',concepts:[],questions:[practices[id as keyof typeof titles].question],criteria:['Postupak i tehnička ispravnost','Praktični dokazi iz učeničkog Worda','Objašnjenje opažanja i zaključak'],targets:Object.keys(templates),templates}};
+      guideVersion:st?'v17':md?'v16':isHttpExercise(id)?'v15':'v14',wordHashes:words,goal:sheet.goal,before:sheet.hours,change:details?details.instructions:id==='V2.1'?'Pošalji OPEN, CLOSE i AUTO iz virtualnog preglednika te usporedi potvrde i izlaze.':practices[id as keyof typeof titles].change,fault:'',
+      expected:details?details.instructions:'Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. U Word upiši opažanja sa školske postaje.',concepts:[],questions:[details?details.question:practices[id as keyof typeof titles].question],criteria:['Postupak i tehnička ispravnost','Praktični dokazi iz učeničkog Worda','Objašnjenje opažanja i zaključak'],targets:Object.keys(templates),templates}};
   }
   yield* schoolUrsLabs();
 }
@@ -47,10 +54,11 @@ async function* schoolUrsLabs() {
     const filename = 'urs-lv-' + id + '-' + target + '.json';
     const project = await createUrsLab(id);
     yield {starter:{filename,project,key:key + '/' + target}};
-    const word = readFileSync('public/zbirke/urs-lv/' + id + '/' + sheet.word);
+    const guideVersion=labGuideVersion(id,project);
+    const word = readFileSync('public/zbirke/urs-lv/' + id + '/' + labWord(id,guideVersion));
     yield {entry:{
       set:'urs-lv', key, lessonId:id, variantId:'urs-lv', code:id, title:sheet.title,
-      variantTitle:labTitle + ' · P1–P3', guideVersion:'v7', wordHashes:{[target]:createHash('sha256').update(word).digest('hex')},
+      variantTitle:labTitle + ' · P1–P3', guideVersion, wordHashes:{[target]:createHash('sha256').update(word).digest('hex')},
       goal:sheet.goals[0], before:plc ? 'Structured Text · model PLC-a u Labosu i CODESYS na postaji.' : 'Arduino Nano classic · 90 min.',
       change:sheet.tasks.map((task,i) => 'P' + (i + 1) + ' · ' + task).join('\n'), fault:'',
       expected:'Spremi P1, P2 i P3 za zasebnu provjeru. Predaj Word s cijelim programom i opažanjima iza svakog podzadatka.',

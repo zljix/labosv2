@@ -1,4 +1,7 @@
 import { compileCircuit, type SimulationFrame } from '../circuit/compile';
+import type {StationLab} from '../network/stationLab';
+import type { MqttLab } from '../network/mqttLab';
+import type { HttpLab } from '../network/httpLab';
 import type { Project } from '../project/model';
 import type { LiveInput } from '../circuit/model';
 import { AVREngine } from '../runtime/avrEngine';
@@ -17,8 +20,11 @@ export const near = (a: number | null | undefined, b: number, tolerance = 0.3) =
 export interface Reading {
   t: number;
   led: number;
+  d13: number | null;
   pulse: number | null;
   duty: number | null;
+  motorPwm?: number;
+  alarmLed?: boolean;
   relay: boolean;
   coils: number;
   steps: number;
@@ -36,14 +42,21 @@ export interface MPResources {
   machine: string;
 }
 const digits = [63, 6, 91, 79, 102, 109, 125, 7, 127, 111];
+export function motorPwm(frame?: SimulationFrame) {
+  const pin = frame?.gpios['5'];
+  return pin ? pin.mode === 'PWM' ? (pin.duty ?? 0)*255/65535 : pin.level === 1 ? 255 : 0 : undefined;
+}
 function reading(frame: SimulationFrame): Reading {
   const first = <T>(r: Record<string, T> | undefined) => Object.values(r ?? {})[0];
   const display = first(frame.tmDisplays),
     driver = first(frame.steppers?.drivers);
   return {
     t: frame.timeMs,
+    alarmLed: frame.leds.led47 ? frame.leds.led47.currentMa > 0.35 : undefined,
+    d13: frame.gpios['13']?.mode === 'OUT' ? frame.gpios['13'].level : null,
     led: first(frame.leds)?.currentMa ?? 0,
     pulse: first(frame.servos)?.pulseUs ?? null,
+    motorPwm: motorPwm(frame),
     duty: frame.gpios['21']?.duty ?? null,
     relay: first(frame.actuators?.relays)?.energized ?? false,
     coils: frame.avr?.coils?.steps ?? 0,
@@ -64,7 +77,8 @@ export async function replay(
   p: Project,
   artifact: any,
   steps: Step[],
-  resources?: MPResources
+  resources?: MPResources,
+  network?: {lab: HttpLab | MqttLab | StationLab; inputs: () => Stimulus[]; end: (stage: Stage, index: number) => void | Promise<void>}
 ): Promise<Stage[]> {
   if (p.circuit.kind !== 'editable') throw Error('Potreban je sklop laboratorijske vježbe.');
   const avr = p.runtimeProfile.id === 'arduino-avr';
@@ -76,6 +90,33 @@ export async function replay(
     buffer = '',
     end = steps[0].ms;
   let time = () => clockUs / 1000;
+  const stationLab = network && 'stationPort' in network.lab ? network.lab : undefined;
+  let captureCircuit: (()=>void) | undefined;
+  const station = stationLab && Object.fromEntries(Object.entries(stationLab.stationPort).map(([name, fn]) => [
+    name, (...args: any[]) => {
+      stationLab.at(time());
+      const result=(fn as (...a:any[])=>unknown)(...args);
+      if(name==='local'){
+        captureCircuit?.();
+        stationLab.captureSampleFrame(results[index]?.frame);
+      }
+      return result;
+    }
+  ]));
+  const httpLab = network && 'port' in network.lab ? network.lab : undefined;
+  const mqttLab = network && 'mqttPort' in network.lab ? network.lab : undefined;
+  const mqtt = mqttLab && Object.fromEntries(Object.entries(mqttLab.mqttPort).map(([name, call]) => [name, (...args: number[]) => { mqttLab.at(time()); return (call as (...a:number[])=>number)(...args); }]));
+  const http = httpLab && {
+    boot: httpLab.port.boot,
+    state: (...args: Parameters<HttpLab['port']['state']>) => { httpLab.at(time()); return httpLab.port.state(...args); },
+    poll: () => { httpLab.at(time()); return httpLab.port.poll(); }
+  };
+  const finish = () => {
+    if (!network) return;
+    network.lab.at(end);
+    network.lab.finish(results[index]);
+    return network.end(results[index],index);
+  };
   const output = (text: string) => {
     const stage = results[index];
     if (!stage) return;
@@ -107,7 +148,7 @@ export async function replay(
     }
   };
   const apply = (engine: any) => {
-    for (const input of steps[index].inputs) engine.input(input);
+    for (const input of network ? network.inputs() : steps[index].inputs) engine.input(input);
   };
   if (avr) {
     const engine = new AVREngine(artifact.hex, config, observe, 8, artifact.staticRamBytes);
@@ -134,6 +175,7 @@ export async function replay(
         while (index < steps.length && target >= end * 1000) {
           clock.now = clockUs = end * 1000;
           engine.snapshot();
+          if (network) await finish();
           if (++index === steps.length) {
             engine.stop();
             return;
@@ -148,7 +190,8 @@ export async function replay(
         }
       }
     };
-    engine = await createS3Engine(wasmBytes(artifact.wasm), config, observe, { clock });
+    engine = await createS3Engine(wasmBytes(artifact.wasm), config, observe, { clock, http, mqtt, station });
+    if (station) captureCircuit=()=>engine.snapshot();
     try {
       apply(engine);
       await engine.run();
@@ -159,15 +202,17 @@ export async function replay(
     if (!resources) throw Error('MicroPython nije učitan.');
     const host: any = createHost(observe, { circuit: config, nowUs: () => clockUs });
     time = () => host.ticksUs() / 1000;
+    if (station) captureCircuit=()=>host.flush();
     let finished!: () => void;
     const done = new Promise<void>((ok) => (finished = ok));
-    host.scheduleSleep = (wake: () => void, ms: number) => {
+    host.scheduleSleep = async (wake: () => void, ms: number) => {
       host.flush();
       const offset = host.ticksUs() - clockUs,
         target = clockUs + offset + Math.max(0.05, ms) * 1000;
       while (index < steps.length && target >= end * 1000) {
         clockUs = end * 1000 - offset;
         host.flush();
+        if (network) await finish();
         if (++index === steps.length) {
           finished();
           return;
@@ -196,6 +241,9 @@ export async function replay(
     }
     (globalThis as any).proxy_js_ref[0] = Object.freeze(Object.create(null));
     mp._module.labHost = host;
+    if (station) mp.registerJsModule('lab_station', station);
+    if (mqtt) mp.registerJsModule('lab_mqtt',mqtt);
+    if (http) mp.registerJsModule('lab_http',http);
     mp.FS.writeFile('/machine.py', resources.machine);
     for (const [name, value] of Object.entries(p.files)) {
       if (!/\.(py|txt)$/.test(name)) continue;

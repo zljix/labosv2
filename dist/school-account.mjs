@@ -26,6 +26,17 @@ async function request(action, body) {
 }
 
 function render() {
+  const studentReady = user?.role === 'student' && !user.mustChangePassword;
+  document.body.classList.toggle('student-portal', studentReady);
+  const account = $('#account'), work = $('#school-work'), list = $('#assignment-list');
+  if (studentReady) {
+    account.before(work);
+    work.querySelector('.account-top').after(list);
+  } else {
+    account.after(work);
+    $('#school-message').before(list);
+  }
+  $('#password-heading').closest('details').open = !!user?.mustChangePassword;
   $('#login-form').hidden = !!user;
   $('#signed-in').hidden = !user;
   $('#registration').hidden = !!user;

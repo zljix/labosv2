@@ -22,3 +22,12 @@
 .school-finish-modal { max-width: 680px; max-height: 85dvh; overflow: auto; }
 .school-finish-modal p { line-height: 1.55; }
 .school-sync-locked { border-color: var(--teal); }
+
+.school-network-evidence { min-width: 0; }
+.school-network-evidence h5, .school-network-evidence h6 { font-size: 1em; margin: .65em 0 .3em; }
+.school-network-evidence ul { padding-inline-start: 1.2em; }
+.school-network-evidence li { margin-block: .3em; }
+.school-network-evidence pre, .school-network-evidence .school-written-answer {
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.school-network-evidence pre { max-height: 15rem; overflow: auto; }

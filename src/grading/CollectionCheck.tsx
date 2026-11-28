@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Project } from '../project/model';
 import { localAssessment } from './local';
+import type { ArduinoCompiler } from '../runtime/useArduinoCompiler';
 import { proposedGrade, defaultScale } from './marks';
+import { collectionScores, CollectionScoreLine, type CollectionStep } from './CollectionScores';
 
 export function CollectionCheck({
   taskKey,
   project,
-  thresholds
+  thresholds, version, compiler, go
 }: {
   taskKey: string;
   project: Project;
-  thresholds?: number[];
+  thresholds?: number[]; version: number; compiler: ArduinoCompiler; go: (step:CollectionStep)=>void;
 }) {
   const [report, setReport] = useState<Awaited<ReturnType<typeof localAssessment>>>(),
     [busy, setBusy] = useState(false),
@@ -33,7 +35,7 @@ export function CollectionCheck({
     setError('');
     setReport(undefined);
     try {
-      const r = await localAssessment(taskKey, project, c.signal);
+      const r = await localAssessment(taskKey, project, c.signal, version, compiler);
       if (!c.signal.aborted) setReport(r);
     } catch (e) {
       if (!c.signal.aborted) setError((e as Error).message);
@@ -41,11 +43,14 @@ export function CollectionCheck({
       if (!c.signal.aborted) setBusy(false);
     }
   }
+  if (!version) return <p role="status">Ova dodjela koristi drugu inačicu rubrike. Za probnu provjeru otvori dodjelu u odgovarajućem školskom izdanju.</p>;
+  const groups = report ? collectionScores(taskKey, report.criteria, version) : [];
+  const next = groups.find(g => g.points < g.maxPoints);
   return (
-    <section className="lesson-check">
-      <h3>Automatska provjera vježbe</h3>
+    <section className="lesson-check collection-check">
+
       <button className="primary" disabled={busy} onClick={() => void check()}>
-        {busy ? 'Provjeravam pokuse…' : 'Provjeri spremljene pokuse'}
+        {busy ? 'Provjeravam pokuse…' : 'Probno provjeri spremljene pokuse'}
       </button>
       {busy && (
         <button
@@ -68,26 +73,18 @@ export function CollectionCheck({
                 Array.isArray(thresholds) && thresholds.length === 4 ? thresholds : defaultScale
               )}
             </h4>
-            <ul>
+            <CollectionScoreLine groups={groups}/>
+            {next && <button onClick={() => go(next.step)}>{next.action}</button>}
+            <details><summary>Otvori sve kriterije</summary><ul>
               {report.criteria.map((c) => (
-                <li key={c.id}>
-                  <b>
-                    {c.points}/{c.maxPoints}
-                  </b>{' '}
-                  · {c.description}
-                  <br />
-                  {c.explanation}
-                </li>
+                <li key={c.id}><b>{c.points}/{c.maxPoints}</b> · {c.description}<br/>{c.explanation}</li>
               ))}
-            </ul>
+            </ul></details>
           </>
         )}
       </div>
       {error && <p role="alert">{error}</p>}
-      <p className="lesson-small">
-        U pregledniku dobivaš probni rezultat. U školskoj dodjeli poslužitelj sam provjerava spremljenu
-        reviziju i prikazuje rezultat u odjeljku Moji bodovi.
-      </p>
+      {!report&&<small>Probni rezultat. Službena ocjena školske predaje prikazuje se u odjeljku Moji bodovi.</small>}
     </section>
   );
 }

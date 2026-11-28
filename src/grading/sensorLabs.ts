@@ -16,47 +16,55 @@ const equal = (a: Value[] | undefined, b: Value[], tol = 0.65) =>
   !!a && a.length === b.length && a.every((v, i) => (b[i] === null ? v === null : near(v, b[i]!, tol)));
 const avg = (a: number[]) => (a.length ? a.reduce((n, v) => n + v, 0) / a.length : null);
 const clean = (a: Value[]): number[] => a.filter((v): v is number => v !== null);
-export function sensorLab(id: LabId, n: number, seed: number) {
+export function sensorLab(id: LabId, n: number, seed: number, partial = false) {
   const offset = seed % 4;
   const ds = id === 'LV03',
     dht = id === 'LV04';
   const phase = (k: number) => {
     const hot = k % 2 === 1,
-      t = 20 + offset + (hot ? 6 : 0),
-      fault = k === 1 || k === 3;
+      t = 20 + offset + (partial ? [0, 6, 4, -2, 3][k] : hot ? 6 : 0),
+      fault = k === 1 || k === 3 || partial && ds && n === 3 && k === 2;
+    const dsOffset = partial ? [3, 2, -3, 4, -1][k] : 3;
+    const dht22Offset = partial && k === 2 ? 4 : -1;
+    const ahtRh = 45 + offset + (partial ? k : 0);
+    const fault11 = (dht || partial && id === 'LV05') && k === 1;
+    const fault22 = (dht || partial && id === 'LV05') && k === 3;
     const inputs: Stimulus[] = [
       { component: 'lm351', temperature: t },
-      { component: 'ds1', temperature: t + 3, oneWireFault: !dht && fault ? 'disconnected' : 'none' },
+      { component: 'ds1', temperature: t + dsOffset, oneWireFault: !dht && fault ? 'disconnected' : 'none' },
       {
         component: 'dht1',
         temperature: t + 2,
         humidity: 40 + t / 2,
-        dhtFault: dht && k === 1 ? 'checksum' : 'none'
+        dhtFault: fault11 ? 'checksum' : 'none'
       },
       {
         component: 'dht2',
-        temperature: t - 1,
+        temperature: t + dht22Offset,
         humidity: 70 - t / 2,
-        dhtFault: dht && k === 3 ? 'timeout' : 'none'
+        dhtFault: fault22 ? 'timeout' : 'none'
       },
-      { component: 'aht10', temperature: t - 2, humidity: 45 + offset }
+      { component: 'aht10', temperature: t - 2, humidity: ahtRh }
     ];
-    const td: Value = fault ? null : t + 3,
-      t11: Value = dht && k === 1 ? null : t + 2,
-      t22: Value = dht && k === 3 ? null : t - 1;
+    const td: Value = fault ? null : t + dsOffset,
+      t11: Value = fault11 ? null : t + 2,
+      t22: Value = fault22 ? null : t + dht22Offset;
     const rh11 = t11 === null ? null : Math.round(40 + t / 2),
       rh22 = t22 === null ? null : 70 - t / 2;
     const values = ds
       ? [t, td]
       : dht
         ? [t11, t22, rh11, rh22]
-        : [t, td, t11, t22, t - 2, rh11, rh22, 45 + offset];
+        : [t, td, t11, t22, t - 2, rh11, rh22, ahtRh];
     return { inputs, values };
   };
-  const stages = Array.from({ length: dht ? 5 : n === 1 ? 3 : 4 }, (_, i) => phase(i));
+  const stages = Array.from({ length: partial || dht ? 5 : n === 1 ? 3 : 4 }, (_, i) => phase(i));
   const ms = n === 1 ? 6200 : dht && n === 2 ? 7600 : 8000;
   return {
-    steps: stages.map((s) => step(ms, ...s.inputs)),
+    targets: stages.map(s => s.values),
+    // Start with a connected Dallas device so its address can be found at boot.
+    // Keep it disconnected for a full ten-reading window, then restore it.
+    steps: stages.map((s,i) => step(partial && ds && n === 3 ? [6200,16000,16000,16000,24000][i] : ms, ...s.inputs)),
     check: (out: Stage[]) => {
       if (n === 1)
         return out.every((s, i) => {

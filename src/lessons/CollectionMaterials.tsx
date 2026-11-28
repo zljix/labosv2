@@ -40,22 +40,35 @@ async function bundle(sheet:Sheet, id:ExerciseId, edition:Edition) {
     if(!response.ok)throw Error(name);
     return [name,new Uint8Array(await response.arrayBuffer())] as const;
   }));
-  download(id.replace('.','_')+'_'+edition+'_v14.zip',zipSync(Object.fromEntries(entries),{level:0}),'application/zip');
+  download(id.replace('.','_')+'_'+edition+('_'+(Object.values(sheet.files).find(v=>v.endsWith('.docx'))?.match(/_(v[0-9]+)\.docx$/)?.[1]??'v14')+'.zip'),zipSync(Object.fromEntries(entries),{level:0}),'application/zip');
+}
+
+function useStationSheet(id:ExerciseId,edition:Edition): {sheet?: Sheet; failed?: boolean} {
+  const path=id.replace('.','_')+'/'+edition+'.json';
+  const [result,setResult]=useState<{path:string;sheet?:Sheet;failed?:boolean}>();
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch(collectionAsset(path),{signal:controller.signal})
+      .then(r=>{if(!r.ok)throw Error();return r.json() as Promise<Sheet>})
+      .then(sheet=>{if(!controller.signal.aborted)setResult({path,sheet});})
+      .catch(()=>{if(!controller.signal.aborted)setResult({path,failed:true});});
+    return ()=>controller.abort();
+  },[path]);
+  return result?.path===path ? result : {};
+}
+export function StationEvidence({id,edition,guide}:{id:ExerciseId;edition:Edition;guide:'v14'|'v15'|'v16'|'v17'}) {
+  const {sheet,failed}=useStationSheet(id,edition);
+  if (!sheet) return <p role="status">{failed?'Učenička uputa za postaju nije se učitala.':'Učitavanje ishoda i dokaza…'}</p>;
+  const evidence = sheet.steps.flatMap(step=>step.items).filter((b):b is {text:string}=>'text' in b && /^DOKAZ\s/i.test(b.text));
+  return <details><summary>Postaja i Word · dokazi koje pregledava nastavnik</summary><p><b>Ishod rada na postaji.</b> {sheet.goal}</p>
+    <ul>{evidence.map((b,i)=><li key={i}>{b.text}</li>)}</ul>
+    <CollectionDownload href={collectionAsset(Object.values(sheet.files).find(path=>path.endsWith('.docx'))!.replace(/_v[0-9]+\.docx$/,'_'+guide+'.docx'))}>Učenički Word · {edition} · {guide}</CollectionDownload>
+  </details>;
 }
 
 export function CollectionMaterials({id,edition,pilot,usPreparation}:{id:ExerciseId;edition:Edition;pilot:boolean;usPreparation:boolean}) {
-  const [sheet,setSheet]=useState<Sheet>();
-  const [failed,setFailed]=useState(false);
-  const [packing,setPacking]=useState(false);
-  const [packError,setPackError]=useState(false);
-  const dir=id.replace('.','_');
-  useEffect(()=>{
-    const controller=new AbortController();
-    fetch(collectionAsset(dir+'/'+edition+'.json'),{signal:controller.signal})
-      .then(r=>{if(!r.ok)throw Error();return r.json() as Promise<Sheet>})
-      .then(setSheet).catch(()=>{if(!controller.signal.aborted)setFailed(true)});
-    return ()=>controller.abort();
-  },[dir,edition]);
+  const {sheet,failed}=useStationSheet(id,edition);
+  const [packing,setPacking]=useState(false),[packError,setPackError]=useState(false);
   if(failed)return <p role="alert">Uputa se nije učitala. Ponovno otvori vježbu uz pokrenut lokalni poslužitelj.</p>;
   if(!sheet)return <p role="status">Učitavanje učeničke upute…</p>;
   const word=Object.values(sheet.files).find(path=>path.endsWith('.docx'))!;
@@ -70,8 +83,9 @@ export function CollectionMaterials({id,edition,pilot,usPreparation}:{id:Exercis
       <p><CollectionDownload href={collectionAsset(word)}>Učenički Word · {edition}</CollectionDownload></p>
     </>}
     {usPreparation && <details><summary>Mrežna priprema za V2.S · 2 sata u temi 3.7</summary>
-      <p>U drugom koraku V2.1 prati uzorak do aplikacije i poveži ga s uređajem, pokretanjem i rednim brojem. U prvom i drugom koraku V2.3 usporedi tko šalje HTTP zahtjev, tko objavljuje poruku MQTT i kako prepoznaješ potvrdu iste naredbe. Nakon pripreme otvori V2.S u ovoj zbirci.</p>
-      {['V2_1','V2_3'].map(d=><p key={d}><CollectionDownload href={collectionAsset(d+'/LV_'+d+'_'+edition+'_v14.docx')}>Cijeli Word za mrežnu pripremu · {d.replace('_','.')}</CollectionDownload></p>)}
+      <p>U drugom koraku V2.1 prati uzorak do aplikacije i poveži ga s uređajem, pokretanjem i rednim brojem. U V2.3 najprije označi stvarni HTTP zahtjev i odgovor te pronađi potvrdu OPEN. Uključi MQTT program, pronađi isti cmd_id na temama command i ack. Na školskoj postaji usporedi tko šalje HTTP zahtjev, tko objavljuje poruku MQTT i kako prepoznaješ potvrdu iste naredbe. Nakon pripreme otvori V2.S u ovoj zbirci.</p>
+      <p><CollectionDownload href={collectionAsset('V3_7/US_V3_7_Izvadak_mreza_v16.docx')}>Kratki radni list za US 3.7 · oba jezika</CollectionDownload></p>
+      {['V2_1','V2_3'].map(d=><p key={d}><CollectionDownload href={collectionAsset(d+'/LV_'+d+'_'+edition+(d==='V2_3'?'_v16.docx':'_v15.docx'))}>Cijeli Word za mrežnu pripremu · {d.replace('_','.')}</CollectionDownload></p>)}
     </details>}
     {id==='V4.3' && <p>Upotrijebi svoju dovršenu biblioteku iz V4.2 za oba programa. Na postaji zadrži istu mapu biblioteke dok prelaziš iz A u B.</p>}
     <button disabled={packing} onClick={async()=>{

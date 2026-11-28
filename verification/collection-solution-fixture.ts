@@ -102,7 +102,9 @@ export function modifiedPractice(id: ExerciseId, p: Project) {
     case 'V4.2':
     case 'V4.3':
       p.files[lib] = p.files[lib].replace('PRAG_OTVARANJA = 27.0', 'PRAG_OTVARANJA = 28.0');
-      if (id !== 'V4.1') edit(py ? 'PROGRAM = "A"' : "PROGRAM = 'A'", py ? 'PROGRAM = "B"' : "PROGRAM = 'B'");
+      const revised=JSON.parse(p.files['zbirka.json']).gradingVersion===2;
+      if(revised && id==='V4.3')edit('25.0, 27.0, 26.5, 26.0','25.0, 29.0, 27.0, 26.0');
+      if (id !== 'V4.1' && !(id==='V4.2'&&revised)) edit(py ? 'PROGRAM = "A"' : "PROGRAM = 'A'", py ? 'PROGRAM = "B"' : "PROGRAM = 'B'");
       break;
     case 'V4.6':
       edit('ALARM_ON = 30.0', 'ALARM_ON = 32.0');

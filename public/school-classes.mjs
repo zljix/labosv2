@@ -64,13 +64,14 @@ export function createSchoolPortal({request,getUser,run,message,reloadUsers}) {
       card.append(node('p',enabled?'Službena provjera uključena · najviše '+a.task.rubric.maxPoints+' bodova':'Službeno bodovanje za ovu dodjelu nije uključeno.','account-note'));
       const details=node('details');details.append(node('summary','Pročitaj upute i kriterije'));const contents=node('div');describe(contents,a.task.definition,a.task.rubric);details.append(contents);card.append(details);
       if(a.available || staff()){
-        const link=node('a',staff()?'Otvori početnu kopiju':'Otvori / nastavi vježbu u laboratoriju','button');link.href='./?schoolAssignment='+a.id;card.append(link);
+        const link=node('a',staff()?'Otvori početnu kopiju':'Otvori / nastavi vježbu u laboratoriju','button');link.href='./?schoolAssignment='+a.id;
+        if(staff())card.append(link);else card.querySelector('h3').after(link);
       }
       if(staff()){
         const button=node('button',a.available?'Sakrij učenicima':'Omogući učenicima','secondary');button.type='button';button.addEventListener('click',()=>void run(async()=>{await request('assignment-availability',{assignmentId:a.id,available:!a.available});await refreshAssignments();message('Dostupnost vježbe je spremljena.');}));card.append(button);
       }
       if(staff()){const live=node('a','Pregled spremljenih radova','button');live.href='./?schoolReview='+a.classId+'&schoolExercise='+a.id;card.append(live);}
-      card.append(node('small','Učenički rad sprema se na školskom poslužitelju. Ponovno otvaranje nastavlja posljednju spremljenu reviziju. Objavljena pilot-provjera prikazuje bodove u laboratoriju. Ondje završavaš i zaključavaš spremljenu reviziju te pregledavaš predaje i dopuštene dorade.'));host.append(card);
+      card.append(node('small','Učenički rad sprema se na školskom poslužitelju. Ponovno otvaranje nastavlja posljednju spremljenu reviziju. U laboratoriju možeš otvoriti rezultat i pripadnu inačicu rada. Ondje završavaš i zaključavaš spremljenu reviziju te pregledavaš predaje i dopuštene dorade.'));host.append(card);
     }
   }
   async function refreshAssignments(){

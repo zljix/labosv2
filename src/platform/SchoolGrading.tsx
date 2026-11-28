@@ -3,12 +3,13 @@ import {SchoolApi,type SchoolBinding} from './schoolSync';
 import SchoolFeedback from './SchoolFeedback';
 import {schoolTime} from './SchoolWork';
 import {gradingObservations} from './gradingObservations';
+import {collectionScores, CollectionScoreLine} from '../grading/CollectionScores';
 
 const labels:Record<string,string>={not_enabled:'Ova inačica zadatka nema službeno bodovanje.',unsupported:'Provjera za ovaj cilj još nije podržana.',not_requested:'Provjera nije u redu. Zatraži provjeru spremljene revizije.',queued:'Spremljena revizija čeka provjeru.',running:'Provjera spremljene revizije je u tijeku.',technical_error:'Tehnička pogreška servisa. Bodovi nisu dodijeljeni.',execution_limit:'Dosegnuto je ograničenje izvođenja. Bodovi nisu dodijeljeni.',superseded:'Provjeru je zamijenila novija spremljena revizija.'};
 const legacyInputProfiles=['24O-v2-button@1','24B-button-led@1','23E-button-led@1','24O-v5-regulator@1','24I-regulator@1'];
 export function gradingLabel(g:any):string{
   if(!g)return 'Još nema potvrđenog rezultata';
-  const mark=g.grade==null?'':' · ocjena '+g.grade;
+  const mark=g.grade==null?'':' · službena ocjena '+g.grade;
   if(g.teacherReview?.action==='correct')return `${g.teacherReview.points} / ${g.teacherReview.maxPoints} bodova · nastavnička korekcija`+mark;
   if(g.points!==null&&g.points!==undefined)return `${g.points} / ${g.maxPoints} potvrđenih bodova${g.status==='program_error'?' · pogreška programa':''}`+mark;
   return labels[g.status]??'Rezultat nije dostupan.';
@@ -16,12 +17,20 @@ export function gradingLabel(g:any):string{
 export function GradingReport({grading}:{grading:any}){
   const report=grading?.report,review=grading?.teacherReview;
   const observations=report?gradingObservations(report,grading?.profileId):[];
+  const profileId = grading?.profileId ?? report?.profileId;
+  const published = typeof profileId === 'string' && /^26C-(iot|us|urs-lv)-([A-Z0-9.]+)@([1-9]\d*)$/.exec(profileId);
+  const groups = published && typeof report?.points === 'number' && Array.isArray(report.criteria)
+    ? collectionScores(published[1] + '/' + published[2], report.criteria, Number(published[3])) : [];
   return <div className="school-grade-result"><strong>{gradingLabel(grading)}</strong>
     <p className="lesson-small">{grading?.gradeScale?'Pragovi ove dodjele: '+grading.gradeScale.map((t:number,i:number)=>(i+2)+' od '+t+' %').join(' · '):'Bodovi se odnose na kriterije objavljene uz ovu inačicu vježbe.'}</p>
     {legacyInputProfiles.includes(grading?.profileId??report?.profileId)&&<p role="note">Ova ranija rubrika tipkala ili regulatora ima poznato ograničenje: unaprijed pripremljen vremenski izlaz može proći bez ovisnosti o upravljačkom ulazu. Izvorni rezultat ostaje sačuvan. Nastavnik može zabilježiti dodatni pregled ili obrazloženu korekciju; za novu dodjelu dostupna je odgovarajuća 24P rubrika.</p>}
-    {grading?.revision&&<p>Rezultat pripada spremljenoj reviziji {grading.revision}.</p>}
+    {grading?.revision&&<p>Inačica rada za ovaj rezultat · revizija {grading.revision}.</p>}
     {review&&<p>{review.action==='correct'?`Izvorni automatski bodovi: ${grading.points??'nema potvrđenog rezultata'}${grading.points==null?'':' / '+grading.maxPoints}.`:'Vraćeno je automatsko bodovanje.'} {review.reason}<br/><small>{review.author.displayName} · {schoolTime(review.createdAt)}</small></p>}
     {(report?.message||grading?.message)&&<p>{report?.message??grading.message}</p>}
+    {!!groups.length && <div>
+      {review?.action === 'correct' && <small>Automatski bodovi prije nastavničke korekcije</small>}
+      <CollectionScoreLine groups={groups}/>
+    </div>}
     {report?.criteria&&<details><summary>Kriteriji i objašnjenja</summary><ul>{report.criteria.map((c:any)=><li key={c.id}><b>{c.points} / {c.maxPoints}</b> · {c.description}<br/><small>{c.explanation}</small></li>)}</ul></details>}
     {observations.length>0&&<details><summary>Opažanja po scenarijima</summary><ul>{observations.map((s,i)=><li key={i}>{s.title}: {s.status==='passed'?'potvrđen':s.status==='failed'?'nije potvrđen':'zabilježena opažanja'}<ul>{s.details.map((line,j)=><li key={j}>{line}</li>)}</ul></li>)}</ul></details>}
   </div>;

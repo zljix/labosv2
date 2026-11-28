@@ -15,7 +15,7 @@ export function pilotAsset(id: PilotId, name: string) {
 export function programUrl(id: PilotId, edition: Edition) {
   return pilotAsset(id, programs[id] + (edition === 'Arduino' ? '.ino' : '.py'));
 }
-const wordUrl = (id: PilotId, edition: Edition) => pilotAsset(id, 'LV_' + id.replace('.', '_') + '_' + edition + '_v14.docx');
+const wordUrl = (id: PilotId, edition: Edition) => pilotAsset(id, 'LV_' + id.replace('.', '_') + '_' + edition + (id==='V2.1'?'_v15.docx':'_v14.docx'));
 
 function Materials({id, edition}: {id: PilotId; edition: Edition}) {
   return <p className="lesson-inline-actions">

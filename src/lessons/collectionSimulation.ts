@@ -1,3 +1,7 @@
+import {stationVersion,stationProfile} from '../network/stationLab';
+import {mqttVersion,mqttProfile} from '../network/mqttLab';
+import {isHttpExercise} from '../network/httpLab';
+import {currentCollectionVersion} from '../grading/collections';
 import {runtimeAsset} from '../platform/assets';
 import {newProject, type Project} from '../project/model';
 import {emptyCircuit,makePart,terminals} from '../circuit/model';
@@ -64,12 +68,21 @@ export async function createPractice(k:PracticeKey){
     if(!r.ok)throw Error('Nije moguće učitati program simulacije: '+path);
     return r.text();
   }
-  const {c,sensor}=setupRig(rig);
-  let program=await source(rig+'/main.'+ext);
+  const station=stationVersion(k.track+'/'+k.exercise)>0;
+  const {c,sensor}=setupRig(station||mqttVersion(k.track+'/'+k.exercise)?'network':rig);
+  const http = k.track === 'iot' && isHttpExercise(k.exercise);
+  const key=k.track+'/'+k.exercise, mqtt=mqttVersion(key)>0, mode=mqtt&&!http;
+  const folder = station ? 'station' : http ? 'http' : mode?'mqtt':rig;
+  let program=await source(folder+'/main.'+ext);
   const protocol=k.exercise==='V4.4'?'TCP':['V2.1','V2.2','V2.3'].includes(k.exercise)?'HTTP':'MQTT';
-  if(rig==='network')program=program.replace('"HTTP"',JSON.stringify(protocol));
+  if(rig==='network' && !http && !mode && !station)program=program.replace('"HTTP"',JSON.stringify(protocol));
   const project=newProject(program,(k.track==='iot'?'IoT':'US')+' · '+k.exercise+' · '+k.edition,S3,mp?'micropython':'arduino-cpp');
   project.circuit=c;
+  if(http || mode || station){
+    project.files['mreza.'+header]=await source(folder+'/mreza.'+header);
+    c.components.find(part=>part.kind==='ds18b20')!.properties.temperature=http?25:k.exercise==='V2.S'?25.8:k.exercise==='V2.5'?28:29;
+  }
+  if(station)project.files['ucenik.'+header]=await source('station/'+k.exercise.replace('.','_')+'.'+header);
   if(sensor){
     project.files['ulazi.'+header]=await source('common/ulazi.'+header);
     if(mp){
@@ -81,11 +94,11 @@ export async function createPractice(k:PracticeKey){
       project.files[AVR_LIBRARY_FILE]=libraryManifest(libs);
     }
   }
-  if(['model','alarm','library','network'].includes(rig))project.files['ventil.'+header]=await source('common/ventil.'+header);
-  project.files['zbirka.json']=JSON.stringify({...k,instructions:'v14',simulation:1});
+  if(!station && ['model','alarm','library','network'].includes(rig))project.files['ventil.'+header]=await source('common/ventil.'+header);
+  project.files['zbirka.json']=JSON.stringify({...k,...(http?{httpProfile:mp?'mp-http-1':'cpp-http-1'}:{}),...(mqtt?{mqttProfile:mqttProfile(project)}:{}),...(station?{stationProfile:stationProfile(project)}:{}),instructions:station?'v17':mqtt?'v16':http?'v15':'v14',simulation:1,answerOrder:1,...(currentCollectionVersion(key)>1?{gradingVersion:currentCollectionVersion(key)}:{})});
   if(!mp){
-    const suffix=rig==='network'&&protocol!=='HTTP'?'-'+protocol.toLowerCase():'';
-    const compiled=JSON.parse(await source(rig+'/pocetni'+suffix+'.json'));
+    const suffix=station?'-'+k.exercise.at(-1):rig==='network'&&!mode&&protocol!=='HTTP'?'-'+protocol.toLowerCase():'';
+    const compiled=JSON.parse(await source(folder+'/pocetni'+suffix+'.json'));
     await validateArtifact(project,compiled);
     project.files[S3_BUILD_FILE]=JSON.stringify(compiled);
   }

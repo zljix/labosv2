@@ -1,3 +1,8 @@
+import {SchoolNetworkEvidence} from './SchoolNetworkEvidence';
+import {networkSubmission} from '../network/submissionEvidence';
+import {labSaved} from '../lessons/CaptureButtons';
+import {labIds, type LabId} from '../lessons/ursLab';
+import {savedTrial,responseFile} from '../grading/snapshot';
 import {encodeWord,isCollectionTask} from './CollectionSubmission';
 import {createPortal} from 'react-dom';
 import {useEffect,useRef,useState} from 'react';
@@ -5,6 +10,18 @@ import {parseProject,type Project} from '../project/model';
 import {SchoolApi,schoolFingerprint,type SchoolBinding,type SchoolWorkState} from './schoolSync';
 import {GradingReport} from './SchoolGrading';
 
+function evidenceSummary(work:SchoolWorkState) {
+  const definition=work.assignment.task.definition, project=work.snapshot.project;
+  if(definition.set==='urs-lv' && labIds.includes(definition.lessonId as LabId)) {
+    return [1,2,3].map(n=>'P'+n+' '+(labSaved(definition.lessonId as LabId,project,n)?'spremljen':'nedostaje')).join(' · ');
+  }
+  if(definition.set==='iot'||definition.set==='us') {
+    const labels=['Početni pokus','Izmijenjeni pokus'];
+    const trials=labels.map((label,i)=>{try{return label+' '+(savedTrial(project,i)?'spremljen':'nedostaje');}catch{return label+' nečitljiv';}});
+    trials.push(/^[1-3]$/.test(project.files[responseFile]??'')?'Odgovor zabilježen':'Odgovor nedostaje');
+    return trials.join(' · ');
+  }
+}
 export default function SchoolFinish({binding,enabled,api,project,flush,locked}:{
   binding:SchoolBinding;enabled:boolean;api:SchoolApi;project:()=>Project;
   flush:(project:Project)=>Promise<SchoolBinding>;locked:(work:SchoolWorkState)=>void;
@@ -50,16 +67,18 @@ export default function SchoolFinish({binding,enabled,api,project,flush,locked}:
     finally{running.current=false;if(active.current)setBusy(false);}
   }
   const work=summary?.work,g=work?.snapshot.grading;
+  const network = work && networkSubmission(work);
   return <>
     <button className="primary" disabled={!enabled||busy} onClick={()=>void start()}>Završi i zaključaj vježbu</button>
     {show&&createPortal(<dialog ref={dialog} className="modal school-finish-modal" aria-labelledby="school-finish-title" onCancel={e=>{e.preventDefault();if(!busy)setShow(false);}}>
       <div className="modal-head"><h2 id="school-finish-title">Završni sažetak predaje</h2></div>
       {busy&&!work&&<p role="status">Spremam posljednje izmjene i čekam potvrdu točne revizije…</p>}
       {work&&<><p><b>{work.student.displayName}</b> · {work.assignment.className} · {work.assignment.task.definition.code} · pokušaj {work.attempt.number??1}</p>
-        <p>Zaključavaš reviziju <b>{work.snapshot.revision}</b>, upute v{work.assignment.task.version}, program, sklop, odgovore i početno stanje obaju čvorova i medija gdje postoje.</p>
+        <p>Zaključavaš reviziju <b>{work.snapshot.revision}</b>, upute v{work.assignment.task.version}, program, sklop i dokaze navedene uz ovu vježbu.</p>
+        {network ? <SchoolNetworkEvidence work={work} plan={network}/> : isCollectionTask(work.assignment.task.definition) && <p><b>Sadržaj spremljene revizije.</b> {evidenceSummary(work)}</p>}
         {isCollectionTask(work.assignment.task.definition)&&<fieldset disabled={busy}><legend>Word s dokazima</legend>
           <label>Popunjeni učenički Word (.docx, do 12 MiB)<input type="file" accept=".docx" onChange={e=>{setWord(e.target.files?.[0]);setIncomplete(false)}}/></label>
-          {word&&<p>{word.name}</p>}
+          <p role="status">{word?'Word priložen · '+word.name:incomplete?'Word · predaja za dopunu':'Word još nije priložen.'}</p>
           <label><input type="checkbox" checked={incomplete} disabled={!!word} onChange={e=>setIncomplete(e.target.checked)}/>Predajem bez Worda i trebam dopunu.</label>
           <p>Prije predaje pregledaj slike i ispise u Wordu te ukloni mrežne zaporke i pristupne ključeve. Nastavnik pregledava dokaze uz ovu reviziju.</p></fieldset>}
         <GradingReport grading={g}/>

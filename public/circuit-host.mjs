@@ -166,7 +166,7 @@ export function createCircuitHost(send, config) {
       const initial=linear([]),base=roots.map(r=>initial.has(r)?initial.get(r):null);
       analog.edges(base,root,edge);
     }
-    if(actuators){const base=linear([]);actuators.driveEdges(roots.map(r=>base.has(r)?base.get(r):null),root,edge);}
+    if(actuators && c.bridges?.length){const base=linear([]);actuators.driveEdges(roots.map(r=>base.has(r)?base.get(r):null),root,edge);}
     let active = new Set(c.leds.map(l=>l.id));
     const diodeEdges=()=>c.leds.filter(l=>active.has(l.id)).map(l=>({a:root(l.a),b:root(l.k),g:.1,offset:l.vf}));
     const levelState=values=>evaluateLevelShifters(c.levelShifters,roots.map(r=>values.has(r)?values.get(r):null),net=>(c.referenceGrounds??[]).some(g=>root(g)===root(net)));
@@ -209,21 +209,28 @@ export function createCircuitHost(send, config) {
   function status() { return diagnose(); }
   const timedPins=c.gpios.filter(g=>[...(c.timedSensors??[]),...(c.oneWireDevices??[])].some(d=>rootData().root(d.data)===rootData().root(g.net))).map(g=>g.pin);
   let timed,oneWire;
-  // In a passive DS18B20-only network the idle electrical solution depends on
-  // supply GPIOs, not time or DQ pulses (those pins are explicitly ignored).
-  // Reuse it only for that topology; mixed circuits keep the general solver.
-  const passiveOneWire=!!c.oneWireDevices?.length&&Object.entries(c).every(([key,value])=>
-    !Array.isArray(value)||!value.length||['nets','gpios','rails','referenceGrounds','resistors','oneWireDevices'].includes(key));
-  let oneWireIdleKey,oneWireIdleValue;
-  const oneWireIdleSolution=()=>{
-    if(!passiveOneWire)return solve(undefined,timedPins,true);
-    const key=JSON.stringify([...pins].filter(([id])=>!timedPins.includes(id)));
-    if(key!==oneWireIdleKey){oneWireIdleValue=solve(undefined,timedPins,true);oneWireIdleKey=key;}
-    return oneWireIdleValue;
+  // DHT and 1-Wire both request the same open-circuit supply/pull-up solution.
+  // In a resistive sensor network the remaining state is fixed until an input,
+  // a non-data GPIO or an I2C line changes. PWM and active loads use the solver.
+  const sensorParts = ['nets','gpios','rails','referenceGrounds','resistors','oneWireDevices','timedSensors',
+    'analogInputs','i2cDevices','i2cLevelShifters'];
+  const passiveSensorNetwork = timedPins.length > 0 && (c.analogInputs ?? []).every(d => d.kind === 'lm35') &&
+    Object.entries(c).every(([key,value]) => !Array.isArray(value) || !value.length || sensorParts.includes(key));
+  let sensorIdleKey, sensorIdleValue;
+  const sensorIdleSolution = () => {
+    if (!passiveSensorNetwork) return solve(undefined,timedPins,true);
+    const external = [...pins].filter(([id]) => !timedPins.includes(id));
+    if (external.some(([,p]) => p.mode === 'PWM')) return solve(undefined,timedPins,true);
+    const key = JSON.stringify([external,[...busLow]]);
+    if (key !== sensorIdleKey) {
+      sensorIdleValue = solve(undefined,timedPins,true);
+      sensorIdleKey = key;
+    }
+    return sensorIdleValue;
   };
   infrared=createInfrared({c,pins,gpioNet,rootData,idleSolution:()=>solve(undefined,[],false,true),clockUs});
-  timed=createDHTBus({c,pins,gpioNet,rootData,idleSolution:()=>solve(undefined,timedPins,true),clockUs,logicVoltage});
-  oneWire=createOneWireBus({c,pins,gpioNet,rootData,idleSolution:oneWireIdleSolution,clockUs,logicVoltage});
+  timed=createDHTBus({c,pins,gpioNet,rootData,idleSolution:sensorIdleSolution,clockUs,logicVoltage});
+  oneWire=createOneWireBus({c,pins,gpioNet,rootData,idleSolution:sensorIdleSolution,clockUs,logicVoltage});
   tm=createTM1637({c,pins,gpioNet,rootData,idleSolution:()=>solve(undefined,[],false,false,true),clockUs});
   rtc=createDS1302({c,pins,gpioNet,rootData,idleSolution:()=>solve(undefined,[],false,false,false,true),clockUs});
   const observeTimed=()=>{timed.observe();oneWire.observe();if(tm.observe())dirty=true;if(rtc.observe())dirty=true;};
@@ -385,6 +392,7 @@ export function createCircuitHost(send, config) {
       queue();return status();
     },
     input(data) {
+      sensorIdleKey = undefined;
       rtc.input(data);spi.input(data);infrared.input(data);encoders.input(data);analog.input(data);i2c.input(data);timed.input(data);oneWire.input(data);queue();
       const target=c.buttons.find(p=>p.id===data.component)??c.pots.find(p=>p.id===data.component);
       if(!target)return;

@@ -1,3 +1,13 @@
+import {StationPanel} from '../network/StationPanel';
+import {StationInstructions} from '../network/StationInstructions';
+import {stationExercise,stationBuildPaths,stationVersion} from '../network/stationLab';
+import {MqttPanel} from '../network/MqttPanel';
+import {MqttInstructions} from '../network/MqttInstructions';
+import {mqttExercise,mqttVersion,isMqttProject} from '../network/mqttLab';
+import {courseBuildPaths, preparedCourseBuild, switchComparisonProgram} from '../network/coursePrograms';
+import {CourseInstructions} from '../network/CourseInstructions';
+import {HttpInstructions,HttpPanel} from '../network/HttpPanel';
+import {httpExercise,isHttpExercise,isHttpProject} from '../network/httpLab';
 import {investigationProject} from '../lessons/workflow';
 import ActionGroup from './ActionGroup';
 import {ProjectFiles, FileTabs, fileTabId} from './ProjectFiles';
@@ -40,7 +50,11 @@ import { basicExamples, type BasicExample } from "../circuit/examples";
 import {environmentExamples,environmentCircuit,loadEnvironmentDrivers,type EnvironmentExample} from "../circuit/environmentExamples";
 import {peripheralExample,loadPeripheralDrivers} from "../circuit/peripheralExamples";
 import LessonPanel, {LessonCatalog} from "../lessons/LessonPanel";
+import {LabReadings} from '../lessons/LabReadings';
+import {OutputCapture, type SaveCapture} from '../lessons/CaptureButtons';
+import {projectCollectionVersion} from '../grading/collections';
 import {CollectionCheck} from '../grading/CollectionCheck';
+import type {CollectionStep} from '../grading/CollectionScores';
 import {UrsLabPanel} from '../lessons/UrsLabPanel';
 import {createUrsLab, labForProject, type LabId} from '../lessons/ursLab';
 import {PracticePanel} from '../lessons/PracticePanel';
@@ -487,13 +501,13 @@ export default function App() {
       const rows=await ws.list();
       const previous=rows.find(row=>{
         const saved=readPractice(row.document);
-        return saved?.track===key.track && saved.exercise===key.exercise && saved.edition===key.edition && !readSchoolBinding(row.document);
+        return saved?.track===key.track && saved.exercise===key.exercise && saved.edition===key.edition && (!isHttpExercise(key.exercise) || key.track!=='iot' || httpExercise(row.document)===key.exercise) && (!mqttVersion(key.track+'/'+key.exercise) || mqttExercise(row.document)===key.exercise) && (!stationVersion(key.track+'/'+key.exercise)||stationExercise(row.document)===key.exercise) && !readSchoolBinding(row.document);
       });
       const next=previous?undefined:await createPractice(key);
       if(next && key.exercise==='V4.3'){
         const prior=rows.find(row=>{
           const saved=readPractice(row.document);
-          return saved?.track===key.track && saved.edition===key.edition && saved.exercise==='V4.2' && !readSchoolBinding(row.document);
+          return saved?.track===key.track && saved.edition===key.edition && saved.exercise==='V4.2' && (!stationVersion(key.track+'/'+key.exercise)||stationExercise(row.document)===key.exercise) && !readSchoolBinding(row.document);
         });
         const library=key.edition==='Arduino'?'ventil.h':'ventil.py';
         if(prior?.document.files[library] && prior.document.files[library]!==next.files[library]){
@@ -680,7 +694,45 @@ export default function App() {
   const collection = practice ? undefined : collectionWork(p);
   const activeTrack = practice?.track ?? collection?.track;
   const useActiveExercise = !chosenCollection || chosenCollection === activeTrack;
-  const assigned=readSchoolAssignment(p)?.task?.definition;
+  const assignment=readSchoolAssignment(p);
+  const assigned=assignment?.task?.definition;
+  const taskKey = lab ? 'urs-lv/'+lab : practice ? practice.track+'/'+practice.exercise : '';
+  const rubricVersion = projectCollectionVersion(taskKey,p,assignment?.task?.rubric?.profileId);
+  const networkExercise = practice && rubricVersion >= 2 ? httpExercise(p) : undefined;
+  const mqttCourse=practice && rubricVersion===mqttVersion(taskKey)?mqttExercise(p):undefined;
+  const mqtt=!!mqttCourse && isMqttProject(p);
+  const advanced = networkExercise === 'V2.2' || networkExercise === 'V2.3';
+  const http = !!networkExercise && isHttpProject(p);
+  const station=practice && rubricVersion===stationVersion(taskKey)?stationExercise(p):undefined;
+  const hasNetwork=http||mqtt||!!station;
+  function openHttp(){
+    setExpandedCircuit(false);setCodeExpanded(false);setLabTab('network');setMobileTab('lab');
+    requestAnimationFrame(()=>document.getElementById('http-workspace')?.focus({preventScroll:true}));
+  }
+  const switchNetworkMode=(mode:'http'|'mqtt')=>void action(async()=>{
+              const nextFiles=await switchComparisonProgram(p,mode);
+              if(liveProject.current?.id!==p.id || liveProject.current?.revision!==p.revision)throw Error('Projekt je izmijenjen. Ponovno odaberi program.');
+              runtime.stop();runtime.clear();lessonCheck.cancel();
+              ws.change('Odabir programa '+mode.toUpperCase(),next=>{next.files=nextFiles;next.settings.activeFile=next.entryFile;});
+              await ws.flush(); if(mqttCourse || mode==='http')openHttp();else showInstructions();
+            });
+  const currentTrial = {runSource:runtime.runProjectId===p.id?runtime.runSource:undefined,inputs:runtime.runInputs,
+    consoleText:runtime.runProjectId===p.id?runtime.consoleText:''};
+  function goToStep(step:CollectionStep) {
+    showInstructions();
+    requestAnimationFrame(()=>{
+      const heading=document.getElementById('collection-step-'+step);
+      heading?.focus({preventScroll:true}); heading?.scrollIntoView({block:'nearest'});
+    });
+  }
+  const saveCapture:SaveCapture=async(files,source)=>{
+    if (!ws.change('Spremanje pokusa', next=>{
+      if(next.id!==source.id || liveProject.current?.revision!==source.revision || readSchoolBinding(next)?.status==='locked')
+        throw Error('Rad se promijenio ili je zaključan. Ponovno otvori pokus.');
+      Object.assign(next.files,files);
+    })) throw Error('Pokus nije spremljen. Provjeri stanje projekta i ponovi spremanje.');
+    await ws.flush();
+  };
   const course=isCollectionTask(assigned) && Object.hasOwn(courseTitles,assigned.lessonId)?assigned:undefined;
   const s = p.settings,
     active = s.activeFile,
@@ -693,7 +745,7 @@ export default function App() {
     if(!availability.available){notify(availability.message);return;}
     if(lessonCheck.busy)return;
     if(p.language==='arduino-cpp'){
-      try{const snapshot=clone(p);if(OFFLINE_AVR&&prefersOffline(snapshot)){const artifact=await loadOffline(snapshot);if(ticket!==runTicket.current||liveProject.current?.id!==snapshot.id||liveProject.current?.revision!==snapshot.revision)return;void runtime.run(snapshot,reset,artifact);return;}const raw=snapshot.files[buildFile(snapshot)];let a:any=null;try{if(raw)a=await validateArtifact(snapshot,JSON.parse(raw));}catch{}if(!a){a=await cachedBuild(snapshot);if(!a)throw Error('Najprije prevedi program.');snapshot.files[buildFile(snapshot)]=JSON.stringify(a);}if(ticket!==runTicket.current||liveProject.current?.id!==snapshot.id||liveProject.current?.revision!==snapshot.revision)return;void runtime.run(snapshot,reset);}
+      try{const snapshot=clone(p);if(OFFLINE_AVR&&prefersOffline(snapshot)){const artifact=await loadOffline(snapshot);if(ticket!==runTicket.current||liveProject.current?.id!==snapshot.id||liveProject.current?.revision!==snapshot.revision)return;void runtime.run(snapshot,reset,artifact);return;}const raw=snapshot.files[buildFile(snapshot)];let a:any=null;try{if(raw)a=await validateArtifact(snapshot,JSON.parse(raw));}catch{}if(!a){a=await cachedBuild(snapshot);if(!a && station)a=await preparedCourseBuild(snapshot,stationBuildPaths(station));if(!a && networkExercise==='V2.2')a=await preparedCourseBuild(snapshot,courseBuildPaths('V2.2',0));if(!a)throw Error('Najprije prevedi program.');snapshot.files[buildFile(snapshot)]=JSON.stringify(a);}if(ticket!==runTicket.current||liveProject.current?.id!==snapshot.id||liveProject.current?.revision!==snapshot.revision)return;void runtime.run(snapshot,reset);}
       catch{openDialog('arduino');notify('Prevedi aktualni izvor prije pokretanja.');}
     }else void runtime.run(clone(p),reset);
   };
@@ -768,8 +820,7 @@ export default function App() {
             <Icon name="code" /> Vježbe
           </button>
           <button className="desktop-panel-action" aria-expanded={filesOpen} aria-controls="project-files" onClick={()=>{setFilesOpen(v=>!v);setLabTab('circuit');setMobileTab(filesOpen?'lab':'files');}}>Datoteke</button>
-          {(collection||practice||lab)&&<LocalEvidence project={p}/>}
-        {(readWork(p)||readUrsWork(p)||collection||course||practice||lab)&&<button className="desktop-panel-action" aria-expanded={labTab==='lesson'} aria-controls="lesson-instructions" onClick={()=>labTab==='lesson'?(setLabTab('circuit'),setMobileTab('lab')):showInstructions()}>Upute</button>}
+          {(readWork(p)||readUrsWork(p)||collection||course||practice||lab)&&<button className="desktop-panel-action" aria-expanded={labTab==='lesson'} aria-controls="lesson-instructions" onClick={()=>labTab==='lesson'?(setLabTab('circuit'),setMobileTab('lab')):showInstructions()}>Upute</button>}
           <button aria-expanded={workOpen} aria-controls="my-work" onClick={()=>setWorkOpen(v=>!v)}>Moj rad</button>
           <ActionGroup title="Projekt">
           <button
@@ -828,7 +879,7 @@ export default function App() {
           </button>
           <button
             className="stop-button"
-            onClick={()=>runtime.stop(true)}
+            onClick={runtime.stopBoard}
             disabled={!runtime.busy && (!runtime.simulation||runtime.state==="stopped")}
             title="Zaustavi program"
           >
@@ -892,12 +943,13 @@ export default function App() {
           ["lab", "Sklop"],
           ["code", "Kôd"],
           ["output", "Izlaz"],
+          ...(hasNetwork?[["network","Mreža"]]:[]),
         ].map(([id, title]) => (
           <button
             key={id}
-            className={mobileTab === id ? "selected" : ""}
-            aria-pressed={mobileTab===id}
-            onClick={() => {setMobileTab(id);if(id==='lesson')showInstructions();if(id==='files')setFilesOpen(true);if(id==='output')setOutputOpen(true);}}
+            className={(hasNetwork && labTab==='network' && mobileTab==='lab'?'network':mobileTab)===id ? "selected" : ""}
+            aria-pressed={(hasNetwork && labTab==='network' && mobileTab==='lab'?'network':mobileTab)===id}
+            onClick={() => {setMobileTab(id);if(id==='lesson')showInstructions();if(id==='lab')setLabTab('circuit');if(id==='network')openHttp();if(id==='files')setFilesOpen(true);if(id==='output')setOutputOpen(true);}}
           >
             {title}
           </button>
@@ -979,14 +1031,20 @@ export default function App() {
           {p.files[URS_WORK] && <UrsPanel key={p.id} project={p} change={work=>ws.change('URS odgovori i opažanja',n=>{n.files[URS_WORK]=JSON.stringify(work,null,2);})}
             busy={working||runtime.busy||lessonCheck.busy} teacher={teacher} toggleTeacher={()=>setTeacher(v=>!v)} catalog={()=>openDialog('lessons')} circuit={()=>{setLabTab('circuit');setMobileTab('lab');}} run={run} radio={()=>openDialog('radio')}
             investigate={()=>void action(async()=>{await ws.flush();runtime.stop();lessonCheck.cancel();await ws.add(investigationProject(p));setLabTab('lesson');notify('Otvorena je lokalna istraživačka kopija. Izvorni pokušaj ostao je u Projektima.');})} record={()=>void recordUrs()} submit={()=>void submitUrs()} review={(verdict,note)=>void reviewUrs(verdict,note)} importReview={reviewImport}/>}
-          {lab && <UrsLabPanel key={p.id} coils={runtime.runProjectId===p.id?runtime.simulation?.avr?.coils:undefined} id={lab} project={p} run={()=>{void run();setMobileTab('output');}}
+          {lab && <UrsLabPanel key={p.id} coils={runtime.runProjectId===p.id?runtime.simulation?.avr?.coils:undefined} id={lab} project={p} version={rubricVersion} capture={saveCapture} go={goToStep} run={()=>{void run();setMobileTab('output');}}
             circuit={()=>{setExpandedCircuit(false);setLabTab('circuit');setMobileTab('lab');}}
             compile={()=>openDialog('arduino')} edit={editCollectionProgram} catalog={()=>openDialog('lessons')}
             change={(label,files)=>ws.change(label,next=>{if(next.id===p.id)Object.assign(next.files,files);})}/>}
-          {practice && <PracticePanel key={p.id} lesson={practice} runSource={runtime.runProjectId===p.id?runtime.runSource:undefined} inputs={runtime.runInputs} project={p} consoleText={runtime.runProjectId===p.id?runtime.consoleText:''}
+          {station && <StationInstructions project={p} open={openHttp} edit={()=>editCollectionProgram(p.language==='micropython'?'ucenik.py':'ucenik.h')} catalog={()=>openDialog('lessons')} save={files=>ws.change('Tumačenje pokusa',doc=>{if(doc.id===p.id)Object.assign(doc.files,files);})}/>}
+          {mqttCourse && <MqttInstructions project={p} open={openHttp} edit={()=>editCollectionProgram(p.entryFile)} catalog={()=>openDialog('lessons')} switchMode={switchNetworkMode} save={files=>ws.change('Tumačenje MQTT pokusa',doc=>{if(doc.id===p.id)Object.assign(doc.files,files);})}/>}
+          {advanced && !mqttCourse && <CourseInstructions id={networkExercise} project={p} open={openHttp} edit={()=>editCollectionProgram(p.entryFile)} catalog={()=>openDialog('lessons')}
+            mqtt={!http} trial={currentTrial} capture={saveCapture} run={()=>{void run();setMobileTab('output');}}
+            switchMode={switchNetworkMode} save={files=>ws.change('Zapis mrežnog pokusa',doc=>{if(doc.id===p.id)Object.assign(doc.files,files);})}/>}
+          {http && !advanced && <HttpInstructions project={p} open={openHttp} catalog={()=>openDialog('lessons')} save={files=>ws.change('Zapis mrežnog pokusa',doc=>{if(doc.id===p.id)Object.assign(doc.files,files);})}/>}
+          {practice && !networkExercise && !mqttCourse && !station && <PracticePanel key={p.id} version={rubricVersion} lesson={practice} trial={currentTrial} project={p} capture={saveCapture} go={goToStep}
             run={()=>{void run();setMobileTab('output');}} circuit={()=>{setExpandedCircuit(false);setLabTab('circuit');setMobileTab('lab');}}
             edit={editCollectionProgram} catalog={()=>openDialog('lessons')} save={files=>ws.change('Zapis pokusa',doc=>{if(doc.id===p.id)Object.assign(doc.files,files);})}/>}
-          {(practice||lab)&&<CollectionCheck key={'provjera-'+p.id} project={p} thresholds={assigned?.gradeScale} taskKey={lab?'urs-lv/'+lab:practice!.track+'/'+practice!.exercise}/>}
+          {(practice||lab)&&<CollectionCheck key={'provjera-'+p.id} project={p} thresholds={assigned?.gradeScale} taskKey={taskKey} compiler={compiler} version={rubricVersion} go={goToStep}/>}
           {collection&&!practice&&<p><button onClick={()=>void selectPractice({track:collection.track,exercise:collection.exercise,edition:'MicroPython'})}>Otvori bodovanu simulaciju za {collection.exercise}</button></p>}
           {collection?.exercise === 'P0' && <P0Instructions track={collection.track} project={p} catalog={()=>openDialog('lessons')}
             run={()=>{void run();setMobileTab('output');}} edit={editCollectionProgram}/>}
@@ -1012,12 +1070,18 @@ export default function App() {
           <div className="panel-heading">
             <div>
               <Icon name="chip" size={17} />
-              <h1>Sklop</h1>
+              <h1>{hasNetwork && labTab==='network'?'Mreža':'Sklop'}</h1>
             </div>
-            <span className="subtle-tag">{labTab === "lesson" ? "UČENJE I PREDAJA" : p.circuit.kind !== "stage0-fixture" ? "SASTAVLJANJE" : "ISPITNI SKLOP"}</span>
+            {hasNetwork ? <button className="http-toggle" aria-pressed={labTab==='network'} onClick={()=>labTab==='network'?setLabTab('circuit'):openHttp()}>{labTab==='network'?'Prikaži sklop':'Mreža'}</button> : <span className="subtle-tag">{labTab === "lesson" ? "UČENJE I PREDAJA" : p.circuit.kind !== "stage0-fixture" ? "SASTAVLJANJE" : "ISPITNI SKLOP"}</span>}
           </div>
           <div className="lab-tab-content">
-          {p.circuit.kind==="editable"&&<div className="circuit-view">{circuitEditor}</div>}
+          {http && <div hidden={labTab!=='network'}><HttpPanel key={p.id} project={p} source={currentTrial.runSource} view={runtime.runProjectId===p.id?runtime.http:undefined} busy={runtime.httpBusy} running={runtime.runProjectId===p.id && ['running','loading'].includes(runtime.state)}
+            run={()=>void run()} send={runtime.network} capture={saveCapture} instructions={showInstructions}/></div>}
+          {station && <div hidden={labTab!=='network'}><StationPanel key={p.id} project={p} source={currentTrial.runSource} view={runtime.runProjectId===p.id?runtime.station:undefined} busy={runtime.httpBusy} running={runtime.runProjectId===p.id && ['running','loading'].includes(runtime.state)}
+            run={()=>void run()} send={runtime.network} capture={saveCapture} instructions={showInstructions}/></div>}
+          {mqtt && <div hidden={labTab!=='network'}><MqttPanel key={p.id} project={p} source={currentTrial.runSource} view={runtime.runProjectId===p.id?runtime.mqtt:undefined} busy={runtime.httpBusy} running={runtime.runProjectId===p.id && ['running','loading'].includes(runtime.state)}
+            run={()=>void run()} send={runtime.network} capture={saveCapture} instructions={showInstructions}/></div>}
+          {p.circuit.kind==="editable" && (!hasNetwork || labTab!=='network') &&<div className="circuit-view">{circuitEditor}</div>}
 
           {p.circuit.kind === "stage0-fixture" && <>
           <div className="lab-canvas">
@@ -1312,6 +1376,7 @@ export default function App() {
             </div>
           </div>
           <div hidden={!outputOpen} id="output-content" role="tabpanel" aria-labelledby={`output-tab-${tab}`} tabIndex={0} className="output-tab-content">
+          {tab==='console'&&!hasNetwork&&!mqttCourse&&(practice||lab)&&currentTrial.runSource&&<OutputCapture key={p.id+':'+runtime.runRevision} lab={lab} project={p} version={rubricVersion} run={currentTrial} save={saveCapture} go={goToStep}/>}
           {tab === "console" && (
             <pre
               ref={consoleRef}
@@ -1326,7 +1391,8 @@ export default function App() {
               )}
             </pre>
           )}
-          {tab==='console'&&p.language==='arduino-cpp'&&<ArduinoSerial running={runtime.state==='running'} send={runtime.sendSerial}/>}
+          {tab==='console'&&lab==='LV05'&&<LabReadings output={currentTrial.consoleText}/>}
+          {tab==='console'&&!hasNetwork&&p.language==='arduino-cpp'&&<ArduinoSerial running={runtime.state==='running'} send={runtime.sendSerial}/>}
           {tab === "project" && (
             <div className="project-info">
               <div>

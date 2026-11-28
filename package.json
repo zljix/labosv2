@@ -1,6 +1,6 @@
 {
   "name": "esp32-micropython-lab",
-  "version": "0.16.0-beta.4",
+  "version": "0.16.0-beta.14",
   "private": true,
   "type": "module",
   "scripts": {
@@ -72,7 +72,7 @@
     "test:school-grading-ui": "node --import tsx --test verification/school-grading-ui.test.tsx",
     "test:school-submissions": "node --import tsx --test verification/school-submissions.test.mjs",
     "test:school-finish-ui": "node --import tsx --test verification/school-finish-ui.test.tsx",
-    "test:collection-grading": "node --import tsx --test verification/collection-grading.test.ts",
+    "test:collection-grading": "node --import tsx --test verification/collection-grading.test.ts verification/urs-points.test.ts verification/collection-scores.test.tsx verification/http-network.test.ts verification/school-network-evidence.test.tsx",
     "test:school-coverage": "node --import tsx --test verification/school-coverage.test.ts",
     "test:school-grading-expanded": "node --import tsx --test verification/school-grading-expanded.test.ts",
     "test:school-reports": "node --import tsx --test verification/school-reports.test.ts verification/school-reports-ui.test.tsx",
@@ -129,7 +129,8 @@
     "prototype:avr:libraries": "node --import tsx --test prototypes/avr-offline/libraries.test.ts",
     "prototype:avr:integrated": "LAB_OFFLINE_AVR=1 npm run build",
     "prototype:avr:integration-test": "node --import tsx --test verification/offline-avr.test.ts",
-    "prototype:avr:prepare-release": "node prototypes/avr-offline/prepare-release.mjs"
+    "prototype:avr:prepare-release": "node prototypes/avr-offline/prepare-release.mjs",
+    "test:station": "node --import tsx --test verification/station-course.test.ts"
   },
   "dependencies": {
     "@codemirror/commands": "^6.8.1",
@@ -157,8 +158,8 @@
     "vite": "8.3.8"
   },
   "labosRelease": {
-    "stage": "26C",
-    "title": "Automatsko ocjenjivanje vježbi",
+    "stage": "26M",
+    "title": "Pojedinačni bodovi u svim URS vježbama",
     "acceptance": "technical-preview"
   }
 }

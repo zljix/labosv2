@@ -134,7 +134,7 @@ function claimGrading(\PDO $pdo): ?array
                 $job = $pdo->query("SELECT * FROM grading_jobs WHERE status='queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED")->fetch();
                 if (!$job) return null;
                 $lease = bin2hex(random_bytes(32));
-                $leaseSeconds = match ($job['checker_version']) { '26C.1' => 540, '24M.1' => 300, default => 180 };
+                $leaseSeconds = match ($job['checker_version']) { '26M.1', '26H.1', '26G.1', '26F.1', '26E.1', '26D.1' => 720, '26C.1' => 540, '24M.1' => 300, default => 180 };
                 query($pdo, "UPDATE grading_jobs SET status='running',lease_hash=?,lease_until=TIMESTAMPADD(SECOND,?,CURRENT_TIMESTAMP(6)),deliveries=deliveries+1 WHERE id=?", [hash('sha256', $lease),$leaseSeconds,$job['id']]);
                 $snapshot = query($pdo, 'SELECT project FROM work_snapshots WHERE attempt_id=? AND revision=?', [$job['attempt_id'],$job['revision']])->fetchColumn();
                 // MySQL's JSON serializer may reorder keys and add whitespace. Rebuild

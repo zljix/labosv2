@@ -39,6 +39,7 @@ jobs:
         run: git diff --exit-code -- prototypes/avr-offline/runtime-manifest.json prototypes/avr-offline/packed-manifest.json prototypes/avr-offline/core-build-manifest.json prototypes/avr-offline/library-build-manifest.json
       - name: Provjeri datoteke, kartice i radni prostor
         run: npm run test:workspace
+      - run: npm run test:plc
       - run: npm run test:school-pilot
       - run: npm run test:offline-ui
       - run: node --test verification/offline-storage.test.mjs
@@ -118,6 +119,10 @@ jobs:
           test "${#packages[@]}" -eq 1
           unzip -tq "${packages[0]}"
           cp "${packages[0]}" .build/pages-public/paketi/Labos_IoT_US_skolska_predaja.zip
+      - name: Provjeri PLC pilot i oba zapisnika bez mreže u Chromiumovu pregledniku i WebKitu
+        run: |
+          node --test verification/plc-pilot-ui.test.mjs
+          LAB_BROWSER_ENGINE=webkit node --test verification/plc-pilot-ui.test.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

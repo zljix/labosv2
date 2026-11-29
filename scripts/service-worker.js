@@ -276,7 +276,7 @@ self.addEventListener('fetch', event => {
   if (url.search) {
     const panel = url.searchParams.has('plc') || url.searchParams.has('plcTde');
     const shell = url.pathname === BASE || url.pathname === BASE + 'index.html';
-    const allowed = ['plc', 'jezik', 'plcTde', 'plcSnimka', 'schoolAssignment'];
+    const allowed = ['plc', 'jezik', 'plcTde', 'plcSnimka', 'schoolAssignment', 'pilot'];
     if (request.mode !== 'navigate' || !shell || !panel || [...url.searchParams.keys()].some(k => !allowed.includes(k))) return;
   }
   const path = url.pathname === BASE ? BASE + 'index.html' : url.pathname;

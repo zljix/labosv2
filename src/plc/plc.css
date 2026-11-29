@@ -494,3 +494,21 @@ body:has(.plc-loading) {
 .plc-school a {
   color: var(--teal);
 }
+
+.plc-pilot-link, .plc-pilot a {
+  color: #195c69;
+  font-weight: 650;
+  text-underline-offset: 0.18em;
+}
+.plc-pilot-link { display: inline-block; margin-top: 9px; }
+.plc-app.plc-pilot { max-width: 1070px; margin: 0 auto; min-height: 100vh; }
+.plc-pilot .plc-section { display: block; margin-top: 12px; }
+.plc-pilot-version { margin-left: auto; font-size: 13px; }
+.plc-pilot .plc-actions { align-items: end; margin: 15px 0 4px; }
+.plc-pilot .plc-pilot-download a { display: inline-block; background: #195762; color: white; padding: 9px 12px; border-radius: 5px; text-decoration: none; }
+.plc-pilot details { margin: 12px 0; }
+.plc-pilot summary { width: fit-content; }
+.plc-pilot .plc-trace { max-height: none; }
+.plc-pilot .plc-table th[scope="row"] { min-width: 190px; max-width: 310px; background: transparent; color: inherit; font-weight: 450; position: static; white-space: normal; }
+.plc-pilot-sequence .plc-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plc-pilot-result { border-left: 4px solid #197566; padding: 8px 12px; background: #e8f5f1; color: #194d46; }

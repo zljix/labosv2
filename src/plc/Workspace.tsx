@@ -18,6 +18,7 @@ import { compile, type Language } from './program';
 import { initialScan, replay, scanMs, step, traceRow, type Event, type Scan, type Trace } from './runtime';
 import { BlockEditor, LadderEditor } from './Diagrams';
 import PanelDrawing from './PanelDrawing';
+import Pilot, { pilotUrl } from './PilotWorkspace';
 import { loadDraft, saveDraft } from './drafts';
 import { grade } from './check';
 import { evidenceDocx, traceCsv } from './evidence';
@@ -45,12 +46,13 @@ export default function PlcEntry() {
   const token = params.get('plcTde'),
     choice = params.get('jezik');
   const assignment = params.get('schoolAssignment');
+  const pilot = params.get('pilot') === '1';
   const [opening, setOpening] = useState<{ p: Project; rev: number; error?: string }>(),
     [failed, setFailed] = useState('');
   const copy = params.get('plcSnimka');
   const key = copy ? 'pregled/snimka/' + copy : 'osobni/' + id;
   useEffect(() => {
-    if (token || assignment) return;
+    if (token || assignment || pilot) return;
     let live = true;
     void loadDraft(key)
       .then((row) => {
@@ -70,9 +72,10 @@ export default function PlcEntry() {
     return () => {
       live = false;
     };
-  }, [key, token]);
+  }, [key, token, assignment, pilot]);
   if (token) return <DetachedTde token={token} />;
   if (assignment) return <SchoolEntry id={Number(assignment)} />;
+  if (pilot) return <Pilot initial={id} language={choice === 'FBD' ? 'FBD' : 'LAD'} />;
   if (!opening)
     return (
       <main className="plc-loading">
@@ -89,7 +92,9 @@ export default function PlcEntry() {
         )}
       </main>
     );
-  return <Workspace draftKey={key} starting={opening.p} revision={opening.rev} initialError={opening.error} />;
+  return (
+    <Workspace draftKey={key} starting={opening.p} revision={opening.rev} initialError={opening.error} />
+  );
 }
 export function Workspace({
   draftKey,
@@ -420,8 +425,8 @@ export function Workspace({
           </table>
           {project.exercise === 'PLC02' && (
             <p>
-              Uključi S0, pritisni START, otpusti START, pritisni STOP, zatim drži oba tipkala. Otpusti STOP uz
-              pritisnut START. Nakon svakog koraka izvedi ciklus.
+              Uključi S0, pritisni START, otpusti START, pritisni STOP, zatim drži oba tipkala. Otpusti STOP
+              uz pritisnut START. Nakon svakog koraka izvedi ciklus.
             </p>
           )}
           {!schoolState && (
@@ -438,6 +443,16 @@ export function Workspace({
             </div>
           )}
         </details>
+        {!schoolState && (
+          <a
+            className="plc-pilot-link"
+            href={pilotUrl(project.exercise, project.language).href}
+            target="_blank"
+            rel="noopener"
+          >
+            Usporedni pokusi i zapisnik za postaju P01 ↗
+          </a>
+        )}
       </section>
       <nav className="plc-mobile-tabs" aria-label="Prikaz radnog prostora">
         {(['panel', 'program', 'dokazi'] as const).map((id) => (
@@ -532,7 +547,8 @@ export function Workspace({
         <section className="plc-section plc-code">
           <div className="plc-section-head">
             <h2>
-              {project.language === 'LAD' ? 'Ljestvičasti dijagram' : 'Funkcijski blokovi'} · {project.language}
+              {project.language === 'LAD' ? 'Ljestvičasti dijagram' : 'Funkcijski blokovi'} ·{' '}
+              {project.language}
             </h2>
             <button
               disabled={!prior.length}
@@ -576,7 +592,9 @@ export function Workspace({
                     {kind === 'normal' ? 'Spremi urednu seriju' : 'Spremi prekinutu seriju'}
                   </button>
                   {project.series?.[kind] && (
-                    <button onClick={() => replace({ ...projectRef.current, events: project.series![kind]! })}>
+                    <button
+                      onClick={() => replace({ ...projectRef.current, events: project.series![kind]! })}
+                    >
                       Otvori trag · {kind === 'normal' ? 'uredna' : 'prekinuta'} (
                       {project.series[kind]!.reduce((n, e) => n + e.cycles, 0)})
                     </button>

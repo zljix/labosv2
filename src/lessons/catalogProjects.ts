@@ -17,15 +17,17 @@ import titles from './iotUsTitles.json';
 import {createPythonExample, ursLessons, ursTargets, variantAvailable, type UrsTarget} from './ursCatalog';
 import {labIds, ursLabSheets, type LabId} from './ursLab';
 import {teachingLesson, URS_GUIDE_VERSION} from './ursTeaching';
+import {course,type ExerciseId as PlcId} from '../plc/course';
 
-export type CatalogTarget = UrsTarget | 'plc';
+export type CatalogTarget = UrsTarget | 'plc' | 'plc-lad' | 'plc-fbd';
 export const targetLabels:Record<CatalogTarget, string> = {
   micropython:'ESP32-S3 · MicroPython', 's3-cpp':'ESP32-S3 · Arduino C++',
   uno:ursTargets.uno.label, nano:ursTargets.nano.label, plc:'PLC · Structured Text',
+  'plc-lad':'LOGO! 8.4 · LAD','plc-fbd':'LOGO! 8.4 · FBD',
 };
 export const groupLabels = {
   intro:'Početne vježbe', guided:'Vođeni pokusi', examples:'Primjeri za pločice',
-  core:'Pokusi jezgre', lab:'URS', iot:tracks.iot, us:tracks.us,
+  core:'Pokusi jezgre', lab:'URS', iot:tracks.iot, us:tracks.us, 'plc-panel':'PLC panel R4',
 };
 export type ProjectGroup = keyof typeof groupLabels;
 export type StandaloneKind = 'example' | 'core' | 'radio';
@@ -35,6 +37,7 @@ type ProjectRoute =
   | {kind:'guided'; lesson:string; variant:string}
   | {kind:StandaloneKind; id:string}
   | {kind:'lab'; id:LabId}
+  | {kind:'plc-panel'; id:PlcId}
   | {kind:'practice'; track:Track; id:ExerciseId};
 
 interface ExampleInfo {title:string; hint:string}
@@ -124,6 +127,8 @@ export const projects:CatalogEntry[] = [
     key:track+'/'+id, group:track, title:id+' · '+titles[id], description:practices[id].task,
     targets:['micropython','s3-cpp'], route:{kind:'practice',track,id},
   }))),
+  ...course.map((lesson):CatalogEntry=>({key:'plc-r4/'+lesson.id,group:'plc-panel',title:lesson.id+' · '+lesson.title,
+    description:lesson.goal,keywords:'PLC-700 R4 P01 Siemens LOGO '+lesson.task,targets:['plc-lad','plc-fbd'],route:{kind:'plc-panel',id:lesson.id}})),
 ];
 
 function normalize(value:string) {

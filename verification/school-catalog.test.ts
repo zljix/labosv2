@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {parseProject} from '../src/project/model';
 import {prepareSchoolAssignment,readSchoolAssignment,SCHOOL_TASK_FILE} from '../src/platform/SchoolAssignment';
 import {targetForProject} from '../src/lessons/ursCatalog';
+import {parsePlcProject} from '../src/plc/project';
 import {labIds} from '../src/lessons/ursLab';
 import {exportZip,importProject} from '../src/project/archive';
 
@@ -11,6 +12,7 @@ test('every frozen school starter opens as a new local project with its precise 
   const catalog=JSON.parse(readFileSync('.build/school-catalog/catalog.json','utf8'));let count=0;
   for(const entry of catalog.entries)for(const target of entry.targets){
     const starter=JSON.parse(readFileSync('.build/school-catalog/'+entry.templates[target],'utf8'));
+    if(entry.set==='plc-r4'){const p=parsePlcProject(starter);assert.equal(p.exercise,entry.lessonId);assert.equal(p.language,target==='plc-fbd'?'FBD':'LAD');continue;}
     const definition={...entry};delete definition.templates;
     const assignment={id:1,className:'4.f',target,task:{id:1,version:1,definition,rubric:{criteria:[]}},starter};
     const copy=prepareSchoolAssignment(assignment,{id:3,displayName:'Učenik Primjer'});
@@ -24,6 +26,7 @@ test('every frozen school starter opens as a new local project with its precise 
     if(starter.radio)assert.deepEqual(copy.radio,starter.radio);
     ++count;
   }
+  assert.equal(catalog.entries.filter((e:any)=>e.set==='plc-r4').length,10);
   const labs=catalog.entries.filter((e:{set:string})=>e.set==='urs-lv');
   assert.deepEqual(labs.map((e:{lessonId:string})=>e.lessonId),labIds);
   assert(labs.every((e:{variantTitle:string})=>e.variantTitle==='URS · P1–P3'));

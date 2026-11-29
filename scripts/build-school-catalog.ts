@@ -1,4 +1,6 @@
 import {schoolCollections} from './collection-school-starters';
+import {course,diagnostics} from '../src/plc/course';
+import {blankProject} from '../src/plc/project';
 import {teachingLesson,URS_GUIDE_VERSION} from '../src/lessons/ursTeaching';
 import {investigationAdvice,schoolInvestigationAdvice} from '../src/lessons/workflow';
 import {readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
@@ -63,10 +65,23 @@ try {
       entries.push({...entry,gradingSupport:support});
     }
   }
+  for(const lesson of course){
+    const key='plc-r4/'+lesson.id,targets=['plc-lad','plc-fbd','plc-choice'],templates:Record<string,string>={};
+    for(const target of targets){
+      const filename=lesson.id+'-'+target+'.json';
+      writeFileSync(resolve(directory,filename),JSON.stringify(blankProject(lesson.id,target==='plc-fbd'?'FBD':'LAD')));
+      templates[target]=filename;
+    }
+    const diagnostic=diagnostics[lesson.id],support=gradingSupport(key,targets[0]);
+    entries.push({set:'plc-r4',key,lessonId:lesson.id,variantId:lesson.id,code:lesson.id,title:lesson.title,variantTitle:lesson.title,
+      goal:lesson.goal,before:lesson.concept,concepts:[['Na panelu',lesson.concept]],change:diagnostic.change,fault:diagnostic.task,
+      expected:lesson.task,questions:[diagnostic.task],criteria:support.criteria.map(c=>c.description),targets,templates,wordHashes:[],
+      gradingSupport:Object.fromEntries(targets.map(t=>[t,gradingSupport(key,t)]))});
+  }
 }finally{globalThis.fetch=originalFetch;}
 writeFileSync(resolve(directory,'catalog.json'),JSON.stringify({format:'labosv2-school-catalog',version:1,
   sourceVersion:JSON.parse(readFileSync('package.json','utf8')).version,
   gradingSummary:gradingCoverage(JSON.parse(readFileSync('package.json','utf8')).version).summary,
   introductorySummary:gradingCoverage(JSON.parse(readFileSync('package.json','utf8')).version).introductorySummary,
-  targets:Object.fromEntries(Object.entries(ursTargets).map(([key,t])=>[key,t.label])),entries},null,2)+'\n');
-console.log('Školski katalog: 67 URS varijanti / 268 ciljeva te 5 uvodnih, 24 IoT, 25 US i 17 URS laboratorijskih vježbi (s LV15B).');
+  targets:{...Object.fromEntries(Object.entries(ursTargets).map(([key,t])=>[key,t.label])),'plc-lad':'PLC · LAD','plc-fbd':'PLC · FBD','plc-choice':'LAD ili FBD po izboru učenika'},entries},null,2)+'\n');
+console.log('Školski katalog: 67 URS varijanti, 5 uvodnih, 24 IoT, 25 US, 17 URS laboratorijskih i 10 PLC vježbi u dva jezika.');

@@ -16,6 +16,7 @@ function collect(value:any){
 collect(JSON.parse(readFileSync('verification/fixtures/24o-report-samples.json','utf8')));
 // The V2.1 server report records ten earned points through criteria, without sample rows.
 reports.push(JSON.parse(readFileSync('verification/fixtures/26n-v21-report.json','utf8')));
+reports.push(JSON.parse(readFileSync('verification/fixtures/27a-plc02-report.json','utf8')));
 test('renders saved reports from every published family using their recorded observations or criteria',()=>{
   assert(reports.length>=19);
   const families=new Set<string>();
@@ -32,6 +33,15 @@ test('renders saved reports from every published family using their recorded obs
       assert(!html.includes('Opažanja po scenarijima'));
       assert.equal(report.criteria.reduce((sum:number,c:any)=>sum+c.points,0),report.points);
       for(const c of report.criteria)assert(html.includes(c.description),c.id);
+    }
+    if(schema.kind==='plc-panel'){
+      assert.match(html,/9 \/ 10 potvrđenih bodova/);
+      assert.match(html,/Panel R4 · FBD/);
+      assert.equal(report.criteria.length,10);
+      assert.equal(report.criteria.filter((c:any)=>c.passed).length,9);
+      assert(!html.includes('Opažanja po scenarijima'));
+      for(const c of report.criteria)assert(html.includes(c.description),c.id);
+      assert.match(html,/H1 · očekivano 1, opaženo 0/);
     }
     for(const [i,row] of rows.entries())if(typeof report.samples[i]?.passed!=='boolean')assert.equal(row.status,'recorded');
   }

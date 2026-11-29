@@ -11,6 +11,8 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {parseProject} from '../../src/project/model';
+import {readProjectText} from '../../src/plc/project';
+import {grade as gradePanel} from '../../src/plc/check';
 import {compileCircuit} from '../../src/circuit/compile';
 import {UNO,NANO,S3} from '../../src/boards/profiles';
 import {inputHash,validateArtifact,buildInput} from '../../public/avr-contract.mjs';
@@ -48,6 +50,17 @@ export async function gradeJob(job:any,options:{root:string;compile?:boolean;cli
     return {...base,status:'unsupported',message:'Provjeravač ne podržava ovu inačicu zadatka, cilja ili snimke.'};
   const failProgram=(message:string)=>({...base,status:'program_error',points:0,maxPoints:10,message,
     criteria:profile.criteria.map(c=>({...c,points:0,passed:false,explanation:message}))});
+  if(profile.kind==='plc-panel'){
+    try {
+      const p=readProjectText(job.projectJson);
+      if(profile.taskKey!=='plc-r4/'+p.exercise || (job.target!=='plc-choice'&&job.target!=='plc-'+p.language.toLowerCase()))
+        return failProgram('Vježba ili predani jezik ne odgovara dodjeli.');
+      const report=gradePanel(p);
+      const criteria=profile.criteria.map((c,i)=>({...c,points:Number(report.points[i].passed),passed:report.points[i].passed,explanation:report.points[i].detail}));
+      return {...base,status:'evaluated',points:report.score,maxPoints:10,criteria,message:'Panel R4 · '+p.language,
+        provenance:{model:p.model,rubric:p.rubric,language:p.language},durationMs:Math.round(performance.now()-started)};
+    } catch(e) {return failProgram((e as Error).message);}
+  }
   let project;
   try{project=parseProject(JSON.parse(job.projectJson));}catch{return failProgram('Snimka nema valjanu strukturu projekta.');}
   const target=project.language==='micropython'&&project.board.id===S3?'micropython':project.language==='arduino-cpp'&&project.board.id===S3?'s3-cpp':project.language==='arduino-cpp'&&project.board.id===UNO?'uno':project.language==='arduino-cpp'&&project.board.id===NANO?'nano':null;

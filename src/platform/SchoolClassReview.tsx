@@ -13,6 +13,7 @@ import {GradingReport,gradingLabel} from './SchoolGrading';
 import SchoolAttemptHistory from './SchoolAttemptHistory';
 import SchoolFeedback from './SchoolFeedback';
 import SchoolReports from './SchoolReportsView';
+import {parsePlcProject,plcUrl} from '../plc/project';
 
 const statuses:Record<string,string>={not_started:'Nije započeto',in_progress:'U radu',locked:'Zaključano',reopened:'Dorada dopuštena'};
 export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void>}){
@@ -73,7 +74,8 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
   async function inspect(id:number,revision?:number){
     const tick=++selection.current;setBusy(true);setError('');
     try{
-      const s=await api.current.request('attempt&id='+id+(revision?'&revision='+revision:''));parseProject(s.snapshot.project);
+      const s=await api.current.request('attempt&id='+id+(revision?'&revision='+revision:''));
+      if(s.assignment?.task?.definition?.set==='plc-r4')parsePlcProject(s.snapshot.project);else parseProject(s.snapshot.project);
       const history=await api.current.request('attempt-revisions&id='+id);
       if(tick!==selection.current)return;setDetail(s);setRevisions(history.revisions);setReason('');setSelectionReason('');setReopenMessage('');
     }catch(e){if(tick===selection.current)setError((e as Error).message);}finally{if(tick===selection.current)setBusy(false);}
@@ -114,21 +116,34 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
         {detail.reopening&&<p>Dorada predaje #{detail.reopening.submissionId}: {detail.reopening.reason} · {schoolTime(detail.reopening.openedAt)}</p>}
         <button onClick={closeDetail}>Zatvori snimku</button>
         <WordReceipt work={detail}/>
-        <SchoolNetworkEvidence work={detail}/>
-        <AssignedStationEvidence work={detail}/>
+        {detail.assignment.task.definition.set!=='plc-r4'&&<><SchoolNetworkEvidence work={detail}/>
+        <AssignedStationEvidence work={detail}/></>}
         {definition?.set==='urs-lv'&&Object.hasOwn(labSheets,definition.lessonId)&&<LabStationEvidence id={definition.lessonId as LabId}/>}
         <p>Ovo je snimka odabrane revizije. Otvaranje pregleda ne pokreće učenikov program; popis učenika nastavlja se osvježavati.</p>
         <label>Sačuvane revizije (posljednjih 100)<select value={detail.snapshot.revision} disabled={busy} onChange={e=>void inspect(detail.attempt.id,Number(e.target.value))}>{revisions.map(r=><option key={r.revision} value={r.revision}>r{r.revision} · {schoolTime(r.savedAt)}</option>)}</select></label>
         <details><summary>Objavljene upute i kriteriji ove dodjele</summary><p>{detail.assignment.task.definition.goal}</p><p>{detail.assignment.task.definition.teacherNotes}</p><ul>{detail.assignment.task.rubric.criteria.map((c:any)=><li key={c.id}>{c.description}{c.maxPoints===null?'':' · najviše '+c.maxPoints+' bodova'}</li>)}</ul></details>
         <GradingReport grading={detail.snapshot.grading}/>
         <SchoolFeedback key={detail.attempt.id+':'+detail.snapshot.revision} attemptId={detail.attempt.id} revision={detail.snapshot.revision} staff archived={detail.assignment.archived} changed={()=>{void inspect(detail.attempt.id,detail.snapshot.revision);}}/>
-        <SchoolSnapshot project={parseProject(detail.snapshot.project)} label="Posljednja odabrana snimka"/>
+        {detail.assignment.task.definition.set==='plc-r4'?<PanelSnapshot value={detail.snapshot.project}/>:<SchoolSnapshot project={parseProject(detail.snapshot.project)} label="Posljednja odabrana snimka"/>}
         {detail.submission&&!detail.assignment.archived&&<div className="school-reopen"><label>Razlog dopuštanja dorade<textarea value={reason} maxLength={1000} onInput={e=>setReason(e.currentTarget.value)}/></label>
           <button disabled={busy||!reason.trim()||!!reopenMessage} onClick={()=>void reopen()}>Dopusti doradu kao novi pokušaj</button>{reopenMessage&&<p role="status">{reopenMessage}</p>}</div>}
         {detail.submission&&!detail.assignment.archived&&<details><summary>Odabir predaje za izvještaje</summary><p>Zadano se koristi posljednja zaključana predaja. Drugu možeš odabrati uz razlog; raniji odabir ostaje u evidenciji.</p><label>Razlog odabira<textarea value={selectionReason} maxLength={1000} onChange={e=>setSelectionReason(e.target.value)}/></label><button disabled={busy||!selectionReason.trim()} onClick={()=>void selectAssessment()}>Koristi ovu zaključanu predaju</button><button disabled={busy||!selectionReason.trim()} onClick={()=>void selectAssessment(true)}>Vrati posljednju zaključanu predaju</button></details>}
         <SchoolAttemptHistory key={detail.attempt.id} api={api.current} attemptId={detail.attempt.id} select={async id=>{await inspect(id);}}/>
-        <div className="school-sync-actions"><button onClick={()=>void inspect(detail.attempt.id)}>Učitaj najnoviju snimku</button><button onClick={exportSnapshot}>Preuzmi ovu reviziju kao JSON</button><button disabled={busy} onClick={()=>{setBusy(true);void open(detachedSchoolProject(parseProject(detail.snapshot.project))).catch(e=>setError(e.message)).finally(()=>setBusy(false));}}>Otvori zasebnu kopiju za pokus</button></div>
+        <div className="school-sync-actions"><button onClick={()=>void inspect(detail.attempt.id)}>Učitaj najnoviju snimku</button><button onClick={exportSnapshot}>Preuzmi ovu reviziju kao JSON</button><button disabled={busy} onClick={()=>{
+          if(detail.assignment.task.definition.set==='plc-r4'){
+            try{const p=parsePlcProject(detail.snapshot.project),token=crypto.randomUUID(),url=plcUrl(p.exercise);
+              sessionStorage.setItem('plc-snimka/'+token,JSON.stringify(p));url.searchParams.set('plcSnimka',token);location.assign(url);}
+            catch(e){setError((e as Error).message);}return;
+          }
+          setBusy(true);void open(detachedSchoolProject(parseProject(detail.snapshot.project))).catch(e=>setError(e.message)).finally(()=>setBusy(false));}}>Otvori zasebnu kopiju za pokus</button></div>
       </article>}
     </>}
   </section>;
+}
+
+function PanelSnapshot({value}:{value:unknown}){
+  const p=parsePlcProject(value);
+  return <details><summary>{p.exercise} · {p.language} · snimka panela R4</summary>
+    <p>{p.wires.length} vodova · {p.language==='LAD'?p.program.lad.length+' mreža':p.program.fbd.length+' blokova'} · {p.events.reduce((n,e)=>n+e.cycles,0)} ciklusa</p>
+    <ul>{p.wires.map(([a,b])=><li key={a+'|'+b}>{a} → {b}</li>)}</ul><p>Odabrana priključnica u dijagnostici · {p.prediction.terminal||'bez odgovora'}</p></details>;
 }

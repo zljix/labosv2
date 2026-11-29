@@ -1,0 +1,94 @@
+{
+  "profileId": "27A-PLC02@1",
+  "status": "evaluated",
+  "points": 9,
+  "maxPoints": 10,
+  "message": "Panel R4 · FBD",
+  "criteria": [
+    {
+      "id": "wire1",
+      "description": "Spoj · I1",
+      "maxPoints": 1,
+      "points": 1,
+      "passed": true,
+      "explanation": "Odziv odgovara referentnom spoju."
+    },
+    {
+      "id": "wire2",
+      "description": "Spoj · I2",
+      "maxPoints": 1,
+      "points": 1,
+      "passed": true,
+      "explanation": "Odziv odgovara referentnom spoju."
+    },
+    {
+      "id": "wire3",
+      "description": "Spoj · H1",
+      "maxPoints": 1,
+      "points": 0,
+      "passed": false,
+      "explanation": "H1 · očekivano 1, opaženo 0."
+    },
+    {
+      "id": "logic1",
+      "description": "START uključuje",
+      "maxPoints": 1,
+      "points": 1,
+      "passed": true,
+      "explanation": "Očekivano stanje u svim zadanim koracima."
+    },
+    {
+      "id": "logic2",
+      "description": "Samodržanje nakon otpuštanja",
+      "maxPoints": 1,
+      "points": 1,
+      "passed": true,
+      "explanation": "Očekivano stanje u svim zadanim koracima."
+    },
+    {
+      "id": "logic3",
+      "description": "STOP prekida rad",
+      "maxPoints": 1,
+      "points": 1,
+      "passed": true,
+      "explanation": "Očekivano stanje u svim zadanim koracima."
+    },
+    {
+      "id": "logic4",
+      "description": "STOP ima prednost",
+      "maxPoints": 1,
+      "points": 1,
+      "passed": true,
+      "explanation": "Očekivano stanje u svim zadanim koracima."
+    },
+    {
+      "id": "logic5",
+      "description": "Oba tipkala otpuštena nakon zaustavljanja",
+      "maxPoints": 1,
+      "points": 1,
+      "passed": true,
+      "explanation": "Očekivano stanje u svim zadanim koracima."
+    },
+    {
+      "id": "prediction",
+      "description": "Predviđanje stanja Q1 i H1",
+      "maxPoints": 1,
+      "points": 1,
+      "passed": true,
+      "explanation": "Usporedi stanje izlaza s napajanjem trošila u opisanom kvaru."
+    },
+    {
+      "id": "terminal",
+      "description": "Prepoznavanje prekinutog priključka",
+      "maxPoints": 1,
+      "points": 1,
+      "passed": true,
+      "explanation": "Prati vod od izvora do trošila i provjeri oba kraja."
+    }
+  ],
+  "provenance": {
+    "model": "PLC-700-R4",
+    "rubric": 1,
+    "language": "FBD"
+  }
+}

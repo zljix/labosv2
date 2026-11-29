@@ -4,11 +4,13 @@ import {findProjects, groupLabels, projects, targetLabels, type CatalogTarget, t
 import {UrsCatalog} from './UrsPanel';
 import {ursTargets, type UrsTarget} from './ursCatalog';
 import type {LabId} from './ursLab';
+import type {ExerciseId as PlcId} from '../plc/course';
 
 export interface ProjectActions {
   open:(id:string, solution?:boolean)=>void;
   openUrs:(lesson:string, variant:string, target:UrsTarget, peer:UrsTarget)=>void;
   openLab:(id:LabId)=>void;
+  openPlc?:(id:PlcId,lang:'LAD'|'FBD')=>void;
   simulate:(practice:PracticeKey)=>void;
   openStandalone:(kind:StandaloneKind, id:string, target:UrsTarget, peer:UrsTarget)=>void;
 }
@@ -18,7 +20,7 @@ interface Props extends ProjectActions {
   courseMaterials:(practice:PracticeKey)=>void;
 }
 
-export function ProjectCatalog({busy, initialTarget, open, openUrs, openLab, simulate, openStandalone, courseMaterials}:Props) {
+export function ProjectCatalog({busy, initialTarget, open, openUrs, openLab, openPlc, simulate, openStandalone, courseMaterials}:Props) {
   const [query,setQuery] = useState('');
   const [group,setGroup] = useState<ProjectGroup|'all'>('all');
   const [board,setBoard] = useState<CatalogTarget|'all'>('all');
@@ -32,12 +34,13 @@ export function ProjectCatalog({busy, initialTarget, open, openUrs, openLab, sim
   const route = item?.route;
   const radio = route?.kind==='radio' || (route?.kind==='guided' && route.variant==='radio');
   const edition = target==='micropython' ? 'MicroPython' : 'Arduino';
-  const info = target && target!=='plc' ? item?.editions?.[target] : undefined;
+  const info = target && target!=='plc' && target!=='plc-lad' && target!=='plc-fbd' ? item?.editions?.[target] : undefined;
 
   function launch() {
     if (!route || !target) return;
     if (route.kind==='lab') return openLab(route.id);
-    if (target==='plc') return;
+    if (route.kind==='plc-panel') return openPlc?.(route.id,target==='plc-fbd'?'FBD':'LAD');
+    if (target==='plc'||target==='plc-lad'||target==='plc-fbd') return;
     switch (route.kind) {
       case 'intro': return open(route.id);
       case 'guided': return openUrs(route.lesson,route.variant,target,peer);

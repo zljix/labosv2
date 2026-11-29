@@ -1,0 +1,17 @@
+.detached-launch { display: grid; justify-items: start; gap: .35rem; }
+.detached-launch button { min-height: 40px; color: var(--teal); }
+.detached-launch p { margin: 0; font-size: .875rem; }
+.detached-page {
+  width: min(100%, 56rem); min-height: 100dvh; margin: 0 auto;
+  color: var(--text); background: var(--surface); overflow-wrap: anywhere;
+}
+.detached-heading {
+  display: flex; gap: 1rem; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; padding: 1rem; border-bottom: 1px solid var(--line);
+}
+.detached-heading h1 { font-size: 1.25rem; }
+.detached-page .lesson-content { max-width: none; max-height: none; }
+.detached-page .urs-lab-task { margin: 1rem 0; }
+@media (max-width: 600px) {
+  .detached-launch button, .detached-heading button, .detached-page .http-lab button { min-height: 44px; }
+}

@@ -14,16 +14,25 @@ function collect(value:any){
   else for(const v of Object.values(value))collect(v);
 }
 collect(JSON.parse(readFileSync('verification/fixtures/24o-report-samples.json','utf8')));
-test('24P renders real saved reports from all 19 schema families without fabricated values or failure statuses',()=>{
+// The V2.1 server report records ten earned points through criteria, without sample rows.
+reports.push(JSON.parse(readFileSync('verification/fixtures/26n-v21-report.json','utf8')));
+test('renders saved reports from every published family using their recorded observations or criteria',()=>{
   assert(reports.length>=19);
   const families=new Set<string>();
   for(const report of reports){
     const schema=registry.profiles.find(p=>p.id===report.profileId);if(!schema)continue;
     families.add(schema.kind);
     const rows=gradingObservations(report);
-    assert.equal(rows.length,report.samples.length);
+    assert.equal(rows.length,report.samples?.length??0);
     const html=renderToStaticMarkup(<GradingReport grading={{points:report.points,maxPoints:report.maxPoints,status:report.status,report}}/>);
     assert(!/undefined|NaN|Infinity/.test(html),report.profileId);
+    if(schema.kind==='collection'){
+      assert.equal(report.points,10);
+      assert.match(html,/10 \/ 10 potvrđenih bodova/);
+      assert(!html.includes('Opažanja po scenarijima'));
+      assert.equal(report.criteria.reduce((sum:number,c:any)=>sum+c.points,0),report.points);
+      for(const c of report.criteria)assert(html.includes(c.description),c.id);
+    }
     for(const [i,row] of rows.entries())if(typeof report.samples[i]?.passed!=='boolean')assert.equal(row.status,'recorded');
   }
   assert.deepEqual([...families].sort(),[...new Set(registry.profiles.map(p=>p.kind))].sort());

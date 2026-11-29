@@ -6,6 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {schoolFixture} from './school-http-fixture.mjs';
 import {trialFile,trialSnapshot,responseFile} from '../src/grading/snapshot.ts';
 import {gradeJob} from '../school/grader/official.ts';
+import {collectionProfile} from '../src/grading/collections.ts';
 
 test('23E actual PHP/MySQL queue, isolated results, immutable binding, permissions and delayed completion',{timeout:180000},async t=>{
   const f=await schoolFixture(t),teacher=await f.make('grade.teacher','teacher'),other=await f.make('grade.other','teacher'),a=await f.make('grade.a'),b=await f.make('grade.b');
@@ -121,10 +122,17 @@ test('23E actual PHP/MySQL queue, isolated results, immutable binding, permissio
   await t.test('new collection assignments grade saved and locked work using the published grade thresholds',async()=>{
     const key='iot/P0';
     await ok(teacher.client.call('publish-task',{taskKey:key,gradeScale:[40,60,59,90]}),422);
-    for(const key of ['us/P0','urs-lv/LV16']){
-      const version=(await ok(teacher.client.call('publish-task',{taskKey:key}),201)).task;
-      assert.equal(version.rubric.checkerVersion,'26C.1');assert.deepEqual(version.definition.gradeScale,[50,65,80,90]);
+    for(const taskKey of ['us/P0','urs-lv/LV16']){
+      const expected=collectionProfile(taskKey);
+      const version=(await ok(teacher.client.call('publish-task',{taskKey}),201)).task;
+      assert.equal(version.rubric.profileId,expected.id);
+      assert.equal(version.rubric.checkerVersion,expected.checkerVersion);
+      assert.deepEqual(version.definition.gradeScale,[50,65,80,90]);
     }
+    const legacy=collectionProfile('urs-lv/LV16',1);
+    const old=(await ok(teacher.client.call('publish-task',{taskKey:legacy.taskKey,gradingProfile:legacy.id}),201)).task;
+    assert.equal(old.rubric.checkerVersion,'26C.1');
+    assert.equal(old.rubric.profileId,legacy.id);
     const version=(await ok(teacher.client.call('publish-task',{taskKey:key,gradeScale:[30,50,80,90]}),201)).task;
     const assignment=(await ok(teacher.client.call('create-assignment',{classId:c.id,taskVersionId:version.id,target:'micropython'}),201)).assignment;
     const opened=await ok(a.client.call('begin-attempt',{assignmentId:assignment.id}));

@@ -1,3 +1,4 @@
+import {DetachedView} from '../app/DetachedView';
 import { useEffect, useRef, useState } from 'react';
 import type { Project } from '../project/model';
 import { captureBuild, localBuildFile } from '../grading/local';
@@ -118,6 +119,28 @@ export function MqttPanel({
       setMessage('Isječak je označen za kopiranje.');
     }
   }
+  const clockControls = (
+    <div className="http-controls">
+      {!running && (
+        <button className="primary" onClick={run}>
+          {v ? 'Novo pokretanje' : 'Pokreni pločicu'}
+        </button>
+      )}
+      {running && (
+        <>
+          <button className="primary" disabled={!active || auto} onClick={() => send({ kind: 'next' })}>
+            Pomakni sat
+          </button>
+          <button disabled={!v || v.steps >= maxSteps} aria-pressed={auto} onClick={() => setAuto(!auto)}>
+            {auto ? 'Pauziraj sat' : 'Neprekinuti rad'}
+          </button>
+        </>
+      )}
+      <span>
+        Sat pokusa <b>{moment(v?.time ?? 0)}</b>
+      </span>
+    </div>
+  );
   return (
     <section
       className="http-lab"
@@ -126,26 +149,7 @@ export function MqttPanel({
       aria-label={'Mreža ' + id}
       aria-busy={busy}
     >
-      <div className="http-controls">
-        {!running && (
-          <button className="primary" onClick={run}>
-            {v ? 'Novo pokretanje' : 'Pokreni pločicu'}
-          </button>
-        )}
-        {running && (
-          <>
-            <button className="primary" disabled={!active || auto} onClick={() => send({ kind: 'next' })}>
-              Pomakni sat
-            </button>
-            <button disabled={!v || v.steps >= maxSteps} aria-pressed={auto} onClick={() => setAuto(!auto)}>
-              {auto ? 'Pauziraj sat' : 'Neprekinuti rad'}
-            </button>
-          </>
-        )}
-        <span>
-          Sat pokusa <b>{moment(v?.time ?? 0)}</b>
-        </span>
-      </div>
+      {clockControls}
       <nav className="http-tabs" aria-label="Mrežni prikazi">
         {['Nadzorna stranica', 'Broker', 'Promet'].map((t) => (
           <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
@@ -153,8 +157,8 @@ export function MqttPanel({
           </button>
         ))}
       </nav>
-      {tab === 'Nadzorna stranica' && (
-        <>
+      <DetachedView title={"MQTT nadzorna stranica · "+id} label="Otvori MQTT nadzornu stranicu u novoj kartici" contentClass="http-lab"
+        inline={tab === 'Nadzorna stranica'} toolbar={clockControls} status={message || v?.message}>
           <form
             className="http-address"
             onSubmit={(e) => {
@@ -320,8 +324,7 @@ export function MqttPanel({
             </>
           )}
           {v && !v.page && <p role="status">{v.message}</p>}
-        </>
-      )}
+      </DetachedView>
       {tab === 'Broker' && (
         <>
           <h3>MQTT broker · port 1883</h3>

@@ -1,5 +1,7 @@
 # Školska predaja i automatsko ocjenjivanje
 
+U izdanju 0.16.0-beta.15 učenik može otvoriti URS upute ili mrežni preglednik u drugoj kartici. Naredbe i mjerenja pripadaju istom pokušaju. Spremanje pokusa, predaja i pregled bodova dostupni su u glavnoj kartici.
+
 U izdanju 0.16.0-beta.14 sve nove dodjele URS imaju deset pojedinačnih kriterija. P1 vrijedi do 3 boda, P2 do 3, a P3 do 4. Učenik u uputama i u Wordu vidi što simulator provjerava. Nastavnik u izvještaju vidi svaki dodijeljeni bod. Dodjele otvorene prije nadogradnje imaju svoju ranije objavljenu rubriku.
 
 U inačici 0.16.0-beta.13 V2.2 i V4.6 predlažu prvo prazno mjesto za novo pokretanje pločice. Dok je isto pokretanje aktivno, učenik može dopuniti njegovu snimku. Za drugu inačicu ponovno pokreće pločicu. Ako već ima sve tri snimke, izričito odabire onu koju želi zamijeniti. U starijem radu s ponovljenim pokretanjem učenik i nastavnik vide koja dva dijela koriste istu snimku. Priloženi Word i bodovi pripadaju odabranoj reviziji.

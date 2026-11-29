@@ -1,4 +1,6 @@
-# Labos 0.16.0-beta.14 · Automatsko ocjenjivanje vježbi
+# Labos 0.16.0-beta.15 · URS upute i mrežni preglednik u zasebnoj kartici
+
+U URS laboratorijskoj vježbi gumb **Otvori u novoj kartici** prikazuje uputu, kriterije i spremljene podzadatke P1–P3 uz kôd u glavnoj kartici. U mrežnim vježbama isti gumb u prikazu **Mreža** izdvaja HTTP preglednik ili nadzornu stranicu MQTT-a i školske postaje. Obje kartice upravljaju istim pokusom. Spremi pokus za provjeru u glavnoj kartici.
 
 Svih 17 laboratorijskih izvedbi URS, uključujući LV15B, sada daje do 10 pojedinačnih bodova. U vježbi otvori uvjete uz P1, P2 ili P3. Učenička i službena školska provjera izvode spremljene programe prema rubrici koja pripada zadatku.
 

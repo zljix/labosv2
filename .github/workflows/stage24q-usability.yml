@@ -28,3 +28,12 @@ jobs:
         run: npm run build
       - run: npm run test:offline
       - run: node --import tsx --test verification/school-coverage.test.ts verification/routing.test.ts
+      - name: Pripremi Chromium i WebKit
+        working-directory: prototypes/avr-offline/ci
+        run: |
+          npm ci
+          npx --no-install playwright install --with-deps chromium webkit
+      - name: Provjeri izdvojene kartice i izvanmrežni Word
+        run: |
+          node --test verification/detached-views.test.mjs
+          LAB_BROWSER_ENGINE=webkit node --test verification/detached-views.test.mjs

@@ -1,3 +1,4 @@
+import {DetachedView} from '../app/DetachedView';
 import { TimingPanel } from './TimingPanel';
 import { seriesNames } from './httpCourse';
 import { SeriesPicker, useSeriesCapture } from './SeriesCapture';
@@ -125,6 +126,42 @@ export function HttpPanel({
       setReceipt('Isječak je označen. Odaberi Kopiraj.');
     }
   }
+  const clockControls = (
+    <div className="http-controls">
+      {!running && (
+        <button className="primary" onClick={run}>
+          {v ? 'Novo pokretanje' : 'Pokreni pločicu'}
+        </button>
+      )}
+      {timing && running && (
+        <button disabled={busy} onClick={run}>
+          Pokreni novu seriju
+        </button>
+      )}
+      {v?.stopped && <button onClick={() => send({ kind: 'wait' })}>Pričekaj 2 s</button>}
+      {running && (
+        <>
+          <button
+            className="primary"
+            disabled={!active || auto || (v?.steps ?? 0) >= maxSteps}
+            onClick={() => send({ kind: 'next' })}
+          >
+            {timing ? 'Pomakni sat' : 'Sljedeća razmjena'}
+          </button>
+          <button
+            aria-pressed={auto}
+            disabled={!v || (v?.steps ?? 0) >= maxSteps}
+            onClick={() => setAuto(!auto)}
+          >
+            {auto ? 'Pauziraj sat' : 'Neprekinuti rad'}
+          </button>
+        </>
+      )}
+      <span>
+        Sat pokusa <b>{moment(v?.time ?? 0)}</b>
+      </span>
+    </div>
+  );
   return (
     <section
       id="http-workspace"
@@ -146,40 +183,7 @@ export function HttpPanel({
         </p>
         <p>ESP32 šalje mjerenja. Preglednik prikazuje mjerenje i šalje naredbu odabranom uređaju.</p>
       </details>
-      <div className="http-controls">
-        {!running && (
-          <button className="primary" onClick={run}>
-            {v ? 'Novo pokretanje' : 'Pokreni pločicu'}
-          </button>
-        )}
-        {timing && running && (
-          <button disabled={busy} onClick={run}>
-            Pokreni novu seriju
-          </button>
-        )}
-        {v?.stopped && <button onClick={() => send({ kind: 'wait' })}>Pričekaj 2 s</button>}
-        {running && (
-          <>
-            <button
-              className="primary"
-              disabled={!active || auto || (v?.steps ?? 0) >= maxSteps}
-              onClick={() => send({ kind: 'next' })}
-            >
-              {timing ? 'Pomakni sat' : 'Sljedeća razmjena'}
-            </button>
-            <button
-              aria-pressed={auto}
-              disabled={!v || (v?.steps ?? 0) >= maxSteps}
-              onClick={() => setAuto(!auto)}
-            >
-              {auto ? 'Pauziraj sat' : 'Neprekinuti rad'}
-            </button>
-          </>
-        )}
-        <span>
-          Sat pokusa <b>{moment(v?.time ?? 0)}</b>
-        </span>
-      </div>
+      {clockControls}
       <nav className="http-tabs" aria-label="Mrežni prikazi">
         {['Preglednik', 'Poslužitelj', 'Promet'].map((t) => (
           <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
@@ -187,8 +191,8 @@ export function HttpPanel({
           </button>
         ))}
       </nav>
-      {tab === 'Preglednik' && (
-        <>
+      <DetachedView title={"HTTP preglednik · "+id} label="Otvori simulirani preglednik u novoj kartici" contentClass="http-lab"
+        inline={tab === 'Preglednik'} toolbar={clockControls} status={v?.message ?? 'Pokreni pločicu i otvori virtualnu adresu.'}>
           <form
             className="http-address"
             onSubmit={(e) => {
@@ -346,8 +350,7 @@ export function HttpPanel({
               Osvježi
             </button>
           )}
-        </>
-      )}
+      </DetachedView>
       {tab === 'Poslužitelj' && (
         <>
           <h3>Školska HTTP usluga · port 8080</h3>

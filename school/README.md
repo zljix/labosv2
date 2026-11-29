@@ -127,7 +127,7 @@ Node.js 24 LTS, `npm ci`, zatim:
 npm run build:school
 ```
 
-Nastaje `release/Labosv2_0.14.12_24N_Skolski.zip` i raspakirani `.build/school-package/`. Paket sadrži:
+Nastaju `release/Labos_0.16.0_26N_Skolski.zip` i raspakirana mapa `.build/school-package/`. U paketu se nalaze sljedeće mape i datoteke.
 
 | Mapa | Namjena |
 | --- | --- |
@@ -140,7 +140,7 @@ Nastaje `release/Labosv2_0.14.12_24N_Skolski.zip` i raspakirani `.build/school-p
 | `checker/` | Zaseban CLI dokaz izvršavanja; nema javne HTTP rute. |
 | `package-inventory.json` | Veličina i SHA-256 svake datoteke isporuke. |
 
-Za GitHub Pages koristi `npm run build:pages`. Zadana putanja je `/labosv2/`, a workflow preuzima ime repozitorija. GitHub Pages služi web simulator; školski PHP/MySQL pokreću se na školskom poslužitelju. Korijenski školski paket i Pages paket ne kopiraju se jedan preko drugoga.
+Na GitHub Pagesu ovaj repozitorij koristi putanju `/labosv2/`. Za istu lokalnu izgradnju pokreni `LAB_BASE_PATH=/labosv2/ npm run build:pages`. GitHub Pages služi web simulator; školski PHP/MySQL pokreću se na školskom poslužitelju. Korijenski školski paket i Pages paket ne kopiraju se jedan preko drugoga.
 
 ## Preduvjeti za poslužitelj
 

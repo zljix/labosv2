@@ -279,14 +279,14 @@ npm ci
 npm run build:school
 ```
 
-Školski paket: `release/Labosv2_0.14.14_24P_Skolski.zip`. GitHub Actions objavljuje ga kao artefakt **Labosv2-24P-Paket-za-pregled**. Apache smije posluživati samo `web/` iz tog paketa. [Linux, Windows, privatna konfiguracija, migracije i početni administrator](school/README.md).
+Naredba izrađuje `release/Labos_0.16.0_26N_Skolski.zip`. Isto izdanje dostupno je i za [preuzimanje sa stranice Labosa](https://zljix.github.io/labosv2/paketi/Labos_IoT_US_skolska_predaja.zip). Apache smije posluživati samo `web/` iz tog paketa. [Linux, Windows, privatna konfiguracija, migracije i početni administrator](school/README.md).
 
 ```sh
-npm run build:pages
+LAB_BASE_PATH=/labosv2/ npm run build:pages
 npm run test:pages
 ```
 
-Pages izgradnja koristi `/labosv2/`; obična i školska izgradnja koriste `/`. Za Pages u postavkama repozitorija odaberi **Settings → Pages → Source: GitHub Actions**. PHP se ne izvršava na Pagesu.
+Na GitHub Pagesu ova aplikacija koristi `/labosv2/`. Obična i školska izgradnja koriste `/`. Za Pages u postavkama repozitorija odaberi **Settings → Pages → Source: GitHub Actions**. PHP se ne izvršava na Pagesu.
 
 ## Provjere i nastavak razvoja
 

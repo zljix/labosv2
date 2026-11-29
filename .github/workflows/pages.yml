@@ -50,7 +50,10 @@ jobs:
           npm ci
           npm test
       - name: Izgradi laboratorij za putanju repozitorija
-        run: npm run build:pages
+        id: izdanje
+        run: |
+          node -p "'version=' + require('./school/release.json').version" >> "$GITHUB_OUTPUT"
+          npm run build:pages
         env:
           LAB_BASE_PATH: /${{ github.event.repository.name }}/
           LAB_OFFLINE_AVR: '1'
@@ -61,15 +64,18 @@ jobs:
         run: |
           node --import tsx --test prototypes/avr-offline/compiler.test.mjs prototypes/avr-offline/tool-runner.test.mjs prototypes/avr-offline/worker-harness.test.mjs prototypes/avr-offline/package.test.mjs prototypes/avr-offline/network-proof.test.mjs prototypes/avr-offline/project-bridge.test.ts prototypes/avr-offline/libraries.test.ts prototypes/avr-offline/release-check.test.mjs prototypes/avr-offline/distribution.test.mjs verification/offline-avr.test.ts verification/project.test.ts verification/circuit.test.ts verification/arduino.test.ts verification/avr.test.ts
           npm run test:compiler-ui
-      - name: Izgradi prethodno objavljeni labosv2 za provjeru nadogradnje
+      - name: Izgradi prethodno javno izdanje za provjeru nadogradnje
+        env:
+          PRETHODNA_OBJAVA: c1ca472b7ba0021fa7d932ca466db6d13ea27901
+          LAB_BASE_PATH: /${{ github.event.repository.name }}/
         run: |
-          git fetch --depth=1 origin 7a0de962f7a453c097b4afbd9d17ae592bec6064
-          git worktree add --detach .build/upgrade-baseline 7a0de962f7a453c097b4afbd9d17ae592bec6064
+          git fetch --depth=1 origin "$PRETHODNA_OBJAVA"
+          git worktree add --detach .build/upgrade-baseline "$PRETHODNA_OBJAVA"
           npm ci --prefix .build/upgrade-baseline
           mkdir -p .build/upgrade-baseline/.build
           cp -a .build/avr-offline .build/upgrade-baseline/.build/
           cd .build/upgrade-baseline
-          LAB_OFFLINE_AVR=1 LAB_BASE_PATH=/labosv2/ npm run build:pages
+          LAB_OFFLINE_AVR=1 npm run build:pages
       - name: Nadogradi postojeći profil bez brisanja predmemorije
         run: node prototypes/avr-offline/integrated-browser-test.mjs prepare
         env:
@@ -93,7 +99,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Labos-0.16.0-beta.2-acceptance
+          name: ${{ github.event.repository.name }}-${{ steps.izdanje.outputs.version }}-Pages
           path: |
             .build/avr-integrated-evidence/
             .build/avr-integrated-evidence-webkit/

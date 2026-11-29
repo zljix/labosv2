@@ -132,7 +132,7 @@ Nastaju `release/Labos_0.16.0_26N_Skolski.zip` i raspakirana mapa `.build/school
 | Mapa | Namjena |
 | --- | --- |
 | `web/` | Jedini javni web-korijen: laboratorij, portal računa, resursi i PHP API. |
-| `catalog/` | Privatni školski katalog i 268 početnih predložaka; objava ih kopira u nepromjenjivu inačicu u bazi. |
+| `catalog/` | Privatni školski katalog s početnim projektima za svaku izvedbu. Pri dodjeli učeniku školski servis čuva objavljenu inačicu. |
 | `app/`, `migrations/` | Privatni PHP kod i verzionirane SQL migracije; nikada nisu web-korijen. |
 | `config/` | Primjer privatne konfiguracije bez ugrađene lozinke. |
 | `tools/` | CLI inventura te migracije i jednokratno stvaranje administratora. |
@@ -140,7 +140,7 @@ Nastaju `release/Labos_0.16.0_26N_Skolski.zip` i raspakirana mapa `.build/school
 | `checker/` | Zaseban CLI dokaz izvršavanja; nema javne HTTP rute. |
 | `package-inventory.json` | Veličina i SHA-256 svake datoteke isporuke. |
 
-Na GitHub Pagesu ovaj repozitorij koristi putanju `/labosv2/`. Za istu lokalnu izgradnju pokreni `LAB_BASE_PATH=/labosv2/ npm run build:pages`. GitHub Pages služi web simulator; školski PHP/MySQL pokreću se na školskom poslužitelju. Korijenski školski paket i Pages paket ne kopiraju se jedan preko drugoga.
+Glavni simulator dostupan je na putanji `/labos/`, a razvojna objava na `/labosv2/`. Za lokalnu izgradnju glavne objave pokreni `LAB_BASE_PATH=/labos/ npm run build:pages`. Za razvojnu objavu postavi `LAB_BASE_PATH=/labosv2/`. GitHub Pages služi web simulator; školski PHP/MySQL pokreću se na školskom poslužitelju. Korijenski školski paket i Pages paket ne kopiraju se jedan preko drugoga.
 
 ## Preduvjeti za poslužitelj
 

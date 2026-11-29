@@ -6,13 +6,13 @@ Svih 17 laboratorijskih izvedbi URS, uključujući LV15B, sada daje do 10 pojedi
 
 Školski katalog ima 138 vježbi i varijanti u 388 izvedbi. Pri objavi nove vježbe nastavniku se odabire automatska provjera. Učeniku se uz rezultat prikazuju ostvareni bodovi po kriteriju i ocjena od 1 do 5. Najmanje 50 %, 65 %, 80 % i 90 % redom daju ocjene 2, 3, 4 i 5. Nastavnik može promijeniti pragove pri objavi.
 
-U putanjama IoT i US zabilježi početni pokus (3 boda), izmijenjeni pokus (5 bodova) i odgovor na pitanje (2 boda). U laboratorijskim vježbama URS zasebno spremi programe P1, P2 i P3 (3, 3 i 4 boda). Gumb **Provjeri spremljene pokuse** daje probnu ocjenu. U školskoj dodjeli servis samostalno provjerava spremljenu reviziju. [Pregled kriterija po vježbi](https://zljix.github.io/labosv2/school-grading.html)
+U putanjama IoT i US zabilježi početni pokus (3 boda), izmijenjeni pokus (5 bodova) i odgovor na pitanje (2 boda). U laboratorijskim vježbama URS zasebno spremi programe P1, P2 i P3 (3, 3 i 4 boda). Gumb **Provjeri spremljene pokuse** daje probnu ocjenu. U školskoj dodjeli servis samostalno provjerava spremljenu reviziju. [Pregled kriterija po vježbi](https://zljix.github.io/labos/school-grading.html)
 
-U izborniku **Vježbe → Zbirka** pretraži sve ugrađene projekte po nazivu, temi, pločici i jeziku. Za rad redom po predmetu odaberi **Internet stvari** (24 vježbe) ili **Ugradbeni sustavi** (25 vježbi), pa MicroPython ili Arduino. Uz vježbu možeš preuzeti pripadajući učenički Word i početne datoteke. [Otvori Labos](https://zljix.github.io/labosv2/)
+U izborniku **Vježbe → Zbirka** pretraži sve ugrađene projekte po nazivu, temi, pločici i jeziku. Za rad redom po predmetu odaberi **Internet stvari** (24 vježbe) ili **Ugradbeni sustavi** (25 vježbi), pa MicroPython ili Arduino. Uz vježbu možeš preuzeti pripadajući učenički Word i početne datoteke. [Otvori Labos](https://zljix.github.io/labos/) · [Razvojna objava](https://zljix.github.io/labosv2/)
 
 U istom izborniku **URS** otvara izvorne radne listove LV01–LV16 i dodatnu LV15B. Svaka vježba povezuje početni program, simulaciju i tri izmjene koda. Učenik sprema svaku inačicu zasebno i kopira je u Word. LV16 koristi Structured Text, s virtualnim ulazima i izlazom motora.
 
-Za dodjelu razredu i zaključavanje predaje instaliraj školski paket na poslužitelj s PHP-om i MySQL-om. Učenik prilaže popunjeni Word ili označava da dokazi nedostaju. Nastavnik može pregledati predanu reviziju i otvoriti novi pokušaj za dopunu. Pri nadogradnji postojeće instalacije primijeni migraciju 009. [Preuzmi školski ZIP](https://zljix.github.io/labosv2/paketi/Labos_IoT_US_skolska_predaja.zip) · [Upute za instalaciju](school/README.md)
+Za dodjelu razredu i zaključavanje predaje instaliraj školski paket na poslužitelj s PHP-om i MySQL-om. Učenik prilaže popunjeni Word ili označava da dokazi nedostaju. Nastavnik može pregledati predanu reviziju i otvoriti novi pokušaj za dopunu. Pri nadogradnji postojeće instalacije primijeni migraciju 009. [Preuzmi školski ZIP](https://zljix.github.io/labos/paketi/Labos_IoT_US_skolska_predaja.zip) · [Upute za instalaciju](school/README.md)
 
 > **0.16.0-beta.2 — Arduino offline (eksperimentalno):** glavno sučelje može
 > prevesti novi Uno/Nano program bez mreže nakon jednokratne pripreme paketa.
@@ -279,14 +279,14 @@ npm ci
 npm run build:school
 ```
 
-Naredba izrađuje `release/Labos_0.16.0_26N_Skolski.zip`. Isto izdanje dostupno je i za [preuzimanje sa stranice Labosa](https://zljix.github.io/labosv2/paketi/Labos_IoT_US_skolska_predaja.zip). Apache smije posluživati samo `web/` iz tog paketa. [Linux, Windows, privatna konfiguracija, migracije i početni administrator](school/README.md).
+Naredba izrađuje `release/Labos_0.16.0_26N_Skolski.zip`. Isto izdanje dostupno je i za [preuzimanje sa stranice Labosa](https://zljix.github.io/labos/paketi/Labos_IoT_US_skolska_predaja.zip). Apache smije posluživati samo `web/` iz tog paketa. [Linux, Windows, privatna konfiguracija, migracije i početni administrator](school/README.md).
 
 ```sh
-LAB_BASE_PATH=/labosv2/ npm run build:pages
+LAB_BASE_PATH=/labos/ npm run build:pages
 npm run test:pages
 ```
 
-Na GitHub Pagesu ova aplikacija koristi `/labosv2/`. Obična i školska izgradnja koriste `/`. Za Pages u postavkama repozitorija odaberi **Settings → Pages → Source: GitHub Actions**. PHP se ne izvršava na Pagesu.
+Za glavnu objavu koristi `/labos/`, a za razvojnu `/labosv2/`. GitHub Actions postavlja putanju prema nazivu repozitorija. Obična i školska izgradnja koriste `/`. Za Pages u postavkama repozitorija odaberi **Settings → Pages → Source: GitHub Actions**. PHP se ne izvršava na Pagesu.
 
 ## Provjere i nastavak razvoja
 

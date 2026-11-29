@@ -25,14 +25,23 @@ async function dismissStartMenu(){
  for(const label of ['Uvod','Nastavne putanje','Zbirka'])assert(await menu.getByRole('button',{name:new RegExp('^'+label)}).isVisible());
  await menu.getByRole('button',{name:'Zatvori prozor'}).click();
 }
+async function enterWorkspace(baseline = false){
+ const response = await page.goto(origin,{waitUntil:'domcontentloaded'});
+ await page.locator('input[accept=".zip,.json"]').waitFor({state:'attached'});
+ // Early releases had no launcher. The import control and the initial dialog
+ // are mounted together once the stored project has loaded.
+ if (!baseline || await page.locator('dialog h2').filter({hasText:/^Početni izbornik$/}).count()) {
+  await dismissStartMenu();
+ }
+ return response;
+}
 async function open(){
  // WebKit's emulated offline mode rejects even cache-only SW responses
  // (microsoft/playwright#42775). OS network isolation is checked before open
  // and remains mandatory for both engines; no server runs in this phase.
  context=await browserType.launchPersistentContext(profile,{headless:true,offline:phase==='isolated'&&engine==='chromium',viewport:{width:1440,height:1100},args:launchArgs});
  evidence.browser=context.browser()?.version();page=await context.newPage();page.on('pageerror',e=>evidence.errors.push(e.message));
- const response=await page.goto(origin,{waitUntil:'domcontentloaded'});
- await dismissStartMenu();
+ const response=await enterWorkspace();
  if(phase==='isolated')assert(response.fromServiceWorker(),'Labos navigation must use persisted app package');
  await page.getByRole('button',{name:'Prevedi',exact:true}).waitFor({timeout:30000});
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:120000});
@@ -80,8 +89,7 @@ try{
   // across the upgrade; do not clear any storage or replace the saved project.
   if(process.env.LAB_UPGRADE_BASELINE)serveRoot=resolve(process.env.LAB_UPGRADE_BASELINE);
   context=await browserType.launchPersistentContext(profile,{headless:true,viewport:{width:1440,height:1100},args:launchArgs});page=await context.newPage();page.on('pageerror',e=>evidence.errors.push(e.message));
-  await page.goto(origin);await page.locator('input[accept=".zip,.json"]').waitFor({state:'attached'});
-  if(!process.env.LAB_UPGRADE_BASELINE)await dismissStartMenu();
+  await enterWorkspace(!!process.env.LAB_UPGRADE_BASELINE);
   await page.locator('input[accept=".zip,.json"]').setInputFiles({name:'integrated.json',mimeType:'application/json',buffer:await readFile(engine==='webkit'?'.build/avr-integrated-nano-fixture.json':'.build/avr-integrated-fixture.json')});
   await page.waitForFunction(()=>document.querySelector('.cm-content')?.textContent.includes('INTEGRATED_FIXTURE'));
   await page.getByRole('button',{name:'Prevedi',exact:true}).waitFor();
@@ -94,7 +102,7 @@ try{
    await page.evaluate(async()=>{localStorage.setItem('upgrade-sentinel','preserve');const c=await caches.open('upgrade-sentinel');await c.put('/upgrade-sentinel',new Response('preserve'));});
    await close();serveRoot=root;
    context=await browserType.launchPersistentContext(profile,{headless:true,viewport:{width:1440,height:1100},args:launchArgs});
-   page=await context.newPage();page.on('pageerror',e=>evidence.errors.push(e.message));await page.goto(origin);
+   page=await context.newPage();page.on('pageerror',e=>evidence.errors.push(e.message));await enterWorkspace(true);
    await page.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update();});
    await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting,null,{timeout:120000});
    await page.getByRole('button',{name:'Status aplikacije i offline rad',exact:true}).click();

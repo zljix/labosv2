@@ -1,11 +1,12 @@
-import {isHttpProject,newRecipe,httpProfile} from '../src/network/httpLab';
-import {stationExercise,stationProfile} from '../src/network/stationLab';
-import {isMqttProject,mqttProfile,mqttExercise} from '../src/network/mqttLab';
-import {replayHttp,replayMqtt,replayStation} from '../src/network/httpExperiment';
-import {loadMicroPython} from '../public/runtime/micropython.mjs';
+import {isHttpProject} from '../src/network/httpLab';
+import {stationExercise} from '../src/network/stationLab';
+import {isMqttProject} from '../src/network/mqttLab';
 import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {promisify} from 'node:util';
 import {Worker} from 'node:worker_threads';
 import {practices,type ExerciseId} from '../src/lessons/collectionPlans';
 import {readPractice} from '../src/lessons/collectionSimulation';
@@ -16,6 +17,8 @@ import {createS3Engine} from '../public/s3-engine.mjs';
 import {validateArtifact,wasmBytes} from '../public/s3-contract.mjs';
 
 const root='.build/school-catalog/';
+const networkCase=fileURLToPath(new URL('./collection-network-case.ts',import.meta.url));
+const execFileAsync=promisify(execFile);
 const catalog=JSON.parse(readFileSync(root+'catalog.json','utf8')).entries;
 const markers={console:'Pozdrav iz Labosa',blink:'LED ON',light:'ADC:',pwm:'PWM %:',servo:'impuls_us:',temperature:'T_C:',calibration:'ispravljeno:',compare:'razlika:',model:'CLOSE',alarm:'alarm:',network:'PRIHVACENO',library:'cilj:'};
 const machine=readFileSync('public/machine.py','utf8');
@@ -41,20 +44,11 @@ for(const entry of catalog.filter((e:any)=>['iot','us'].includes(e.set))){
     if(exercised.has(source))continue;
     exercised.add(source);
     test(entry.key+' '+edition+' executes '+rig,async()=>{
-      const station=stationExercise(p), artifact=p.files['s3-build.json']&&JSON.parse(p.files['s3-build.json']);
-      if(station){
-        const lab=await replayStation(p,artifact,{load:loadMicroPython,machine},{version:1,exercise:station,profile:stationProfile(p),boot:'0000000000000001',actions:[{kind:'next'},{kind:'next'}]});
-        assert(lab.view.samples.some(s=>s.paired && s.pins));assert.equal(lab.view.tickets.length,0);return;
-      }
-      if(isMqttProject(p)){
-        const lab=await replayMqtt(p,artifact,{load:loadMicroPython,machine},{version:1,exercise:mqttExercise(p)!,profile:mqttProfile(p),boot:'0000000000000001',actions:[{kind:'next'},{kind:'next'}]});
-        assert(lab.view.observations.some(s=>s.paired && s.pins));assert.equal(lab.view.tickets.length,0);return;
-      }
-      if(isHttpProject(p)){
-        const r=newRecipe(httpProfile(p),'0000000000000001');
-        r.actions=[{kind:'next'}];
-        const lab=await replayHttp(p,p.files['s3-build.json']&&JSON.parse(p.files['s3-build.json']),{load:loadMicroPython,machine},r);
-        assert.equal(lab.view.latest?.seq,1);assert.equal(lab.view.tickets.length,0);return;
+      if(stationExercise(p)||isMqttProject(p)||isHttpProject(p)){
+        // MicroPython owns a global bridge and suspends on the final sleep.
+        // Give each program its own disposable runtime, as in the browser and school grader.
+        await execFileAsync(process.execPath,['--import','tsx',networkCase,root+file],{timeout:45000,killSignal:'SIGKILL'});
+        return;
       }
       const expected=markers[rig];
       if(edition==='micropython'){

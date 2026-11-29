@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn, spawnSync} from 'node:child_process';
-import {mkdtempSync, mkdirSync, cpSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, cpSync, readdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {resolve, join} from 'node:path';
 import {createServer} from 'node:net';
 import {randomBytes} from 'node:crypto';
@@ -50,9 +50,13 @@ test('23B accounts against real PHP and a disposable restricted MySQL database',
   }
 
   await t.test('migrations are repeatable and never recreate accounts', () => {
-    const first = consoleCommand('migrate'); assert.equal(first.status, 0, first.stderr); assert.equal(JSON.parse(first.stdout).migrations.length, 9);
-    assert(JSON.parse(first.stdout).migrations.every(item => item.status === 'applied'));
-    const second = consoleCommand('migrate'); assert.equal(second.status, 0, second.stderr); assert(JSON.parse(second.stdout).migrations.every(item => item.status === 'already_applied'));
+    const versions = readdirSync(resolve('school/migrations')).filter(name => name.endsWith('.sql')).sort();
+    assert(versions.includes('010_plc_panel_targets.sql'));
+    for (const status of ['applied', 'already_applied']) {
+      const run = consoleCommand('migrate');
+      assert.equal(run.status, 0, run.stderr);
+      assert.deepEqual(JSON.parse(run.stdout).migrations, versions.map(version => ({version, status})));
+    }
   });
   await t.test('bootstrap creates one administrator and permanently closes initialization', () => {
     const first = consoleCommand('init-admin', {username: 'Admin.Skola', displayName: 'Administrator škole', password: adminPassword}); assert.equal(first.status, 0, first.stderr);

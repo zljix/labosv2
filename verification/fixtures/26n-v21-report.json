@@ -1,0 +1,81 @@
+{
+  "profileId": "26C-iot-V2.1@2",
+  "status": "evaluated",
+  "points": 10,
+  "maxPoints": 10,
+  "message": "Bodovi se odnose na spremljene pokuse i njihove objavljene kriterije.",
+  "criteria": [
+    {
+      "id": "pocetni.1",
+      "maxPoints": 1,
+      "description": "Uspoređen je prvi valjani uzorak uređaja i preglednika.",
+      "passed": true,
+      "points": 1,
+      "explanation": "Potvrđeno ponovnim izvođenjem."
+    },
+    {
+      "id": "pocetni.2",
+      "maxPoints": 1,
+      "description": "Uspoređen je drugi različiti uzorak istog pokretanja.",
+      "passed": true,
+      "points": 1,
+      "explanation": "Potvrđeno ponovnim izvođenjem."
+    },
+    {
+      "id": "pocetni.3",
+      "maxPoints": 1,
+      "description": "Uspoređen je treći različiti uzorak istog pokretanja.",
+      "passed": true,
+      "points": 1,
+      "explanation": "Potvrđeno ponovnim izvođenjem."
+    },
+    {
+      "id": "izmjena.1",
+      "maxPoints": 1,
+      "description": "Pločica je preuzela i obradila OPEN te poslala odgovarajući ACK.",
+      "passed": true,
+      "points": 1,
+      "explanation": "Potvrđeno ponovnim izvođenjem."
+    },
+    {
+      "id": "izmjena.2",
+      "maxPoints": 1,
+      "description": "Pločica je preuzela i obradila CLOSE te poslala odgovarajući ACK.",
+      "passed": true,
+      "points": 1,
+      "explanation": "Potvrđeno ponovnim izvođenjem."
+    },
+    {
+      "id": "izmjena.3",
+      "maxPoints": 1,
+      "description": "Pločica je preuzela i obradila AUTO te poslala odgovarajući ACK.",
+      "passed": true,
+      "points": 1,
+      "explanation": "Potvrđeno ponovnim izvođenjem."
+    },
+    {
+      "id": "izmjena.4",
+      "maxPoints": 1,
+      "description": "U oba ručna položaja izmjereni LED21 i servo odgovaraju cilju.",
+      "passed": true,
+      "points": 1,
+      "explanation": "Potvrđeno ponovnim izvođenjem."
+    },
+    {
+      "id": "izmjena.5",
+      "maxPoints": 1,
+      "description": "Nakon ručnog rada AUTO postavlja cilj prema temperaturi.",
+      "passed": true,
+      "points": 1,
+      "explanation": "Potvrđeno ponovnim izvođenjem."
+    },
+    {
+      "id": "tumacenje",
+      "maxPoints": 2,
+      "description": "Što dokazuje da je pločica obradila naredbu?",
+      "passed": true,
+      "points": 2,
+      "explanation": "Uređaj je potvrdio obradu."
+    }
+  ]
+}

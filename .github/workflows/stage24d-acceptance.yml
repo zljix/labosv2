@@ -9,6 +9,9 @@ permissions:
   actions: read
 jobs:
   acceptance:
+    # This partial replay requires the original 24D baseline. school.yml runs
+    # the complete acceptance against the code of every current pull request.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.base.sha == 'f37cfc22007472de9d4d7c15f659a21ae3ca5461'
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v6

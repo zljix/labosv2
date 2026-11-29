@@ -1,4 +1,5 @@
 import {LabStationEvidence} from './LabStationEvidence';
+import {DetachedView} from '../app/DetachedView';
 import {labHints} from '../grading/labCriteria';
 import {LabCapture, labSaved, savedSupport, type SaveCapture} from './CaptureButtons';
 import {partialLab,rubricVersion,ursRubrics} from '../grading/ursRubrics';
@@ -95,16 +96,41 @@ export function UrsLabPanel({id, project, run, circuit, edit, catalog, change, c
     if (plc) return files.map((_,i) => project.files[key(level,i)]).join('\n\n');
     return stationCode(project.files[key(level,0)]);
   }
-  return <article className="lesson-content urs-content" aria-label={id + ' laboratorijska vježba'}>
-    <div className="lesson-title"><div><span className="lesson-kicker">{labTitle} · 90 min</span><h2>{id} · {sheet.title}</h2></div><button onClick={catalog}>Sve URS vježbe</button></div>
-    {next!==1&&<button className="lesson-resume" onClick={()=>go(next??3)}>{next?'Nastavi na P'+next:'Otvori spremljeni P3'}</button>}
+  const preparation = <>
     <LabStationEvidence id={id}/>
     <details><summary>Priprema i pojmovi</summary>{sheet.theory.map((p,i) => <p key={i}>{p}</p>)}</details>
-    <section><h3>Početni program i pokus</h3><p>{trial[id]}</p>
+  </>;
+  const firstTrial = <><h3>Početni program i pokus</h3><p>{trial[id]}</p>
       {id==='LV05'&&<p>Redoslijed stupaca je LM35, DS18B20, DHT11, DHT22 i AHT10 (°C), zatim relativna vlažnost DHT11, DHT22 i AHT10 (%). UZ označuje jedan uzorak u tvojem programu. ERR znači da mjerenje nedostaje. Odaberi „Odspojen DQ”, provjeri drugi stupac pa vrati uredan prijenos.</p>}
       {['LV07','LV09','LV10','LV11','LV12','LV13'].includes(id) && <p>Kontakti COM, NO i NC u ovoj vježbi ostaju slobodni. U prikazu releja prati pobudu zavojnice.</p>}
       {plc ? <p>Uređuješ deklaracije i tijelo programa u jeziku ST. Labos izvodi ciklus svakih 20 ms. Podržani su BOOL, TIME, TON, logički izrazi i IF/ELSIF/ELSE. STOP i prekid zaštite dok su pritisnuti ukidaju odgovarajuće dopuštenje.</p>
         : <p>Pokreni početni program. Nakon izmjene koda odaberi Prevedi za Nano, zatim ponovno pokreni simulaciju.</p>}
+  </>;
+  const questions = <details><summary>Pitanja iz radnog lista</summary><ol>{sheet.questions.map((q,i)=><li key={i}>{q.replace(/^\d+\.\s*/, '')}</li>)}</ol></details>;
+  function taskGuide(i:number) {
+    const n = i + 1;
+    return <><h4 id={'collection-step-'+n} tabIndex={-1}>P{n} · {levelNames[i]} · {n===3?4:3} boda</h4>
+      {plc&&n===2&&<p>TON je vremenski član s odgodom uključenja. IN pokreće mjerenje, PT je zadano trajanje, a Q postaje TRUE nakon neprekinutog trajanja PT. Za lampicu s PT = T#2s ulaz od 2,5 s upali lampicu, a prekid nakon 1 s poništi mjerenje. Isti postupak sada primijeni na zahtjev motora.</p>}
+      <p>{sheet.tasks[i]}</p>
+      {(!criteria || partial) && <p><b>Uvjet provjere.</b> {labHints[id][i]}</p>}
+      {criteria && <details><summary>Uvjeti provjere · po 1 bod</summary><ol>{criteria[i].map(c=><li key={c}>{c}</li>)}</ol></details>}
+    </>;
+  }
+  return <article className="lesson-content urs-content" aria-label={id + ' laboratorijska vježba'}>
+    <div className="lesson-title"><div><span className="lesson-kicker">{labTitle} · 90 min</span><h2>{id} · {sheet.title}</h2></div><button onClick={catalog}>Sve URS vježbe</button></div>
+    <DetachedView title={id+' · '+sheet.title} label="Otvori URS upute u novoj kartici" contentClass="lesson-content urs-content">
+      {preparation}
+      <section>{firstTrial}</section>
+      <h3>Izmjene programa</h3>
+      {sheet.tasks.map((_,i)=><section key={i} className="urs-lab-task">{taskGuide(i)}
+        <p><b>{saved(i+1)?'Program spremljen':'Program još nije spremljen'}</b></p></section>)}
+      {labelled && version>=2 && <p>{labelInstruction(id)} Oznaka za ispis na zaslonu: <b>{displayLabel(id,rawLabel)||'upiši oznaku u glavnoj kartici'}</b>.</p>}
+      {questions}
+      <Materials id={id} project={project}/>
+    </DetachedView>
+    {next!==1&&<button className="lesson-resume" onClick={()=>go(next??3)}>{next?'Nastavi na P'+next:'Otvori spremljeni P3'}</button>}
+    {preparation}
+    <section>{firstTrial}
       <div className="lesson-inline-actions"><button className="primary" onClick={run}>Pokreni simulaciju</button>
         <button onClick={circuit}>Otvori sklop i ulaze</button>
         {files.map((f,i) => <button key={f} onClick={() => edit(f)}>{plc ? i === 0 ? 'Uredi deklaracije' : 'Uredi ST program' : 'Uredi početni program'}</button>)}
@@ -121,14 +147,12 @@ export function UrsLabPanel({id, project, run, circuit, edit, catalog, change, c
         {version>=2&&<><span>{labelInstruction(id)} Slova č, ć, đ, š i ž na pokazniku pišemo kao c, c, d, s i z.</span>
           <output>Oznaka za ispis na zaslonu: <b>{displayLabel(id,rawLabel)||'upiši valjanu oznaku'}</b></output></>}
         </label>}
-      {sheet.tasks.map((task,i) => {
+      {sheet.tasks.map((_,i) => {
         const n = i + 1, exists = saved(n);
         let same = false;
         try {same = exists && project.files['P'+n+'-sklop.json']===savedSupport(id,project,n,version) && files.every((f,j)=>project.files[f]===project.files[key(n,j)]);} catch {}
         const note = 'P' + n + '-opazanje.txt';
-        return <section key={n} className="urs-lab-task"><h4 id={'collection-step-'+n} tabIndex={-1}>P{n} · {levelNames[i]} · {n===3?4:3} boda</h4>{id==='LV16'&&n===2&&<p>TON je vremenski član s odgodom uključenja. IN pokreće mjerenje, PT je zadano trajanje, a Q postaje TRUE nakon neprekinutog trajanja PT. Za lampicu s PT = T#2s ulaz od 2,5 s upali lampicu, a prekid nakon 1 s poništi mjerenje. Isti postupak sada primijeni na zahtjev motora.</p>}
-          <p>{task}</p>{(!criteria || partial) && <p><b>Uvjet provjere.</b> {labHints[id][i]}</p>}
-          {criteria && <details><summary>Uvjeti provjere · po 1 bod</summary><ol>{criteria[i].map(c=><li key={c}>{c}</li>)}</ol></details>}
+        return <section key={n} className="urs-lab-task">{taskGuide(i)}
           {id==='LV12'&&n===3&&saved(1)&&<button onClick={()=>setConfirm('base3')}>Vrati P1 kao polazište za P3</button>}
           {confirm==='base3'&&n===3&&<div><p>Zamijeniti kod u uređivaču spremljenim P1? Spremljeni P2 možeš otvoriti naknadno.</p><button onClick={()=>restore(1)}>Potvrdi zamjenu</button> <button onClick={()=>setConfirm('')}>Odustani</button></div>}
           <label className="lesson-answer">Opažanje za P{n}<textarea rows={2} maxLength={3000} value={project.files[note] ?? ''}
@@ -151,7 +175,7 @@ export function UrsLabPanel({id, project, run, circuit, edit, catalog, change, c
     <section><h3>Radni list za predaju</h3>
       <p>Spremljene inačice programa: {levelNames.filter((_,i) => saved(i + 1)).length} od 3. U popunjenom Wordu predaješ sva tri programa, opažanja i odgovore.</p>
       <Materials id={id} project={project}/>
-      <details><summary>Pitanja iz radnog lista</summary><ol>{sheet.questions.map((q,i)=><li key={i}>{q.replace(/^\d+\.\s*/, '')}</li>)}</ol></details>
+      {questions}
     </section>
   </article>;
 }

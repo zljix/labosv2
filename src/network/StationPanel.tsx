@@ -1,3 +1,4 @@
+import {DetachedView} from '../app/DetachedView';
 import { useEffect, useRef, useState } from 'react';
 import type { Project } from '../project/model';
 import type { SaveCapture } from '../lessons/CaptureButtons';
@@ -158,6 +159,26 @@ export function StationPanel({
       send({ kind: 'input', temperature: t });
     }
   }
+  const clockControls = (
+    <div className="http-controls">
+      {!running ? (
+        <button className="primary" onClick={run}>
+          {v ? 'Novo pokretanje' : 'Pokreni pločicu'}
+        </button>
+      ) : (
+        <>
+          <button className="primary" disabled={!active || auto} onClick={() => send({ kind: 'next' })}>
+            Pomakni sat
+          </button>
+          <button disabled={!v || v.steps >= maxSteps} aria-pressed={auto} onClick={() => setAuto(!auto)}>
+            {auto ? 'Pauziraj sat' : 'Neprekinuti rad'}
+          </button>
+          {final && <button disabled={busy || saving} onClick={run}>Pokreni novu inačicu</button>}
+        </>
+      )}
+      <span>Sat pločice · {fmt(v?.time ?? 0)} ms</span>
+    </div>
+  );
   return (
     <section
       className="http-lab"
@@ -166,25 +187,8 @@ export function StationPanel({
       aria-label={'Školska postaja ' + id}
       aria-busy={busy}
     >
-      <div className="http-controls">
-        {!running ? (
-          <button className="primary" onClick={run}>
-            {v ? 'Novo pokretanje' : 'Pokreni pločicu'}
-          </button>
-        ) : (
-          <>
-            <button className="primary" disabled={!active || auto} onClick={() => send({ kind: 'next' })}>
-              Pomakni sat
-            </button>
-            <button disabled={!v || v.steps >= maxSteps} aria-pressed={auto} onClick={() => setAuto(!auto)}>
-              {auto ? 'Pauziraj sat' : 'Neprekinuti rad'}
-            </button>
-            {final && <button disabled={busy || saving} onClick={run}>Pokreni novu inačicu</button>}
-          </>
-        )}
-        <span>Sat pločice · {fmt(v?.time ?? 0)} ms</span>
-        <button onClick={instructions}>Upute</button>
-      </div>
+      {clockControls}
+      <div className="http-controls"><button onClick={instructions}>Upute</button></div>
       <nav className="http-tabs" aria-label="Prikaz postaje">
         {['Nadzorna stranica', 'Promet', 'Spremljeni dokaz'].map((s) => (
           <button key={s} aria-pressed={s === tab} onClick={() => setTab(s)}>
@@ -192,8 +196,8 @@ export function StationPanel({
           </button>
         ))}
       </nav>
-      {tab === 'Nadzorna stranica' && (
-        <>
+      <DetachedView title={"Nadzorna stranica postaje · "+id} label="Otvori nadzornu stranicu postaje u novoj kartici" contentClass="http-lab"
+        inline={tab === 'Nadzorna stranica'} toolbar={clockControls} status={message || v?.message}>
           <form
             className="http-address"
             onSubmit={(e) => {
@@ -362,8 +366,7 @@ export function StationPanel({
               )}
             </>
           )}
-        </>
-      )}
+      </DetachedView>
       {tab === 'Promet' && (
         <>
           <p>

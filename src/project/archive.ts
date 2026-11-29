@@ -71,17 +71,18 @@ export function download(
   filename: string,
   data: string | Uint8Array,
   mime: string,
+  owner: Document = document,
 ) {
   const blob = new Blob(
     [typeof data === "string" ? data : new Uint8Array(data).buffer],
     { type: mime },
   );
   const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"), {
+  const a = Object.assign(owner.createElement("a"), {
     href: url,
     download: filename,
   });
-  document.body.append(a);
+  owner.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 3000);

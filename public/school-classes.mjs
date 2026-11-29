@@ -1,7 +1,8 @@
 const $ = s => document.querySelector(s);
 const node = (tag, text, cls) => { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (cls) el.className = cls; return el; };
 const time = value => value ? new Intl.DateTimeFormat('hr-HR', {dateStyle:'medium', timeStyle:'short', timeZone:'Europe/Zagreb'}).format(new Date(value)) + ' (Zagreb)' : 'Bez roka';
-const targetNames = {micropython:'ESP32-S3 · MicroPython', 's3-cpp':'ESP32-S3 · Arduino C++', uno:'Arduino Uno R3 · C++', nano:'Arduino Nano classic · C++'};
+const targetNames = {micropython:'ESP32-S3 · MicroPython', 's3-cpp':'ESP32-S3 · Arduino C++', uno:'Arduino Uno R3 · C++', nano:'Arduino Nano classic · C++',
+  'plc-lad':'PLC panel · LAD','plc-fbd':'PLC panel · FBD','plc-choice':'PLC panel · učenik bira LAD ili FBD'};
 function targetLabel(definition, target) {
   return definition?.set === 'urs-lv' && definition.lessonId === 'LV16' ? 'PLC · Structured Text u simulatoru Labosa' : targetNames[target];
 }
@@ -64,7 +65,7 @@ export function createSchoolPortal({request,getUser,run,message,reloadUsers}) {
       card.append(node('p',enabled?'Službena provjera uključena · najviše '+a.task.rubric.maxPoints+' bodova':'Službeno bodovanje za ovu dodjelu nije uključeno.','account-note'));
       const details=node('details');details.append(node('summary','Pročitaj upute i kriterije'));const contents=node('div');describe(contents,a.task.definition,a.task.rubric);details.append(contents);card.append(details);
       if(a.available || staff()){
-        const link=node('a',staff()?'Otvori početnu kopiju':'Otvori / nastavi vježbu u laboratoriju','button');link.href='./?schoolAssignment='+a.id;
+        const link=node('a',staff()?'Otvori početnu kopiju':'Otvori / nastavi vježbu u laboratoriju','button');link.href='./?schoolAssignment='+a.id+(a.task.definition.set==='plc-r4'?'&plc='+encodeURIComponent(a.task.definition.lessonId):'');
         if(staff())card.append(link);else card.querySelector('h3').after(link);
       }
       if(staff()){

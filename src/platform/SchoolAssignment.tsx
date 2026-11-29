@@ -45,8 +45,10 @@ export default function SchoolAssignment({project,open,confirm,expanded=true,onE
         const api=new SchoolApi();const session=await api.session();
         let next:Project;
         if(session.user.role==='student'&&session.features?.centralStorage){
-          next=await prepareSchoolAttempt(await api.request('begin-attempt',{assignmentId:Number(id)}));
-        }else{const state=await api.request('assignment&id='+id);next=prepareSchoolAssignment(state.assignment,state.user);}
+          const work=await api.request('begin-attempt',{assignmentId:Number(id)});
+          if(redirectPanel(work.assignment))return;
+          next=await prepareSchoolAttempt(work);
+        }else{const state=await api.request('assignment&id='+id);if(redirectPanel(state.assignment))return;next=prepareSchoolAssignment(state.assignment,state.user);}
         await open(next);setStatus('');
         const url=new URL(location.href);url.searchParams.delete('schoolAssignment');history.replaceState(history.state,'',url);
       }catch(error){setStatus((error as Error).message||'Školska vježba nije dostupna.');}
@@ -63,4 +65,10 @@ export default function SchoolAssignment({project,open,confirm,expanded=true,onE
       <p>{readSchoolBinding(project)?'Rad je povezan sa školskim pokušajem. Stanje središnjeg spremanja i završetak prikazani su iznad.':'Ovo je zasebna lokalna kopija. Prenosiš je ZIP/JSON izvozom.'} Objavljeni automatski kriteriji, ako postoje, prikazuju se uz školski pokušaj.</p>
       <a href={appAsset('school.html#school-work')}>Pregled mojih dodijeljenih vježbi</a>
     </details>}</>;
+}
+
+function redirectPanel(assignment:any){
+  if(assignment?.task?.definition?.set!=='plc-r4')return false;
+  const url=new URL(location.href);url.searchParams.set('plc',assignment.task.definition.lessonId);
+  location.replace(url);return true;
 }

@@ -60,9 +60,11 @@ test('OLED text recognises adjacent rows printed at the worksheet line spacing',
 
 test('every published collection/target has its own current executable rubric and sums to ten', () => {
   const matrix = gradingCoverage('test');
-  assert.deepEqual(matrix.totals, { exercises: 138, combinations: 388, supported: 388 });
-  assert.equal(matrix.collections.length, 115);
-  for (const row of matrix.collections) {
+  assert.deepEqual(matrix.totals, { exercises: 148, combinations: 408, supported: 408 });
+  const classic=matrix.collections.filter(r=>r.family!=='plc-r4');
+  assert.equal(classic.length, 115);
+  assert.equal(matrix.collections.length-classic.length,20);
+  for (const row of classic) {
     const profile = collectionProfile(row.taskKey);
     assert.deepEqual(
       registry.profiles.find((p) => p.id === row.grading.profileId),

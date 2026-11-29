@@ -1,11 +1,11 @@
 {
   "format": "labosv2-grading-coverage",
   "version": 1,
-  "sourceVersion": "0.16.0-beta.15",
+  "sourceVersion": "0.17.0-beta.1",
   "totals": {
-    "exercises": 138,
-    "combinations": 388,
-    "supported": 388
+    "exercises": 148,
+    "combinations": 408,
+    "supported": 408
   },
   "collections": [
     {
@@ -6788,6 +6788,1726 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
         "evidence": "verification/collection-grading.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC01",
+      "variantTitle": "Panel i ciklus",
+      "taskKey": "plc-r4/PLC01",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC01/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · H1+",
+        "Spoj · H1-",
+        "Pritisak uključuje Q1",
+        "Otpuštanje gasi Q1",
+        "Zadržavanje START-a",
+        "Drugi pritisak",
+        "Gubitak napajanja ulaza",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC01@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC01 · Panel i ciklus",
+        "instructions": "Spoji START na I1 i H1 preko Q1. Za oba položaja tipkala usporedi I1, Q1 i H1.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · H1+",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1-",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Pritisak uključuje Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Otpuštanje gasi Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Zadržavanje START-a",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Drugi pritisak",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Gubitak napajanja ulaza",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC01",
+      "variantTitle": "Panel i ciklus",
+      "taskKey": "plc-r4/PLC01",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC01/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · H1+",
+        "Spoj · H1-",
+        "Pritisak uključuje Q1",
+        "Otpuštanje gasi Q1",
+        "Zadržavanje START-a",
+        "Drugi pritisak",
+        "Gubitak napajanja ulaza",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC01@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC01 · Panel i ciklus",
+        "instructions": "Spoji START na I1 i H1 preko Q1. Za oba položaja tipkala usporedi I1, Q1 i H1.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · H1+",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1-",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Pritisak uključuje Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Otpuštanje gasi Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Zadržavanje START-a",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Drugi pritisak",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Gubitak napajanja ulaza",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC03",
+      "variantTitle": "Logički uvjeti",
+      "taskKey": "plc-r4/PLC03",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC03/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1, H2, H3",
+        "Ulazi 00",
+        "Ulazi 01",
+        "Ulazi 10",
+        "Ulazi 11",
+        "Promjena već aktivnog uvjeta",
+        "Predviđanje stanja Q2 i H2",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC03@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC03 · Logički uvjeti",
+        "instructions": "Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Predvidi sva četiri para ulaza.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2, H3",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Ulazi 00",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Ulazi 01",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Ulazi 10",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Ulazi 11",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Promjena već aktivnog uvjeta",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q2 i H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC03",
+      "variantTitle": "Logički uvjeti",
+      "taskKey": "plc-r4/PLC03",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC03/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1, H2, H3",
+        "Ulazi 00",
+        "Ulazi 01",
+        "Ulazi 10",
+        "Ulazi 11",
+        "Promjena već aktivnog uvjeta",
+        "Predviđanje stanja Q2 i H2",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC03@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC03 · Logički uvjeti",
+        "instructions": "Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Predvidi sva četiri para ulaza.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2, H3",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Ulazi 00",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Ulazi 01",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Ulazi 10",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Ulazi 11",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Promjena već aktivnog uvjeta",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q2 i H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC02",
+      "variantTitle": "Samodržanje START–STOP",
+      "taskKey": "plc-r4/PLC02",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC02/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1",
+        "START uključuje",
+        "Samodržanje nakon otpuštanja",
+        "STOP prekida rad",
+        "STOP ima prednost",
+        "Oba tipkala otpuštena nakon zaustavljanja",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC02@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC02 · Samodržanje START–STOP",
+        "instructions": "Izvedi spoj E-06 sa sedam vodova. U LAD-u sastavi paralelnu granu samodržanja, a u FBD-u blok RS s prednošću resetiranja. Usporedi šest koraka.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "START uključuje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Samodržanje nakon otpuštanja",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "STOP prekida rad",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "STOP ima prednost",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Oba tipkala otpuštena nakon zaustavljanja",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC02",
+      "variantTitle": "Samodržanje START–STOP",
+      "taskKey": "plc-r4/PLC02",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC02/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1",
+        "START uključuje",
+        "Samodržanje nakon otpuštanja",
+        "STOP prekida rad",
+        "STOP ima prednost",
+        "Oba tipkala otpuštena nakon zaustavljanja",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC02@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC02 · Samodržanje START–STOP",
+        "instructions": "Izvedi spoj E-06 sa sedam vodova. U LAD-u sastavi paralelnu granu samodržanja, a u FBD-u blok RS s prednošću resetiranja. Usporedi šest koraka.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "START uključuje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Samodržanje nakon otpuštanja",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "STOP prekida rad",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "STOP ima prednost",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Oba tipkala otpuštena nakon zaustavljanja",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC04",
+      "variantTitle": "Vremenski članovi",
+      "taskKey": "plc-r4/PLC04",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC04/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · H2",
+        "Spoj · H1",
+        "TON neposredno prije i na pragu",
+        "Prekid prije isteka",
+        "TOF odmah uključuje",
+        "TOF traje točno 2 s",
+        "Ponovni uvjet prekida odgodu isključenja",
+        "Predviđanje stanja Q2 i H2",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC04@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC04 · Vremenski članovi",
+        "instructions": "Poveži S1 na I1. Za H1 zadaj TON od 3000 ms, a za H2 TOF od 2000 ms. Ispitaj pragove i kratki pritisak.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "TON neposredno prije i na pragu",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Prekid prije isteka",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "TOF odmah uključuje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "TOF traje točno 2 s",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Ponovni uvjet prekida odgodu isključenja",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q2 i H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC04",
+      "variantTitle": "Vremenski članovi",
+      "taskKey": "plc-r4/PLC04",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC04/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · H2",
+        "Spoj · H1",
+        "TON neposredno prije i na pragu",
+        "Prekid prije isteka",
+        "TOF odmah uključuje",
+        "TOF traje točno 2 s",
+        "Ponovni uvjet prekida odgodu isključenja",
+        "Predviđanje stanja Q2 i H2",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC04@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC04 · Vremenski članovi",
+        "instructions": "Poveži S1 na I1. Za H1 zadaj TON od 3000 ms, a za H2 TOF od 2000 ms. Ispitaj pragove i kratki pritisak.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "TON neposredno prije i na pragu",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Prekid prije isteka",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "TOF odmah uključuje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "TOF traje točno 2 s",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Ponovni uvjet prekida odgodu isključenja",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q2 i H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC05",
+      "variantTitle": "Brojanje događaja",
+      "taskKey": "plc-r4/PLC05",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC05/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1",
+        "Prvi događaj i zadržavanje",
+        "Drugi događaj",
+        "Prag od tri",
+        "Reset i novi niz",
+        "Reset ima prednost nad impulsom",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC05@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC05 · Brojanje događaja",
+        "instructions": "Spoji S1 na I1, a S2 na I2. Podesi brojilo na 3 i resetiraj ga tipkalom S2.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Prvi događaj i zadržavanje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Drugi događaj",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Prag od tri",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Reset i novi niz",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Reset ima prednost nad impulsom",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC05",
+      "variantTitle": "Brojanje događaja",
+      "taskKey": "plc-r4/PLC05",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC05/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1",
+        "Prvi događaj i zadržavanje",
+        "Drugi događaj",
+        "Prag od tri",
+        "Reset i novi niz",
+        "Reset ima prednost nad impulsom",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC05@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC05 · Brojanje događaja",
+        "instructions": "Spoji S1 na I1, a S2 na I2. Podesi brojilo na 3 i resetiraj ga tipkalom S2.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Prvi događaj i zadržavanje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Drugi događaj",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Prag od tri",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Reset i novi niz",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Reset ima prednost nad impulsom",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC06",
+      "variantTitle": "Krajnji prekidač",
+      "taskKey": "plc-r4/PLC06",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC06/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1, I2",
+        "Spoj · I3",
+        "Spoj · H1",
+        "Tipkalo bez dozvole",
+        "Sama dozvola",
+        "Dozvola i zahtjev",
+        "Ponovna dozvola",
+        "Prekid radne grane",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC06@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC06 · Krajnji prekidač",
+        "instructions": "Spoji LS-NO na I1, LS-NC na I2 i S1 na I3. H1 smije svijetliti samo dok su aktivni LS i S1. Pri otpuštanju LS mora se ugasiti.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1, I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I3",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Tipkalo bez dozvole",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Sama dozvola",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Dozvola i zahtjev",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Ponovna dozvola",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Prekid radne grane",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC06",
+      "variantTitle": "Krajnji prekidač",
+      "taskKey": "plc-r4/PLC06",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC06/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1, I2",
+        "Spoj · I3",
+        "Spoj · H1",
+        "Tipkalo bez dozvole",
+        "Sama dozvola",
+        "Dozvola i zahtjev",
+        "Ponovna dozvola",
+        "Prekid radne grane",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC06@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC06 · Krajnji prekidač",
+        "instructions": "Spoji LS-NO na I1, LS-NC na I2 i S1 na I3. H1 smije svijetliti samo dok su aktivni LS i S1. Pri otpuštanju LS mora se ugasiti.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1, I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I3",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Tipkalo bez dozvole",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Sama dozvola",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Dozvola i zahtjev",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Ponovna dozvola",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Prekid radne grane",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC07",
+      "variantTitle": "Induktivni senzor",
+      "taskKey": "plc-r4/PLC07",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC07/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1, H2",
+        "Prvi događaj i zadržavanje",
+        "Drugi događaj",
+        "Prag od tri",
+        "Reset i novi niz",
+        "Prisutnost prati metu",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC07@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC07 · Induktivni senzor",
+        "instructions": "Spoji signal B1 na I1 i reset S1 na I2. H1 pokazuje prisutnost. H2 uključuje se nakon trećeg dolaska i gasi resetom.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Prvi događaj i zadržavanje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Drugi događaj",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Prag od tri",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Reset i novi niz",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Prisutnost prati metu",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC07",
+      "variantTitle": "Induktivni senzor",
+      "taskKey": "plc-r4/PLC07",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC07/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1, H2",
+        "Prvi događaj i zadržavanje",
+        "Drugi događaj",
+        "Prag od tri",
+        "Reset i novi niz",
+        "Prisutnost prati metu",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC07@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC07 · Induktivni senzor",
+        "instructions": "Spoji signal B1 na I1 i reset S1 na I2. H1 pokazuje prisutnost. H2 uključuje se nakon trećeg dolaska i gasi resetom.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Prvi događaj i zadržavanje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Drugi događaj",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Prag od tri",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Reset i novi niz",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Prisutnost prati metu",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC08",
+      "variantTitle": "Relejni međusklop",
+      "taskKey": "plc-r4/PLC08",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC08/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · R1",
+        "Spoj · H1",
+        "Pritisak uključuje Q1",
+        "Otpuštanje gasi Q1",
+        "Zadržavanje START-a",
+        "Drugi pritisak",
+        "Gubitak napajanja ulaza",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC08@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC08 · Relejni međusklop",
+        "instructions": "Spoji START na I1. Preko Q1 napajaj zavojnicu R1, a H1 preko kontakta R1 11–14. Ispitaj učinak premještanja voda s 14 na 12.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · R1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Pritisak uključuje Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Otpuštanje gasi Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Zadržavanje START-a",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Drugi pritisak",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Gubitak napajanja ulaza",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC08",
+      "variantTitle": "Relejni međusklop",
+      "taskKey": "plc-r4/PLC08",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC08/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · R1",
+        "Spoj · H1",
+        "Pritisak uključuje Q1",
+        "Otpuštanje gasi Q1",
+        "Zadržavanje START-a",
+        "Drugi pritisak",
+        "Gubitak napajanja ulaza",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC08@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC08 · Relejni međusklop",
+        "instructions": "Spoji START na I1. Preko Q1 napajaj zavojnicu R1, a H1 preko kontakta R1 11–14. Ispitaj učinak premještanja voda s 14 na 12.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · R1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Pritisak uključuje Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Otpuštanje gasi Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Zadržavanje START-a",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Drugi pritisak",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Gubitak napajanja ulaza",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC09",
+      "variantTitle": "Tekstni zaslon TDE",
+      "taskKey": "plc-r4/PLC09",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC09/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1, I2",
+        "Spoj · I3",
+        "Spoj · H1",
+        "Pokretanje s TDE-a",
+        "Fizički STOP nadjačava TDE",
+        "Poruka o radu prikazuje broj",
+        "Promjena poruke pri zaustavljanju",
+        "F2 zaustavlja i poništava",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC09@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC09 · Tekstni zaslon TDE",
+        "instructions": "START ili F1 pokreće rad, fizički STOP ga prekida, a F2 ga zaustavlja i poništava brojilo. Broji dolaske mete B1 te prikaži poruke o stanju i broju.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1, I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I3",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Pokretanje s TDE-a",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Fizički STOP nadjačava TDE",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Poruka o radu prikazuje broj",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Promjena poruke pri zaustavljanju",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "F2 zaustavlja i poništava",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC09",
+      "variantTitle": "Tekstni zaslon TDE",
+      "taskKey": "plc-r4/PLC09",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC09/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1, I2",
+        "Spoj · I3",
+        "Spoj · H1",
+        "Pokretanje s TDE-a",
+        "Fizički STOP nadjačava TDE",
+        "Poruka o radu prikazuje broj",
+        "Promjena poruke pri zaustavljanju",
+        "F2 zaustavlja i poništava",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC09@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC09 · Tekstni zaslon TDE",
+        "instructions": "START ili F1 pokreće rad, fizički STOP ga prekida, a F2 ga zaustavlja i poništava brojilo. Broji dolaske mete B1 te prikaži poruke o stanju i broju.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1, I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I3",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Pokretanje s TDE-a",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Fizički STOP nadjačava TDE",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Poruka o radu prikazuje broj",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Promjena poruke pri zaustavljanju",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "F2 zaustavlja i poništava",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC10",
+      "variantTitle": "Pakiranje serije",
+      "taskKey": "plc-r4/PLC10",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC10/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1, I2, I4",
+        "Spoj · I3, I5, I6",
+        "Spoj · H1, H2, H3, BZ",
+        "Kutija mora biti prisutna 2 s i traži novi START",
+        "Tri nova predmeta završavaju seriju",
+        "Gubitak kutije i zadržavanje prekida",
+        "Potvrda, nova serija i novi START",
+        "Ručni način po novom pritisku",
+        "Predviđanje stanja Q4 i BZ",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC10@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC10 · Pakiranje serije",
+        "instructions": "SW1 odabire automatski rad. Kutija mora biti prisutna 2 s prije novog START-a. Treći dolazak završava seriju. Gubitak kutije gasi transport i aktivira alarm. F1 utišava BZ, F2 priprema novu seriju. U ručnom načinu novi pritisak S1 daje jedan pomak.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1, I2, I4",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I3, I5, I6",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2, H3, BZ",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Kutija mora biti prisutna 2 s i traži novi START",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Tri nova predmeta završavaju seriju",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Gubitak kutije i zadržavanje prekida",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Potvrda, nova serija i novi START",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Ručni način po novom pritisku",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q4 i BZ",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC10",
+      "variantTitle": "Pakiranje serije",
+      "taskKey": "plc-r4/PLC10",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC10/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1, I2, I4",
+        "Spoj · I3, I5, I6",
+        "Spoj · H1, H2, H3, BZ",
+        "Kutija mora biti prisutna 2 s i traži novi START",
+        "Tri nova predmeta završavaju seriju",
+        "Gubitak kutije i zadržavanje prekida",
+        "Potvrda, nova serija i novi START",
+        "Ručni način po novom pritisku",
+        "Predviđanje stanja Q4 i BZ",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC10@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC10 · Pakiranje serije",
+        "instructions": "SW1 odabire automatski rad. Kutija mora biti prisutna 2 s prije novog START-a. Treći dolazak završava seriju. Gubitak kutije gasi transport i aktivira alarm. F1 utišava BZ, F2 priprema novu seriju. U ručnom načinu novi pritisak S1 daje jedan pomak.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1, I2, I4",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I3, I5, I6",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2, H3, BZ",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Kutija mora biti prisutna 2 s i traži novi START",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Tri nova predmeta završavaju seriju",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Gubitak kutije i zadržavanje prekida",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Potvrda, nova serija i novi START",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Ručni način po novom pritisku",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q4 i BZ",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
       }
     }
   ],

@@ -102,7 +102,7 @@ function deadline(mixed $value): ?string
 function createAssignment(\PDO $pdo, array $actor, array $body): array
 {
     requireStaff($actor); $versionId = targetId($body['taskVersionId'] ?? null); $target = $body['target'] ?? '';
-    if (!in_array($target, ['micropython', 's3-cpp', 'uno', 'nano'], true)) fail(422, 'target', 'Odaberi podržanu pločicu i jezik.');
+    if (!in_array($target, ['micropython', 's3-cpp', 'uno', 'nano', 'plc-lad', 'plc-fbd', 'plc-choice'], true)) fail(422, 'target', 'Odaberi podržani cilj vježbe.');
     $due = deadline($body['dueAt'] ?? null);
     if (!is_bool($body['available'] ?? true)) fail(422, 'availability', 'Dostupnost mora biti da ili ne.');
     return transaction($pdo, function () use ($pdo, $actor, $body, $versionId, $target, $due) {
@@ -169,6 +169,7 @@ function setAssignmentAvailability(\PDO $pdo, array $actor, array $body): void
 // Restore only this known object field when reading legacy frozen templates.
 function repairStarterObjects(\stdClass $project): void
 {
+    if (($project->format ?? '') === 'labos-plc-panel') return;
     foreach ($project->circuit->components as $part) if ($part->properties === []) $part->properties = new \stdClass();
     if (isset($project->radio->peer)) repairStarterObjects($project->radio->peer);
 }

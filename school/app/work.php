@@ -60,6 +60,11 @@ function applyWorkIdentity(\stdClass $p, string $studentName, string $className)
 
 function newAttemptDocument(\stdClass $p, array $assignment, string $studentName): string
 {
+    if (($p->format ?? '') === 'labos-plc-panel') {
+        $p->id = bin2hex(random_bytes(16));
+        $p->target = $assignment['target'];
+        return canonicalJson($p);
+    }
     $p->id = bin2hex(random_bytes(16)); $p->revision = 0;
     $p->createdAt = $p->updatedAt = gmdate('Y-m-d\TH:i:s\Z');
     unset($p->files->{'school-attempt.json'});
@@ -92,10 +97,57 @@ function beginAttempt(\PDO $pdo, array $actor, array $body): array
     });
 }
 
+function validatePlcWork(mixed $p, \stdClass $initial): void
+{
+    if (!$p instanceof \stdClass || strlen(canonicalJson($p)) > 524288) fail(422,'plc_project','Predaj PLC projekt do 512 KiB.');
+    foreach (['id','target','format','version','model','rubric','exercise'] as $key) {
+        if (($p->{$key} ?? null) !== $initial->{$key}) fail(422,'project_target','Rad mora pripadati ovoj dodjeli i modelu panela.');
+    }
+    if (!in_array($p->language ?? null,['LAD','FBD'],true) || ($initial->target !== 'plc-choice' && $initial->target !== 'plc-' . strtolower($p->language))) fail(422,'project_target','Odaberi jezik ove dodjele.');
+    $allowed = ['id','target','format','version','model','rubric','exercise','language','wires','program','prediction','events','series'];
+    if (array_diff(array_keys(get_object_vars($p)),$allowed)) fail(422,'plc_project','Snimka sadrži nepoznata polja.');
+    $list = fn($v, int $n) => is_array($v) && array_is_list($v) && count($v) <= $n;
+    if (!$list($p->wires ?? null,150) || !$list($p->program->lad ?? null,48) || !$list($p->program->fbd ?? null,160) || !$list($p->events ?? null,2400)) fail(422,'plc_project','Previše vodova, mreža, blokova ili radnji.');
+    foreach ($p->wires as $wire) {
+        if (!$list($wire,2) || count($wire)!==2 || !is_string($wire[0]) || !is_string($wire[1]) || $wire[0]===$wire[1] || max(strlen($wire[0]),strlen($wire[1]))>16) fail(422,'plc_wire','Provjeri krajeve spojnog voda.');
+    }
+    foreach ([$p->program->lad,$p->program->fbd] as $graph) {
+        $ids=[];
+        foreach ($graph as $part) {
+            if (!$part instanceof \stdClass || !is_string($part->id ?? null) || !preg_match('/^[A-Za-z][A-Za-z0-9_-]{0,31}$/D',$part->id) || isset($ids[$part->id])) fail(422,'plc_element','Oznake elemenata moraju biti valjane i jedinstvene.');
+            $ids[$part->id]=true;
+        }
+    }
+    foreach ($p->program->lad as $rung) {
+        if (!$list($rung->groups ?? null,24)) fail(422,'plc_rung','Neispravna LAD mreža.');
+        foreach ($rung->groups as $group) if (!$list($group,12)) fail(422,'plc_rung','Previše paralelnih kontakata.');
+    }
+    foreach ($p->program->fbd as $node) if (!$list($node->inputs ?? null,2)) fail(422,'plc_block','Provjeri priključke FBD bloka.');
+    $records=[$p->events];
+    if (isset($p->series)) {
+        if ($p->exercise!=='PLC10' || !$p->series instanceof \stdClass || array_diff(array_keys(get_object_vars($p->series)), ['normal','interrupted'])) fail(422,'plc_events','Neispravne spremljene serije.');
+        foreach ($p->series as $record) $records[]=$record;
+    }
+    foreach ($records as $record) {
+        if (!$list($record,2400)) fail(422,'plc_events','Predug zapis serije.');
+        $cycles=0;
+        foreach ($record as $event) {
+            if (!is_int($event->cycles ?? null) || $event->cycles<1 || !is_bool($event->controls->power ?? null)) fail(422,'plc_events','Zapis ciklusa nije valjan.');
+            $cycles+=$event->cycles;
+        }
+        if ($cycles>3600) fail(422,'plc_events','Predug pokus.');
+    }
+    if (!in_array($p->prediction->output ?? null,['','0','1'],true) || !in_array($p->prediction->lamp ?? null,['','0','1'],true) || !is_string($p->prediction->terminal ?? null) || strlen($p->prediction->terminal)>32) fail(422,'plc_project','Provjeri trajanje pokusa i odgovore dijagnostike.');
+}
+
 // Structural and size checks only. The snapshot is data, never evaluated here.
 // Behavioural grading and full simulator validation are separate authorities.
 function validateWorkProject(mixed $p, \stdClass $initial, int $depth = 0, int &$total = 0): void
 {
+    if (($initial->format ?? '') === 'labos-plc-panel') {
+        validatePlcWork($p, $initial);
+        return;
+    }
     if (!$p instanceof \stdClass || ($p->format ?? '') !== 'esp32-micropython-lab' || !in_array($p->schemaVersion ?? null, [3, 4], true)
         || ($p->id ?? null) !== $initial->id || !is_string($p->title ?? null) || trim($p->title) === '' || preg_match_all('/./us', $p->title) > 100
         || !is_int($p->revision ?? null) || $p->revision < 0 || $p->revision > 9007199254740991) fail(422, 'project', 'Projekt ili njegova oznaka nisu valjani.');
@@ -146,7 +198,7 @@ function saveAttempt(\PDO $pdo, array $actor, array $body): array
         foreach (['zbirka.json','school-assignment.json'] as $field)
             if (($p->files->{$field} ?? null) !== $initial->files->{$field}) fail(422,'collection_identity','Spremi sadržaj unutar dodijeljene zbirke i izvedbe.');
     }
-    unset($p->files->{'school-attempt.json'});
+    if (isset($p->files)) unset($p->files->{'school-attempt.json'});
     $document = canonicalJson($p); $hash = hash('sha256', $document);
     if (strlen($document) > 3145728) fail(413, 'project_size', 'Snimka projekta prelazi 3 MiB.');
     return transaction($pdo, function () use ($pdo, $actor, $prior, $expected, $key, $document, $hash) {

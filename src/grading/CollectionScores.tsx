@@ -1,7 +1,7 @@
 import type { StationId } from '../network/stationLab';
 import { unit2Sections, type Unit2Step } from '../network/unit2Sections';
 
-export type CollectionStep = Unit2Step | 'B' | 'C';
+export type CollectionStep = Unit2Step | 'B' | 'C' | 'S1' | 'S2' | 'S3';
 
 interface Section {
   title: string;
@@ -28,6 +28,17 @@ const practice: Section[] = [
   {title: 'Početni pokus', action: 'Vrati se na početni pokus', step: 1, criteria: ['pocetni']},
   {title: 'Izmijenjeni pokus', action: 'Vrati se na izmijenjeni pokus', step: 2, criteria: ['izmjena']},
   answer,
+];
+const benchSections: Section[] = [
+  {...practice[0], title:'Početni pokus i mjerenje', criteria:['pocetni','mjerenje']},
+  {...practice[1], title:'Izmjena i usporedba', criteria:['izmjena','usporedba']},
+  answer,
+];
+const librarySections: Section[] = [
+  {title:'S1 · Korekcija', action:'Vrati se na korekciju', step:'S1', criteria:['S1']},
+  {title:'S2 · Impuls', action:'Vrati se na odabir impulsa', step:'S2', criteria:['S2']},
+  {title:'S3 · Naredba', action:'Vrati se na naredbu', step:'S3', criteria:['S3']},
+  {title:'Programi A i B', action:'Vrati se na pokuse s bibliotekom', step:1, criteria:['AB']},
 ];
 const labs: Section[] = [1, 2, 3].map(step => ({
   title: 'P' + step, action: 'Vrati se na P' + step, step, criteria: ['P' + step],
@@ -62,6 +73,10 @@ export function collectionScores(taskKey: string, criteria: readonly ScoredCrite
   let sections: Section[];
   if (network) {
     sections = [...network, answer];
+  } else if (criteria.some(c => c.id === 'mjerenje')) {
+    sections = benchSections;
+  } else if (criteria.some(c => c.id === 'S1')) {
+    sections = librarySections;
   } else if (track === 'urs-lv') {
     sections = labs;
   } else if (track === 'iot' || track === 'us') {

@@ -1,3 +1,5 @@
+import {studentCriteria, studentInstructions, studentResults} from './studentLibrary';
+import {benchGroup, benchResults, benchGoals} from './benchEvidence';
 import {partialLab, rubricVersion, ursRubrics, type PartialLab} from './ursRubrics';
 import {stationDetails,stationCriteria,stationChecks} from '../network/stationCourse';
 import {networkCriterionId} from '../network/unit2Sections';
@@ -21,6 +23,8 @@ export const collectionChecker = '26C.1';
 export function currentCollectionVersion(key: string) {
   const lv = partialLab(key);
   if (lv) return rubricVersion(lv);
+  if (benchGroup(key)) return 2;
+  if (/^(iot|us)\/V4\.[23]$/.test(key)) return 3;
   return stationVersion(key) || mqttVersion(key) || ((['urs-lv/LV01', 'urs-lv/LV02', 'urs-lv/LV07', 'iot/V2.1','iot/V2.2','iot/V2.3'].includes(key) || /^(iot|us)\/V4\.[23]$/.test(key)) ? 2 : 1);
 }
 export function projectCollectionVersion(key: string, p: Project, profileId?: string) {
@@ -56,6 +60,7 @@ export interface Trial {
   libraryB?: boolean;
   ledProbe?: boolean;
   functionProbe?: boolean;
+  studentRun?: 'A'|'B'|'provjera';
   version?: number;
 }
 export const success: CheckResult = {
@@ -69,6 +74,23 @@ export function collectionProfile(key: string, version = currentCollectionVersio
     lv = id as LabId;
   if (lab ? !Object.hasOwn(sheets, id) : !['iot', 'us'].includes(track) || !Object.hasOwn(practices, id))
     throw Error('Nepoznata vježba.');
+  if (version===3 && /^(iot|us)\/V4\.[23]$/.test(key)) return {
+    id:'26C-'+track+'-'+id+'@3', taskKey:key, kind:'collection', targets:['micropython','s3-cpp'],
+    title:id+' · Učenička biblioteka S1–S3',instructions:studentInstructions,criteria:studentCriteria,checkerVersion:'28C.1',
+    contract:{family:'collection',version,taskKey:key,scenario:{source:'student-library'},
+      limits:{cpuSecondsPerTrial:58,outputBytes:1048576,wallMsPerTrial:65000},evidence:studentCriteria.map(c=>c.description)}};
+  const bench = benchGroup(key);
+  if (bench && version === 2) {
+    const goals = benchGoals[bench], base = practiceCriteria[lesson];
+    const criteria = [
+      {id:'pocetni',maxPoints:2,description:base.baseline}, {id:'mjerenje',maxPoints:1,description:goals[0]},
+      {id:'izmjena',maxPoints:3,description:base.change}, {id:'usporedba',maxPoints:2,description:goals[1]},
+      {id:'tumacenje',maxPoints:2,description:base.question}];
+    return {id:'26C-'+track+'-'+id+'@2',taskKey:key,kind:'collection',targets:['micropython','s3-cpp'],
+      title:id+' · Mjerna postaja i program',instructions:goals.join(' '),criteria,checkerVersion:'28C.1',
+      contract:{family:'collection',version,taskKey:key,scenario:{source:'saved-trials-and-bench'},
+        limits:{cpuSecondsPerTrial:58,outputBytes:1048576,wallMsPerTrial:65000},evidence:criteria.map(c=>c.description)}};
+  }
   const partial = partialLab(key);
   if (partial && version === rubricVersion(partial)) {
     const criteria = ursRubrics[partial].flatMap((row, level) => row.map((description, index) => ({
@@ -231,10 +253,16 @@ function collectionReport(checks: (Criterion & {passed: boolean; points: number;
   return {status: 'evaluated', points: checks.reduce((n,c) => n+c.points, 0), maxPoints: 10, criteria: checks,
     message: 'Bodovi se odnose na spremljene pokuse i njihove objavljene kriterije.'};
 }
-export async function assessCollection(key: string, p: Project, run: Run, version = currentCollectionVersion(key)) {
-  const profile = collectionProfile(key, version),
+export async function assessCollection(key: string, p: Project, run: Run, version = currentCollectionVersion(key), seed=17) {
+  const bench = benchGroup(key) && version === 2;
+  const profile = collectionProfile(key, bench ? 1 : version),
     [track, id] = key.split('/'),
     lab = track === 'urs-lv';
+  if(version===3 && /^(iot|us)\/V4\.[23]$/.test(key)) {
+    const flags=await studentResults(key,p,run,seed);
+    return collectionReport(studentCriteria.map((c,i)=>({...c,passed:flags[i],points:flags[i]?c.maxPoints:0,
+      explanation:flags[i]?'Potvrđeno izvođenjem spremljene biblioteke.':c.description})));
+  }
   const course = advancedExercise(key);
   if (version>0 && stationVersion(key)===version) return collectionReport(await stationChecks(key,p,run,version));
   if (version>0 && mqttVersion(key)===version) return collectionReport(await mqttChecks(key,p,run,version));
@@ -336,6 +364,15 @@ export async function assessCollection(key: string, p: Project, run: Run, versio
       }
     }
     checks.push({ ...c, ...result, points: result.passed ? c.maxPoints : 0 });
+  }
+  if (bench) {
+    const accepted=benchResults(key,p), rubric=collectionProfile(key,2);
+    const results=[checks[0],{passed:accepted[0]},checks[1],{passed:accepted[1]},checks[2]];
+    return collectionReport(rubric.criteria.map((criterion,i)=>{
+      const result=results[i], passed=result.passed;
+      return {...criterion,passed,points:passed?criterion.maxPoints:0,
+        explanation:'explanation' in result ? String(result.explanation) : passed ? 'Potvrđeno iz ulaza i sklopa u spremljenom zapisniku.' : criterion.description};
+    }));
   }
   return collectionReport(checks);
 }

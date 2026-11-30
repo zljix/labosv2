@@ -1,3 +1,4 @@
+import { lightTiming, lightResponse, sameLightStimuli } from './lightTiming';
 import { useEffect, useRef, useState } from 'react';
 import { appAsset } from '../platform/assets';
 import { inSandbox } from './sandbox';
@@ -48,6 +49,18 @@ function Trace({ rows }: { rows: Frame[] }) {
       </table>
     </div>
   );
+}
+function LightTiming({ frames, label }: { frames: Frame[]; label: string }) {
+  const result = lightTiming(frames);
+  if (!frames.length) return null;
+  if (!result) return <p>Za mjerenje odziva vrati logički izlaz relej i zadaj korake rastućim vremenom.</p>;
+  return <section><h3>{label}</h3><p>Broj preklapanja releja: {result.switches}.</p>
+    {result.events.length > 0 ? <div className="g4-scroll"><table><caption>Odziv od promjene zahtjeva do promjene releja</caption>
+      <thead><tr><th>Zahtjev</th><th>Ulaz (ms)</th><th>Relej (ms)</th><th>Kašnjenje</th></tr></thead>
+      <tbody>{result.events.map((event,i) => <tr key={i}><td>{event.on ? 'Uključi' : 'Isključi'}</td>
+        <td>{event.inputMs}</td><td>{event.outputMs ?? '—'}</td><td>{lightResponse(event)}</td></tr>)}</tbody>
+    </table></div> : <p>Promijeni osvijetljenost, prisutnost ili ručnu naredbu da bi nastao novi zahtjev.</p>}
+  </section>;
 }
 function Series({ frames }: { frames: Frame[] }) {
   const values = frames.filter((f) => f.output.valjano === true && typeof f.output.temperatura === 'number');
@@ -292,6 +305,12 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
           </div>
         </fieldset>
         {id === 'Z2' && <Series frames={d.frames} />}
+        {id === 'U9' && <>
+          <p>U načinu AUTO usporedi osvijetljenost s osnovnim pragom. Za svaki novi zahtjev izmjeri razliku vremena ulaza i prvog opaženog odgovora releja. Zabilježi pokus A, promijeni histerezu te ponovi isti niz za B.</p>
+          <LightTiming frames={d.frames} label="Mjerenje odziva trenutačnog pokusa"/>
+          {d.baseline.length > 0 && <><LightTiming frames={d.baseline} label="Mjerenje odziva prethodnog pokusa"/>
+            {d.frames.length > 0 && <p>{sameLightStimuli(d.baseline,d.frames) ? 'Oba traga imaju iste vanjske podražaje i vremena.' : 'Za usporedbu ponovi isti niz vanjskih podražaja u istim trenucima.'}</p>}</>}
+        </>}
         <Trace rows={d.frames} />
         <div className="g4-actions">
           <button

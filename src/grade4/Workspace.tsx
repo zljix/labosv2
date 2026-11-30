@@ -1,3 +1,4 @@
+import ContinueProject from './ContinueProject';
 import { capture, webReplayHint } from './experiments';
 import { criteriaFor } from './rubrics.js';
 import { SchoolOpening, SchoolControls, type SchoolContext } from './SchoolWork';
@@ -5,7 +6,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { useOffline } from '../platform/offline';
 import { download } from '../project/archive';
 import { courses, pathNames, pathUrl, plcLessons, plcRequired, type PathId, type Unit } from './catalog';
-import { fresh, importDraft, jsonDraft, readDraft, writeDraft, type Draft } from './drafts';
+import { previousProjectUnit, fresh, importDraft, jsonDraft, readDraft, writeDraft, type Draft } from './drafts';
 import { report } from './report';
 import ScenarioLab from './ScenarioLab';
 import WebLab from './WebLab';
@@ -101,6 +102,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
     writing = useRef<Promise<void> | undefined>(undefined);
   const blocked = useRef(false),
     alive = useRef(true);
+  const [projectLoad, setProjectLoad] = useState(0);
   const [message, setMessage] = useState(''),
     [save, setSave] = useState('Učitavanje…'),
     [busy, setBusy] = useState(false),
@@ -242,6 +244,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
     }
   };
   if (!d) return <p role="status">Učitavanje spremljenog rada…</p>;
+  const previous = previousProjectUnit(path, unit.id);
   const base = path + '-' + unit.id,
     order = courses[path],
     idx = order.findIndex((u) => u.id === unit.id);
@@ -269,8 +272,20 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           <strong>Dokaz rada</strong> {unit.proof}
         </p>
       </section>
+      {previous && (!context || schoolState) && !readOnly && <ContinueProject draft={d} previous={previous}
+        userId={schoolState?.userId} run={run} busy={busy} replace={async (next) => {
+          if (blocked.current) throw Error('Najprije izvezi rad ili učitaj zadnju spremljenu reviziju.');
+          const hasSavedWork = revision.current > 0 || (context && jsonDraft(context.initial) !== jsonDraft(fresh(path, unit.id)));
+          if (hasSavedWork && !window.confirm('Zamijeniti kod, bazu i dosadašnje pokuse ove vježbe? Tvoj zaključak ostaje spremljen.')) return;
+          change(next);
+          await flush();
+          if (!blocked.current) {
+            setProjectLoad(n => n + 1);
+            setMessage('Projekt iz ' + previous + ' spreman je za rad u ' + unit.id + '.');
+          }
+        }}/>}
       {d.unit.startsWith('I') ? (
-        <WebLab key={reload} draft={d} change={change} busy={busy || readOnly} run={run} />
+        <WebLab key={reload + '/' + projectLoad} draft={d} change={change} busy={busy || readOnly} run={run} />
       ) : (
         <ScenarioLab key={reload} draft={d} change={change} busy={busy || readOnly} run={run} />
       )}
@@ -299,7 +314,8 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
               disabled={busy || readOnly}
               onClick={() =>
                 run(async () => {
-                  change({ experiments: { ...d.experiments, [slot]: capture(d) } });
+                  change({ experiments: { ...d.experiments, [slot]: capture(d) },
+                    ...(d.unit === 'U9' && slot === 'A' ? { baseline: structuredClone(d.frames) } : {}) });
                 })
               }
             >

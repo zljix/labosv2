@@ -1,3 +1,4 @@
+import { lightTiming, lightResponse, sameLightStimuli } from './lightTiming';
 import { zipSync, strToU8 } from 'fflate';
 import { pathNames, type Unit } from './catalog';
 import type { Draft } from './drafts';
@@ -34,6 +35,16 @@ export function report(d: Draft, u: Unit) {
     ...d.frames.map((f) => JSON.stringify(f.input) + ' → ' + JSON.stringify(f.output)),
     'Trag za usporedbu',
     ...d.baseline.map((f) => JSON.stringify(f.input) + ' → ' + JSON.stringify(f.output)),
+    ...(d.unit === 'U9' ? [
+      ...([['Prethodni pokus', d.baseline], ['Trenutačni pokus', d.frames]] as const).flatMap(([label, frames]) => {
+        const measured = lightTiming(frames);
+        if (!measured || !frames.length) return [label + ' · nema mjerenja odziva'];
+        return [label + ' · broj preklapanja: ' + measured.switches,
+          ...measured.events.map(e => (e.on ? 'Uključi' : 'Isključi') + ' · ulaz ' + e.inputMs + ' ms · relej ' +
+            (e.outputMs === undefined ? '—' : e.outputMs + ' ms') + ' · ' + lightResponse(e))];
+      }),
+      sameLightStimuli(d.baseline,d.frames) ? 'Podražaji i vremena oba pokusa su isti.' : 'Usporedba zahtijeva isti niz podražaja.',
+    ] : []),
     'Dokazi sheme i sadržaja baze',
     ...(d.evidence ?? []).flatMap((v) => v.split('\n')),
     'HTTP zahtjevi i odgovori',
@@ -51,6 +62,10 @@ export function report(d: Draft, u: Unit) {
     ),
     ...[d.source, d.model, d.api, d.orm].filter(Boolean).flatMap((s) => ['Izvor programa', ...s.split('\n')]),
   ];
+  if (['U8', 'U9'].includes(u.id)) lines.push('Provjera na školskoj postaji',
+    'Sklop i korišteni ulaz / izlaz: ____________________',
+    'Zadani podražaj, očekivani i izmjereni odziv: ____________________',
+    'Opažanje učenika i potvrda nastavnika: ____________________');
   const xml = (s: string) => strToU8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + s);
   return zipSync({
     '[Content_Types].xml': xml(

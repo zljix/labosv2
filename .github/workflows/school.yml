@@ -172,6 +172,7 @@ jobs:
           LAB_TEST_DB_USER: labosv2_ci
       - name: Provjeri 35 rubrika za četvrti razred i školsko bodovanje
         run: |
+          LAB_28C_SCHOOL_COMPILER=1 node --import tsx --test verification/student-library-28c.test.ts
           node --import tsx --test verification/grade4-grading.test.ts
           node --import tsx --test verification/grade4-school-api.test.mjs
         env:

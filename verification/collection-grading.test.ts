@@ -1,3 +1,4 @@
+import { practicalWork } from './bench-28c-fixture';
 import {stationExercise} from '../src/network/stationLab';
 import {prepareStationWork} from './station-fixture';
 import {prepareCourseWork} from './http-course-fixture';
@@ -6,6 +7,7 @@ import {mqttExercise} from '../src/network/mqttLab';
 import {prepareMqttWork} from './mqtt-fixture';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { benchGroup } from '../src/grading/benchEvidence';
 import { hasText } from '../src/grading/screen';
 import oledFont from '../src/grading/oledFont.json';
 import registry from '../school/grader/profiles.json';
@@ -24,13 +26,13 @@ import { defaultScale, proposedGrade } from '../src/grading/marks';
 import { cleanCollectionSources } from '../src/platform/collectionPrivacy';
 import type { Project } from '../src/project/model';
 
-function starter(set: string, id: string, target = 'micropython'): Project {
+function starter(set: string, id: string, target = 'micropython', previousLibrary = false): Project {
   return JSON.parse(
-    readFileSync('.build/school-catalog/' + set + '-' + id.replace('.', '_') + '-' + target + '.json', 'utf8')
+    readFileSync('.build/school-catalog/' + set + '-' + id.replace('.', '_') + '-' + target + (previousLibrary && /^V4\.[23]$/.test(id) ? '-starija' : '') + '.json', 'utf8')
   );
 }
-async function official(key: string, p: Project) {
-  return gradeJob(jobFor(p, collectionProfile(key)), { root: process.cwd() });
+async function official(key: string, p: Project, version?: number) {
+  return gradeJob(jobFor(p, collectionProfile(key, version)), { root: process.cwd() });
 }
 
 test('OLED text recognises adjacent rows printed at the worksheet line spacing', () => {
@@ -164,11 +166,11 @@ test('saving an offline snapshot for school removes temporary binaries and redac
   assert(JSON.parse(p.files[trialFile(0)]).files['main.py']);
 });
 
-test('original and modified MicroPython experiments receive full points for every distinct IoT/US worksheet', async () => {
+test('published MicroPython worksheets retain full points under their original assignment rubrics', async () => {
   const failures = [];
   for (const id of Object.keys(practiceCriteria) as ExerciseId[]) {
     const track = id.startsWith('V3.') ? 'us' : 'iot',
-      p = starter(track, id);
+      p = starter(track, id, 'micropython', true);
     const mqtt=mqttExercise(p);
     const station=stationExercise(p);
     if(station){prepareStationWork(p,station);}
@@ -186,7 +188,9 @@ test('original and modified MicroPython experiments receive full points for ever
       p.files[trialFile(1)] = trialSnapshot(p, inputs);
       p.files[responseFile] = String(practiceCriteria[id].answer + 1);
     }
-    const r = await official(track + '/' + id, p);
+    const key = track + '/' + id;
+    const previous = /^V4\.[23]$/.test(id) ? 2 : benchGroup(key) ? 1 : undefined;
+    const r = await official(key, p, previous);
     if (r.points !== 10)
       failures.push([id, r.status, r.criteria?.filter((c: any) => !c.passed).map((c: any) => c.id)]);
   }
@@ -311,7 +315,7 @@ test('V4.2 checks the library function and V4.3 reuses one file with a different
   const root=process.cwd(),s3Toolchain=process.env.LAB_S3_TOOLCHAIN_ROOT;
   for(const target of ['micropython','s3-cpp'])await t.test(target,{skip:target==='s3-cpp'&&!s3Toolchain,timeout:240000},async()=>{
     for(const id of ['V4.2','V4.3'] as const){
-      const project=starter('iot',id,target), key='iot/'+id;
+      const project=starter('iot',id,target,true), key='iot/'+id;
       const grade=(version:number)=>gradeJob(jobFor(project,collectionProfile(key,version)),{root,compile:true,s3Toolchain});
       project.files[trialFile(0)]=trialSnapshot(project);
       const inputs=modifiedPractice(id,project);
@@ -335,4 +339,20 @@ test('V4.2 checks the library function and V4.3 reuses one file with a different
       }
     }
   });
+});
+
+test('the official checker grades all fifteen practical worksheets and rejects a missing bench record', async () => {
+  const profiles=registry.profiles.filter(p=>p.checkerVersion==='28C.1' && p.id.endsWith('@2'));
+  assert.equal(profiles.length,15);
+  for(const profile of profiles) {
+    const [set,id]=profile.taskKey.split('/');
+    const p=practicalWork(profile.taskKey,starter(set,id));
+    const full=await official(profile.taskKey,p);
+    assert.deepEqual(full.criteria?.map((c:{points:number})=>c.points),[2,1,3,2,2],profile.id+' '+JSON.stringify(full));
+    if(id==='V1.5' && set==='iot') {
+      delete p.files['mjerni-pokusi.json'];
+      const partial=await official(profile.taskKey,p);
+      assert.deepEqual(partial.criteria?.map((c:{points:number})=>c.points),[2,0,3,0,2]);
+    }
+  }
 });

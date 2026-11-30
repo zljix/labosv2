@@ -55,7 +55,7 @@ async function localTrial(
     if (!artifact) {
       const rig = group === 'urs-lv' ? null : practices[id as ExerciseId].rig;
       const paths =
-        stationVersion(t.key)===t.version ? stationBuildPaths(id) : mqttVersion(t.key)===t.version && (id!=='V2.3' || t.index===1) ? ['pokusi/mqtt/pocetni.json'] : isHttpExercise(id) && (t.version===2 || t.version===3) ? courseBuildPaths(id,t.index,t.version) : rig === 'network'
+        (t.version===3 && /^(iot|us)\/V4\.[23]$/.test(t.key)) ? ['pokusi/biblioteka/pocetni-a.json','pokusi/biblioteka/pocetni-b.json'] : stationVersion(t.key)===t.version ? stationBuildPaths(id) : mqttVersion(t.key)===t.version && (id!=='V2.3' || t.index===1) ? ['pokusi/mqtt/pocetni.json'] : isHttpExercise(id) && (t.version===2 || t.version===3) ? courseBuildPaths(id,t.index,t.version) : rig === 'network'
           ? ['', '-mqtt', '-tcp'].map((s) => 'pokusi/network/pocetni' + s + '.json')
           : rig
             ? ['pokusi/' + rig + '/pocetni.json']
@@ -71,7 +71,7 @@ async function localTrial(
         }
       }
     }
-    if (!artifact && (t.ledProbe || t.libraryB === false || t.functionProbe)) {
+    if (!artifact && (t.ledProbe || t.libraryB === false || t.functionProbe || t.studentRun)) {
       signal.throwIfAborted();
       const avr=t.project.runtimeProfile.id==='arduino-avr';
       const bound=original.files['school-attempt.json'];

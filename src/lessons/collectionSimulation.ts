@@ -1,3 +1,4 @@
+import {studentLibraryFiles} from './studentLibrary';
 import {stationVersion,stationProfile} from '../network/stationLab';
 import {mqttVersion,mqttProfile} from '../network/mqttLab';
 import {isHttpExercise} from '../network/httpLab';
@@ -61,7 +62,8 @@ function setupRig(rig:Practice['rig']){
   return {c,sensor};
 }
 
-export async function createPractice(k:PracticeKey){
+export async function createPractice(k:PracticeKey, options:{withBuild?:boolean; gradingVersion?:number}={}){
+  const version=options.gradingVersion ?? currentCollectionVersion(k.track+'/'+k.exercise);
   const {rig}=practices[k.exercise],mp=k.edition==='MicroPython',ext=mp?'py':'ino',header=mp?'py':'h';
   async function source(path:string){
     const r=await fetch(runtimeAsset('pokusi/'+path));
@@ -95,10 +97,15 @@ export async function createPractice(k:PracticeKey){
     }
   }
   if(!station && ['model','alarm','library','network'].includes(rig))project.files['ventil.'+header]=await source('common/ventil.'+header);
-  project.files['zbirka.json']=JSON.stringify({...k,...(http?{httpProfile:mp?'mp-http-1':'cpp-http-1'}:{}),...(mqtt?{mqttProfile:mqttProfile(project)}:{}),...(station?{stationProfile:stationProfile(project)}:{}),instructions:station?'v17':mqtt?'v16':http?'v15':'v14',simulation:1,answerOrder:1,...(currentCollectionVersion(key)>1?{gradingVersion:currentCollectionVersion(key)}:{})});
-  if(!mp){
+  project.files['zbirka.json']=JSON.stringify({...k,...(http?{httpProfile:mp?'mp-http-1':'cpp-http-1'}:{}),...(mqtt?{mqttProfile:mqttProfile(project)}:{}),...(station?{stationProfile:stationProfile(project)}:{}),instructions:station?'v17':mqtt?'v16':http?'v15':'v14',simulation:1,answerOrder:1,...(version>1?{gradingVersion:version}:{})});
+  const student = version===3 && (k.exercise==='V4.2' || k.exercise==='V4.3');
+  if(student) {
+    delete project.files['ventil.'+header];
+    Object.assign(project.files,await studentLibraryFiles(mp));
+  }
+  if(!mp && options.withBuild!==false){
     const suffix=station?'-'+k.exercise.at(-1):rig==='network'&&!mode&&protocol!=='HTTP'?'-'+protocol.toLowerCase():'';
-    const compiled=JSON.parse(await source(folder+'/pocetni'+suffix+'.json'));
+    const compiled=JSON.parse(await source(student ? 'biblioteka/pocetni-a.json' : folder+'/pocetni'+suffix+'.json'));
     await validateArtifact(project,compiled);
     project.files[S3_BUILD_FILE]=JSON.stringify(compiled);
   }

@@ -1,0 +1,44 @@
+{
+  "profileId": "28B-us2-U9@1",
+  "status": "evaluated",
+  "points": 10,
+  "maxPoints": 10,
+  "criteria": [
+    {
+      "id": "osnova",
+      "description": "Slabi i jaki podražaj daju potrebne izlaze.",
+      "maxPoints": 3,
+      "passed": true,
+      "points": 3,
+      "explanation": "Očekivano [false,true,false] · opaženo [false,true,false]"
+    },
+    {
+      "id": "primjena",
+      "description": "Histereza zadržava stanje oko praga i smanjuje broj preklapanja.",
+      "maxPoints": 3,
+      "passed": true,
+      "points": 3,
+      "explanation": "Očekivano [true,true,true,true] · opaženo [true,true,true,true]"
+    },
+    {
+      "id": "granica",
+      "description": "Odziv na odlazak i ručnu naredbu očuvan je i nakon optimizacije.",
+      "maxPoints": 2,
+      "passed": true,
+      "points": 2,
+      "explanation": "Očekivano [false,true,false] · opaženo [false,true,false]"
+    },
+    {
+      "id": "pokusi",
+      "description": "Pokus B smanjuje stvarni broj preklapanja u odnosu na A uz iste podražaje i očuvane krajnje izlaze.",
+      "maxPoints": 2,
+      "passed": true,
+      "points": 2,
+      "explanation": "Broj preklapanja A → B: 5 → 3."
+    }
+  ],
+  "provenance": {
+    "method": "isolated-source-replay",
+    "station": "simulator ulaza i izlaza"
+  }
+}

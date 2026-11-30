@@ -53,7 +53,9 @@ import LessonPanel, {LessonCatalog} from "../lessons/LessonPanel";
 import {LabReadings} from '../lessons/LabReadings';
 import {OutputCapture, type SaveCapture} from '../lessons/CaptureButtons';
 import {pathNames,pathUrl,type PathId} from '../grade4/catalog';
-import {projectCollectionVersion} from '../grading/collections';
+import {benchGroup} from '../grading/benchEvidence';
+import {libraryFile as studentLibraryFile} from '../lessons/studentLibrary';
+import {currentCollectionVersion,projectCollectionVersion} from '../grading/collections';
 import {CollectionCheck} from '../grading/CollectionCheck';
 import type {CollectionStep} from '../grading/CollectionScores';
 import {UrsLabPanel} from '../lessons/UrsLabPanel';
@@ -514,7 +516,9 @@ export default function App() {
     await action(async()=>{
       await ws.flush();
       const rows=await ws.list();
+      const taskKey=key.track+'/'+key.exercise, updated=benchGroup(taskKey)||['V4.2','V4.3'].includes(key.exercise);
       const previous=rows.find(row=>{
+        if(updated && projectCollectionVersion(taskKey,row.document)!==currentCollectionVersion(taskKey))return false;
         const saved=readPractice(row.document);
         return saved?.track===key.track && saved.exercise===key.exercise && saved.edition===key.edition && (!isHttpExercise(key.exercise) || key.track!=='iot' || httpExercise(row.document)===key.exercise) && (!mqttVersion(key.track+'/'+key.exercise) || mqttExercise(row.document)===key.exercise) && (!stationVersion(key.track+'/'+key.exercise)||stationExercise(row.document)===key.exercise) && !readSchoolBinding(row.document);
       });
@@ -522,9 +526,9 @@ export default function App() {
       if(next && key.exercise==='V4.3'){
         const prior=rows.find(row=>{
           const saved=readPractice(row.document);
-          return saved?.track===key.track && saved.edition===key.edition && saved.exercise==='V4.2' && (!stationVersion(key.track+'/'+key.exercise)||stationExercise(row.document)===key.exercise) && !readSchoolBinding(row.document);
+          return Boolean(row.document.files[studentLibraryFile(next)]) && saved?.track===key.track && saved.edition===key.edition && saved.exercise==='V4.2' && (!stationVersion(key.track+'/'+key.exercise)||stationExercise(row.document)===key.exercise) && !readSchoolBinding(row.document);
         });
-        const library=key.edition==='Arduino'?'ventil.h':'ventil.py';
+        const library=studentLibraryFile(next);
         if(prior?.document.files[library] && prior.document.files[library]!==next.files[library]){
           next.files[library]=prior.document.files[library];
           delete next.files['s3-build.json'];

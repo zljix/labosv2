@@ -1,7 +1,7 @@
 {
   "format": "labosv2-grading-coverage",
   "version": 1,
-  "sourceVersion": "0.18.0-beta.2",
+  "sourceVersion": "0.18.0-beta.3",
   "totals": {
     "exercises": 183,
     "combinations": 443,
@@ -196,36 +196,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "LED i ispis izmjenjuju oba stanja.",
+        "Izmjeri napon između naponskog voda i mase.",
         "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu.",
+        "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V1.2@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-iot-V1.2@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.2 · Mjerna postaja i program",
+        "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "criteria": [
           {
-            "description": "LED i ispis izmjenjuju oba stanja.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "LED i ispis izmjenjuju oba stanja."
           },
           {
-            "description": "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izmjeri napon između naponskog voda i mase."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu."
           },
           {
-            "description": "Što pri prekinutom povratnom vodu i dalje možeš opažati?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -240,36 +252,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "LED i ispis izmjenjuju oba stanja.",
+        "Izmjeri napon između naponskog voda i mase.",
         "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu.",
+        "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V1.2@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-iot-V1.2@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.2 · Mjerna postaja i program",
+        "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "criteria": [
           {
-            "description": "LED i ispis izmjenjuju oba stanja.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "LED i ispis izmjenjuju oba stanja."
           },
           {
-            "description": "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izmjeri napon između naponskog voda i mase."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu."
           },
           {
-            "description": "Što pri prekinutom povratnom vodu i dalje možeš opažati?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -284,36 +308,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Obje faze treptanja traju oko 500 ms.",
+        "Izmjeri napon između naponskog voda i mase.",
         "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms.",
+        "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "Koliki je period ako svaka faza traje 1000 ms?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V1.3@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-iot-V1.3@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.3 · Mjerna postaja i program",
+        "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "criteria": [
           {
-            "description": "Obje faze treptanja traju oko 500 ms.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Obje faze treptanja traju oko 500 ms."
           },
           {
-            "description": "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izmjeri napon između naponskog voda i mase."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms."
           },
           {
-            "description": "Koliki je period ako svaka faza traje 1000 ms?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koliki je period ako svaka faza traje 1000 ms?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -328,36 +364,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Obje faze treptanja traju oko 500 ms.",
+        "Izmjeri napon između naponskog voda i mase.",
         "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms.",
+        "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "Koliki je period ako svaka faza traje 1000 ms?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V1.3@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-iot-V1.3@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.3 · Mjerna postaja i program",
+        "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "criteria": [
           {
-            "description": "Obje faze treptanja traju oko 500 ms.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Obje faze treptanja traju oko 500 ms."
           },
           {
-            "description": "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izmjeri napon između naponskog voda i mase."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms."
           },
           {
-            "description": "Koliki je period ako svaka faza traje 1000 ms?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koliki je period ako svaka faza traje 1000 ms?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -460,36 +508,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "LED reagira na promjenu osvjetljenja s 30 na 500 lx.",
+        "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje.",
         "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx.",
+        "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
         "Kako odabrati prag iz dvaju udaljenih mjerenja?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V1.5@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-iot-V1.5@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.5 · Mjerna postaja i program",
+        "instructions": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje. Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
         "criteria": [
           {
-            "description": "LED reagira na promjenu osvjetljenja s 30 na 500 lx.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "LED reagira na promjenu osvjetljenja s 30 na 500 lx."
           },
           {
-            "description": "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx."
           },
           {
-            "description": "Kako odabrati prag iz dvaju udaljenih mjerenja?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Kako odabrati prag iz dvaju udaljenih mjerenja?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -504,36 +564,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "LED reagira na promjenu osvjetljenja s 30 na 500 lx.",
+        "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje.",
         "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx.",
+        "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
         "Kako odabrati prag iz dvaju udaljenih mjerenja?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V1.5@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-iot-V1.5@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.5 · Mjerna postaja i program",
+        "instructions": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje. Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
         "criteria": [
           {
-            "description": "LED reagira na promjenu osvjetljenja s 30 na 500 lx.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "LED reagira na promjenu osvjetljenja s 30 na 500 lx."
           },
           {
-            "description": "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx."
           },
           {
-            "description": "Kako odabrati prag iz dvaju udaljenih mjerenja?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Kako odabrati prag iz dvaju udaljenih mjerenja?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -636,36 +708,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Početno korigirano očitanje jednako je sirovom.",
+        "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
         "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz.",
+        "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V1.7@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-iot-V1.7@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.7 · Mjerna postaja i program",
+        "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "criteria": [
           {
-            "description": "Početno korigirano očitanje jednako je sirovom.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Početno korigirano očitanje jednako je sirovom."
           },
           {
-            "description": "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz."
           },
           {
-            "description": "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -680,36 +764,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Početno korigirano očitanje jednako je sirovom.",
+        "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
         "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz.",
+        "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V1.7@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-iot-V1.7@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.7 · Mjerna postaja i program",
+        "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "criteria": [
           {
-            "description": "Početno korigirano očitanje jednako je sirovom.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Početno korigirano očitanje jednako je sirovom."
           },
           {
-            "description": "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz."
           },
           {
-            "description": "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -724,36 +820,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Servo prati dvije zadane širine impulsa za 30° i 90°.",
+        "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
         "Za završni pokus promijeni drugi kut na 150°.",
+        "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V1.8@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-iot-V1.8@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.8 · Mjerna postaja i program",
+        "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "criteria": [
           {
-            "description": "Servo prati dvije zadane širine impulsa za 30° i 90°.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Servo prati dvije zadane širine impulsa za 30° i 90°."
           },
           {
-            "description": "Za završni pokus promijeni drugi kut na 150°.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Za završni pokus promijeni drugi kut na 150°."
           },
           {
-            "description": "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -768,36 +876,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Servo prati dvije zadane širine impulsa za 30° i 90°.",
+        "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
         "Za završni pokus promijeni drugi kut na 150°.",
+        "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V1.8@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-iot-V1.8@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.8 · Mjerna postaja i program",
+        "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "criteria": [
           {
-            "description": "Servo prati dvije zadane širine impulsa za 30° i 90°.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Servo prati dvije zadane širine impulsa za 30° i 90°."
           },
           {
-            "description": "Za završni pokus promijeni drugi kut na 150°.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Za završni pokus promijeni drugi kut na 150°."
           },
           {
-            "description": "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -2195,37 +2315,43 @@
       "id": "iot/V4.2/micropython",
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
-        "Program A koristi zajedničku odluku s početnim pragom.",
-        "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
-        "Gdje treba održavati pravilo kojeg se koriste oba programa?"
+        "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+        "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+        "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+        "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V4.2@2",
-        "checkerVersion": "26D.1",
-        "title": "Provjera funkcije u biblioteci",
-        "instructions": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
+        "profileId": "26C-iot-V4.2@3",
+        "checkerVersion": "28C.1",
+        "title": "V4.2 · Učenička biblioteka S1–S3",
+        "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
         "criteria": [
           {
-            "description": "Program A koristi zajedničku odluku s početnim pragom.",
-            "id": "pocetni",
-            "maxPoints": 3
+            "id": "S1",
+            "maxPoints": 3,
+            "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
           },
           {
-            "description": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
-            "id": "izmjena",
-            "maxPoints": 5
+            "id": "S2",
+            "maxPoints": 2,
+            "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
           },
           {
-            "description": "Gdje treba održavati pravilo kojeg se koriste oba programa?",
-            "id": "tumacenje",
-            "maxPoints": 2
+            "id": "S3",
+            "maxPoints": 3,
+            "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+          },
+          {
+            "id": "AB",
+            "maxPoints": 2,
+            "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -2239,37 +2365,43 @@
       "id": "iot/V4.2/s3-cpp",
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
-        "Program A koristi zajedničku odluku s početnim pragom.",
-        "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
-        "Gdje treba održavati pravilo kojeg se koriste oba programa?"
+        "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+        "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+        "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+        "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V4.2@2",
-        "checkerVersion": "26D.1",
-        "title": "Provjera funkcije u biblioteci",
-        "instructions": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
+        "profileId": "26C-iot-V4.2@3",
+        "checkerVersion": "28C.1",
+        "title": "V4.2 · Učenička biblioteka S1–S3",
+        "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
         "criteria": [
           {
-            "description": "Program A koristi zajedničku odluku s početnim pragom.",
-            "id": "pocetni",
-            "maxPoints": 3
+            "id": "S1",
+            "maxPoints": 3,
+            "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
           },
           {
-            "description": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
-            "id": "izmjena",
-            "maxPoints": 5
+            "id": "S2",
+            "maxPoints": 2,
+            "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
           },
           {
-            "description": "Gdje treba održavati pravilo kojeg se koriste oba programa?",
-            "id": "tumacenje",
-            "maxPoints": 2
+            "id": "S3",
+            "maxPoints": 3,
+            "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+          },
+          {
+            "id": "AB",
+            "maxPoints": 2,
+            "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -2283,37 +2415,43 @@
       "id": "iot/V4.3/micropython",
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
-        "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
-        "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
-        "Što programu B daje ponovljivost?"
+        "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+        "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+        "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+        "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V4.3@2",
-        "checkerVersion": "26D.1",
-        "title": "Ponovna uporaba biblioteke u A i B",
-        "instructions": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
+        "profileId": "26C-iot-V4.3@3",
+        "checkerVersion": "28C.1",
+        "title": "V4.3 · Učenička biblioteka S1–S3",
+        "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
         "criteria": [
           {
-            "description": "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
-            "id": "pocetni",
-            "maxPoints": 3
+            "id": "S1",
+            "maxPoints": 3,
+            "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
           },
           {
-            "description": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
-            "id": "izmjena",
-            "maxPoints": 5
+            "id": "S2",
+            "maxPoints": 2,
+            "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
           },
           {
-            "description": "Što programu B daje ponovljivost?",
-            "id": "tumacenje",
-            "maxPoints": 2
+            "id": "S3",
+            "maxPoints": 3,
+            "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+          },
+          {
+            "id": "AB",
+            "maxPoints": 2,
+            "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -2327,37 +2465,43 @@
       "id": "iot/V4.3/s3-cpp",
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
-        "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
-        "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
-        "Što programu B daje ponovljivost?"
+        "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+        "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+        "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+        "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-iot-V4.3@2",
-        "checkerVersion": "26D.1",
-        "title": "Ponovna uporaba biblioteke u A i B",
-        "instructions": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
+        "profileId": "26C-iot-V4.3@3",
+        "checkerVersion": "28C.1",
+        "title": "V4.3 · Učenička biblioteka S1–S3",
+        "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
         "criteria": [
           {
-            "description": "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
-            "id": "pocetni",
-            "maxPoints": 3
+            "id": "S1",
+            "maxPoints": 3,
+            "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
           },
           {
-            "description": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
-            "id": "izmjena",
-            "maxPoints": 5
+            "id": "S2",
+            "maxPoints": 2,
+            "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
           },
           {
-            "description": "Što programu B daje ponovljivost?",
-            "id": "tumacenje",
-            "maxPoints": 2
+            "id": "S3",
+            "maxPoints": 3,
+            "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+          },
+          {
+            "id": "AB",
+            "maxPoints": 2,
+            "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3028,36 +3172,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "LED i ispis izmjenjuju oba stanja.",
+        "Izmjeri napon između naponskog voda i mase.",
         "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu.",
+        "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V1.2@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V1.2@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.2 · Mjerna postaja i program",
+        "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "criteria": [
           {
-            "description": "LED i ispis izmjenjuju oba stanja.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "LED i ispis izmjenjuju oba stanja."
           },
           {
-            "description": "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izmjeri napon između naponskog voda i mase."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu."
           },
           {
-            "description": "Što pri prekinutom povratnom vodu i dalje možeš opažati?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3072,36 +3228,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "LED i ispis izmjenjuju oba stanja.",
+        "Izmjeri napon između naponskog voda i mase.",
         "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu.",
+        "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V1.2@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V1.2@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.2 · Mjerna postaja i program",
+        "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "criteria": [
           {
-            "description": "LED i ispis izmjenjuju oba stanja.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "LED i ispis izmjenjuju oba stanja."
           },
           {
-            "description": "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izmjeri napon između naponskog voda i mase."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu."
           },
           {
-            "description": "Što pri prekinutom povratnom vodu i dalje možeš opažati?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3116,36 +3284,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Obje faze treptanja traju oko 500 ms.",
+        "Izmjeri napon između naponskog voda i mase.",
         "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms.",
+        "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "Koliki je period ako svaka faza traje 1000 ms?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V1.3@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V1.3@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.3 · Mjerna postaja i program",
+        "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "criteria": [
           {
-            "description": "Obje faze treptanja traju oko 500 ms.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Obje faze treptanja traju oko 500 ms."
           },
           {
-            "description": "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izmjeri napon između naponskog voda i mase."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms."
           },
           {
-            "description": "Koliki je period ako svaka faza traje 1000 ms?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koliki je period ako svaka faza traje 1000 ms?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3160,36 +3340,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Obje faze treptanja traju oko 500 ms.",
+        "Izmjeri napon između naponskog voda i mase.",
         "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms.",
+        "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "Koliki je period ako svaka faza traje 1000 ms?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V1.3@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V1.3@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.3 · Mjerna postaja i program",
+        "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
         "criteria": [
           {
-            "description": "Obje faze treptanja traju oko 500 ms.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Obje faze treptanja traju oko 500 ms."
           },
           {
-            "description": "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izmjeri napon između naponskog voda i mase."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms."
           },
           {
-            "description": "Koliki je period ako svaka faza traje 1000 ms?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koliki je period ako svaka faza traje 1000 ms?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3292,36 +3484,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "LED reagira na promjenu osvjetljenja s 30 na 500 lx.",
+        "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje.",
         "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx.",
+        "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
         "Kako odabrati prag iz dvaju udaljenih mjerenja?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V1.5@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V1.5@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.5 · Mjerna postaja i program",
+        "instructions": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje. Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
         "criteria": [
           {
-            "description": "LED reagira na promjenu osvjetljenja s 30 na 500 lx.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "LED reagira na promjenu osvjetljenja s 30 na 500 lx."
           },
           {
-            "description": "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx."
           },
           {
-            "description": "Kako odabrati prag iz dvaju udaljenih mjerenja?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Kako odabrati prag iz dvaju udaljenih mjerenja?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3336,36 +3540,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "LED reagira na promjenu osvjetljenja s 30 na 500 lx.",
+        "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje.",
         "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx.",
+        "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
         "Kako odabrati prag iz dvaju udaljenih mjerenja?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V1.5@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V1.5@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.5 · Mjerna postaja i program",
+        "instructions": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje. Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
         "criteria": [
           {
-            "description": "LED reagira na promjenu osvjetljenja s 30 na 500 lx.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "LED reagira na promjenu osvjetljenja s 30 na 500 lx."
           },
           {
-            "description": "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx."
           },
           {
-            "description": "Kako odabrati prag iz dvaju udaljenih mjerenja?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Kako odabrati prag iz dvaju udaljenih mjerenja?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3468,36 +3684,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Početno korigirano očitanje jednako je sirovom.",
+        "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
         "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz.",
+        "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V1.7@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V1.7@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.7 · Mjerna postaja i program",
+        "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "criteria": [
           {
-            "description": "Početno korigirano očitanje jednako je sirovom.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Početno korigirano očitanje jednako je sirovom."
           },
           {
-            "description": "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz."
           },
           {
-            "description": "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3512,36 +3740,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Početno korigirano očitanje jednako je sirovom.",
+        "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
         "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz.",
+        "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V1.7@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V1.7@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.7 · Mjerna postaja i program",
+        "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "criteria": [
           {
-            "description": "Početno korigirano očitanje jednako je sirovom.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Početno korigirano očitanje jednako je sirovom."
           },
           {
-            "description": "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz."
           },
           {
-            "description": "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3556,36 +3796,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Servo prati dvije zadane širine impulsa za 30° i 90°.",
+        "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
         "Za završni pokus promijeni drugi kut na 150°.",
+        "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V1.8@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V1.8@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.8 · Mjerna postaja i program",
+        "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "criteria": [
           {
-            "description": "Servo prati dvije zadane širine impulsa za 30° i 90°.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Servo prati dvije zadane širine impulsa za 30° i 90°."
           },
           {
-            "description": "Za završni pokus promijeni drugi kut na 150°.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Za završni pokus promijeni drugi kut na 150°."
           },
           {
-            "description": "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3600,36 +3852,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Servo prati dvije zadane širine impulsa za 30° i 90°.",
+        "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
         "Za završni pokus promijeni drugi kut na 150°.",
+        "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V1.8@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V1.8@2",
+        "checkerVersion": "28C.1",
+        "title": "V1.8 · Mjerna postaja i program",
+        "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
         "criteria": [
           {
-            "description": "Servo prati dvije zadane širine impulsa za 30° i 90°.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Servo prati dvije zadane širine impulsa za 30° i 90°."
           },
           {
-            "description": "Za završni pokus promijeni drugi kut na 150°.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Za završni pokus promijeni drugi kut na 150°."
           },
           {
-            "description": "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3820,36 +4084,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Na valjanu temperaturu odgovaraju LED i servo na sklopu.",
+        "Odaberi dio za zadani sklop i zapiši razlog odabira.",
         "Zabilježi simulaciju sklopljenog modela na 28 °C.",
+        "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "Čemu služi zajednička masa izvora i pločice?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V3.1@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V3.1@2",
+        "checkerVersion": "28C.1",
+        "title": "V3.1 · Mjerna postaja i program",
+        "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "criteria": [
           {
-            "description": "Na valjanu temperaturu odgovaraju LED i servo na sklopu.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Na valjanu temperaturu odgovaraju LED i servo na sklopu."
           },
           {
-            "description": "Zabilježi simulaciju sklopljenog modela na 28 °C.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi simulaciju sklopljenog modela na 28 °C."
           },
           {
-            "description": "Čemu služi zajednička masa izvora i pločice?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Čemu služi zajednička masa izvora i pločice?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3864,36 +4140,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Na valjanu temperaturu odgovaraju LED i servo na sklopu.",
+        "Odaberi dio za zadani sklop i zapiši razlog odabira.",
         "Zabilježi simulaciju sklopljenog modela na 28 °C.",
+        "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "Čemu služi zajednička masa izvora i pločice?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V3.1@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V3.1@2",
+        "checkerVersion": "28C.1",
+        "title": "V3.1 · Mjerna postaja i program",
+        "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "criteria": [
           {
-            "description": "Na valjanu temperaturu odgovaraju LED i servo na sklopu.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Na valjanu temperaturu odgovaraju LED i servo na sklopu."
           },
           {
-            "description": "Zabilježi simulaciju sklopljenog modela na 28 °C.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi simulaciju sklopljenog modela na 28 °C."
           },
           {
-            "description": "Čemu služi zajednička masa izvora i pločice?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Čemu služi zajednička masa izvora i pločice?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3908,36 +4196,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Servo na zasebnom napajanju postiže početna dva položaja.",
+        "Odaberi dio za zadani sklop i zapiši razlog odabira.",
         "Zabilježi drugi cilj od 150° prije vraćanja početne vrijednosti.",
+        "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "Koji vod prenosi naredbu položaja?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V3.2@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V3.2@2",
+        "checkerVersion": "28C.1",
+        "title": "V3.2 · Mjerna postaja i program",
+        "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "criteria": [
           {
-            "description": "Servo na zasebnom napajanju postiže početna dva položaja.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Servo na zasebnom napajanju postiže početna dva položaja."
           },
           {
-            "description": "Zabilježi drugi cilj od 150° prije vraćanja početne vrijednosti.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi drugi cilj od 150° prije vraćanja početne vrijednosti."
           },
           {
-            "description": "Koji vod prenosi naredbu položaja?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koji vod prenosi naredbu položaja?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3952,36 +4252,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Servo na zasebnom napajanju postiže početna dva položaja.",
+        "Odaberi dio za zadani sklop i zapiši razlog odabira.",
         "Zabilježi drugi cilj od 150° prije vraćanja početne vrijednosti.",
+        "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "Koji vod prenosi naredbu položaja?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V3.2@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V3.2@2",
+        "checkerVersion": "28C.1",
+        "title": "V3.2 · Mjerna postaja i program",
+        "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "criteria": [
           {
-            "description": "Servo na zasebnom napajanju postiže početna dva položaja.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Servo na zasebnom napajanju postiže početna dva položaja."
           },
           {
-            "description": "Zabilježi drugi cilj od 150° prije vraćanja početne vrijednosti.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi drugi cilj od 150° prije vraćanja početne vrijednosti."
           },
           {
-            "description": "Koji vod prenosi naredbu položaja?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koji vod prenosi naredbu položaja?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -3996,36 +4308,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Valjano očitanje upravlja LED-om i servom.",
+        "Odaberi dio za zadani sklop i zapiši razlog odabira.",
         "Za provjeru odaberi granu DQ. U izborniku senzora Pokus pogreške odaberi Odspojen DQ i zabilježi pokus prije popravka.",
+        "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "Koje opažanje upućuje na prekid grane senzora?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V3.3@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V3.3@2",
+        "checkerVersion": "28C.1",
+        "title": "V3.3 · Mjerna postaja i program",
+        "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "criteria": [
           {
-            "description": "Valjano očitanje upravlja LED-om i servom.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Valjano očitanje upravlja LED-om i servom."
           },
           {
-            "description": "Za provjeru odaberi granu DQ. U izborniku senzora Pokus pogreške odaberi Odspojen DQ i zabilježi pokus prije popravka.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Za provjeru odaberi granu DQ. U izborniku senzora Pokus pogreške odaberi Odspojen DQ i zabilježi pokus prije popravka."
           },
           {
-            "description": "Koje opažanje upućuje na prekid grane senzora?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koje opažanje upućuje na prekid grane senzora?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -4040,36 +4364,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Valjano očitanje upravlja LED-om i servom.",
+        "Odaberi dio za zadani sklop i zapiši razlog odabira.",
         "Za provjeru odaberi granu DQ. U izborniku senzora Pokus pogreške odaberi Odspojen DQ i zabilježi pokus prije popravka.",
+        "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "Koje opažanje upućuje na prekid grane senzora?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V3.3@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V3.3@2",
+        "checkerVersion": "28C.1",
+        "title": "V3.3 · Mjerna postaja i program",
+        "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "criteria": [
           {
-            "description": "Valjano očitanje upravlja LED-om i servom.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Valjano očitanje upravlja LED-om i servom."
           },
           {
-            "description": "Za provjeru odaberi granu DQ. U izborniku senzora Pokus pogreške odaberi Odspojen DQ i zabilježi pokus prije popravka.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Za provjeru odaberi granu DQ. U izborniku senzora Pokus pogreške odaberi Odspojen DQ i zabilježi pokus prije popravka."
           },
           {
-            "description": "Koje opažanje upućuje na prekid grane senzora?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koje opažanje upućuje na prekid grane senzora?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -4084,36 +4420,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Pri promjeni temperature rade obje izlazne grane.",
+        "Odaberi dio za zadani sklop i zapiši razlog odabira.",
         "Zabilježi odspojeni signal serva uz ispravan senzor i LED, zatim obnovi spoj.",
+        "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "Ako LED prati temperaturu, a servo nema impulse, koju granu prvo provjeriti?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V3.4@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V3.4@2",
+        "checkerVersion": "28C.1",
+        "title": "V3.4 · Mjerna postaja i program",
+        "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "criteria": [
           {
-            "description": "Pri promjeni temperature rade obje izlazne grane.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Pri promjeni temperature rade obje izlazne grane."
           },
           {
-            "description": "Zabilježi odspojeni signal serva uz ispravan senzor i LED, zatim obnovi spoj.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi odspojeni signal serva uz ispravan senzor i LED, zatim obnovi spoj."
           },
           {
-            "description": "Ako LED prati temperaturu, a servo nema impulse, koju granu prvo provjeriti?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Ako LED prati temperaturu, a servo nema impulse, koju granu prvo provjeriti?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -4128,36 +4476,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Pri promjeni temperature rade obje izlazne grane.",
+        "Odaberi dio za zadani sklop i zapiši razlog odabira.",
         "Zabilježi odspojeni signal serva uz ispravan senzor i LED, zatim obnovi spoj.",
+        "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "Ako LED prati temperaturu, a servo nema impulse, koju granu prvo provjeriti?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V3.4@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V3.4@2",
+        "checkerVersion": "28C.1",
+        "title": "V3.4 · Mjerna postaja i program",
+        "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "criteria": [
           {
-            "description": "Pri promjeni temperature rade obje izlazne grane.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Pri promjeni temperature rade obje izlazne grane."
           },
           {
-            "description": "Zabilježi odspojeni signal serva uz ispravan senzor i LED, zatim obnovi spoj.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi odspojeni signal serva uz ispravan senzor i LED, zatim obnovi spoj."
           },
           {
-            "description": "Ako LED prati temperaturu, a servo nema impulse, koju granu prvo provjeriti?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Ako LED prati temperaturu, a servo nema impulse, koju granu prvo provjeriti?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -4172,36 +4532,48 @@
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
         "Regulator otvara na 27 °C i zatvara na 26 °C.",
+        "Odaberi dio za zadani sklop i zapiši razlog odabira.",
         "Zabilježi pokus s popravljenom vezom i temperaturom 25 °C. Provjera izaziva prekid i oporavak na toj inačici.",
+        "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "Koji je dokaz oporavka senzora?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V3.5@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V3.5@2",
+        "checkerVersion": "28C.1",
+        "title": "V3.5 · Mjerna postaja i program",
+        "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "criteria": [
           {
-            "description": "Regulator otvara na 27 °C i zatvara na 26 °C.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Regulator otvara na 27 °C i zatvara na 26 °C."
           },
           {
-            "description": "Zabilježi pokus s popravljenom vezom i temperaturom 25 °C. Provjera izaziva prekid i oporavak na toj inačici.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi pokus s popravljenom vezom i temperaturom 25 °C. Provjera izaziva prekid i oporavak na toj inačici."
           },
           {
-            "description": "Koji je dokaz oporavka senzora?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koji je dokaz oporavka senzora?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -4216,36 +4588,48 @@
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
         "Regulator otvara na 27 °C i zatvara na 26 °C.",
+        "Odaberi dio za zadani sklop i zapiši razlog odabira.",
         "Zabilježi pokus s popravljenom vezom i temperaturom 25 °C. Provjera izaziva prekid i oporavak na toj inačici.",
+        "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "Koji je dokaz oporavka senzora?"
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V3.5@1",
-        "checkerVersion": "26C.1",
-        "title": "Provjera pokusa i tumačenja",
-        "instructions": "Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. Provjeravač izvodi obje spremljene inačice u simulatoru.",
+        "profileId": "26C-us-V3.5@2",
+        "checkerVersion": "28C.1",
+        "title": "V3.5 · Mjerna postaja i program",
+        "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
         "criteria": [
           {
-            "description": "Regulator otvara na 27 °C i zatvara na 26 °C.",
             "id": "pocetni",
-            "maxPoints": 3
+            "maxPoints": 2,
+            "description": "Regulator otvara na 27 °C i zatvara na 26 °C."
           },
           {
-            "description": "Zabilježi pokus s popravljenom vezom i temperaturom 25 °C. Provjera izaziva prekid i oporavak na toj inačici.",
+            "id": "mjerenje",
+            "maxPoints": 1,
+            "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+          },
+          {
             "id": "izmjena",
-            "maxPoints": 5
+            "maxPoints": 3,
+            "description": "Zabilježi pokus s popravljenom vezom i temperaturom 25 °C. Provjera izaziva prekid i oporavak na toj inačici."
           },
           {
-            "description": "Koji je dokaz oporavka senzora?",
+            "id": "usporedba",
+            "maxPoints": 2,
+            "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+          },
+          {
             "id": "tumacenje",
-            "maxPoints": 2
+            "maxPoints": 2,
+            "description": "Koji je dokaz oporavka senzora?"
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -4683,37 +5067,43 @@
       "id": "us/V4.2/micropython",
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
-        "Program A koristi zajedničku odluku s početnim pragom.",
-        "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
-        "Gdje treba održavati pravilo kojeg se koriste oba programa?"
+        "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+        "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+        "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+        "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V4.2@2",
-        "checkerVersion": "26D.1",
-        "title": "Provjera funkcije u biblioteci",
-        "instructions": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
+        "profileId": "26C-us-V4.2@3",
+        "checkerVersion": "28C.1",
+        "title": "V4.2 · Učenička biblioteka S1–S3",
+        "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
         "criteria": [
           {
-            "description": "Program A koristi zajedničku odluku s početnim pragom.",
-            "id": "pocetni",
-            "maxPoints": 3
+            "id": "S1",
+            "maxPoints": 3,
+            "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
           },
           {
-            "description": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
-            "id": "izmjena",
-            "maxPoints": 5
+            "id": "S2",
+            "maxPoints": 2,
+            "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
           },
           {
-            "description": "Gdje treba održavati pravilo kojeg se koriste oba programa?",
-            "id": "tumacenje",
-            "maxPoints": 2
+            "id": "S3",
+            "maxPoints": 3,
+            "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+          },
+          {
+            "id": "AB",
+            "maxPoints": 2,
+            "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -4727,37 +5117,43 @@
       "id": "us/V4.2/s3-cpp",
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
-        "Program A koristi zajedničku odluku s početnim pragom.",
-        "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
-        "Gdje treba održavati pravilo kojeg se koriste oba programa?"
+        "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+        "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+        "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+        "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V4.2@2",
-        "checkerVersion": "26D.1",
-        "title": "Provjera funkcije u biblioteci",
-        "instructions": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
+        "profileId": "26C-us-V4.2@3",
+        "checkerVersion": "28C.1",
+        "title": "V4.2 · Učenička biblioteka S1–S3",
+        "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
         "criteria": [
           {
-            "description": "Program A koristi zajedničku odluku s početnim pragom.",
-            "id": "pocetni",
-            "maxPoints": 3
+            "id": "S1",
+            "maxPoints": 3,
+            "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
           },
           {
-            "description": "U biblioteci postavi prag otvaranja na 28 °C. U programu A ispitaj zatvaranje na 26 °C, otvaranje na 28 °C i zadržavanje prethodnog stanja na 27 °C. Provjera zasebno poziva tvoju funkciju odluka.",
-            "id": "izmjena",
-            "maxPoints": 5
+            "id": "S2",
+            "maxPoints": 2,
+            "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
           },
           {
-            "description": "Gdje treba održavati pravilo kojeg se koriste oba programa?",
-            "id": "tumacenje",
-            "maxPoints": 2
+            "id": "S3",
+            "maxPoints": 3,
+            "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+          },
+          {
+            "id": "AB",
+            "maxPoints": 2,
+            "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -4771,37 +5167,43 @@
       "id": "us/V4.3/micropython",
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
-        "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
-        "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
-        "Što programu B daje ponovljivost?"
+        "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+        "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+        "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+        "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V4.3@2",
-        "checkerVersion": "26D.1",
-        "title": "Ponovna uporaba biblioteke u A i B",
-        "instructions": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
+        "profileId": "26C-us-V4.3@3",
+        "checkerVersion": "28C.1",
+        "title": "V4.3 · Učenička biblioteka S1–S3",
+        "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
         "criteria": [
           {
-            "description": "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
-            "id": "pocetni",
-            "maxPoints": 3
+            "id": "S1",
+            "maxPoints": 3,
+            "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
           },
           {
-            "description": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
-            "id": "izmjena",
-            "maxPoints": 5
+            "id": "S2",
+            "maxPoints": 2,
+            "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
           },
           {
-            "description": "Što programu B daje ponovljivost?",
-            "id": "tumacenje",
-            "maxPoints": 2
+            "id": "S3",
+            "maxPoints": 3,
+            "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+          },
+          {
+            "id": "AB",
+            "maxPoints": 2,
+            "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {
@@ -4815,37 +5217,43 @@
       "id": "us/V4.3/s3-cpp",
       "targetTitle": "S3 · Arduino C++",
       "preparationCriteria": [
-        "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
-        "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
-        "Što programu B daje ponovljivost?"
+        "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+        "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+        "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+        "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "26C-us-V4.3@2",
-        "checkerVersion": "26D.1",
-        "title": "Ponovna uporaba biblioteke u A i B",
-        "instructions": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
+        "profileId": "26C-us-V4.3@3",
+        "checkerVersion": "28C.1",
+        "title": "V4.3 · Učenička biblioteka S1–S3",
+        "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
         "criteria": [
           {
-            "description": "Program A očitava ulaz i obrađuje ga zajedničkom funkcijom.",
-            "id": "pocetni",
-            "maxPoints": 3
+            "id": "S1",
+            "maxPoints": 3,
+            "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
           },
           {
-            "description": "U programu A spremi početni pokus. U biblioteci postavi prag otvaranja na 28 °C. Za izmijenjeni pokus odaberi PROGRAM B i ispitni niz 25, 29, 27 i 26 °C. Provjera izvodi B i početni A s istom spremljenom bibliotekom.",
-            "id": "izmjena",
-            "maxPoints": 5
+            "id": "S2",
+            "maxPoints": 2,
+            "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
           },
           {
-            "description": "Što programu B daje ponovljivost?",
-            "id": "tumacenje",
-            "maxPoints": 2
+            "id": "S3",
+            "maxPoints": 3,
+            "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+          },
+          {
+            "id": "AB",
+            "maxPoints": 2,
+            "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
-        "evidence": "verification/collection-grading.test.ts"
+        "evidence": "verification/putanje-28c.test.ts"
       }
     },
     {

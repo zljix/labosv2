@@ -1,41 +1,17 @@
+import { probe, divider, appendReading, prototypePart, type Reading } from '../grading/benchEvidence';
+export { probe, divider } from '../grading/benchEvidence';
 import { useMemo, useState } from 'react';
 import { buildNets } from '../circuit/netlist';
-import { keyOf, type Circuit, type Wire } from '../circuit/model';
+import { type Circuit, type Wire } from '../circuit/model';
 import type { Project } from '../project/model';
 import type { ExerciseId } from './collectionPlans';
 
+type RecordReading = (text: string, reading: Reading) => void;
 type Save = (files: Record<string, string>) => void;
 const measureFile = 'mjerna-postaja.txt';
-export function probe(circuit: Circuit, a: string, b: string, power: boolean, mode: 'V' | 'spoj') {
-  const net = buildNets(circuit),
-    first = net.byTerminal.get(a),
-    second = net.byTerminal.get(b);
-  if (!first || !second) return 'Odaberi obje sonde.';
-  if (mode === 'spoj')
-    return power
-      ? 'Isključi napajanje modela.'
-      : first === second
-        ? 'Kontinuitet · isti vod'
-        : 'Različiti vodovi';
-  if (!power) return '0,00 V';
-  if (first === second) return '0,00 V';
-  const voltage = (n: typeof first) => {
-    const roles = n.terminals.flatMap((t) =>
-      t.role === '3v3' ? [3.3] : t.role === '5v' ? [5] : t.role === 'ground' ? [0] : [],
-    );
-    return new Set(roles).size === 1 ? roles[0] : undefined;
-  };
-  const x = voltage(first),
-    y = voltage(second);
-  return x === undefined || y === undefined
-    ? 'Potencijal nije određen naponskim vodom.'
-    : (x - y).toFixed(2).replace('.', ',') + ' V';
-}
-function Probes({ circuit, record }: { circuit: Circuit; record: (s: string) => void }) {
+function Probes({ circuit, record }: { circuit: Circuit; record: RecordReading }) {
   const graph = useMemo(() => buildNets(circuit), [circuit]);
-  const pins = [...graph.map].filter(
-    ([, t]) => graph.byTerminal.get(keyOf(t))?.wires.length || ['ground', '3v3', '5v'].includes(t.role),
-  );
+  const pins = [...graph.map];
   const [a, A] = useState(() => pins.find(([, p]) => p.role === '3v3')?.[0] ?? ''),
     [b, B] = useState(() => pins.find(([, p]) => p.role === 'ground')?.[0] ?? '');
   const [power, P] = useState(true),
@@ -80,16 +56,23 @@ function Probes({ circuit, record }: { circuit: Circuit; record: (s: string) => 
       <p>
         <output>{result}</output>
       </p>
-      <button disabled={mode === 'spoj' && power} onClick={() => record([mode, a, b, result].join(' · '))}>
+      <button
+        disabled={mode === 'spoj' && power}
+        onClick={() =>
+          record([mode, a, b, result].join(' · '), { kind: 'probe', mode, a, b, power, circuit })
+        }
+      >
         Zabilježi očitanje sondi
       </button>
     </>
   );
 }
-export function divider(ldr: number, fixed: number) {
-  return (3.3 * fixed) / (ldr + fixed);
-}
-function Divider({ record }: { record: (s: string) => void }) {
+function Divider({ record, graded }: { record: RecordReading; graded: boolean }) {
+  const [expected, predict] = useState('');
+  const [measured, showMeasured] = useState(false);
+  const prediction = expected.trim() === '' ? null : Number(expected);
+  const canMeasure =
+    prediction !== null && Number.isInteger(prediction) && prediction >= 0 && prediction <= 4095;
   const [ldr, L] = useState(10000),
     [r, R] = useState(10000),
     v = divider(ldr, r),
@@ -108,13 +91,24 @@ function Divider({ record }: { record: (s: string) => void }) {
           max="80000"
           step="1000"
           value={ldr}
-          onChange={(e) => L(Number(e.target.value))}
+          onChange={(e) => {
+            L(Number(e.target.value));
+            predict('');
+            showMeasured(false);
+          }}
         />
         {ldr} Ω
       </label>
       <label>
         Otpornik prema masi
-        <select value={r} onChange={(e) => R(Number(e.target.value))}>
+        <select
+          value={r}
+          onChange={(e) => {
+            R(Number(e.target.value));
+            predict('');
+            showMeasured(false);
+          }}
+        >
           {[4700, 10000, 22000].map((x) => (
             <option key={x} value={x}>
               {x} Ω
@@ -123,15 +117,48 @@ function Divider({ record }: { record: (s: string) => void }) {
         </select>
       </label>
       <p>
-        GPIO1 · {v.toFixed(3)} V · idealizirani 12-bitni ADC {adc} / 4095.
+        GPIO1 · {v.toFixed(3)} V.{' '}
+        {(!graded || measured) && <>Izmjereni idealizirani 12-bitni ADC je {adc} / 4095.</>}
       </p>
-      <button onClick={() => record('LDR ' + ldr + ' Ω, R ' + r + ' Ω → ' + v.toFixed(3) + ' V, ADC ' + adc)}>
+      {graded && (
+        <label>
+          Moje izračunano ADC očitanje (0–4095)
+          <input
+            type="number"
+            min="0"
+            max="4095"
+            value={expected}
+            onChange={(e) => {
+              predict(e.target.value);
+              showMeasured(false);
+            }}
+          />
+        </label>
+      )}
+      <button
+        disabled={graded && !canMeasure}
+        onClick={() => {
+          record(
+            'LDR ' +
+              ldr +
+              ' Ω, R ' +
+              r +
+              ' Ω · ' +
+              (graded ? 'predviđanje ' + prediction + ', ' : '') +
+              v.toFixed(3) +
+              ' V, izmjereni ADC ' +
+              adc,
+            { kind: 'divider', ldr, fixed: r, expected: prediction },
+          );
+          showMeasured(true);
+        }}
+      >
         Zabilježi točku djelitelja
       </button>
     </>
   );
 }
-function Reference({ servo, record }: { servo: boolean; record: (s: string) => void }) {
+function Reference({ servo, record }: { servo: boolean; record: RecordReading }) {
   const [ref, R] = useState(servo ? 90 : 25),
     [reading, V] = useState(servo ? 85 : 24),
     [offset, O] = useState(0);
@@ -168,6 +195,7 @@ function Reference({ servo, record }: { servo: boolean; record: (s: string) => v
             [ref, reading, offset, corrected.toFixed(1), (corrected - ref).toFixed(1)].join(' / ') +
               ' ' +
               unit,
+            { kind: 'reference', ref, reading, offset },
           )
         }
       >
@@ -177,16 +205,18 @@ function Reference({ servo, record }: { servo: boolean; record: (s: string) => v
   );
 }
 function Prototype({
+  exercise,
   project,
   record,
   remove,
 }: {
+  exercise: string;
   project: Project;
-  record: (s: string) => void;
+  record: RecordReading;
   remove: (w: Wire) => void;
 }) {
   const circuit = project.circuit;
-  const hasSensor = circuit.kind === 'editable' && circuit.components.some((c) => c.kind === 'ds18b20');
+  const hasSensor = prototypePart(exercise) === 'DS18B20';
   const [part, P] = useState(hasSensor ? 'DS18B20' : 'SG90'),
     [reason, R] = useState('');
   if (circuit.kind !== 'editable') return null;
@@ -222,7 +252,10 @@ function Prototype({
         Razlog odabira
         <input value={reason} onChange={(e) => R(e.target.value)} />
       </label>
-      <button disabled={!reason.trim()} onClick={() => record(part + ' · ' + reason)}>
+      <button
+        disabled={!reason.trim()}
+        onClick={() => record(part + ' · ' + reason, { kind: 'part', name: part, reason })}
+      >
         Zabilježi odabir dijela
       </button>
       <p>
@@ -235,7 +268,11 @@ function Prototype({
           <output>
             {repaired ? 'Vodljiva veza je obnovljena.' : 'Podatkovni priključak još je prekinut.'}
           </output>{' '}
-          <button onClick={() => record(pin + ' · ' + (repaired ? 'spojen' : 'prekinut'))}>
+          <button
+            onClick={() =>
+              record(pin + ' · ' + (repaired ? 'spojen' : 'prekinut'), { kind: 'wire', circuit })
+            }
+          >
             Zabilježi stanje prototipa
           </button>
         </p>
@@ -244,35 +281,40 @@ function Prototype({
   );
 }
 export function MeasurementBench({
+  graded,
   exercise,
   project,
   save,
   remove,
 }: {
+  graded: boolean;
   exercise: ExerciseId;
   project: Project;
   save: Save;
   remove: (w: Wire) => void;
 }) {
   if (
-    !['V1.2', 'V1.3', 'V1.5', 'V1.7', 'V1.8', 'V3.1', 'V3.2', 'V3.3', 'V3.4'].includes(exercise) ||
+    !['V1.2', 'V1.3', 'V1.5', 'V1.7', 'V1.8', 'V3.1', 'V3.2', 'V3.3', 'V3.4', 'V3.5'].includes(exercise) ||
     project.circuit.kind !== 'editable'
   )
     return null;
   const note = project.files[measureFile] ?? '',
-    record = (s: string) =>
-      save({ [measureFile]: (note + '\n' + s).trim().split('\n').slice(-80).join('\n') });
+    record: RecordReading = (text, reading) =>
+      save({
+        [measureFile]: (note + '\n' + text).trim().split('\n').slice(-80).join('\n'),
+        ...appendReading(project, reading),
+      });
   return (
     <details className="collection-measure">
       <summary>Mjerna postaja i zapisnik pokusa</summary>
       {['V1.2', 'V1.3'].includes(exercise) ? (
         <Probes circuit={project.circuit} record={record} />
       ) : exercise === 'V1.5' ? (
-        <Divider record={record} />
+        <Divider record={record} graded={graded} />
       ) : ['V1.7', 'V1.8'].includes(exercise) ? (
         <Reference servo={exercise === 'V1.8'} record={record} />
       ) : (
-        <Prototype project={project} record={record} remove={remove} />
+        <Prototype exercise={exercise} project={project} record={record} remove={remove} />
       )}
       {note && <pre>{note}</pre>}
     </details>

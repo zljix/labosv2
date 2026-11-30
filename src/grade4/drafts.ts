@@ -71,6 +71,19 @@ export function fresh(path: PathId, id: string): Draft {
     note: '',
   };
 }
+export function previousProjectUnit(path: PathId, unit: string) {
+  if (path !== 'iot2') return undefined;
+  const web = courses.iot2.filter(u => u.id.startsWith('I'));
+  const index = web.findIndex(u => u.id === unit);
+  return index > 0 ? web[index - 1].id : undefined;
+}
+export function transferProject(target: Draft, source: Draft): Draft {
+  if (source.path !== 'iot2' || previousProjectUnit(target.path, target.unit) !== source.unit)
+    throw Error('Odaberi projekt iz prethodne IoT vježbe.');
+  return { ...fresh(target.path, target.unit), note: target.note,
+    model: source.model, api: source.api, orm: source.orm, bytes: source.bytes?.slice(), experiments: undefined };
+}
+
 export function jsonDraft(d: Draft) {
   let binary = '';
   for (const b of d.bytes ?? []) binary += String.fromCharCode(b);
@@ -172,6 +185,16 @@ export async function readDraft(
       .objectStore('rad')
       .get(scope + '/' + path + '/' + id);
     req.onsuccess = () => resolve(req.result ?? { revision: 0, draft: fresh(path, id) });
+    req.onerror = () => reject(req.error);
+  });
+}
+export async function previousDraftScopes(unit: string, userId?: number): Promise<string[]> {
+  if (userId === undefined) return (await readDraft('iot2', unit)).revision ? ['osobni'] : [];
+  const db = await openStore(), prefix = 'skola/' + userId + '/', suffix = '/iot2/' + unit;
+  return new Promise((resolve, reject) => {
+    const req = db.transaction('rad').objectStore('rad').getAllKeys(IDBKeyRange.bound(prefix, prefix + '\uffff'));
+    req.onsuccess = () => resolve(req.result.filter((key): key is string => typeof key === 'string' && key.endsWith(suffix))
+      .map(key => key.slice(0, -suffix.length)).sort((a,b) => Number(b.split('/').at(-1)) - Number(a.split('/').at(-1))));
     req.onerror = () => reject(req.error);
   });
 }

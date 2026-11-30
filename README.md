@@ -1,4 +1,12 @@
-# Labos 0.18.0-beta.2 · Službeno bodovanje za IoT 2 i US 2
+# Labos 0.18.0-beta.3 · Mjerenja i nastavak učeničkih projekata
+
+U **Internetu stvari 2** otvori **Nastavi projekt iz I5** na početku I6. Prenose se tvoj model, API, program ORM-a i SQLite baza sa zapisima. Na drugom računalu možeš učitati izvezeni JSON prethodne vježbe. Isti postupak vrijedi između svih susjednih vježbi od I1 do I14. Za novu vježbu snimi vlastite pokuse A i B.
+
+U putanjama za **3. razred** zabilježi očitanja uz sklop, predviđanje ADC-a, referentne točke ili stanje prototipa prije i nakon popravka. U V4.2 dopuni funkcije S1–S3 u svojoj biblioteci. Zatim provjeri kako isti kôd upravlja ventilom pri promjeni temperature u programu A i prema vremenskom rasporedu u B. Biblioteku možeš prenijeti u V4.3.
+
+U **Ugradbenim sustavima 2**, u U9 pokreni zadani niz i zabilježi A. Povećaj histerezu na 10 lx, ponovi niz i zabilježi B. Usporedi broj preklapanja i vrijeme između promjene ulaza i izlaza releja. Zapisnik u Wordu prikazuje oba traga i ima prostor za mjerenje na školskoj postaji.
+
+## Labos 0.18.0-beta.2 · Službeno bodovanje za IoT 2 i US 2
 
 Na školskoj instalaciji nove dodjele obiju putanja imaju rubriku od 10 bodova. Zabilježi pokus A, promijeni ulaz ili program, zabilježi B pa spremi školsku reviziju. U vježbi otvori **Moji bodovi** za rezultat po kriterijima.
 

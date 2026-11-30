@@ -16827,6 +16827,1103 @@
           "runMs": 35000
         }
       }
+    },
+    {
+      "id": "26C-iot-V1.2@2",
+      "taskKey": "iot/V1.2",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V1.2 · Mjerna postaja i program",
+      "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "LED i ispis izmjenjuju oba stanja."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Izmjeri napon između naponskog voda i mase."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V1.2",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "LED i ispis izmjenjuju oba stanja.",
+          "Izmjeri napon između naponskog voda i mase.",
+          "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu.",
+          "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
+          "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V1.3@2",
+      "taskKey": "iot/V1.3",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V1.3 · Mjerna postaja i program",
+      "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Obje faze treptanja traju oko 500 ms."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Izmjeri napon između naponskog voda i mase."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Koliki je period ako svaka faza traje 1000 ms?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V1.3",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Obje faze treptanja traju oko 500 ms.",
+          "Izmjeri napon između naponskog voda i mase.",
+          "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms.",
+          "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
+          "Koliki je period ako svaka faza traje 1000 ms?"
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V1.5@2",
+      "taskKey": "iot/V1.5",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V1.5 · Mjerna postaja i program",
+      "instructions": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje. Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "LED reagira na promjenu osvjetljenja s 30 na 500 lx."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Kako odabrati prag iz dvaju udaljenih mjerenja?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V1.5",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "LED reagira na promjenu osvjetljenja s 30 na 500 lx.",
+          "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje.",
+          "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx.",
+          "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
+          "Kako odabrati prag iz dvaju udaljenih mjerenja?"
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V1.7@2",
+      "taskKey": "iot/V1.7",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V1.7 · Mjerna postaja i program",
+      "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Početno korigirano očitanje jednako je sirovom."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V1.7",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Početno korigirano očitanje jednako je sirovom.",
+          "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
+          "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz.",
+          "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
+          "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V1.8@2",
+      "taskKey": "iot/V1.8",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V1.8 · Mjerna postaja i program",
+      "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Servo prati dvije zadane širine impulsa za 30° i 90°."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Za završni pokus promijeni drugi kut na 150°."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "iot/V1.8",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Servo prati dvije zadane širine impulsa za 30° i 90°.",
+          "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
+          "Za završni pokus promijeni drugi kut na 150°.",
+          "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
+          "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V4.2@3",
+      "taskKey": "iot/V4.2",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V4.2 · Učenička biblioteka S1–S3",
+      "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
+      "criteria": [
+        {
+          "id": "S1",
+          "maxPoints": 3,
+          "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
+        },
+        {
+          "id": "S2",
+          "maxPoints": 2,
+          "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
+        },
+        {
+          "id": "S3",
+          "maxPoints": 3,
+          "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+        },
+        {
+          "id": "AB",
+          "maxPoints": 2,
+          "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 3,
+        "taskKey": "iot/V4.2",
+        "scenario": {
+          "source": "student-library"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+          "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+          "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+          "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
+        ]
+      }
+    },
+    {
+      "id": "26C-iot-V4.3@3",
+      "taskKey": "iot/V4.3",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V4.3 · Učenička biblioteka S1–S3",
+      "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
+      "criteria": [
+        {
+          "id": "S1",
+          "maxPoints": 3,
+          "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
+        },
+        {
+          "id": "S2",
+          "maxPoints": 2,
+          "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
+        },
+        {
+          "id": "S3",
+          "maxPoints": 3,
+          "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+        },
+        {
+          "id": "AB",
+          "maxPoints": 2,
+          "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 3,
+        "taskKey": "iot/V4.3",
+        "scenario": {
+          "source": "student-library"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+          "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+          "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+          "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V1.2@2",
+      "taskKey": "us/V1.2",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V1.2 · Mjerna postaja i program",
+      "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "LED i ispis izmjenjuju oba stanja."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Izmjeri napon između naponskog voda i mase."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V1.2",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "LED i ispis izmjenjuju oba stanja.",
+          "Izmjeri napon između naponskog voda i mase.",
+          "Zabilježi pokus s prekinutim povratnim vodom LED-a dok se program izvodi. Potom obnovi vezu.",
+          "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
+          "Što pri prekinutom povratnom vodu i dalje možeš opažati?"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V1.3@2",
+      "taskKey": "us/V1.3",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V1.3 · Mjerna postaja i program",
+      "instructions": "Izmjeri napon između naponskog voda i mase. Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Obje faze treptanja traju oko 500 ms."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Izmjeri napon između naponskog voda i mase."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Koliki je period ako svaka faza traje 1000 ms?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V1.3",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Obje faze treptanja traju oko 500 ms.",
+          "Izmjeri napon između naponskog voda i mase.",
+          "Zabilježi pokus nakon obnove spoja s obje faze od 1000 ms.",
+          "Isključi napajanje. Na istim dvama različitim priključcima zabilježi prekid i kontinuitet nakon popravka.",
+          "Koliki je period ako svaka faza traje 1000 ms?"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V1.5@2",
+      "taskKey": "us/V1.5",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V1.5 · Mjerna postaja i program",
+      "instructions": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje. Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "LED reagira na promjenu osvjetljenja s 30 na 500 lx."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Kako odabrati prag iz dvaju udaljenih mjerenja?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V1.5",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "LED reagira na promjenu osvjetljenja s 30 na 500 lx.",
+          "Izračunaj ADC = 4095 × R / (LDR + R). Upiši i zabilježi zaokruženo očitanje.",
+          "Za provjeru odaberi novi prag između očitanja pri 30 i 140 lx. LED svijetli na 30 lx i gasi se već na 140 lx.",
+          "Zadrži isti donji otpornik. Promijeni otpor LDR-a i točno izračunaj novu, različitu točku.",
+          "Kako odabrati prag iz dvaju udaljenih mjerenja?"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V1.7@2",
+      "taskKey": "us/V1.7",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V1.7 · Mjerna postaja i program",
+      "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Početno korigirano očitanje jednako je sirovom."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V1.7",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Početno korigirano očitanje jednako je sirovom.",
+          "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
+          "Zabilježi program s korekcijom +1 °C za očitanje 24 °C uz referencu 25 °C. Provjera mijenja ulaz.",
+          "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
+          "Kolika je korekcija ako je referenca 22 °C, a senzor očitava 23 °C?"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V1.8@2",
+      "taskKey": "us/V1.8",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V1.8 · Mjerna postaja i program",
+      "instructions": "Nađi nenultu korekciju koja izjednačava referencu i očitanje. Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Servo prati dvije zadane širine impulsa za 30° i 90°."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Nađi nenultu korekciju koja izjednačava referencu i očitanje."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Za završni pokus promijeni drugi kut na 150°."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V1.8",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Servo prati dvije zadane širine impulsa za 30° i 90°.",
+          "Nađi nenultu korekciju koja izjednačava referencu i očitanje.",
+          "Za završni pokus promijeni drugi kut na 150°.",
+          "Istu korekciju provjeri na još dvjema različitim referencama. Dopušteno preostalo odstupanje je 0,3 °C za temperaturu ili 1° za kut.",
+          "Koliki impuls u ovom modelu zadaje srednji položaj od 90°?"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V3.1@2",
+      "taskKey": "us/V3.1",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V3.1 · Mjerna postaja i program",
+      "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Na valjanu temperaturu odgovaraju LED i servo na sklopu."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Zabilježi simulaciju sklopljenog modela na 28 °C."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Čemu služi zajednička masa izvora i pločice?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V3.1",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Na valjanu temperaturu odgovaraju LED i servo na sklopu.",
+          "Odaberi dio za zadani sklop i zapiši razlog odabira.",
+          "Zabilježi simulaciju sklopljenog modela na 28 °C.",
+          "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
+          "Čemu služi zajednička masa izvora i pločice?"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V3.2@2",
+      "taskKey": "us/V3.2",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V3.2 · Mjerna postaja i program",
+      "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Servo na zasebnom napajanju postiže početna dva položaja."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Zabilježi drugi cilj od 150° prije vraćanja početne vrijednosti."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Koji vod prenosi naredbu položaja?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V3.2",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Servo na zasebnom napajanju postiže početna dva položaja.",
+          "Odaberi dio za zadani sklop i zapiši razlog odabira.",
+          "Zabilježi drugi cilj od 150° prije vraćanja početne vrijednosti.",
+          "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
+          "Koji vod prenosi naredbu položaja?"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V3.3@2",
+      "taskKey": "us/V3.3",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V3.3 · Mjerna postaja i program",
+      "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Valjano očitanje upravlja LED-om i servom."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Za provjeru odaberi granu DQ. U izborniku senzora Pokus pogreške odaberi Odspojen DQ i zabilježi pokus prije popravka."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Koje opažanje upućuje na prekid grane senzora?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V3.3",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Valjano očitanje upravlja LED-om i servom.",
+          "Odaberi dio za zadani sklop i zapiši razlog odabira.",
+          "Za provjeru odaberi granu DQ. U izborniku senzora Pokus pogreške odaberi Odspojen DQ i zabilježi pokus prije popravka.",
+          "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
+          "Koje opažanje upućuje na prekid grane senzora?"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V3.4@2",
+      "taskKey": "us/V3.4",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V3.4 · Mjerna postaja i program",
+      "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Pri promjeni temperature rade obje izlazne grane."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Zabilježi odspojeni signal serva uz ispravan senzor i LED, zatim obnovi spoj."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Ako LED prati temperaturu, a servo nema impulse, koju granu prvo provjeriti?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V3.4",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Pri promjeni temperature rade obje izlazne grane.",
+          "Odaberi dio za zadani sklop i zapiši razlog odabira.",
+          "Zabilježi odspojeni signal serva uz ispravan senzor i LED, zatim obnovi spoj.",
+          "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
+          "Ako LED prati temperaturu, a servo nema impulse, koju granu prvo provjeriti?"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V3.5@2",
+      "taskKey": "us/V3.5",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V3.5 · Mjerna postaja i program",
+      "instructions": "Odaberi dio za zadani sklop i zapiši razlog odabira. Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
+      "criteria": [
+        {
+          "id": "pocetni",
+          "maxPoints": 2,
+          "description": "Regulator otvara na 27 °C i zatvara na 26 °C."
+        },
+        {
+          "id": "mjerenje",
+          "maxPoints": 1,
+          "description": "Odaberi dio za zadani sklop i zapiši razlog odabira."
+        },
+        {
+          "id": "izmjena",
+          "maxPoints": 3,
+          "description": "Zabilježi pokus s popravljenom vezom i temperaturom 25 °C. Provjera izaziva prekid i oporavak na toj inačici."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om."
+        },
+        {
+          "id": "tumacenje",
+          "maxPoints": 2,
+          "description": "Koji je dokaz oporavka senzora?"
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 2,
+        "taskKey": "us/V3.5",
+        "scenario": {
+          "source": "saved-trials-and-bench"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "Regulator otvara na 27 °C i zatvara na 26 °C.",
+          "Odaberi dio za zadani sklop i zapiši razlog odabira.",
+          "Zabilježi pokus s popravljenom vezom i temperaturom 25 °C. Provjera izaziva prekid i oporavak na toj inačici.",
+          "Zabilježi prekinuti podatkovni vod. U uređivaču ga popravi i zabilježi isti priključak povezan s odgovarajućim GPIO-om.",
+          "Koji je dokaz oporavka senzora?"
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V4.2@3",
+      "taskKey": "us/V4.2",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V4.2 · Učenička biblioteka S1–S3",
+      "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
+      "criteria": [
+        {
+          "id": "S1",
+          "maxPoints": 3,
+          "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
+        },
+        {
+          "id": "S2",
+          "maxPoints": 2,
+          "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
+        },
+        {
+          "id": "S3",
+          "maxPoints": 3,
+          "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+        },
+        {
+          "id": "AB",
+          "maxPoints": 2,
+          "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 3,
+        "taskKey": "us/V4.2",
+        "scenario": {
+          "source": "student-library"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+          "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+          "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+          "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
+        ]
+      }
+    },
+    {
+      "id": "26C-us-V4.3@3",
+      "taskKey": "us/V4.3",
+      "kind": "collection",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "title": "V4.3 · Učenička biblioteka S1–S3",
+      "instructions": "Dopuni S1–S3 u učeničkoj biblioteci. Pokreni A i spremi prvi pokus. Odaberi B, pokreni ga i spremi drugi pokus s istom dovršenom bibliotekom.",
+      "criteria": [
+        {
+          "id": "S1",
+          "maxPoints": 3,
+          "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje."
+        },
+        {
+          "id": "S2",
+          "maxPoints": 2,
+          "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju."
+        },
+        {
+          "id": "S3",
+          "maxPoints": 3,
+          "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze."
+        },
+        {
+          "id": "AB",
+          "maxPoints": 2,
+          "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
+        }
+      ],
+      "checkerVersion": "28C.1",
+      "contract": {
+        "family": "collection",
+        "version": 3,
+        "taskKey": "us/V4.3",
+        "scenario": {
+          "source": "student-library"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        },
+        "evidence": [
+          "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+          "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+          "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+          "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
+        ]
+      }
     }
   ]
 }

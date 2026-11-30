@@ -1,3 +1,4 @@
+import { practicalWork } from './bench-28c-fixture.ts';
 import { scenarios, sequenceInputs } from '../src/grade4/scenarios.ts';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -138,6 +139,29 @@ test(
       assert.equal(seen.snapshot.project.work.note, d.note);
       assert.equal(seen.submission.word.name, word.name);
       attempts.push(work.attempt.id);
+    }
+    const benchTask=(await ok(teacher.client.call('publish-task',{taskKey:'iot/V1.5'}),201)).task;
+    assert.equal(benchTask.rubric.profileId,'26C-iot-V1.5@2');
+    const benchAssignment=(await ok(teacher.client.call('create-assignment',{
+      classId:c.id,taskVersionId:benchTask.id,target:'micropython'
+    }),201)).assignment;
+    const benchAttempt=await ok(student.client.call('begin-attempt',{assignmentId:benchAssignment.id}));
+    const practical=practicalWork('iot/V1.5',benchAttempt.snapshot.project);
+    const savedBench=(await ok(student.client.call('save-work',{attemptId:benchAttempt.attempt.id,
+      expectedRevision:benchAttempt.snapshot.revision,requestKey:randomUUID(),project:practical}))).saved;
+    drain();
+    const benchGrade=(await ok(student.client.call('grading&id='+benchAttempt.attempt.id+'&revision='+savedBench.revision))).grading;
+    assert.deepEqual(benchGrade.report.criteria.map(c=>c.points),[2,1,3,2,2]);
+
+    for(const [version,library] of [[2,'ventil.py'],[3,'vent_model_ucenik.py']]) {
+      const task=(await ok(teacher.client.call('publish-task',{
+        taskKey:'iot/V4.2', gradingProfile:'26C-iot-V4.2@'+version
+      }),201)).task;
+      const assignment=(await ok(teacher.client.call('create-assignment',{
+        classId:c.id,taskVersionId:task.id,target:'micropython'
+      }),201)).assignment;
+      const attempt=await ok(student.client.call('begin-attempt',{assignmentId:assignment.id}));
+      assert.ok(attempt.snapshot.project.files[library], 'Predložak ' + library + ' za ' + task.rubric.profileId);
     }
     const old = await ok(student.client.call('attempt&id=' + earlier.attempt.id));
     assert.equal(old.snapshot.grading.status, 'not_enabled');

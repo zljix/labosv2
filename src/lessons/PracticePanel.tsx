@@ -1,3 +1,5 @@
+import {StudentLibraryPanel} from './StudentLibraryPanel';
+import {benchGroup, benchGoals} from '../grading/benchEvidence';
 import {MeasurementBench} from './MeasurementBench';
 import type {Wire} from '../circuit/model';
 import {libraryChanges} from '../grading/libraryPractice';
@@ -18,8 +20,10 @@ export function PracticePanel({lesson,project,run,circuit,edit,save,catalog,tria
   const {exercise,edition}=lesson,plan=practices[exercise],library=edition==='Arduino'?'ventil.h':'ventil.py';
   const observed=project.files['pocetni-pokus.txt']||'',changed=project.files['izmijenjeni-pokus.txt']||'';
   const criteria=practiceCriteria[exercise];
+  const group=benchGroup(lesson.track+'/'+exercise), goals=version===2 && group ? benchGoals[group] : undefined;
   const libraryChange=version===2?libraryChanges[exercise]:undefined;
   const next=!project.files[trialFile(0)]?1:!project.files[trialFile(1)]?2:3;
+  if(version===3 && (exercise==='V4.2'||exercise==='V4.3')) return <StudentLibraryPanel {...{lesson,project,run,edit,save,trial,capture,catalog}}/>;
   return <article className="lesson-content"><div className="lesson-title"><div>
     <span className="lesson-kicker">{lesson.track==='iot'?'Internet stvari':'Ugradbeni sustavi'} · {edition} · ESP32-S3</span>
     <h2>{exercise} · {titles[exercise]}</h2></div><button onClick={catalog}>Moja zbirka</button></div>
@@ -28,7 +32,8 @@ export function PracticePanel({lesson,project,run,circuit,edit,save,catalog,tria
     <section><h3 tabIndex={-1} id="collection-step-1">1 · Predvidi i pokreni</h3><p>{plan.task}</p>
       <div className="lesson-inline-actions"><button className="primary" onClick={run}>Pokreni simulaciju</button><button onClick={circuit}>Otvori sklop i ulaze</button></div>
       {plan.rig!=='console'&&<p>U prikazu sklopa mijenjaj dostupne ulaze dok program radi. Za prespajanje zaustavi program, promijeni vodič i pokreni ponovno.</p>}
-      <p><b>Za 3 boda.</b> {criteria.baseline}</p>
+      <p><b>Za {goals?2:3} boda.</b> {criteria.baseline}</p>
+      {goals && <p><b>Za 1 bod na mjernoj postaji.</b> {goals[0]}</p>}
       <PracticeCapture project={project} index={0} run={trial} save={capture}/>
       {observed&&<details><summary>Spremljeni ispis početnog pokusa</summary><pre>{observed}</pre></details>}
     </section>
@@ -36,7 +41,8 @@ export function PracticePanel({lesson,project,run,circuit,edit,save,catalog,tria
       {exercise==='P0'&&<p>Simulator kreće od 1000 ms. Promijeni PORUKA i INTERVAL_MS. Na postaji u programu iz Worda promijeni MESSAGE, zadrži REPORT_MS na 2000 ms i ispitaj RESET.</p>}
       {exercise==='V1.4'&&<p>Simulator traži pet novih redaka. Na postaji zabilježi tri. Za vremena 0, 3 i 6 s oba razmaka traju 3 s. Za temperature 21, 23 i 22 °C raspon je 23 − 21 = 2 °C.</p>}
       {exercise==='V2.1'&&<p>Usporedi identifikator iste naredbe u zahtjevu i potvrdi. Redni broj uzorka prati mjerenje. U Wordu usporedi i identifikatore uređaja i pokretanja iz zapisa postaje.</p>}
-      <p><b>Za 5 bodova.</b> {libraryChange??criteria.change}</p>
+      <p><b>Za {goals?3:5} {goals?'boda':'bodova'}.</b> {libraryChange??criteria.change}</p>
+      {goals && <p><b>Za 2 boda na mjernoj postaji.</b> {goals[1]}</p>}
       {edition==='Arduino'&&<p>Nakon promjene programa ili biblioteke ponovno prevedi kod za simulaciju.</p>}
       <div className="lesson-inline-actions"><button onClick={()=>edit(project.entryFile)}>Uredi {project.entryFile}</button>
         {library in project.files&&<button onClick={()=>edit(library)}>Uredi {library}</button>}</div>
@@ -50,7 +56,7 @@ export function PracticePanel({lesson,project,run,circuit,edit,save,catalog,tria
           <option value="">Odaberi odgovor</option>{answerChoices(exercise,project).map(c=><option value={c.value} key={c.value}>{c.text}</option>)}
         </select></label>
     </section>
-    <MeasurementBench exercise={exercise} project={project} save={save} remove={removeWire}/>
+    <MeasurementBench graded={Boolean(goals)} exercise={exercise} project={project} save={save} remove={removeWire}/>
     <StationEvidence guide="v14" id={exercise} edition={edition}/>
   </article>;
 }

@@ -24,6 +24,21 @@ export async function runTrial(
 ): Promise<CheckResult> {
   const [track, id] = trial.key.split('/'),
     lab = track === 'urs-lv';
+  if(trial.studentRun) {
+    if(trial.studentRun==='provjera') {
+      const [stage]=await replay(trial.project,artifact,[step(900)],resources);
+      const lines=stage.lines.map(line=>line.text.trim()).filter(line=>line.startsWith('MJERA '));
+      const conditions=[1,2,3].map(n=>lines.filter(line=>line.startsWith('MJERA '+n+' ')).join('')==='MJERA '+n+' 1');
+      return {passed:conditions.every(Boolean),conditions,explanation:'Ponovljene su provjere S1, S2 i S3.'};
+    }
+    const a=trial.studentRun==='A', sensor=trial.project.circuit.components.find(c=>c.kind==='ds18b20');
+    const temps=[23+seed%3,29+seed%3,23+seed%3];
+    const steps=a ? temps.map(t=>step(3500,{component:sensor?.id??'ds1',temperature:t})) : [step(2100),step(3300),step(3100)];
+    const states=await replay(trial.project,artifact,steps,resources);
+    const passed=states.every((stage,i)=>stage.readings.length>0 && ((stage.readings.at(-1)!.led>.35)===(i===1)) &&
+      (i!==1 || Math.abs((stage.readings.at(-1)!.pulse??0)-1700)<=30));
+    return {passed,explanation:passed?'Izmjereni su ciljna LED i impuls serva za sva tri dijela pokusa.':'Provjeri izlaze pri hladnom i toplom uzorku u A i nakon 3 i 7 sekundi u B.'};
+  }
   if(trial.station && trial.key.endsWith('/'+trial.station.exercise)){
     const lab=await replayStation(trial.project,artifact,resources,trial.station);
     const conditions=stationConditions(lab.view,trial.index);

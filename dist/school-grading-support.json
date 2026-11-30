@@ -1,7 +1,7 @@
 {
   "format": "labosv2-grading-coverage",
   "version": 1,
-  "sourceVersion": "0.17.0-beta.4",
+  "sourceVersion": "0.17.0-beta.5",
   "totals": {
     "exercises": 148,
     "combinations": 408,
@@ -6965,178 +6965,6 @@
     {
       "family": "plc-r4",
       "familyTitle": "PLC panel R4",
-      "code": "PLC03",
-      "variantTitle": "Logički uvjeti",
-      "taskKey": "plc-r4/PLC03",
-      "target": "plc-lad",
-      "lessonTitle": "PLC panel R4",
-      "id": "plc-r4/PLC03/plc-lad",
-      "targetTitle": "PLC · LAD",
-      "preparationCriteria": [
-        "Spoj · I1",
-        "Spoj · I2",
-        "Spoj · H1, H2, H3",
-        "Ulazi 00",
-        "Ulazi 01",
-        "Ulazi 10",
-        "Ulazi 11",
-        "Promjena već aktivnog uvjeta",
-        "Predviđanje stanja Q2 i H2",
-        "Prepoznavanje prekinutog priključka"
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "27A-PLC03@1",
-        "checkerVersion": "27A.1",
-        "title": "PLC03 · Logički uvjeti",
-        "instructions": "Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Predvidi sva četiri para ulaza.",
-        "criteria": [
-          {
-            "id": "wire1",
-            "description": "Spoj · I1",
-            "maxPoints": 1
-          },
-          {
-            "id": "wire2",
-            "description": "Spoj · I2",
-            "maxPoints": 1
-          },
-          {
-            "id": "wire3",
-            "description": "Spoj · H1, H2, H3",
-            "maxPoints": 1
-          },
-          {
-            "id": "logic1",
-            "description": "Ulazi 00",
-            "maxPoints": 1
-          },
-          {
-            "id": "logic2",
-            "description": "Ulazi 01",
-            "maxPoints": 1
-          },
-          {
-            "id": "logic3",
-            "description": "Ulazi 10",
-            "maxPoints": 1
-          },
-          {
-            "id": "logic4",
-            "description": "Ulazi 11",
-            "maxPoints": 1
-          },
-          {
-            "id": "logic5",
-            "description": "Promjena već aktivnog uvjeta",
-            "maxPoints": 1
-          },
-          {
-            "id": "prediction",
-            "description": "Predviđanje stanja Q2 i H2",
-            "maxPoints": 1
-          },
-          {
-            "id": "terminal",
-            "description": "Prepoznavanje prekinutog priključka",
-            "maxPoints": 1
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
-        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
-        "evidence": "verification/plc-school.test.ts"
-      }
-    },
-    {
-      "family": "plc-r4",
-      "familyTitle": "PLC panel R4",
-      "code": "PLC03",
-      "variantTitle": "Logički uvjeti",
-      "taskKey": "plc-r4/PLC03",
-      "target": "plc-fbd",
-      "lessonTitle": "PLC panel R4",
-      "id": "plc-r4/PLC03/plc-fbd",
-      "targetTitle": "PLC · FBD",
-      "preparationCriteria": [
-        "Spoj · I1",
-        "Spoj · I2",
-        "Spoj · H1, H2, H3",
-        "Ulazi 00",
-        "Ulazi 01",
-        "Ulazi 10",
-        "Ulazi 11",
-        "Promjena već aktivnog uvjeta",
-        "Predviđanje stanja Q2 i H2",
-        "Prepoznavanje prekinutog priključka"
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "27A-PLC03@1",
-        "checkerVersion": "27A.1",
-        "title": "PLC03 · Logički uvjeti",
-        "instructions": "Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Predvidi sva četiri para ulaza.",
-        "criteria": [
-          {
-            "id": "wire1",
-            "description": "Spoj · I1",
-            "maxPoints": 1
-          },
-          {
-            "id": "wire2",
-            "description": "Spoj · I2",
-            "maxPoints": 1
-          },
-          {
-            "id": "wire3",
-            "description": "Spoj · H1, H2, H3",
-            "maxPoints": 1
-          },
-          {
-            "id": "logic1",
-            "description": "Ulazi 00",
-            "maxPoints": 1
-          },
-          {
-            "id": "logic2",
-            "description": "Ulazi 01",
-            "maxPoints": 1
-          },
-          {
-            "id": "logic3",
-            "description": "Ulazi 10",
-            "maxPoints": 1
-          },
-          {
-            "id": "logic4",
-            "description": "Ulazi 11",
-            "maxPoints": 1
-          },
-          {
-            "id": "logic5",
-            "description": "Promjena već aktivnog uvjeta",
-            "maxPoints": 1
-          },
-          {
-            "id": "prediction",
-            "description": "Predviđanje stanja Q2 i H2",
-            "maxPoints": 1
-          },
-          {
-            "id": "terminal",
-            "description": "Prepoznavanje prekinutog priključka",
-            "maxPoints": 1
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
-        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
-        "evidence": "verification/plc-school.test.ts"
-      }
-    },
-    {
-      "family": "plc-r4",
-      "familyTitle": "PLC panel R4",
       "code": "PLC02",
       "variantTitle": "Samodržanje START–STOP",
       "taskKey": "plc-r4/PLC02",
@@ -7292,6 +7120,178 @@
           {
             "id": "prediction",
             "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC03",
+      "variantTitle": "Logički uvjeti",
+      "taskKey": "plc-r4/PLC03",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC03/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1, H2, H3",
+        "Ulazi 00",
+        "Ulazi 01",
+        "Ulazi 10",
+        "Ulazi 11",
+        "Promjena već aktivnog uvjeta",
+        "Predviđanje stanja Q2 i H2",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC03@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC03 · Logički uvjeti",
+        "instructions": "Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Predvidi sva četiri para ulaza.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2, H3",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Ulazi 00",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Ulazi 01",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Ulazi 10",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Ulazi 11",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Promjena već aktivnog uvjeta",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q2 i H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
+        "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r4",
+      "familyTitle": "PLC panel R4",
+      "code": "PLC03",
+      "variantTitle": "Logički uvjeti",
+      "taskKey": "plc-r4/PLC03",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R4",
+      "id": "plc-r4/PLC03/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1, H2, H3",
+        "Ulazi 00",
+        "Ulazi 01",
+        "Ulazi 10",
+        "Ulazi 11",
+        "Promjena već aktivnog uvjeta",
+        "Predviđanje stanja Q2 i H2",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "27A-PLC03@1",
+        "checkerVersion": "27A.1",
+        "title": "PLC03 · Logički uvjeti",
+        "instructions": "Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Predvidi sva četiri para ulaza.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2, H3",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Ulazi 00",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Ulazi 01",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Ulazi 10",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Ulazi 11",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Promjena već aktivnog uvjeta",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q2 i H2",
             "maxPoints": 1
           },
           {

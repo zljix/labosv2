@@ -17,6 +17,7 @@ import titles from './iotUsTitles.json';
 import {createPythonExample, ursLessons, ursTargets, variantAvailable, type UrsTarget} from './ursCatalog';
 import {labIds, ursLabSheets, type LabId} from './ursLab';
 import {teachingLesson, URS_GUIDE_VERSION} from './ursTeaching';
+import {planFor} from '../plc/lessonPlan';
 import {course,type ExerciseId as PlcId} from '../plc/course';
 
 export type CatalogTarget = UrsTarget | 'plc' | 'plc-lad' | 'plc-fbd';
@@ -128,7 +129,7 @@ export const projects:CatalogEntry[] = [
     targets:['micropython','s3-cpp'], route:{kind:'practice',track,id},
   }))),
   ...course.map((lesson):CatalogEntry=>({key:'plc-r4/'+lesson.id,group:'plc-panel',title:lesson.id+' · '+lesson.title,
-    description:lesson.goal,keywords:'PLC-700 R4 P01 Siemens LOGO '+lesson.task,targets:['plc-lad','plc-fbd'],route:{kind:'plc-panel',id:lesson.id}})),
+    description:planFor(lesson.id).minutes+' min · '+lesson.goal,keywords:'PLC-700 R4 P01 Siemens LOGO '+lesson.task,targets:['plc-lad','plc-fbd'],route:{kind:'plc-panel',id:lesson.id}})),
 ];
 
 function normalize(value:string) {

@@ -1,4 +1,5 @@
 import {schoolCollections} from './collection-school-starters';
+import {planFor} from '../src/plc/lessonPlan';
 import {course,diagnostics} from '../src/plc/course';
 import {blankProject} from '../src/plc/project';
 import {teachingLesson,URS_GUIDE_VERSION} from '../src/lessons/ursTeaching';
@@ -72,9 +73,11 @@ try {
       writeFileSync(resolve(directory,filename),JSON.stringify(blankProject(lesson.id,target==='plc-fbd'?'FBD':'LAD')));
       templates[target]=filename;
     }
-    const diagnostic=diagnostics[lesson.id],support=gradingSupport(key,targets[0]);
+    const plan=planFor(lesson.id),diagnostic=diagnostics[lesson.id],support=gradingSupport(key,targets[0]);
     entries.push({set:'plc-r4',key,lessonId:lesson.id,variantId:lesson.id,code:lesson.id,title:lesson.title,variantTitle:lesson.title,
-      goal:lesson.goal,before:lesson.concept,concepts:[['Na panelu',lesson.concept]],change:diagnostic.change,fault:diagnostic.task,
+      goal:lesson.goal,minutes:plan.minutes,before:'Vježba '+plan.number+' · '+plan.minutes+' min (2 × 45 min). '+lesson.concept,
+      concepts:plan.parts.map(p=>[p.label+' · '+p.title+' · '+p.minutes+' min',p.activity+' '+p.evidence]),
+      change:diagnostic.change,fault:diagnostic.task,
       expected:lesson.task,questions:[diagnostic.task],criteria:support.criteria.map(c=>c.description),targets,templates,wordHashes:[],
       gradingSupport:Object.fromEntries(targets.map(t=>[t,gradingSupport(key,t)]))});
   }

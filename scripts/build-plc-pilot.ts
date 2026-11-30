@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { strToU8, zipSync } from 'fflate';
+import { planFor } from '../src/plc/lessonPlan';
 import { protocols, runPilot, type PilotId } from '../src/plc/pilot';
 import type { Language } from '../src/plc/program';
 import { packingTransfer, siemensHelp, simulatorSetup, softComfort } from '../src/plc/softComfort';
@@ -153,7 +154,8 @@ function worksheet(language: Language) {
     para('Labosv2 ' + version + '     PLC-700 R4     ' + language + '     ' + number + ' / 7', 'Meta');
   const parts = protocols.map((p, idx) => {
     const sections = runPilot(p, language);
-    const heading = p.id + ' ' + p.title.replace('START–STOP', 'START i STOP');
+    const plan = planFor(p.id);
+    const heading = p.id + ' ' + p.title.replace('START–STOP', 'START i STOP') + ' · ' + plan.minutes + ' min';
     const start = [pageHeader(idx + 1)];
     if (idx === 0)
       start.push(

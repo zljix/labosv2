@@ -1,5 +1,15 @@
 # Školska predaja i automatsko ocjenjivanje
 
+## Labos 0.18.0-beta.1 · Nastavne putanje za 4. razred
+
+U početnom izborniku otvori **Nastavne putanje** pa odaberi **Internet stvari 2** ili **Ugradbeni sustavi 2**. Za samostalan rad učenik može otvoriti vježbu iz putanje, mijenjati program, pokrenuti pokus te spremiti rad ili izvesti Word. Nakon prvog učitavanja i pripreme za izvanmrežni rad vježbe se mogu ponovno otvoriti bez pristupa poslužitelju.
+
+Za školsku predaju nastavnik u školskom katalogu odabire vježbu unutar odgovarajućeg predmeta i dodjeljuje je razredu. Učenik je otvara kroz svoju dodjelu, sprema reviziju, prilaže Word i zaključava predaju. Nastavnik može otvoriti predani rad i preuzeti dokument. Šest zajedničkih vježbi ima zasebne radove po predmetu. Samoprovjera u pregledniku daje učeniku povratnu informaciju. Nastavnik vrednuje predane dokaze.
+
+**Nadogradnja postojeće instalacije.** Sačuvaj sigurnosnu kopiju baze i privatne konfiguracije te raspakiraj paket u zasebnu mapu. Uz postojeću konfiguraciju i ključ pokreni `php tools/console.php migrate /putanja/do/config.php`, zatim `php tools/preflight.php /putanja/do/config.php`. Migracija `011_grade4_target.sql` omogućuje školske dodjele novih vježbi. Apache treba posluživati mapu `web/`.
+
+## Ranija izdanja
+
 U izdanju 0.16.0-beta.15 učenik može otvoriti URS upute ili mrežni preglednik u drugoj kartici. Naredbe i mjerenja pripadaju istom pokušaju. Spremanje pokusa, predaja i pregled bodova dostupni su u glavnoj kartici.
 
 U izdanju 0.16.0-beta.14 sve nove dodjele URS imaju deset pojedinačnih kriterija. P1 vrijedi do 3 boda, P2 do 3, a P3 do 4. Učenik u uputama i u Wordu vidi što simulator provjerava. Nastavnik u izvještaju vidi svaki dodijeljeni bod. Dodjele otvorene prije nadogradnje imaju svoju ranije objavljenu rubriku.

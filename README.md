@@ -1,4 +1,10 @@
-# Labos 0.16.0-beta.15 · URS upute i mrežni preglednik u zasebnoj kartici
+# Labos 0.18.0-beta.1 · Internet stvari 2 i Ugradbeni sustavi 2
+
+U početnom izborniku otvori **Nastavne putanje**, zatim odaberi predmet za **4. razred**. Internet stvari 2 sadrži 20 vježbi. Ugradbeni sustavi 2 sadrže 15 vježbi i pristup postojećem PLC panelu. Šest je vježbi zajedničko, a svaki predmet čuva zaseban učenički rad.
+
+Učenik može mijenjati program, pokrenuti pokus, usporediti rezultat sa zadanim kriterijima i spremiti rad u Word. U mrežnim vježbama provjerava svoj API pomoću simuliranog čvora i pregledava zapise u SQLite bazi. Pri školskoj predaji nastavnik pregledava zaključanu reviziju i dokument. U dijelu vježbi za 3. razred dostupne su mjerne sonde, proračun LDR djelila i dopunjavanje spoja.
+
+## Izdanje 0.16.0-beta.15 · URS upute i mrežni preglednik u zasebnoj kartici
 
 U URS laboratorijskoj vježbi gumb **Otvori u novoj kartici** prikazuje uputu, kriterije i spremljene podzadatke P1–P3 uz kôd u glavnoj kartici. U mrežnim vježbama isti gumb u prikazu **Mreža** izdvaja HTTP preglednik ili nadzornu stranicu MQTT-a i školske postaje. Obje kartice upravljaju istim pokusom. Spremi pokus za provjeru u glavnoj kartici.
 

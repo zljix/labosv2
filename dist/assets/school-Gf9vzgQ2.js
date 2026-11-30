@@ -1,4 +1,4 @@
-import{t as e}from"./experimentSchool-D9g7rGNF.js";import{M as t,j as n}from"./index-BVpE8cwb.js";var r=`class Uredaj {
+import{t as e}from"./experimentSchool-C_aHHxdh.js";import{M as t,j as n}from"./index-VoYepJ-j.js";var r=`class Uredaj {
   id!: string;
   naziv!: string;
 }

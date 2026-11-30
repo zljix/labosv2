@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {parseProject} from '../src/project/model.ts';
 import {parsePlcProject} from '../src/plc/project.ts';
+import {parseDocument as parseStationDocument} from '../src/grade4/school.ts';
 import {schoolFixture} from './school-http-fixture.mjs';
 
 test('23D actual PHP/MySQL attempts, revisions, permissions and concurrency',{timeout:180000},async t=>{
@@ -92,6 +93,10 @@ test('23D actual PHP/MySQL attempts, revisions, permissions and concurrency',{ti
           assert.equal(assignedTarget,target);
           assert.equal(panel.language,target==='plc-fbd'?'FBD':'LAD');
           assert.deepEqual(parsePlcProject(panel),panel,entry.key+' '+target);
+        }else if(target==='postaja4'){
+          const station=parseStationDocument(project);
+          assert.match(station.id,/^[a-f0-9]{32}$/);
+          assert.equal(station.work.path+'/'+station.work.unit,entry.key);
         }else assert.deepEqual(parseProject(project),project,entry.key+' '+target);
         const body={attemptId:start.attempt.id,expectedRevision:1,requestKey:randomUUID(),project};
         const saved=await ok(a.client.call('save-work',body));assert.equal(saved.saved.revision,2,entry.key+' '+target);
@@ -99,7 +104,7 @@ test('23D actual PHP/MySQL attempts, revisions, permissions and concurrency',{ti
         savedBySet[entry.set]=(savedBySet[entry.set]??0)+1;
       }
     }
-    assert.deepEqual(savedBySet,{introductory:5,urs:268,iot:48,us:50,'urs-lv':17,'plc-r4':30});
+    assert.deepEqual(savedBySet,{introductory:5,urs:268,iot:48,us:50,'urs-lv':17,'plc-r4':30,iot2:20,us2:15});
   });
   await t.test('repeated migration preserves all snapshots and published versions',async()=>{
     const before=f.sql('SELECT COUNT(*) AS n FROM work_snapshots')[0].n;const r=f.command('migrate');assert.equal(r.status,0,r.stderr);

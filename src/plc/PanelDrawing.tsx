@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import front from './panel-r4.svg?url';
+import { isPushbutton, pressEvents, tdeKeys, type Press } from './inputs';
+import { TdeScreen, type TdeFrame } from './Tde';
 import {
   jacks,
   jackByTag,
   lamps,
-  inputs,
-  outputs,
-  type Bits,
   type Device,
   type Controls,
   type Electrical,
@@ -14,12 +13,33 @@ import {
   wireKey,
 } from './panel';
 
+interface PanelControl {
+  key: Device | 'power';
+  x: number;
+  y: number;
+  shape: 'cap' | 'switch' | 'key' | 'sensor';
+  color?: string;
+}
+const panelControls: PanelControl[] = [
+  { key: 'START', x: 45, y: 216, shape: 'cap', color: '#37a268' },
+  { key: 'STOP', x: 105, y: 216, shape: 'cap', color: '#d14a46' },
+  { key: 'S1', x: 165, y: 216, shape: 'cap', color: '#6c94c7' },
+  { key: 'S2', x: 225, y: 216, shape: 'cap', color: '#6c94c7' },
+  { key: 'SW1', x: 285, y: 216, shape: 'switch' },
+  { key: 'SW2', x: 345, y: 216, shape: 'switch' },
+  { key: 'power', x: 555, y: 101, shape: 'switch' },
+  { key: 'LS', x: 114, y: 403, shape: 'sensor' },
+  { key: 'B1', x: 249, y: 416, shape: 'sensor' },
+  ...tdeKeys.map((key, i) => ({ key, x: 346 + i * 22, y: 142, shape: 'key' as const })),
+];
+
 export default function PanelDrawing({
   wires,
   controls,
   panel,
-  coils,
-  messages,
+  frame,
+  press,
+  enlarge,
   operate,
   change,
   notice,
@@ -27,8 +47,9 @@ export default function PanelDrawing({
   wires: Wire[];
   controls: Controls;
   panel: Electrical;
-  coils: Bits;
-  messages: string[];
+  frame: TdeFrame;
+  press: Press;
+  enlarge: () => void;
   operate: (d: Device | 'power') => void;
   change: (w: Wire[]) => void;
   notice: (s: string) => void;
@@ -82,45 +103,45 @@ export default function PanelDrawing({
       <div className="plc-panel-scroll">
         <svg viewBox="0 0 700 500" className="plc-panel-svg" aria-label="Prednja ploča P01 s priključnicama">
           <image href={front} width="700" height="500" />
-          <g aria-hidden="true" fill="#183c43" fontSize="6.5" fontFamily="monospace">
-            <rect x="336" y="86" width="121" height="33" fill="#b7d4bd" />
-            <text x="340" y="95">
-              {(messages[0] ?? 'PLC P01 · SPREMAN').slice(0, 28)}
-            </text>
-            <text x="340" y="105">
-              I: {inputs.map((k) => Number(!!panel.inputs[k])).join('')}
-            </text>
-            <text x="340" y="115">
-              Q: {outputs.map((k) => Number(!!coils[k])).join('')}
-            </text>
-          </g>
-          {(['START', 'STOP', 'S1', 'S2', 'SW1', 'SW2', 'power', 'F1', 'F2', 'F3', 'F4'] as const).map(
-            (d, i) => {
-              const x = i < 6 ? 45 + 60 * i : i === 6 ? 555 : 346 + (i - 7) * 22,
-                y = i < 6 ? 216 : i === 6 ? 100 : 141;
-              return (
-                <g
-                  key={d}
-                  role="button"
-                  tabIndex={-1}
-                  aria-label={'Na panelu · ' + (d === 'power' ? 'S0' : d)}
-                  aria-pressed={!!controls[d]}
-                  onClick={() => operate(d)}
-                  style={{ cursor: 'pointer' }}
-                >
-                  <title>{d === 'power' ? 'S0' : d}</title>
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r={i > 6 ? 8 : 12}
-                    fill="transparent"
-                    stroke={controls[d] ? '#069a81' : 'transparent'}
-                    strokeWidth="3"
-                  />
-                </g>
-              );
-            },
-          )}
+          <TdeScreen frame={frame} miniature />
+          <rect className="plc-lcd-open" x="334" y="84" width="109" height="40" rx="1" role="button" tabIndex={0}
+            aria-label="Povećaj zaslon LOGO! TDE" onClick={enlarge} onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) enlarge(); }
+            }}><title>Povećaj zaslon LOGO! TDE</title></rect>
+          {panelControls.map(({ key, x, y, shape, color }) => {
+            const on = !!controls[key];
+            const label = key === 'power' ? 'S0' : key;
+            const events = key !== 'power' && isPushbutton(key) ? pressEvents(key, 'front', press) : {
+              onClick: () => operate(key),
+              onKeyDown: (e: React.KeyboardEvent) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault();
+                if (!e.repeat) operate(key);
+              },
+            };
+            return (
+              <g key={key} transform={`translate(${x} ${y})`} role="button" tabIndex={0}
+                aria-label={'Na panelu · ' + label} aria-pressed={on}
+                className={'plc-hardware plc-hw-' + shape} {...events}>
+                <title>{label}</title>
+                <rect className="plc-hit" x={shape === 'key' ? -10.5 : -18} y={shape === 'key' ? -13 : -16}
+                  width={shape === 'key' ? 21 : 36} height={shape === 'key' ? 26 : 32} rx="4" />
+                {shape === 'cap' && <g className="plc-cap" aria-hidden="true">
+                  <circle r="12" fill="#344853" /><circle className="plc-cap-face" r="9.7" fill={color} />
+                  <path d="M-6 -4 Q0 -10 6 -4" fill="none" stroke="#fff" strokeOpacity=".55" />
+                </g>}
+                {shape === 'switch' && <g aria-hidden="true">
+                  <circle r="11" fill={on ? '#186d60' : '#344651'} />
+                  <path d={on ? 'M-6 -6 L6 6' : 'M-6 6 L6 -6'} stroke="white" strokeWidth="2.6" strokeLinecap="round" />
+                </g>}
+                {shape === 'key' && <g className="plc-key-face" aria-hidden="true">
+                  <rect x="-8" y="-5" width="16" height="10" rx="1.4" fill={on ? '#225b59' : '#c4d2d3'} stroke="#263f46" />
+                  <text textAnchor="middle" y="2.4" fontSize="6.5" fontWeight="bold" fill={on ? 'white' : '#1c3541'}>{key}</text>
+                </g>}
+                {shape === 'sensor' && <circle aria-hidden="true" r="5" fill={on ? '#e6a526' : '#46545c'} stroke="#213b49" />}
+              </g>
+            );
+          })}
           {wires.map((w, i) => {
             const [a, b] = w.map((t) => jackByTag.get(t)!);
             const color = w.some((t) => /^L\d+$/.test(t))

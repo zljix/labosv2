@@ -87,6 +87,7 @@ export default function Pilot({ initial, language }: { initial: string; language
         <p className="plc-hint">Zapisnik obuhvaća sva četiri pokusa i pojedinačnu praktičnu provjeru L4.</p>
       </section>
       <section className="plc-section" aria-label="Odabrani pokus">
+        <a className="plc-example-link" href={plcUrl(selected, diagramLanguage, true).href} target="_blank" rel="noopener">Isprobaj ulaze na panelu ↗</a>
         <h2>
           {protocol.id} · {protocol.title}
         </h2>

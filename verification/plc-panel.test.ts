@@ -13,6 +13,7 @@ import { loadDraft, saveDraft } from '../src/plc/drafts';
 import { grade } from '../src/plc/check';
 import { replay } from '../src/plc/runtime';
 import { traceCsv } from '../src/plc/evidence';
+import { tdeLines } from '../src/plc/Tde';
 
 test('R4 has 76 different sockets and terminals at their original drawing centres', () => {
   const svg = new JSDOM(readFileSync('src/plc/panel-r4.svg', 'utf8'), { contentType: 'image/svg+xml' }).window
@@ -211,4 +212,10 @@ test('native drafts and JSON preserve both source diagrams, coordinates, replay 
   assert.equal(r.scan.index, 6);
   assert.equal(r.trace.at(-1)?.loads.H1, true);
   assert.throws(() => readProjectText(' '.repeat(524289)), /KiB/);
+});
+
+test('TDE keeps program messages in six rows of twenty cells across all three views', () => {
+  const frame = { messages: ['Pogon spreman za rad u paru', '12345678901234567890Ž', 'Četvrta\nPeta', 'Višak'], inputs: '01000000', outputs: '0000', time: 0, count: 0, controls: { power: true } };
+  assert.deepEqual(tdeLines(frame), ['Pogon spreman za rad', 'u paru', '12345678901234567890', 'Ž', 'Četvrta', 'Peta']);
+  assert.deepEqual(tdeLines({ ...frame, messages: [] }), ['PLC P01 · SPREMAN', 'I: 01000000', 'Q: 0000', '', '', '']);
 });

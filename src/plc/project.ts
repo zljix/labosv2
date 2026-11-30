@@ -110,11 +110,12 @@ export function readProjectText(text: string) {
   if (new TextEncoder().encode(text).length > 512 * 1024) throw Error('Najveća veličina projekta je 512 KiB.');
   return parsePlcProject(JSON.parse(text));
 }
-export function plcUrl(exercise: ExerciseId = course[0].id, language?: Language) {
+export function plcUrl(exercise: ExerciseId = course[0].id, language?: Language, example = false) {
   const url = new URL(location.href);
   url.search = '';
   url.hash = '';
   url.searchParams.set('plc', exercise);
   if (language) url.searchParams.set('jezik', language);
+  if (example) url.searchParams.set('plcOgled', '1');
   return url;
 }

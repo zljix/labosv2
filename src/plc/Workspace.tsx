@@ -22,7 +22,8 @@ import Pilot, { pilotUrl } from './PilotWorkspace';
 import { loadDraft, saveDraft } from './drafts';
 import { grade } from './check';
 import { evidenceDocx, traceCsv } from './evidence';
-import DetachedTde, { Tde, tdeKeys } from './Tde';
+import DetachedTde, { Tde, type TdeFrame } from './Tde';
+import { isPushbutton, pressEvents, released, tdeKeys, type Pushbutton } from './inputs';
 import { SchoolEntry, SchoolDelivery } from './SchoolPanel';
 import type { SchoolPanelState } from './school';
 import './plc.css';
@@ -37,7 +38,7 @@ const fresh = (): Session => ({ scan: initialScan(), controls: emptyControls(), 
 function restore(p: Project): Session {
   if (!p.events.length) return fresh();
   const restored = replay(compile(p.program, p.language), p.wires, p.events);
-  return { ...restored, controls: { ...p.events.at(-1)!.controls }, events: structuredClone(p.events) };
+  return { ...restored, controls: released(p.events.at(-1)!.controls), events: structuredClone(p.events) };
 }
 export default function PlcEntry() {
   useOffline();
@@ -50,9 +51,10 @@ export default function PlcEntry() {
   const [opening, setOpening] = useState<{ p: Project; rev: number; error?: string }>(),
     [failed, setFailed] = useState('');
   const copy = params.get('plcSnimka');
+  const example = params.get('plcOgled') === '1' && !copy;
   const key = copy ? 'pregled/snimka/' + copy : 'osobni/' + id;
   useEffect(() => {
-    if (token || assignment || pilot) return;
+    if (token || assignment || pilot || example) return;
     let live = true;
     void loadDraft(key)
       .then((row) => {
@@ -72,10 +74,16 @@ export default function PlcEntry() {
     return () => {
       live = false;
     };
-  }, [key, token, assignment, pilot]);
+  }, [key, token, assignment, pilot, example, id, copy, choice]);
   if (token) return <DetachedTde token={token} />;
   if (assignment) return <SchoolEntry id={Number(assignment)} />;
   if (pilot) return <Pilot initial={id} language={choice === 'FBD' ? 'FBD' : 'LAD'} />;
+  if (example) {
+    const p = blankProject(id, choice === 'FBD' ? 'FBD' : 'LAD');
+    p.wires = referenceWires(id);
+    p.program = referenceProgram(id);
+    return <Workspace starting={p} draftKey="" revision={0} example />;
+  }
   if (!opening)
     return (
       <main className="plc-loading">
@@ -102,30 +110,36 @@ export function Workspace({
   revision,
   initialError,
   school,
+  example = false,
 }: {
   draftKey: string;
   starting: Project;
   revision: number;
   initialError?: string;
   school?: SchoolPanelState;
+  example?: boolean;
 }) {
   const [schoolState, setSchoolState] = useState(school);
   const [project, setProject] = useState(starting),
     projectRef = useRef(starting),
     version = useRef(revision);
-  const [session, setSession] = useState(() => restore(starting)),
+  const [session, setSession] = useState(() => example ? { ...fresh(), controls: { power: true } } : restore(starting)),
     sessionRef = useRef(session);
   const queue = useRef(Promise.resolve()),
     saveError = useRef(initialError ?? '');
   const [saved, setSaved] = useState(
-    initialError ? 'Privremeni pokus' : revision ? 'Spremljen na uređaju' : 'Novi pokus',
+    example ? 'Ogledni pokus' : initialError ? 'Privremeni pokus' : revision ? 'Spremljen na uređaju' : 'Novi pokus',
   );
   const [notice, setNotice] = useState(initialError ?? ''),
-    [running, setRunning] = useState(false),
+    [running, setRunning] = useState(example),
     [tab, setTab] = useState<'panel' | 'program' | 'dokazi'>('panel');
+  const runningRef = useRef(example);
+  const samples = useRef<Controls[]>([]);
+  const held = useRef(new Map<Pushbutton, Set<string>>());
   const [result, setResult] = useState<ReturnType<typeof grade>>(),
     [prior, setPrior] = useState<Project[]>([]);
   const diagram = useRef<HTMLDivElement>(null),
+    tdeDetails = useRef<HTMLDetailsElement>(null),
     importFile = useRef<HTMLInputElement>(null),
     tde = useRef<Window | null>(null);
   const instance = useRef(crypto.randomUUID());
@@ -153,6 +167,7 @@ export function Workspace({
   function persist(next: Project) {
     projectRef.current = next;
     setProject(next);
+    if (example) return;
     if (saveError.current) {
       setSaved('Lokalna kopija nije spremljena');
       return;
@@ -184,7 +199,8 @@ export function Workspace({
     }
     if (undo) setPrior((all) => [...all.slice(-11), projectRef.current]);
     if (reset) {
-      setRunning(false);
+      run(false);
+      held.current.clear();
       updateSession(restore(next));
     }
     setResult(undefined);
@@ -196,38 +212,76 @@ export function Workspace({
     delete next.series;
     replace(next);
   }
-  function control(key: Device | 'power') {
-    const old = sessionRef.current,
-      controls = { ...old.controls, [key]: !old.controls[key] };
+  function run(on: boolean) {
+    samples.current = [];
+    runningRef.current = on;
+    setRunning(on);
+  }
+  function setLevel(key: Device | 'power', on: boolean) {
+    const old = sessionRef.current;
+    if (!!old.controls[key] === on) return;
+    const controls = { ...old.controls, [key]: on };
+    // Sample both edges of a short tap without advancing timers on input events.
+    if (runningRef.current) samples.current.push(controls);
     updateSession({ ...old, controls });
   }
+  function control(key: Device | 'power') {
+    setLevel(key, !sessionRef.current.controls[key]);
+  }
+  function press(key: Pushbutton, source: string, down: boolean) {
+    const owners = held.current.get(key) ?? new Set<string>();
+    if (down) owners.add(source);
+    else owners.delete(source);
+    if (owners.size) held.current.set(key, owners);
+    else held.current.delete(key);
+    setLevel(key, owners.size > 0);
+  }
+  function releaseSources(remote: boolean) {
+    for (const [key, owners] of held.current) {
+      for (const owner of owners) {
+        if (owner !== 'step' && owner.startsWith('remote/') === remote) press(key, owner, false);
+      }
+    }
+  }
+  function resetRun(start: boolean) {
+    held.current.clear();
+    updateSession({ ...fresh(), controls: { power: start } });
+    run(start);
+  }
   function cycle() {
+    if (tde.current?.closed) {
+      releaseSources(true);
+      tdePort.current?.close();
+      tdePort.current = null;
+      tde.current = null;
+    }
     if (!compiled.code) {
       setNotice(compiled.error);
-      setRunning(false);
+      run(false);
       return;
     }
     const old = sessionRef.current;
     if (old.scan.index >= 3600) {
       setNotice('Dosegnuto je 3600 ciklusa. Spremi pokus i započni novo mjerenje.');
-      setRunning(false);
+      run(false);
       return;
     }
+    const sampled = samples.current.shift() ?? old.controls;
     const previous = old.events.at(-1);
     const same =
       previous &&
       ['power', ...devices].every(
-        (k) => !!previous.controls[k as keyof Controls] === !!old.controls[k as keyof Controls],
+        (k) => !!previous.controls[k as keyof Controls] === !!sampled[k as keyof Controls],
       );
     if (!same && old.events.length >= 2400) {
-      setRunning(false);
+      run(false);
       setNotice('Zapis je pun. Spremi pokus.');
       return;
     }
-    const scan = step(old.scan, compiled.code, projectRef.current.wires, old.controls);
+    const scan = step(old.scan, compiled.code, projectRef.current.wires, sampled);
     const events = same
       ? [...old.events.slice(0, -1), { controls: previous.controls, cycles: previous.cycles + 1 }]
-      : [...old.events, { controls: { ...old.controls }, cycles: 1 }];
+      : [...old.events, { controls: sampled, cycles: 1 }];
     updateSession({ ...old, scan, events, trace: [...old.trace, traceRow(scan)] });
   }
   useEffect(() => {
@@ -235,7 +289,9 @@ export function Workspace({
     const id = setInterval(cycle, scanMs);
     return () => clearInterval(id);
   }, [running, compiled]);
-  const frame = () => ({
+  const frame = (): TdeFrame => ({
+    inputs: inputs.map((k) => +!!sessionRef.current.scan.sampled[k]).join(''),
+    outputs: outputs.map((k) => +!!sessionRef.current.scan.image.bits[k]).join(''),
     time: sessionRef.current.scan.time,
     controls: sessionRef.current.controls,
     count: sessionRef.current.scan.image.count,
@@ -255,20 +311,32 @@ export function Workspace({
       )
         return;
       if (e.data.type !== 'plc-hello' || !e.ports[0]) return;
+      releaseSources(true);
       tdePort.current?.close();
       tdePort.current = e.ports[0];
       tdePort.current.onmessage = ({ data }) => {
-        if (tdeKeys.includes(data)) control(data);
+        if (data?.type === 'release') releaseSources(true);
+        if (data?.type === 'key' && tdeKeys.includes(data.key) && typeof data.source === 'string' && typeof data.down === 'boolean') {
+          press(data.key, 'remote/' + data.source, data.down);
+        }
       };
       publish();
     }
+    const releaseLocal = () => releaseSources(false);
+    const onVisibility = () => { if (document.hidden) releaseLocal(); };
+    window.addEventListener('blur', releaseLocal);
+    document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('message', onMessage);
     return () => {
+      window.removeEventListener('blur', releaseLocal);
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('message', onMessage);
       tdePort.current?.close();
     };
   }, []);
   function openTde() {
+    if (tde.current && !tde.current.closed) { tde.current.focus(); return; }
+    releaseSources(true);
     const url = plcUrl(project.exercise);
     url.searchParams.set('plcTde', instance.current);
     tde.current = window.open(url, 'plc-' + instance.current);
@@ -288,12 +356,12 @@ export function Workspace({
     );
   const snapshot = () => ({ ...projectRef.current, events: structuredClone(sessionRef.current.events) });
   async function leave(id?: ExerciseId) {
-    setRunning(false);
+    run(false);
     if (sessionRef.current.events.length)
       persist({ ...projectRef.current, events: structuredClone(sessionRef.current.events) });
     await queue.current;
     if (saveError.current && !window.confirm('Lokalna kopija nije spremljena. Izaći iz pokusa?')) return;
-    const url = plcUrl(id);
+    const url = plcUrl(id, example ? project.language : undefined, example);
     if (!id) url.search = '';
     location.assign(url);
   }
@@ -392,7 +460,11 @@ export function Workspace({
                 }
                 aria-pressed={project.language === lang}
                 onClick={() => {
-                  if (project.language !== lang) edit({ language: lang });
+                  if (project.language === lang) return;
+                  edit({ language: lang });
+                  if (example) {
+                    try { compile(projectRef.current.program, lang); resetRun(true); } catch { /* The editor displays the invalid diagram. */ }
+                  }
                 }}
               >
                 {lang}
@@ -402,6 +474,11 @@ export function Workspace({
         </div>
         <h1>{lesson.title}</h1>
         <p>{lesson.goal}</p>
+        {!schoolState && (example ? (
+          <p className="plc-example-note">Ogledni pokus radi s pripremljenim spojem i programom. <a href={plcUrl(project.exercise, project.language).href}>Otvori vlastitu vježbu</a></p>
+        ) : (
+          <a className="plc-example-link" href={plcUrl(project.exercise, project.language, true).href} target="_blank" rel="noopener">Pokreni ogledni pokus ↗</a>
+        ))}
         <details>
           <summary>Uputa za vježbu i ogledni primjer</summary>
           <p>{lesson.concept}</p>
@@ -426,7 +503,7 @@ export function Workspace({
           {project.exercise === 'PLC02' && (
             <p>
               Uključi S0, pritisni START, otpusti START, pritisni STOP, zatim drži oba tipkala. Otpusti STOP
-              uz pritisnut START. Nakon svakog koraka izvedi ciklus.
+              uz pritisnut START. Promatraj Q1 i H1 nakon svake promjene.
             </p>
           )}
           {!schoolState && (
@@ -468,14 +545,17 @@ export function Workspace({
         <button disabled={running || !compiled.code} onClick={cycle}>
           Jedan ciklus
         </button>
-        <button disabled={!compiled.code} onClick={() => setRunning((v) => !v)}>
+        <button disabled={!compiled.code} onClick={() => {
+          for (const [key, owners] of held.current) if (owners.has('step')) press(key, 'step', false);
+          run(!running);
+        }}>
           {running ? 'Pauziraj' : 'Pokreni'}
         </button>
         <button
           onClick={() => {
-            setRunning(false);
-            updateSession(fresh());
-            setNotice('Novi pokus počinje s ugašenom radnom granom.');
+            const start = example && !!compiled.code;
+            resetRun(start);
+            setNotice(start ? 'Ogledni pokus ponovno je pokrenut.' : 'Novi pokus počinje s ugašenom radnom granom.');
           }}
         >
           Ponovi od početka
@@ -487,6 +567,7 @@ export function Workspace({
           Ciklus <b>{session.scan.index}</b> · {session.scan.time} ms
         </span>
       </div>
+      <p className="plc-run-hint">{!project.wires.length ? 'Za pokus spoji vodove i dovrši program.' : !compiled.code ? 'Dovrši program u uređivaču kako bi mogao pokrenuti cikluse.' : !session.controls.power ? 'Uključi S0 za napajanje radne grane.' : !running ? 'Simulacija je pauzirana. Pokreni je ili izvedi jedan ciklus.' : 'Simulacija radi. Pritisni tipkalo na crtežu i prati ulaze, izlaze i žaruljice.'}</p>
       {notice && (
         <div className="plc-notice" role="status">
           {notice}
@@ -507,22 +588,33 @@ export function Workspace({
             wires={project.wires}
             controls={session.controls}
             panel={currentPanel}
-            coils={coils}
-            messages={session.scan.image.messages}
+            frame={frame()}
+            press={press}
+            enlarge={() => {
+              const details = tdeDetails.current;
+              if (!details) return;
+              details.open = true;
+              details.querySelector('summary')?.focus({ preventScroll: true });
+              details.scrollIntoView({ block: 'center' });
+            }}
             operate={control}
             change={(wires) => edit({ wires })}
             notice={setNotice}
           />
           <h3>Upravljanje</h3>
           <div className="plc-switches">
-            {devices.slice(0, 8).map((k) => (
-              <button key={k} aria-pressed={!!session.controls[k]} onClick={() => control(k)}>
-                {name(k)}
-              </button>
-            ))}
+            {devices.slice(0, 8).map((k) => {
+              if (!isPushbutton(k)) return <button key={k} aria-pressed={!!session.controls[k]} onClick={() => control(k)}>{name(k)}</button>;
+              return running ? (
+                <button key={k} className="plc-momentary" aria-pressed={!!session.controls[k]} {...pressEvents(k, 'controls', press)}>{k}</button>
+              ) : (
+                <button key={k} aria-pressed={!!session.controls[k]} onClick={() => press(k, 'step', !held.current.get(k)?.has('step'))}>Zadrži {k}</button>
+              );
+            })}
           </div>
           <p className="plc-hint">
-            Jednim dodirom pritisni tipkalo, drugim ga otpusti. Tako možeš držati START i STOP istodobno.
+            Tipkalo na crtežu drži prstom, mišem ili razmaknicom. Otpuštanjem se vraća. Sklopke zadržavaju položaj.
+            {!running && ' Za ispitivanje po ciklusima odaberi „Zadrži”, zatim „Jedan ciklus”.'}
           </p>
           <div className="plc-signals" aria-label="Stanje ulaza i izlaza">
             {[...inputs, ...outputs, ...lamps, 'R1', 'R2'].map((k) => {
@@ -538,9 +630,9 @@ export function Workspace({
               );
             })}
           </div>
-          <details open={project.exercise === 'PLC09' || project.exercise === 'PLC10'}>
+          <details ref={tdeDetails} open={project.exercise === 'PLC09' || project.exercise === 'PLC10'}>
             <summary>Tekstni zaslon TDE</summary>
-            <Tde frame={frame()} press={control} />
+            <Tde frame={frame()} press={press} />
             <button onClick={openTde}>Otvori TDE u novoj kartici</button>
           </details>
         </section>

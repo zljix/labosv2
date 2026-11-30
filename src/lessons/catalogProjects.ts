@@ -1,3 +1,4 @@
+import {courses,pathNames,type PathId} from '../grade4/catalog';
 import {examples as coreExamples} from '../../public/examples.mjs';
 import {NANO, UNO} from '../boards/profiles';
 import {basicExamples} from '../circuit/examples';
@@ -20,20 +21,21 @@ import {teachingLesson, URS_GUIDE_VERSION} from './ursTeaching';
 import {planFor} from '../plc/lessonPlan';
 import {course,type ExerciseId as PlcId} from '../plc/course';
 
-export type CatalogTarget = UrsTarget | 'plc' | 'plc-lad' | 'plc-fbd';
+export type CatalogTarget = UrsTarget | 'postaja4' | 'plc' | 'plc-lad' | 'plc-fbd';
 export const targetLabels:Record<CatalogTarget, string> = {
-  micropython:'ESP32-S3 · MicroPython', 's3-cpp':'ESP32-S3 · Arduino C++',
+  postaja4:'Simulirana postaja · 4. razred', micropython:'ESP32-S3 · MicroPython', 's3-cpp':'ESP32-S3 · Arduino C++',
   uno:ursTargets.uno.label, nano:ursTargets.nano.label, plc:'PLC · Structured Text',
   'plc-lad':'LOGO! 8.4 · LAD','plc-fbd':'LOGO! 8.4 · FBD',
 };
 export const groupLabels = {
-  intro:'Početne vježbe', guided:'Vođeni pokusi', examples:'Primjeri za pločice',
+  iot2:pathNames.iot2, us2:pathNames.us2, intro:'Početne vježbe', guided:'Vođeni pokusi', examples:'Primjeri za pločice',
   core:'Pokusi jezgre', lab:'URS', iot:tracks.iot, us:tracks.us, 'plc-panel':'PLC panel R4',
 };
 export type ProjectGroup = keyof typeof groupLabels;
 export type StandaloneKind = 'example' | 'core' | 'radio';
 
 type ProjectRoute =
+  | {kind:'grade4'; path:PathId; id:string}
   | {kind:'intro'; id:string}
   | {kind:'guided'; lesson:string; variant:string}
   | {kind:StandaloneKind; id:string}
@@ -127,6 +129,10 @@ export const projects:CatalogEntry[] = [
   ...(['iot','us'] as const).flatMap(track => (['P0',...sequence(track)] as ExerciseId[]).map((id):CatalogEntry => ({
     key:track+'/'+id, group:track, title:id+' · '+titles[id], description:practices[id].task,
     targets:['micropython','s3-cpp'], route:{kind:'practice',track,id},
+  }))),
+  ...(['iot2','us2'] as const).flatMap(path=>courses[path].map((u):CatalogEntry=>({
+    key:path+'/'+u.id,group:path,title:u.id+' · '+u.title,description:u.task,
+    targets:['postaja4'],route:{kind:'grade4',path,id:u.id},keywords:u.group+' 4. razred '+u.outcomes
   }))),
   ...course.map((lesson):CatalogEntry=>({key:'plc-r4/'+lesson.id,group:'plc-panel',title:lesson.id+' · '+lesson.title,
     description:planFor(lesson.id).minutes+' min · '+lesson.goal,keywords:'PLC-700 R4 P01 Siemens LOGO '+lesson.task,targets:['plc-lad','plc-fbd'],route:{kind:'plc-panel',id:lesson.id}})),

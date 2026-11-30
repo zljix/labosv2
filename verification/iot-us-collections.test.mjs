@@ -12,7 +12,8 @@ test('every collection exercise has both complete station handouts, program file
     for(const edition of ['Arduino','MicroPython']){
       const sheet=JSON.parse(await readFile(new URL(directory+'/'+edition+'.json',base),'utf8'));
       const files=Object.keys(sheet.files);
-      assert.ok(files.includes('LV_'+directory+'_'+edition+'_v14.docx'));
+      const handouts=files.filter(name=>name.startsWith('LV_'+directory+'_'+edition+'_')&&name.endsWith('.docx'));
+      assert.equal(handouts.length,1,directory+' '+edition);
       assert.ok(files.some(name=>name.endsWith(edition==='Arduino'?'.ino':'.py')));
       assert.ok(sheet.hours && sheet.goal && sheet.steps.length>=2);
       const blocks=sheet.intro.concat(sheet.steps.flatMap(section=>section.items));

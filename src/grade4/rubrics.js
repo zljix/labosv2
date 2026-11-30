@@ -1,0 +1,183 @@
+// The descriptions below are frozen into each published school assignment.
+const checks = {
+  Z1: [
+    'Dodir unutar zone preklapa relej pri svakom pritisku.',
+    'Dodir izvan zone ne mijenja zapamćeni izlaz.',
+    'Proširenje desnog ruba uključuje točku (265, 100), a točku (285, 100) ostavlja izvan zone.',
+  ],
+  Z2: [
+    'Maksimum pripada valjanom uzorku u novom nizu.',
+    'Vrijeme maksimuma odgovara vremenu tog uzorka.',
+    'Uz gornju granicu 60 °C označava nevaljana očitanja i točno ih broji.',
+  ],
+  Z3: [
+    'Naredbe uključi i isključi djeluju i uz veliko slovo ili završnu točku.',
+    'Nepoznata naredba čuva izlaz i vraća povratnu poruku.',
+    'Dodani sinonim „upali svjetlo” uključuje rasvjetu.',
+  ],
+  Z4: [
+    'Wi-Fi i NB-IoT isporučuju poruku unutar nastavnog dosega.',
+    'BLE zahtijeva pristupnik, a prekid mreže zaustavlja isporuku.',
+    'Usporedba energije i ponašanje izvan dosega odgovaraju profilima.',
+  ],
+  Z5: [
+    'Valjani uzorak ima status 201 i istu oznaku, temperaturu i vlagu na sva tri mjesta.',
+    'Nevaljan uzorak vraća 400 i čuva prethodno primljeno mjerenje.',
+    'Prekid i oporavak veze ažuriraju klijenta tek pri povratku veze.',
+  ],
+  Z6: [
+    'Dvije zadane reference daju 100 % i 0 % vlage.',
+    'Međuočitanje se skalira, a vrijednost izvan radnog raspona ograničava.',
+    'Lokalni alarm radi tijekom prekida i bilježi se novi trenutak isporuke nakon oporavka.',
+  ],
+  U1: [
+    'Krajevi ADC raspona daju izlaze 0 i 255.',
+    'Izlaz i napon za srednje očitanje odgovaraju 12-bitnom pretvorniku.',
+    'Ulazi izvan raspona ograničavaju PWM i napon na oba kraja.',
+  ],
+  U2: [
+    'Svaki stvarni pritisak povećava brojač jednom.',
+    'Titranje i zadržana tipka ne dodaju pritisak.',
+    'Prvi pritisak nema prethodni razmak, a drugi daje izmjereno vrijeme u ms.',
+  ],
+  U3: [
+    'Važeća oznaka otvara bravu i pomiče servo.',
+    'Nepoznata i istekla oznaka odbijaju se dok je brava zatvorena.',
+    'Servo se vraća u zaključani položaj nakon zadanog trajanja.',
+  ],
+  U4: [
+    'Anoniman zahtjev zaštićenoj postaji biva odbijen.',
+    'Naredba čitatelja čuva stanje releja.',
+    'Upravitelj prolazi samo uz potvrđeno povjerenje u vezu.',
+  ],
+  U5: [
+    'Čitatelj može očitati stanje, ali ga ne može mijenjati.',
+    'Upravitelj daje obje naredbe za izlaz.',
+    'Gubitak povjerenja odbija dopuštenu ulogu i čuva izlaz.',
+  ],
+  U6: [
+    'Ovlašteni upravitelj zadržava upravljanje izlazom.',
+    'Anonimna i čitateljska naredba ne mijenjaju izlaz.',
+    'Program odbija promjenu i čuva ranije stanje kada veza izgubi povjerenje.',
+  ],
+  U7: [
+    'U automatskom načinu prag razlikuje tamnu i osvijetljenu prostoriju.',
+    'Odlazak korisnika gasi svjetlo.',
+    'Obje ručne naredbe imaju prednost pred automatikom.',
+  ],
+  U8: [
+    'Promjena zadanog praga utječe na automatski izlaz pri istoj osvijetljenosti.',
+    'Ulaz prisutnosti mijenja izlaz neovisno o osvijetljenosti.',
+    'Ručno uključenje i povratak u automatski način daju očekivane izlaze.',
+  ],
+  U9: [
+    'Slabi i jaki podražaj daju potrebne izlaze.',
+    'Histereza zadržava stanje oko praga i smanjuje broj preklapanja.',
+    'Odziv na odlazak i ručnu naredbu očuvan je i nakon optimizacije.',
+  ],
+  I1: [
+    'Dvije mapirane tablice postoje i mjerenje ima strani ključ.',
+    'Pokus ORM-a pohranjuje treći uređaj.',
+    'Spremljena su mjerenja koja pripadaju barem dvama uređajima.',
+  ],
+  I2: [
+    'Obje tablice imaju primarni ključ.',
+    'Mjerenje ima obvezan strani ključ i baza odbija nepostojeći uređaj.',
+    'Svojstvo vrijednost mapirano je na drukčije imenovan stupac koji čuva izmjereni broj.',
+  ],
+  I3: [
+    'Pokus ORM-a sprema najmanje tri mjerenja.',
+    'Mjerenja pripadaju dvama uređajima s postojećim identifikatorima.',
+    'ORM vraća objekt {uredaj, od, do, raspon, prazan}. Raspon sadrži tražene zapise s id, a prazan je niz za vrijeme bez mjerenja.',
+  ],
+  I4: [
+    'Promjena modela proizvodi plan migracije prije primjene.',
+    'Primijenjena migracija dodaje stupac lokacija uređaju.',
+    'Ranije mjerenje i njegovi ključevi ostaju sačuvani.',
+  ],
+  I5: [
+    'Pokus nad dvama poznatim zapisima zadržava njihove identifikatore.',
+    'Mijenja se brojčana vrijednost točno jednog postojećeg mjerenja.',
+    'Drugo mjerenje i pripadnost objema postajama ostaju očuvani nakon ponovnog otvaranja.',
+  ],
+  I6: [
+    'POST s brojem vraća 201 te sprema isto mjerenje.',
+    'Broj u navodnicima i nepotpun JSON vraćaju 400 bez upisa.',
+    'GET prema vraćenom ID-u vraća istu vrijednost i vrijeme.',
+  ],
+  I7: [
+    'POST i GET dijele isti trajni identifikator.',
+    'PUT mijenja postojeći zapis bez dodavanja novoga.',
+    'DELETE vraća 204, a novi GET vraća 404 i potvrđuje brisanje.',
+  ],
+  I8: [
+    'Valjane temperature na granicama −40 i 85 °C su prihvaćene.',
+    'Pogrešan tip i prekoračeni raspon vraćaju 400 bez dodatnog retka.',
+    'Nepotpun JSON vraća 400, a nedostupan zapis vraća 404.',
+  ],
+  I9: [
+    'Temperaturna ruta i dalje sprema °C.',
+    'POST /vlaga sprema ispravan postotak i odbija vrijednost iznad 100 bez upisa.',
+    'GET /vlaga vraća samo spremljena mjerenja vlage.',
+  ],
+  I10: [
+    'POST vraća ID koji postoji u bazi.',
+    'Ponovljeni GET prema ID-u nakon otvaranja baze vraća cijeli zapis.',
+    'Dva uređaja zadržavaju odvojena mjerenja i identifikatore.',
+  ],
+  I11: [
+    'Ulazni DTO sprema dopuštena polja u pravi redak.',
+    'Poslani id i interna bilješka ne mogu zamijeniti vrijednosti poslužitelja.',
+    'Izlaz sadrži identitet uređaja, vrijednost, jedinicu i vrijeme te skriva internu bilješku.',
+  ],
+  I12: [
+    'Zapis pročitan prema ID-u sadržava odgovarajuću vrijednost.',
+    'Zajednički filtar vremena i uređaja vraća samo traženi zapis.',
+    'Prazan raspon vraća 200 i prazan JSON niz.',
+  ],
+  I13: [
+    'Prihvaćaju se obje granice radnog raspona.',
+    'Nevaljan tip, raspon, jedinica i nepoznat uređaj odbijaju se bez upisa.',
+    'Dohvat prema ID-u vraća prihvaćen zapis, a poslužitelj određuje identifikator.',
+  ],
+  I14: [
+    'Dva uređaja dobivaju dva trajna zapisa s pripadnim identifikatorima.',
+    'Nevaljano mjerenje i neispravan JSON čuvaju oba ranija retka.',
+    'Nakon otvaranja baze vremenski filtar i uređaj vraćaju upravo traženi uzorak.',
+  ],
+};
+export function criteriaFor(unit) {
+  const pair =
+    unit === 'U9'
+      ? 'Pokus B smanjuje stvarni broj preklapanja u odnosu na A uz iste podražaje i očuvane krajnje izlaze.'
+      : unit === 'U6'
+        ? 'Isti zahtjevi u pokusima A i B pokazuju uklonjeno neovlašteno upravljanje uz očuvanu dopuštenu naredbu.'
+        : 'Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.';
+  return [...checks[unit], pair].map((description, i) => ({
+    id: ['osnova', 'primjena', 'granica', 'pokusi'][i],
+    description,
+    maxPoints: [3, 3, 2, 2][i],
+  }));
+}
+export function schoolProfile(path, unit, title) {
+  return {
+    id: '28B-' + path + '-' + unit + '@1',
+    taskKey: path + '/' + unit,
+    kind: 'grade4-station',
+    checkerVersion: '28B.1',
+    title: unit + ' · ' + title,
+    targets: ['postaja4'],
+    instructions:
+      'Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.',
+    criteria: criteriaFor(unit),
+    contract: {
+      version: 1,
+      station: 'postaja4',
+      path,
+      unit,
+      suite: '28B.1',
+      scenario: { replaySlots: 2, seededVariants: 19 },
+      limits: { projectBytes: 2097152, outputBytes: 65536, runMs: 35000 },
+    },
+  };
+}

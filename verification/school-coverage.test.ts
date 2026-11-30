@@ -33,7 +33,7 @@ test('23G generated JSON, CSV and private catalogue agree with the authoritative
   const version=JSON.parse(readFileSync('package.json','utf8')).version,matrix=gradingCoverage(version);
   assert.deepEqual(JSON.parse(readFileSync('public/school-grading-support.json','utf8')),matrix);
   const csv=gradingCoverageCSV(matrix);assert.equal(readFileSync('public/school-grading-support.csv','utf8'),csv);
-  assert.equal(csv.split('\r\n').filter(Boolean).length,409);
+  assert.equal(csv.split('\r\n').filter(Boolean).length,444);
   const catalog=JSON.parse(readFileSync('.build/school-catalog/catalog.json','utf8'));
   for(const entry of catalog.entries)for(const target of entry.targets){
     const row=[...matrix.introductory,...matrix.rows,...matrix.collections].find(r=>r.taskKey===entry.key&&r.target===(target==='plc-choice'?'plc-lad':target));
@@ -51,10 +51,11 @@ test('23G real support page filters by target, family, status and text; injected
     const doc=dom.window.document,matrix=gradingCoverage('test');mountGradingCoverage(matrix,doc);
     const change=(id:string,value:string,event='change')=>{const el=doc.querySelector(id) as HTMLInputElement;el.value=value;el.dispatchEvent(new dom.window.Event(event,{bubbles:true}));};
     const count=()=>doc.querySelectorAll('#rows > details').length;
-    assert.equal(count(),148);assert.match(doc.querySelector('#summary')!.textContent!,/408/);
-    change('#support','supported');assert.equal(count(),148);
-    change('#target','s3-cpp');assert.equal(count(),116);assert.match(doc.querySelector('#result')!.textContent!,/Izvedbe: 116 od 408/);
+    assert.equal(count(),183);assert.match(doc.querySelector('#summary')!.textContent!,/443/);
+    change('#support','supported');assert.equal(count(),183);
+    change('#target','s3-cpp');assert.equal(count(),116);assert.match(doc.querySelector('#result')!.textContent!,/Izvedbe: 116 od 443/);
     change('#support','unsupported');assert.equal(count(),0);
+    change('#target','postaja4');change('#support','supported');assert.equal(count(),35);
     change('#target','micropython');change('#support','supported');change('#query','LM35','input');assert.equal(count(),2);
     assert.match(doc.querySelector('#rows')!.textContent!,/24B-lm35@1/);
     change('#query','','input');change('#family','radio');assert.equal(count(),1);

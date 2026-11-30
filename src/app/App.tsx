@@ -52,6 +52,7 @@ import {peripheralExample,loadPeripheralDrivers} from "../circuit/peripheralExam
 import LessonPanel, {LessonCatalog} from "../lessons/LessonPanel";
 import {LabReadings} from '../lessons/LabReadings';
 import {OutputCapture, type SaveCapture} from '../lessons/CaptureButtons';
+import {pathNames,pathUrl,type PathId} from '../grade4/catalog';
 import {projectCollectionVersion} from '../grading/collections';
 import {CollectionCheck} from '../grading/CollectionCheck';
 import type {CollectionStep} from '../grading/CollectionScores';
@@ -384,6 +385,7 @@ export default function App() {
   const [chosenCollection,setChosenCollection] = useState<Collection>();
   const [dialog, setDialog] = useState<Dialog>(() => {
     const params = new URL(location.href).searchParams;
+    if (params.get('izbornik')==='putanje') return 'paths';
     if (params.has('schoolReview')) return 'class-review';
     return params.get('schoolAssignment') ? null : 'start';
   }),
@@ -441,6 +443,12 @@ export default function App() {
   function openCollection(collection:Collection) {
     setChosenCollection(collection);
     setDialog('lessons');
+  }
+  async function openGrade4(path:PathId,id?:string) {
+    await action(async()=>{
+      await ws.flush();runtime.stop();lessonCheck.cancel();
+      location.assign(pathUrl(path,id));
+    });
   }
   async function openPlc(id:string,lang?:'LAD'|'FBD'){
     await action(async()=>{
@@ -1048,7 +1056,13 @@ export default function App() {
             mqtt={!http} trial={currentTrial} capture={saveCapture} run={()=>{void run();setMobileTab('output');}}
             switchMode={switchNetworkMode} save={files=>ws.change('Zapis mrežnog pokusa',doc=>{if(doc.id===p.id)Object.assign(doc.files,files);})}/>}
           {http && !advanced && <HttpInstructions project={p} open={openHttp} catalog={()=>openDialog('lessons')} save={files=>ws.change('Zapis mrežnog pokusa',doc=>{if(doc.id===p.id)Object.assign(doc.files,files);})}/>}
-          {practice && !networkExercise && !mqttCourse && !station && <PracticePanel key={p.id} version={rubricVersion} lesson={practice} trial={currentTrial} project={p} capture={saveCapture} go={goToStep}
+          {practice && !networkExercise && !mqttCourse && !station && <PracticePanel key={p.id} version={rubricVersion} lesson={practice} removeWire={wire=>{
+              runtime.stop();lessonCheck.cancel();ws.change('Pripremljen nepotpun prototip',doc=>{
+                if(doc.id!==p.id||doc.circuit.kind!=='editable'||doc.files['prototip-vod.json'])return;
+                doc.files['prototip-vod.json']=JSON.stringify(wire);
+                doc.circuit.wires=doc.circuit.wires.filter(w=>w.id!==wire.id);
+              });
+            }} trial={currentTrial} project={p} capture={saveCapture} go={goToStep}
             run={()=>{void run();setMobileTab('output');}} circuit={()=>{setExpandedCircuit(false);setLabTab('circuit');setMobileTab('lab');}}
             edit={editCollectionProgram} catalog={()=>openDialog('lessons')} save={files=>ws.change('Zapis pokusa',doc=>{if(doc.id===p.id)Object.assign(doc.files,files);})}/>}
           {(practice||lab)&&<CollectionCheck key={'provjera-'+p.id} project={p} thresholds={assigned?.gradeScale} taskKey={taskKey} compiler={compiler} version={rubricVersion} go={goToStep}/>}
@@ -1501,7 +1515,8 @@ export default function App() {
           </nav>}
           {dialog==='paths' && <nav className="lesson-catalog lesson-cards" aria-label="Odaberi predmet">
             <button className="lesson-card" onClick={()=>openCollection('urs-lv')}><span><strong>URS</strong><small>Ugradbeni računalni sustavi · LV01–LV16 i LV15B · P1–P3</small></span></button>
-            {(['iot','us'] as const).map(track=><button className="lesson-card" key={track} onClick={()=>openCollection(track)}>{tracks[track]}</button>)}
+            {(['iot','us'] as const).map(track=><button className="lesson-card" key={track} onClick={()=>openCollection(track)}><span><strong>{tracks[track]} 1</strong><small>3. razred</small></span></button>)}
+            {(['iot2','us2'] as const).map(track=><button className="lesson-card" key={track} onClick={()=>void openGrade4(track)}><span><strong>{pathNames[track]}</strong><small>4. razred</small></span></button>)}
             <button className="lesson-card" onClick={()=>void openPlc('PLC01')}><span><strong>PLC panel</strong><small>LOGO! 8.4 · 10 vježbi po 90 min · LAD i FBD</small></span></button>
             <button onClick={()=>openDialog('start')}>Natrag na početni izbornik</button>
           </nav>}
@@ -1511,7 +1526,7 @@ export default function App() {
           {dialog==='arduino'&&<ArduinoBuildPanel offline={OFFLINE_AVR&&p.runtimeProfile.id==='arduino-avr'&&!p.radio} key={p.id} project={p} compiler={compiler} consoleText={runtime.runRevision===p.revision?runtime.consoleText:''} setLibraries={text=>{runtime.stop();ws.change('Odabrane Arduino biblioteke',n=>{n.files[AVR_LIBRARY_FILE]=text;});}} goTo={d=>{if(!Object.hasOwn(p.files,d.file))return;ws.change('Otvorena datoteka pogreške',n=>{n.settings.activeFile=d.file;});setReveal({path:d.file,line:d.line,column:d.column,token:Date.now()});setDialog(null);setMobileTab('code');}} importBuild={(text,input)=>{runtime.stop();const live=liveProject.current;if(!live||live.id!==p.id||JSON.stringify(buildInput(live))!==input)throw Error('Projekt je promijenjen.');if(readSchoolBinding(live)){if(readSchoolBinding(live)?.status==='locked')throw Error('Predaja je zaključana.');notify('Prijevod je spreman za pokretanje; školska revizija ostaje ista.');return;}const saved=ws.change('Preveden Arduino program',n=>{if(JSON.stringify(buildInput(n))!==input)throw Error('Projekt se promijenio tijekom prevođenja. Ponovi prevođenje.');n.files[buildFile(n)]=text;});if(!saved)throw Error('Rezultat nije spremljen u projekt. Provjeri veličinu i datoteke projekta.');preferStandard(live);notify('Prevedeni program spremljen je u projekt.');}}/>}
           {dialog === 'board' &&<BoardChangePanel project={p} busy={working} error={formError} create={(id,language)=>{setWorking(true);setFormError('');void (async()=>{try{const derived=deriveProject(p,id,language);await ws.flush();runtime.stop();lessonCheck.cancel();await ws.add(derived);setDialog(null);setLabTab('circuit');setMobileTab('lab');notify('Otvorena je izvedena kopija s novom pločicom.');}catch(e){setFormError((e as Error).message);}finally{setWorking(false);}})();}}/>}
           {dialog === 'matrix'&&<SupportMatrix board={p.board.id} language={p.language}/>}
-          {dialog === "lessons" && <LessonCatalog openStandalone={selectStandalone} openPlc={(id,lang)=>void openPlc(id,lang)} openLab={id=>void selectUrsLab(id)} initialLab={lab} initialCollection={chosenCollection??(lab?'urs-lv':activeTrack)}
+          {dialog === "lessons" && <LessonCatalog openGrade4={(path,id)=>void openGrade4(path,id)} openStandalone={selectStandalone} openPlc={(id,lang)=>void openPlc(id,lang)} openLab={id=>void selectUrsLab(id)} initialLab={lab} initialCollection={chosenCollection??(lab?'urs-lv':activeTrack)}
             initialExercise={useActiveExercise ? practice?.exercise??collection?.exercise : undefined}
             initialEdition={useActiveExercise ? practice?.edition??(collection?'MicroPython':undefined) : undefined} simulate={key=>void selectPractice(key)} openPilot={(track,exercise)=>void selectPilot(track,exercise)} open={(id,solution)=>void selectLesson(id,solution)} openUrs={(lesson,variant,target,peer)=>void selectUrs(lesson,variant,target,peer)} initialTarget={targetForProject(p)} busy={working}/>}
           {dialog === 'system' && <SystemPanel offline={offline} busy={runtime.busy || lessonCheck.busy || working} saveStatus={saveLabels[ws.status]} update={updateApplication}/>}

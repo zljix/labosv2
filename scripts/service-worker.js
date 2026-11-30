@@ -274,10 +274,14 @@ self.addEventListener('fetch', event => {
   const request = event.request, url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== origin) return;
   if (url.search) {
-    const panel = url.searchParams.has('plc') || url.searchParams.has('plcTde');
+    const query = url.searchParams;
     const shell = url.pathname === BASE || url.pathname === BASE + 'index.html';
-    const allowed = ['plc', 'jezik', 'plcTde', 'plcSnimka', 'schoolAssignment', 'pilot'];
-    if (request.mode !== 'navigate' || !shell || !panel || [...url.searchParams.keys()].some(k => !allowed.includes(k))) return;
+    const panel = query.has('plc') || query.has('plcTde');
+    const grade4 = ['iot2','us2'].includes(query.get('putanja'));
+    const paths = query.get('izbornik') === 'putanje';
+    const allowed = panel ? ['plc','jezik','plcTde','plcSnimka','plcOgled','schoolAssignment','pilot','povratak']
+      : grade4 ? ['putanja','vjezba','schoolAssignment','snimka4'] : paths ? ['izbornik'] : [];
+    if (request.mode !== 'navigate' || !shell || !allowed.length || [...query.keys()].some(k => !allowed.includes(k))) return;
   }
   const path = url.pathname === BASE ? BASE + 'index.html' : url.pathname;
   const versioned = path.startsWith(BASE + 'app/') || path.startsWith(BASE + 'assets/');

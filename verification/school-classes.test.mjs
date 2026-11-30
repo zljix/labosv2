@@ -109,7 +109,7 @@ test('23C classes, admission, immutable tasks and assignments against real PHP/M
   });
   await t.test('school catalogue includes all URS, introductory and PLC assignments without exposing template paths',async()=>{
     const catalog=(await expect(teacher.client.call('catalog'),200)).catalog;
-    assert.equal(catalog.entries.length,148);
+    assert.equal(catalog.entries.length,183);
     const plcEntries=catalog.entries.filter(e=>e.set==='plc-r4');
     assert.equal(plcEntries.length,10);
     for(const entry of plcEntries)assert.deepEqual(entry.targets,['plc-lad','plc-fbd','plc-choice']);

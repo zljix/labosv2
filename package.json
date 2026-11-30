@@ -1,6 +1,6 @@
 {
   "name": "esp32-micropython-lab",
-  "version": "0.17.0-beta.5",
+  "version": "0.18.0-beta.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -132,7 +132,8 @@
     "prototype:avr:integrated": "LAB_OFFLINE_AVR=1 npm run build",
     "prototype:avr:integration-test": "node --import tsx --test verification/offline-avr.test.ts",
     "prototype:avr:prepare-release": "node prototypes/avr-offline/prepare-release.mjs",
-    "test:station": "node --import tsx --test verification/station-course.test.ts"
+    "test:station": "node --import tsx --test verification/station-course.test.ts",
+    "test:putanje4": "node --import tsx --test verification/grade4.test.ts verification/iot-us-collections.test.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.8.1",
@@ -145,7 +146,11 @@
     "codemirror": "6.0.2",
     "fflate": "0.8.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "reflect-metadata": "0.2.2",
+    "sql.js": "1.13.0",
+    "sucrase": "3.35.0",
+    "typeorm": "0.3.28"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -154,14 +159,16 @@
     "@vitejs/plugin-react": "6.3.0",
     "esbuild": "0.28.2",
     "fake-indexeddb": "^6.2.0",
+    "fast-text-encoding": "1.0.6",
     "jsdom": "26.1.0",
     "tsx": "^4.20.0",
     "typescript": "7.0.2",
-    "vite": "8.3.8"
+    "vite": "8.3.8",
+    "whatwg-url": "14.2.0"
   },
   "labosRelease": {
-    "stage": "27E",
-    "title": "PLC panel R4 · deset vježbi po 90 minuta",
+    "stage": "28B",
+    "title": "Službeno bodovanje za IoT 2 i US 2",
     "acceptance": "technical-preview"
   }
 }

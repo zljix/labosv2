@@ -1,3 +1,4 @@
+import type {PathId} from '../grade4/catalog';
 import {useState} from 'react';
 import type {PracticeKey} from './collectionSimulation';
 import {findProjects, groupLabels, projects, targetLabels, type CatalogTarget, type ProjectGroup, type StandaloneKind} from './catalogProjects';
@@ -10,6 +11,7 @@ export interface ProjectActions {
   open:(id:string, solution?:boolean)=>void;
   openUrs:(lesson:string, variant:string, target:UrsTarget, peer:UrsTarget)=>void;
   openLab:(id:LabId)=>void;
+  openGrade4?:(path:PathId,id:string)=>void;
   openPlc?:(id:PlcId,lang:'LAD'|'FBD')=>void;
   simulate:(practice:PracticeKey)=>void;
   openStandalone:(kind:StandaloneKind, id:string, target:UrsTarget, peer:UrsTarget)=>void;
@@ -20,7 +22,7 @@ interface Props extends ProjectActions {
   courseMaterials:(practice:PracticeKey)=>void;
 }
 
-export function ProjectCatalog({busy, initialTarget, open, openUrs, openLab, openPlc, simulate, openStandalone, courseMaterials}:Props) {
+export function ProjectCatalog({busy, initialTarget, open, openUrs, openLab, openPlc, openGrade4, simulate, openStandalone, courseMaterials}:Props) {
   const [query,setQuery] = useState('');
   const [group,setGroup] = useState<ProjectGroup|'all'>('all');
   const [board,setBoard] = useState<CatalogTarget|'all'>('all');
@@ -34,13 +36,14 @@ export function ProjectCatalog({busy, initialTarget, open, openUrs, openLab, ope
   const route = item?.route;
   const radio = route?.kind==='radio' || (route?.kind==='guided' && route.variant==='radio');
   const edition = target==='micropython' ? 'MicroPython' : 'Arduino';
-  const info = target && target!=='plc' && target!=='plc-lad' && target!=='plc-fbd' ? item?.editions?.[target] : undefined;
+  const info = target && target!=='postaja4' && target!=='plc' && target!=='plc-lad' && target!=='plc-fbd' ? item?.editions?.[target] : undefined;
 
   function launch() {
     if (!route || !target) return;
     if (route.kind==='lab') return openLab(route.id);
     if (route.kind==='plc-panel') return openPlc?.(route.id,target==='plc-fbd'?'FBD':'LAD');
-    if (target==='plc'||target==='plc-lad'||target==='plc-fbd') return;
+    if (route.kind==='grade4') return openGrade4?.(route.path,route.id);
+    if (target==='postaja4'||target==='plc'||target==='plc-lad'||target==='plc-fbd') return;
     switch (route.kind) {
       case 'intro': return open(route.id);
       case 'guided': return openUrs(route.lesson,route.variant,target,peer);

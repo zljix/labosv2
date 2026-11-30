@@ -35,15 +35,18 @@ export function GradingReport({grading}:{grading:any}){
     {observations.length>0&&<details><summary>Opažanja po scenarijima</summary><ul>{observations.map((s,i)=><li key={i}>{s.title}: {s.status==='passed'?'potvrđen':s.status==='failed'?'nije potvrđen':'zabilježena opažanja'}<ul>{s.details.map((line,j)=><li key={j}>{line}</li>)}</ul></li>)}</ul></details>}
   </div>;
 }
-export default function SchoolGrading({binding,revision,saved,rubric,expanded=true}:{expanded?:boolean;binding:SchoolBinding;revision:number;saved:boolean;rubric?:any}){
+export default function SchoolGrading({binding,revision,saved,rubric,initialGrade,onResult,expanded=true}:{initialGrade?:any;onResult?:(grading:any)=>void;expanded?:boolean;binding:Pick<SchoolBinding,'attemptId'|'userId'|'origin'>;revision:number;saved:boolean;rubric?:any}){
   const api=useRef(new SchoolApi()),[grading,setGrading]=useState<any>(),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+  const cached=useRef(initialGrade),listener=useRef(onResult);
+  cached.current=initialGrade; listener.current=onResult;
   useEffect(()=>{
-    let cancelled=false,running=false;
-    setGrading(undefined);setError('');
+    let cancelled=false,running=false,last=JSON.stringify(cached.current);
+    setGrading(cached.current);setError('');
     async function poll(){
       if(running||cancelled||document.visibilityState==='hidden'||binding.origin!==location.origin)return;running=true;
       try{await api.current.session(binding.userId);const s=await api.current.request('grading&id='+binding.attemptId+'&revision='+revision);
-        if(!cancelled){setGrading(s.grading);setError('');}}
+        if(!cancelled){setGrading(s.grading);setError('');const now=JSON.stringify(s.grading);
+          if(now!==last){last=now;listener.current?.(s.grading);}}}
       catch(e){if(!cancelled){setError((e as Error).message);if([401,403].includes((e as any).status))setGrading(undefined);}}
       finally{running=false;}
     }
@@ -54,7 +57,7 @@ export default function SchoolGrading({binding,revision,saved,rubric,expanded=tr
     {rubric&&<details className="school-published-contract" hidden={!expanded}><summary>Objavljeni službeni uvjeti ove dodjele · {rubric.profileId??'opisna rubrika'}</summary><p>{rubric.instructions}</p>{Array.isArray(rubric.criteria)&&<ul>{rubric.criteria.map((c:any)=><li key={c.id}>{c.description} · {c.maxPoints} bodova</li>)}</ul>}</details>}
     <div role="status" aria-live="polite">{expanded?<GradingReport grading={grading}/>:<p><strong>{gradingLabel(grading)}</strong>{grading?.revision?` · spremljena revizija ${grading.revision}`:''}</p>}</div>
     {!saved&&<p>Ovo je rezultat prethodno spremljene revizije. Lokalne izmjene još nemaju potvrđene bodove.</p>}
-    {error&&<p role="alert">{error}</p>}
+    {error&&<p role="alert">{error}{initialGrade && grading && ' Prikazan je posljednji spremljeni rezultat ove revizije.'}</p>}
     {expanded&&grading&&!['not_enabled','unsupported'].includes(grading.status)&&<button disabled={busy||!saved||['queued','running'].includes(grading.status)} onClick={()=>{
       setBusy(true);setError('');void(async()=>{try{await api.current.session(binding.userId);const value=await api.current.request('request-grade',{attemptId:binding.attemptId,expectedRevision:revision,requestKey:crypto.randomUUID()});setGrading(value.grading);}catch(e){setError((e as Error).message);}finally{setBusy(false);}})();
     }}>Provjeri spremljenu reviziju / ponovi</button>}

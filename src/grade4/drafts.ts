@@ -1,0 +1,204 @@
+import { readExperiments, type Experiments } from './experiments';
+import { byId, courses, type PathId } from './catalog';
+import { initialApi, modelSource, ormSource } from './web-source';
+import { defaults, scenarios, type Inputs, type Frame } from './scenarios';
+
+export interface Check {
+  label: string;
+  pass: boolean;
+  actual: string;
+  expected: string;
+}
+export interface RequestData {
+  metoda: string;
+  putanja: string;
+  tekst: string;
+}
+export interface WebResponse {
+  status: number;
+  tijelo?: any;
+}
+export interface TableView {
+  columns: { name: string; type: string }[];
+  foreignKeys: { from: string; table: string; to: string }[];
+  rows: Record<string, unknown>[];
+}
+export interface WebLog {
+  request: RequestData;
+  response: WebResponse;
+}
+export interface Draft {
+  format: 1;
+  path: PathId;
+  unit: string;
+  model: string;
+  api: string;
+  orm: string;
+  source: string;
+  bytes?: Uint8Array;
+  request: RequestData;
+  logs: WebLog[];
+  inputs: Inputs;
+  frames: Frame[];
+  baseline: Frame[];
+  experiments?: Experiments;
+  evidence: string[];
+  checks: Check[];
+  note: string;
+}
+export function fresh(path: PathId, id: string): Draft {
+  if (!courses[path].some((u) => u.id === id)) throw Error('Vježba ne pripada odabranoj putanji.');
+  const s = scenarios[id];
+  return {
+    format: 1,
+    path,
+    unit: id,
+    source: s?.source ?? '',
+    model: s ? '' : modelSource,
+    api: s ? '' : initialApi(id),
+    orm: s ? '' : ormSource,
+    request: {
+      metoda: 'POST',
+      putanja: '/mjerenja',
+      tekst: JSON.stringify({ uredaj: 'P1', vrijednost: 24.5, jedinica: '°C', vrijeme: 1000 }, null, 2),
+    },
+    inputs: s ? { ...defaults(s), vrijeme: 1000 } : {},
+    frames: [],
+    baseline: [],
+    logs: [],
+    evidence: [],
+    checks: [],
+    note: '',
+  };
+}
+export function jsonDraft(d: Draft) {
+  let binary = '';
+  for (const b of d.bytes ?? []) binary += String.fromCharCode(b);
+  return JSON.stringify({ ...d, bytes: binary ? btoa(binary) : undefined }, null, 2);
+}
+export function importDraft(text: string, path: PathId, id: string): Draft {
+  if (text.length > 8_000_000) throw Error('Datoteka je prevelika za učenički pokus.');
+  const decoded = JSON.parse(text),
+    v = decoded?.format === 'labos-putanje4' && decoded.version === 1 ? decoded.work : decoded,
+    empty = fresh(path, id);
+  if (v.format !== 1 || v.path !== path || v.unit !== id || !byId.has(id))
+    throw Error('Odaberi izvoz upravo ove vježbe i putanje.');
+  for (const name of ['model', 'api', 'orm', 'source', 'note'] as const) {
+    if (typeof v[name] !== 'string' || v[name].length > 150000) throw Error('Oštećen izvor ili bilješka.');
+    empty[name] = v[name];
+  }
+  if (v.bytes) {
+    const binary = atob(v.bytes);
+    if (binary.length > 1048576 || !binary.startsWith('SQLite format 3\0'))
+      throw Error('Nevaljana baza SQLite.');
+    empty.bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  }
+  if (
+    !v.request ||
+    !['GET', 'POST', 'PUT', 'DELETE'].includes(v.request.metoda) ||
+    typeof v.request.putanja !== 'string' ||
+    typeof v.request.tekst !== 'string'
+  )
+    throw Error('Oštećen zapis HTTP zahtjeva.');
+  empty.request = v.request;
+  if (!v.inputs || typeof v.inputs !== 'object' || Array.isArray(v.inputs))
+    throw Error('Oštećen zapis ulaza.');
+  for (const k of Object.keys(empty.inputs))
+    if (typeof v.inputs[k] === typeof empty.inputs[k]) empty.inputs[k] = v.inputs[k];
+  for (const field of ['frames', 'baseline'] as const) {
+    if (
+      !Array.isArray(v[field]) ||
+      v[field].length > 200 ||
+      !v[field].every(
+        (f: any) => f && f.input && f.output && typeof f.input === 'object' && typeof f.output === 'object',
+      )
+    )
+      throw Error('Oštećen trag pokusa.');
+    empty[field] = v[field];
+  }
+  if (
+    !Array.isArray(v.logs) ||
+    v.logs.length > 100 ||
+    !v.logs.every(
+      (l: any) =>
+        l?.request &&
+        typeof l.request.metoda === 'string' &&
+        l.response &&
+        Number.isInteger(l.response.status),
+    )
+  )
+    throw Error('Oštećen HTTP dnevnik.');
+  empty.logs = v.logs;
+  if (
+    v.evidence !== undefined &&
+    (!Array.isArray(v.evidence) ||
+      v.evidence.length > 16 ||
+      !v.evidence.every((x: unknown) => typeof x === 'string' && x.length <= 18000))
+  )
+    throw Error('Oštećen zapis sheme baze.');
+  empty.evidence = v.evidence ?? [];
+  if (v.experiments !== undefined) empty.experiments = readExperiments(v.experiments, id.startsWith('I'));
+  // Imported client assertions are always recomputed from the restored source.
+  return empty;
+}
+let connection: Promise<IDBDatabase> | undefined;
+function openStore() {
+  return (connection ??= new Promise<IDBDatabase>((resolve, reject) => {
+    const req = indexedDB.open('labos-putanje-4:' + location.pathname.replace(/index\.html$/, ''), 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('rad');
+    req.onerror = () => {
+      connection = undefined;
+      reject(req.error);
+    };
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onversionchange = () => {
+        db.close();
+        connection = undefined;
+      };
+      resolve(db);
+    };
+  }));
+}
+export async function readDraft(
+  path: PathId,
+  id: string,
+  scope = 'osobni',
+): Promise<{ revision: number; draft: Draft }> {
+  const db = await openStore();
+  return new Promise((resolve, reject) => {
+    const req = db
+      .transaction('rad')
+      .objectStore('rad')
+      .get(scope + '/' + path + '/' + id);
+    req.onsuccess = () => resolve(req.result ?? { revision: 0, draft: fresh(path, id) });
+    req.onerror = () => reject(req.error);
+  });
+}
+export async function writeDraft(draft: Draft, previous: number, scope = 'osobni'): Promise<number> {
+  const db = await openStore();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('rad', 'readwrite'),
+      store = tx.objectStore('rad'),
+      key = scope + '/' + draft.path + '/' + draft.unit,
+      req = store.get(key);
+    let conflict = false;
+    req.onsuccess = () => {
+      if ((req.result?.revision ?? 0) !== previous) {
+        conflict = true;
+        tx.abort();
+        return;
+      }
+      store.put({ revision: previous + 1, draft }, key);
+    };
+    tx.oncomplete = () => resolve(previous + 1);
+    tx.onabort = () =>
+      reject(
+        conflict
+          ? Error(
+              'Druga je kartica spremila noviju reviziju. Izvezi svoj rad ili učitaj spremljenu reviziju.',
+            )
+          : (tx.error ?? Error('Spremanje je prekinuto.')),
+      );
+  });
+}

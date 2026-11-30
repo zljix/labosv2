@@ -1,3 +1,4 @@
+import {grade4Runtime} from './scripts/grade4-runtime.mjs';
 import { defineConfig } from "vite";
 import {integratedAvrPlugin} from './prototypes/avr-offline/integrated-plugin.mjs';
 import {integratedS3Plugin, toolManifest} from './prototypes/s3-offline/integrated-plugin.mjs';
@@ -12,7 +13,7 @@ const build = s3Manifest ? createHash('sha256').update(baseBuild).update(s3Manif
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 export default defineConfig(({ command }) => ({
   base,
-  plugins: [react(), ...(s3Manifest?[integratedS3Plugin(root,build,JSON.parse(s3Manifest))]:[]), ...(offlinePrototype?[integratedAvrPlugin(root)]:[]), {name:'lab-development-runtime',configureServer(server){
+  plugins: [react(), grade4Runtime(), ...(s3Manifest?[integratedS3Plugin(root,build,JSON.parse(s3Manifest))]:[]), ...(offlinePrototype?[integratedAvrPlugin(root)]:[]), {name:'lab-development-runtime',configureServer(server){
     // Preserve package-relative ES module imports while the public middleware serves bytes.
     // Older offline caches contain /worker.mjs and /circuit-host.mjs, not this dev namespace.
     server.middlewares.use((request,_response,next)=>{

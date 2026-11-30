@@ -1,3 +1,5 @@
+import {MeasurementBench} from './MeasurementBench';
+import type {Wire} from '../circuit/model';
 import {libraryChanges} from '../grading/libraryPractice';
 import {trialFile,responseFile} from '../grading/snapshot';
 import {practiceCriteria} from '../grading/practiceCriteria';
@@ -9,8 +11,8 @@ import titles from './iotUsTitles.json';
 import type {Project} from '../project/model';
 import {PracticeCapture, type PracticeRun, type SaveCapture} from './CaptureButtons';
 
-export function PracticePanel({lesson,project,run,circuit,edit,save,catalog,trial,capture,go,version}:{
-  version:number;lesson:PracticeKey;project:Project;run:()=>void;circuit:()=>void;trial:PracticeRun;capture:SaveCapture;
+export function PracticePanel({lesson,project,run,circuit,edit,save,catalog,trial,capture,go,version,removeWire}:{
+  removeWire:(w:Wire)=>void;version:number;lesson:PracticeKey;project:Project;run:()=>void;circuit:()=>void;trial:PracticeRun;capture:SaveCapture;
   edit:(path:string)=>void;save:(files:Record<string,string>)=>void;catalog:()=>void;go:(step:number)=>void;
 }){
   const {exercise,edition}=lesson,plan=practices[exercise],library=edition==='Arduino'?'ventil.h':'ventil.py';
@@ -48,6 +50,7 @@ export function PracticePanel({lesson,project,run,circuit,edit,save,catalog,tria
           <option value="">Odaberi odgovor</option>{answerChoices(exercise,project).map(c=><option value={c.value} key={c.value}>{c.text}</option>)}
         </select></label>
     </section>
+    <MeasurementBench exercise={exercise} project={project} save={save} remove={removeWire}/>
     <StationEvidence guide="v14" id={exercise} edition={edition}/>
   </article>;
 }

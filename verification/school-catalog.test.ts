@@ -1,3 +1,4 @@
+import {isGrade4,parseDocument,schoolDraft} from '../src/grade4/school';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -12,6 +13,7 @@ test('every frozen school starter opens as a new local project with its precise 
   const catalog=JSON.parse(readFileSync('.build/school-catalog/catalog.json','utf8'));let count=0;
   for(const entry of catalog.entries)for(const target of entry.targets){
     const starter=JSON.parse(readFileSync('.build/school-catalog/'+entry.templates[target],'utf8'));
+    if(isGrade4(entry.set)){const d=schoolDraft(parseDocument(starter));assert.equal(d.path,entry.set);assert.equal(d.unit,entry.lessonId);assert.equal(target,'postaja4');continue;}
     if(entry.set==='plc-r4'){const p=parsePlcProject(starter);assert.equal(p.exercise,entry.lessonId);assert.equal(p.language,target==='plc-fbd'?'FBD':'LAD');continue;}
     const definition={...entry};delete definition.templates;
     const assignment={id:1,className:'4.f',target,task:{id:1,version:1,definition,rubric:{criteria:[]}},starter};
@@ -27,6 +29,8 @@ test('every frozen school starter opens as a new local project with its precise 
     ++count;
   }
   assert.equal(catalog.entries.filter((e:any)=>e.set==='plc-r4').length,10);
+  assert.equal(catalog.entries.filter((e:any)=>e.set==='iot2').length,20);
+  assert.equal(catalog.entries.filter((e:any)=>e.set==='us2').length,15);
   const labs=catalog.entries.filter((e:{set:string})=>e.set==='urs-lv');
   assert.deepEqual(labs.map((e:{lessonId:string})=>e.lessonId),labIds);
   assert(labs.every((e:{variantTitle:string})=>e.variantTitle==='URS · P1–P3'));

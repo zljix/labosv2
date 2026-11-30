@@ -474,6 +474,7 @@ export function Workspace({
             ))}
           </div>
         </div>
+        {new URLSearchParams(location.search).get('povratak')==='us2' && <nav aria-label="Putanja US 2"><a href="?putanja=us2">← Ugradbeni sustavi 2</a>{project.exercise==='PLC10' && <> · <a href="?putanja=us2&vjezba=Z1">Nastavi na Z1 →</a></>}</nav>}
         <p className="plc-lesson-meta">Vježba {plan.number} · {plan.minutes} min (2 × 45 min)</p>
         <h1>{lesson.title}</h1>
         <p>{lesson.goal}</p>

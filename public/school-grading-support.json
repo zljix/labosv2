@@ -1,11 +1,11 @@
 {
   "format": "labosv2-grading-coverage",
   "version": 1,
-  "sourceVersion": "0.17.0-beta.5",
+  "sourceVersion": "0.18.0-beta.2",
   "totals": {
-    "exercises": 148,
-    "combinations": 408,
-    "supported": 408
+    "exercises": 183,
+    "combinations": 443,
+    "supported": 443
   },
   "collections": [
     {
@@ -6788,6 +6788,1756 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
         "evidence": "verification/collection-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z1",
+      "variantTitle": "Dodir upravlja rasvjetom",
+      "taskKey": "iot2/Z1",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z1/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Dodir unutar zone preklapa relej pri svakom pritisku.",
+        "Dodir izvan zone ne mijenja zapamćeni izlaz.",
+        "Proširenje desnog ruba uključuje točku (265, 100), a točku (285, 100) ostavlja izvan zone.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-Z1@1",
+        "checkerVersion": "28B.1",
+        "title": "Z1 · Dodir upravlja rasvjetom",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Dodir unutar zone preklapa relej pri svakom pritisku.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Dodir izvan zone ne mijenja zapamćeni izlaz.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Proširenje desnog ruba uključuje točku (265, 100), a točku (285, 100) ostavlja izvan zone.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z2",
+      "variantTitle": "Što govori niz mjerenja",
+      "taskKey": "iot2/Z2",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z2/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Maksimum pripada valjanom uzorku u novom nizu.",
+        "Vrijeme maksimuma odgovara vremenu tog uzorka.",
+        "Uz gornju granicu 60 °C označava nevaljana očitanja i točno ih broji.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-Z2@1",
+        "checkerVersion": "28B.1",
+        "title": "Z2 · Što govori niz mjerenja",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Maksimum pripada valjanom uzorku u novom nizu.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Vrijeme maksimuma odgovara vremenu tog uzorka.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Uz gornju granicu 60 °C označava nevaljana očitanja i točno ih broji.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z3",
+      "variantTitle": "Govorne naredbe za rasvjetu",
+      "taskKey": "iot2/Z3",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Naredbe uključi i isključi djeluju i uz veliko slovo ili završnu točku.",
+        "Nepoznata naredba čuva izlaz i vraća povratnu poruku.",
+        "Dodani sinonim „upali svjetlo” uključuje rasvjetu.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-Z3@1",
+        "checkerVersion": "28B.1",
+        "title": "Z3 · Govorne naredbe za rasvjetu",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Naredbe uključi i isključi djeluju i uz veliko slovo ili završnu točku.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Nepoznata naredba čuva izlaz i vraća povratnu poruku.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Dodani sinonim „upali svjetlo” uključuje rasvjetu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z4",
+      "variantTitle": "Odabir komunikacije",
+      "taskKey": "iot2/Z4",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Wi-Fi i NB-IoT isporučuju poruku unutar nastavnog dosega.",
+        "BLE zahtijeva pristupnik, a prekid mreže zaustavlja isporuku.",
+        "Usporedba energije i ponašanje izvan dosega odgovaraju profilima.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-Z4@1",
+        "checkerVersion": "28B.1",
+        "title": "Z4 · Odabir komunikacije",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Wi-Fi i NB-IoT isporučuju poruku unutar nastavnog dosega.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "BLE zahtijeva pristupnik, a prekid mreže zaustavlja isporuku.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Usporedba energije i ponašanje izvan dosega odgovaraju profilima.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z5",
+      "variantTitle": "Od čvora do REST usluge",
+      "taskKey": "iot2/Z5",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Valjani uzorak ima status 201 i istu oznaku, temperaturu i vlagu na sva tri mjesta.",
+        "Nevaljan uzorak vraća 400 i čuva prethodno primljeno mjerenje.",
+        "Prekid i oporavak veze ažuriraju klijenta tek pri povratku veze.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-Z5@1",
+        "checkerVersion": "28B.1",
+        "title": "Z5 · Od čvora do REST usluge",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Valjani uzorak ima status 201 i istu oznaku, temperaturu i vlagu na sva tri mjesta.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Nevaljan uzorak vraća 400 i čuva prethodno primljeno mjerenje.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Prekid i oporavak veze ažuriraju klijenta tek pri povratku veze.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z6",
+      "variantTitle": "Vlaga tla i prekid veze",
+      "taskKey": "iot2/Z6",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z6/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Dvije zadane reference daju 100 % i 0 % vlage.",
+        "Međuočitanje se skalira, a vrijednost izvan radnog raspona ograničava.",
+        "Lokalni alarm radi tijekom prekida i bilježi se novi trenutak isporuke nakon oporavka.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-Z6@1",
+        "checkerVersion": "28B.1",
+        "title": "Z6 · Vlaga tla i prekid veze",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Dvije zadane reference daju 100 % i 0 % vlage.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Međuočitanje se skalira, a vrijednost izvan radnog raspona ograničava.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Lokalni alarm radi tijekom prekida i bilježi se novi trenutak isporuke nakon oporavka.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I1",
+      "variantTitle": "Klasa uređaja i mjerenja",
+      "taskKey": "iot2/I1",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I1/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Dvije mapirane tablice postoje i mjerenje ima strani ključ.",
+        "Pokus ORM-a pohranjuje treći uređaj.",
+        "Spremljena su mjerenja koja pripadaju barem dvama uređajima.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I1@1",
+        "checkerVersion": "28B.1",
+        "title": "I1 · Klasa uređaja i mjerenja",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Dvije mapirane tablice postoje i mjerenje ima strani ključ.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Pokus ORM-a pohranjuje treći uređaj.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Spremljena su mjerenja koja pripadaju barem dvama uređajima.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I2",
+      "variantTitle": "Ključevi i veza jedan prema više",
+      "taskKey": "iot2/I2",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I2/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Obje tablice imaju primarni ključ.",
+        "Mjerenje ima obvezan strani ključ i baza odbija nepostojeći uređaj.",
+        "Svojstvo vrijednost mapirano je na drukčije imenovan stupac koji čuva izmjereni broj.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I2@1",
+        "checkerVersion": "28B.1",
+        "title": "I2 · Ključevi i veza jedan prema više",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Obje tablice imaju primarni ključ.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Mjerenje ima obvezan strani ključ i baza odbija nepostojeći uređaj.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Svojstvo vrijednost mapirano je na drukčije imenovan stupac koji čuva izmjereni broj.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I3",
+      "variantTitle": "Upis i dohvat povezanih objekata",
+      "taskKey": "iot2/I3",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Pokus ORM-a sprema najmanje tri mjerenja.",
+        "Mjerenja pripadaju dvama uređajima s postojećim identifikatorima.",
+        "ORM vraća objekt {uredaj, od, do, raspon, prazan}. Raspon sadrži tražene zapise s id, a prazan je niz za vrijeme bez mjerenja.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I3@1",
+        "checkerVersion": "28B.1",
+        "title": "I3 · Upis i dohvat povezanih objekata",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Pokus ORM-a sprema najmanje tri mjerenja.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Mjerenja pripadaju dvama uređajima s postojećim identifikatorima.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "ORM vraća objekt {uredaj, od, do, raspon, prazan}. Raspon sadrži tražene zapise s id, a prazan je niz za vrijeme bez mjerenja.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I4",
+      "variantTitle": "Promjena modela i migracija",
+      "taskKey": "iot2/I4",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Promjena modela proizvodi plan migracije prije primjene.",
+        "Primijenjena migracija dodaje stupac lokacija uređaju.",
+        "Ranije mjerenje i njegovi ključevi ostaju sačuvani.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I4@1",
+        "checkerVersion": "28B.1",
+        "title": "I4 · Promjena modela i migracija",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Promjena modela proizvodi plan migracije prije primjene.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Primijenjena migracija dodaje stupac lokacija uređaju.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Ranije mjerenje i njegovi ključevi ostaju sačuvani.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I5",
+      "variantTitle": "Trajna izmjena objekta",
+      "taskKey": "iot2/I5",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Pokus nad dvama poznatim zapisima zadržava njihove identifikatore.",
+        "Mijenja se brojčana vrijednost točno jednog postojećeg mjerenja.",
+        "Drugo mjerenje i pripadnost objema postajama ostaju očuvani nakon ponovnog otvaranja.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I5@1",
+        "checkerVersion": "28B.1",
+        "title": "I5 · Trajna izmjena objekta",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Pokus nad dvama poznatim zapisima zadržava njihove identifikatore.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Mijenja se brojčana vrijednost točno jednog postojećeg mjerenja.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Drugo mjerenje i pripadnost objema postajama ostaju očuvani nakon ponovnog otvaranja.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I6",
+      "variantTitle": "Zahtjev, odgovor i JSON",
+      "taskKey": "iot2/I6",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I6/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "POST s brojem vraća 201 te sprema isto mjerenje.",
+        "Broj u navodnicima i nepotpun JSON vraćaju 400 bez upisa.",
+        "GET prema vraćenom ID-u vraća istu vrijednost i vrijeme.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I6@1",
+        "checkerVersion": "28B.1",
+        "title": "I6 · Zahtjev, odgovor i JSON",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "POST s brojem vraća 201 te sprema isto mjerenje.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Broj u navodnicima i nepotpun JSON vraćaju 400 bez upisa.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "GET prema vraćenom ID-u vraća istu vrijednost i vrijeme.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I7",
+      "variantTitle": "Krajnje točke i HTTP metode",
+      "taskKey": "iot2/I7",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I7/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "POST i GET dijele isti trajni identifikator.",
+        "PUT mijenja postojeći zapis bez dodavanja novoga.",
+        "DELETE vraća 204, a novi GET vraća 404 i potvrđuje brisanje.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I7@1",
+        "checkerVersion": "28B.1",
+        "title": "I7 · Krajnje točke i HTTP metode",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "POST i GET dijele isti trajni identifikator.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "PUT mijenja postojeći zapis bez dodavanja novoga.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "DELETE vraća 204, a novi GET vraća 404 i potvrđuje brisanje.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I8",
+      "variantTitle": "Provjera i obrada pogrešaka",
+      "taskKey": "iot2/I8",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I8/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Valjane temperature na granicama −40 i 85 °C su prihvaćene.",
+        "Pogrešan tip i prekoračeni raspon vraćaju 400 bez dodatnog retka.",
+        "Nepotpun JSON vraća 400, a nedostupan zapis vraća 404.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I8@1",
+        "checkerVersion": "28B.1",
+        "title": "I8 · Provjera i obrada pogrešaka",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Valjane temperature na granicama −40 i 85 °C su prihvaćene.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Pogrešan tip i prekoračeni raspon vraćaju 400 bez dodatnog retka.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Nepotpun JSON vraća 400, a nedostupan zapis vraća 404.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I9",
+      "variantTitle": "Samostalni API za vlagu",
+      "taskKey": "iot2/I9",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I9/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Temperaturna ruta i dalje sprema °C.",
+        "POST /vlaga sprema ispravan postotak i odbija vrijednost iznad 100 bez upisa.",
+        "GET /vlaga vraća samo spremljena mjerenja vlage.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I9@1",
+        "checkerVersion": "28B.1",
+        "title": "I9 · Samostalni API za vlagu",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Temperaturna ruta i dalje sprema °C.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "POST /vlaga sprema ispravan postotak i odbija vrijednost iznad 100 bez upisa.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "GET /vlaga vraća samo spremljena mjerenja vlage.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I10",
+      "variantTitle": "Poveži API s bazom",
+      "taskKey": "iot2/I10",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I10/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "POST vraća ID koji postoji u bazi.",
+        "Ponovljeni GET prema ID-u nakon otvaranja baze vraća cijeli zapis.",
+        "Dva uređaja zadržavaju odvojena mjerenja i identifikatore.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I10@1",
+        "checkerVersion": "28B.1",
+        "title": "I10 · Poveži API s bazom",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "POST vraća ID koji postoji u bazi.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Ponovljeni GET prema ID-u nakon otvaranja baze vraća cijeli zapis.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Dva uređaja zadržavaju odvojena mjerenja i identifikatore.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I11",
+      "variantTitle": "Ulazni i izlazni DTO",
+      "taskKey": "iot2/I11",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I11/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Ulazni DTO sprema dopuštena polja u pravi redak.",
+        "Poslani id i interna bilješka ne mogu zamijeniti vrijednosti poslužitelja.",
+        "Izlaz sadrži identitet uređaja, vrijednost, jedinicu i vrijeme te skriva internu bilješku.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I11@1",
+        "checkerVersion": "28B.1",
+        "title": "I11 · Ulazni i izlazni DTO",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Ulazni DTO sprema dopuštena polja u pravi redak.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Poslani id i interna bilješka ne mogu zamijeniti vrijednosti poslužitelja.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Izlaz sadrži identitet uređaja, vrijednost, jedinicu i vrijeme te skriva internu bilješku.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I12",
+      "variantTitle": "Dohvat i pretvorba u JSON",
+      "taskKey": "iot2/I12",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I12/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Zapis pročitan prema ID-u sadržava odgovarajuću vrijednost.",
+        "Zajednički filtar vremena i uređaja vraća samo traženi zapis.",
+        "Prazan raspon vraća 200 i prazan JSON niz.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I12@1",
+        "checkerVersion": "28B.1",
+        "title": "I12 · Dohvat i pretvorba u JSON",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Zapis pročitan prema ID-u sadržava odgovarajuću vrijednost.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Zajednički filtar vremena i uređaja vraća samo traženi zapis.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Prazan raspon vraća 200 i prazan JSON niz.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I13",
+      "variantTitle": "Prihvat, provjera i upis",
+      "taskKey": "iot2/I13",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I13/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Prihvaćaju se obje granice radnog raspona.",
+        "Nevaljan tip, raspon, jedinica i nepoznat uređaj odbijaju se bez upisa.",
+        "Dohvat prema ID-u vraća prihvaćen zapis, a poslužitelj određuje identifikator.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I13@1",
+        "checkerVersion": "28B.1",
+        "title": "I13 · Prihvat, provjera i upis",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Prihvaćaju se obje granice radnog raspona.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Nevaljan tip, raspon, jedinica i nepoznat uređaj odbijaju se bez upisa.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Dohvat prema ID-u vraća prihvaćen zapis, a poslužitelj određuje identifikator.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I14",
+      "variantTitle": "Završna postaja plastenika",
+      "taskKey": "iot2/I14",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I14/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Dva uređaja dobivaju dva trajna zapisa s pripadnim identifikatorima.",
+        "Nevaljano mjerenje i neispravan JSON čuvaju oba ranija retka.",
+        "Nakon otvaranja baze vremenski filtar i uređaj vraćaju upravo traženi uzorak.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-iot2-I14@1",
+        "checkerVersion": "28B.1",
+        "title": "I14 · Završna postaja plastenika",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Dva uređaja dobivaju dva trajna zapisa s pripadnim identifikatorima.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Nevaljano mjerenje i neispravan JSON čuvaju oba ranija retka.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Nakon otvaranja baze vremenski filtar i uređaj vraćaju upravo traženi uzorak.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U1",
+      "variantTitle": "Skaliranje ulaza i upravljanje izlazom",
+      "taskKey": "us2/U1",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U1/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Krajevi ADC raspona daju izlaze 0 i 255.",
+        "Izlaz i napon za srednje očitanje odgovaraju 12-bitnom pretvorniku.",
+        "Ulazi izvan raspona ograničavaju PWM i napon na oba kraja.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-U1@1",
+        "checkerVersion": "28B.1",
+        "title": "U1 · Skaliranje ulaza i upravljanje izlazom",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Krajevi ADC raspona daju izlaze 0 i 255.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Izlaz i napon za srednje očitanje odgovaraju 12-bitnom pretvorniku.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Ulazi izvan raspona ograničavaju PWM i napon na oba kraja.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U2",
+      "variantTitle": "Stanja i vremenski brojač",
+      "taskKey": "us2/U2",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U2/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Svaki stvarni pritisak povećava brojač jednom.",
+        "Titranje i zadržana tipka ne dodaju pritisak.",
+        "Prvi pritisak nema prethodni razmak, a drugi daje izmjereno vrijeme u ms.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-U2@1",
+        "checkerVersion": "28B.1",
+        "title": "U2 · Stanja i vremenski brojač",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Svaki stvarni pritisak povećava brojač jednom.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Titranje i zadržana tipka ne dodaju pritisak.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Prvi pritisak nema prethodni razmak, a drugi daje izmjereno vrijeme u ms.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U3",
+      "variantTitle": "Model kontrole pristupa",
+      "taskKey": "us2/U3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Važeća oznaka otvara bravu i pomiče servo.",
+        "Nepoznata i istekla oznaka odbijaju se dok je brava zatvorena.",
+        "Servo se vraća u zaključani položaj nakon zadanog trajanja.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-U3@1",
+        "checkerVersion": "28B.1",
+        "title": "U3 · Model kontrole pristupa",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Važeća oznaka otvara bravu i pomiče servo.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Nepoznata i istekla oznaka odbijaju se dok je brava zatvorena.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Servo se vraća u zaključani položaj nakon zadanog trajanja.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z1",
+      "variantTitle": "Dodir upravlja rasvjetom",
+      "taskKey": "us2/Z1",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z1/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Dodir unutar zone preklapa relej pri svakom pritisku.",
+        "Dodir izvan zone ne mijenja zapamćeni izlaz.",
+        "Proširenje desnog ruba uključuje točku (265, 100), a točku (285, 100) ostavlja izvan zone.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-Z1@1",
+        "checkerVersion": "28B.1",
+        "title": "Z1 · Dodir upravlja rasvjetom",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Dodir unutar zone preklapa relej pri svakom pritisku.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Dodir izvan zone ne mijenja zapamćeni izlaz.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Proširenje desnog ruba uključuje točku (265, 100), a točku (285, 100) ostavlja izvan zone.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z2",
+      "variantTitle": "Što govori niz mjerenja",
+      "taskKey": "us2/Z2",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z2/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Maksimum pripada valjanom uzorku u novom nizu.",
+        "Vrijeme maksimuma odgovara vremenu tog uzorka.",
+        "Uz gornju granicu 60 °C označava nevaljana očitanja i točno ih broji.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-Z2@1",
+        "checkerVersion": "28B.1",
+        "title": "Z2 · Što govori niz mjerenja",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Maksimum pripada valjanom uzorku u novom nizu.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Vrijeme maksimuma odgovara vremenu tog uzorka.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Uz gornju granicu 60 °C označava nevaljana očitanja i točno ih broji.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z3",
+      "variantTitle": "Govorne naredbe za rasvjetu",
+      "taskKey": "us2/Z3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Naredbe uključi i isključi djeluju i uz veliko slovo ili završnu točku.",
+        "Nepoznata naredba čuva izlaz i vraća povratnu poruku.",
+        "Dodani sinonim „upali svjetlo” uključuje rasvjetu.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-Z3@1",
+        "checkerVersion": "28B.1",
+        "title": "Z3 · Govorne naredbe za rasvjetu",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Naredbe uključi i isključi djeluju i uz veliko slovo ili završnu točku.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Nepoznata naredba čuva izlaz i vraća povratnu poruku.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Dodani sinonim „upali svjetlo” uključuje rasvjetu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z4",
+      "variantTitle": "Odabir komunikacije",
+      "taskKey": "us2/Z4",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Wi-Fi i NB-IoT isporučuju poruku unutar nastavnog dosega.",
+        "BLE zahtijeva pristupnik, a prekid mreže zaustavlja isporuku.",
+        "Usporedba energije i ponašanje izvan dosega odgovaraju profilima.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-Z4@1",
+        "checkerVersion": "28B.1",
+        "title": "Z4 · Odabir komunikacije",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Wi-Fi i NB-IoT isporučuju poruku unutar nastavnog dosega.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "BLE zahtijeva pristupnik, a prekid mreže zaustavlja isporuku.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Usporedba energije i ponašanje izvan dosega odgovaraju profilima.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z5",
+      "variantTitle": "Od čvora do REST usluge",
+      "taskKey": "us2/Z5",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Valjani uzorak ima status 201 i istu oznaku, temperaturu i vlagu na sva tri mjesta.",
+        "Nevaljan uzorak vraća 400 i čuva prethodno primljeno mjerenje.",
+        "Prekid i oporavak veze ažuriraju klijenta tek pri povratku veze.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-Z5@1",
+        "checkerVersion": "28B.1",
+        "title": "Z5 · Od čvora do REST usluge",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Valjani uzorak ima status 201 i istu oznaku, temperaturu i vlagu na sva tri mjesta.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Nevaljan uzorak vraća 400 i čuva prethodno primljeno mjerenje.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Prekid i oporavak veze ažuriraju klijenta tek pri povratku veze.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z6",
+      "variantTitle": "Vlaga tla i prekid veze",
+      "taskKey": "us2/Z6",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z6/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Dvije zadane reference daju 100 % i 0 % vlage.",
+        "Međuočitanje se skalira, a vrijednost izvan radnog raspona ograničava.",
+        "Lokalni alarm radi tijekom prekida i bilježi se novi trenutak isporuke nakon oporavka.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-Z6@1",
+        "checkerVersion": "28B.1",
+        "title": "Z6 · Vlaga tla i prekid veze",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Dvije zadane reference daju 100 % i 0 % vlage.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Međuočitanje se skalira, a vrijednost izvan radnog raspona ograničava.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Lokalni alarm radi tijekom prekida i bilježi se novi trenutak isporuke nakon oporavka.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U4",
+      "variantTitle": "Model i plan zaštite",
+      "taskKey": "us2/U4",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Anoniman zahtjev zaštićenoj postaji biva odbijen.",
+        "Naredba čitatelja čuva stanje releja.",
+        "Upravitelj prolazi samo uz potvrđeno povjerenje u vezu.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-U4@1",
+        "checkerVersion": "28B.1",
+        "title": "U4 · Model i plan zaštite",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Anoniman zahtjev zaštićenoj postaji biva odbijen.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Naredba čitatelja čuva stanje releja.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Upravitelj prolazi samo uz potvrđeno povjerenje u vezu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U5",
+      "variantTitle": "Identitet, ovlasti i zaštićena veza",
+      "taskKey": "us2/U5",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Čitatelj može očitati stanje, ali ga ne može mijenjati.",
+        "Upravitelj daje obje naredbe za izlaz.",
+        "Gubitak povjerenja odbija dopuštenu ulogu i čuva izlaz.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-U5@1",
+        "checkerVersion": "28B.1",
+        "title": "U5 · Identitet, ovlasti i zaštićena veza",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Čitatelj može očitati stanje, ali ga ne može mijenjati.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Upravitelj daje obje naredbe za izlaz.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Gubitak povjerenja odbija dopuštenu ulogu i čuva izlaz.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U6",
+      "variantTitle": "Provjera učinka zaštitnih mjera",
+      "taskKey": "us2/U6",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U6/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Ovlašteni upravitelj zadržava upravljanje izlazom.",
+        "Anonimna i čitateljska naredba ne mijenjaju izlaz.",
+        "Program odbija promjenu i čuva ranije stanje kada veza izgubi povjerenje.",
+        "Isti zahtjevi u pokusima A i B pokazuju uklonjeno neovlašteno upravljanje uz očuvanu dopuštenu naredbu."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-U6@1",
+        "checkerVersion": "28B.1",
+        "title": "U6 · Provjera učinka zaštitnih mjera",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Ovlašteni upravitelj zadržava upravljanje izlazom.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Anonimna i čitateljska naredba ne mijenjaju izlaz.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Program odbija promjenu i čuva ranije stanje kada veza izgubi povjerenje.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Isti zahtjevi u pokusima A i B pokazuju uklonjeno neovlašteno upravljanje uz očuvanu dopuštenu naredbu.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U7",
+      "variantTitle": "Specifikacija rasvjete",
+      "taskKey": "us2/U7",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U7/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "U automatskom načinu prag razlikuje tamnu i osvijetljenu prostoriju.",
+        "Odlazak korisnika gasi svjetlo.",
+        "Obje ručne naredbe imaju prednost pred automatikom.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-U7@1",
+        "checkerVersion": "28B.1",
+        "title": "U7 · Specifikacija rasvjete",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "U automatskom načinu prag razlikuje tamnu i osvijetljenu prostoriju.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Odlazak korisnika gasi svjetlo.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Obje ručne naredbe imaju prednost pred automatikom.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U8",
+      "variantTitle": "Izrada i integracija prototipa",
+      "taskKey": "us2/U8",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U8/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Promjena zadanog praga utječe na automatski izlaz pri istoj osvijetljenosti.",
+        "Ulaz prisutnosti mijenja izlaz neovisno o osvijetljenosti.",
+        "Ručno uključenje i povratak u automatski način daju očekivane izlaze.",
+        "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-U8@1",
+        "checkerVersion": "28B.1",
+        "title": "U8 · Izrada i integracija prototipa",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Promjena zadanog praga utječe na automatski izlaz pri istoj osvijetljenosti.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Ulaz prisutnosti mijenja izlaz neovisno o osvijetljenosti.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Ručno uključenje i povratak u automatski način daju očekivane izlaze.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Poslužitelj ponavlja dva spremljena pokusa A i B te opaža različit rezultat. Pokus B pripada predanoj inačici programa.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U9",
+      "variantTitle": "Mjerenje i optimizacija",
+      "taskKey": "us2/U9",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U9/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Slabi i jaki podražaj daju potrebne izlaze.",
+        "Histereza zadržava stanje oko praga i smanjuje broj preklapanja.",
+        "Odziv na odlazak i ručnu naredbu očuvan je i nakon optimizacije.",
+        "Pokus B smanjuje stvarni broj preklapanja u odnosu na A uz iste podražaje i očuvane krajnje izlaze."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28B-us2-U9@1",
+        "checkerVersion": "28B.1",
+        "title": "U9 · Mjerenje i optimizacija",
+        "instructions": "Školski provjeravač izvodi spremljeni program na novim ulazima. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 zabilježi različite pokuse A i B, pri čemu B odgovara predanom izvoru. Preostala 2 boda potvrđuju izmjerenu razliku. Nastavnik zasebno pregledava zaključak i rad na opremi.",
+        "criteria": [
+          {
+            "id": "osnova",
+            "description": "Slabi i jaki podražaj daju potrebne izlaze.",
+            "maxPoints": 3
+          },
+          {
+            "id": "primjena",
+            "description": "Histereza zadržava stanje oko praga i smanjuje broj preklapanja.",
+            "maxPoints": 3
+          },
+          {
+            "id": "granica",
+            "description": "Odziv na odlazak i ručnu naredbu očuvan je i nakon optimizacije.",
+            "maxPoints": 2
+          },
+          {
+            "id": "pokusi",
+            "description": "Pokus B smanjuje stvarni broj preklapanja u odnosu na A uz iste podražaje i očuvane krajnje izlaze.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/grade4-grading.test.ts"
       }
     },
     {

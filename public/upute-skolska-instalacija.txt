@@ -1,5 +1,19 @@
 # Školska predaja i automatsko ocjenjivanje
 
+## Labos 0.18.0-beta.2 · Nastavne putanje i službeni bodovi za 4. razred
+
+Nova objava zadatka u IoT-u 2 ili US-u 2 predlaže službenu rubriku za 10 bodova. Učenik zabilježi pokus A, promijeni ulaz ili program, zabilježi B i spremi školsku reviziju. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 provjeravač traži različite pokuse i aktualni program u B. Zadnja 2 boda ovise o izmjerenoj razlici. Otvori **Moji bodovi** za ishod svakog kriterija. Nastavnik vidi isti rezultat uz reviziju i pregledava dokaze na opremi ili pisani zaključak.
+
+Na Linux školskom poslužitelju koristi postojeći radnik za bodovanje. Za jednokratnu provjeru pokreni `node tools/grade-once.mjs` uz postojeću varijablu `LAB_SCHOOL_CONFIG`. U ovom izdanju radnik sadrži izoliranu JS postaju i TypeORM sa SQLiteom. Preuzmi i zamijeni cijeli školski paket, uključujući direktorij `checker/`. Za izdanje 28B vrijede migracije do 011. Već objavljene dodjele zadržavaju svoju rubriku i ranije bodove. Za bodovanje nove skupine objavi novu inačicu zadatka.
+
+U početnom izborniku otvori **Nastavne putanje** pa odaberi **Internet stvari 2** ili **Ugradbeni sustavi 2**. Za samostalan rad učenik može otvoriti vježbu iz putanje, mijenjati program, pokrenuti pokus te spremiti rad ili izvesti Word. Nakon prvog učitavanja i pripreme za izvanmrežni rad vježbe se mogu ponovno otvoriti bez pristupa poslužitelju.
+
+Za školsku predaju nastavnik u školskom katalogu odabire vježbu unutar odgovarajućeg predmeta i dodjeljuje je razredu. Učenik je otvara kroz svoju dodjelu, sprema reviziju, prilaže Word i zaključava predaju. Nastavnik može otvoriti predani rad i preuzeti dokument. Šest zajedničkih vježbi ima zasebne radove po predmetu. Samoprovjera u pregledniku daje učeniku povratnu informaciju. Nastavnik vrednuje predane dokaze.
+
+**Nadogradnja postojeće instalacije.** Sačuvaj sigurnosnu kopiju baze i privatne konfiguracije te raspakiraj paket u zasebnu mapu. Uz postojeću konfiguraciju i ključ pokreni `php tools/console.php migrate /putanja/do/config.php`, zatim `php tools/preflight.php /putanja/do/config.php`. Migracija `011_grade4_target.sql` omogućuje školske dodjele novih vježbi. Apache treba posluživati mapu `web/`.
+
+## Ranija izdanja
+
 U izdanju 0.16.0-beta.15 učenik može otvoriti URS upute ili mrežni preglednik u drugoj kartici. Naredbe i mjerenja pripadaju istom pokušaju. Spremanje pokusa, predaja i pregled bodova dostupni su u glavnoj kartici.
 
 U izdanju 0.16.0-beta.14 sve nove dodjele URS imaju deset pojedinačnih kriterija. P1 vrijedi do 3 boda, P2 do 3, a P3 do 4. Učenik u uputama i u Wordu vidi što simulator provjerava. Nastavnik u izvještaju vidi svaki dodijeljeni bod. Dodjele otvorene prije nadogradnje imaju svoju ranije objavljenu rubriku.

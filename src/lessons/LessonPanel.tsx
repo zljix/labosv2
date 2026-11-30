@@ -23,7 +23,7 @@ interface CatalogProps extends ProjectActions {
   busy:boolean; initialTarget:UrsTarget; initialLab?:LabId; initialCollection?:Collection;
   initialExercise?:ExerciseId; initialEdition?:Edition; openPilot:(track:Track,exercise:RunnableId)=>void;
 }
-export function LessonCatalog({open,busy,openUrs,openStandalone,initialTarget,initialCollection,initialExercise,initialEdition,simulate,openPilot,openLab,openPlc,initialLab}:CatalogProps) {
+export function LessonCatalog({open,busy,openUrs,openStandalone,initialTarget,initialCollection,initialExercise,initialEdition,simulate,openPilot,openLab,openPlc,openGrade4,initialLab}:CatalogProps) {
   const [materials,setMaterials] = useState<PracticeKey>();
   const [collection,showCollection]=useState<Collection>(() => {
     if(initialCollection)return initialCollection;
@@ -47,7 +47,7 @@ export function LessonCatalog({open,busy,openUrs,openStandalone,initialTarget,in
         simulate={simulate} initialEdition={materials?.track===collection?materials.edition:initialCollection===collection?initialEdition:undefined}
         initialExercise={materials?.track===collection?materials.exercise:initialCollection===collection?initialExercise:undefined}/>
       : collection==='urs' ? <ProjectCatalog busy={busy} initialTarget={initialTarget} open={open} openUrs={openUrs}
-        openLab={openLab} openPlc={openPlc} openStandalone={openStandalone} simulate={simulate}
+        openLab={openLab} openPlc={openPlc} openGrade4={openGrade4} openStandalone={openStandalone} simulate={simulate}
         courseMaterials={key=>setCollection(key.track,key)}/> : <>
     <p>Pet koraka od izlaza do regulatora. Svaka vježba otvara novi lokalni projekt s uputama i početnim kodom.</p>
     <div className="lesson-cards">{lessons.map(l=><button className="lesson-card" key={l.id} onClick={()=>open(l.id)} disabled={busy}>

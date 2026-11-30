@@ -77,7 +77,7 @@ try {
         variantTitle:u.title,goal:u.task,minutes:u.sim*45,before:u.concept,concepts:[[u.group,u.concept]],
         change:u.task,fault:'Ispitaj granični slučaj i zabilježi opaženi rezultat.',expected:u.proof,
         questions:[u.proof],criteria:['Funkcionalna učenička izmjena.','Ponovljiv pokus i granični slučaj.','Obrazloženje i dokaz iz vježbe.'],
-        targets:['postaja4'],templates:{postaja4:filename},wordHashes:[]});
+        targets:['postaja4'],templates:{postaja4:filename},wordHashes:[],gradingSupport:{postaja4:gradingSupport(key,'postaja4')}});
     }
   }
   for(const lesson of course){

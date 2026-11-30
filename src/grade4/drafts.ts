@@ -1,3 +1,4 @@
+import { readExperiments, type Experiments } from './experiments';
 import { byId, courses, type PathId } from './catalog';
 import { initialApi, modelSource, ormSource } from './web-source';
 import { defaults, scenarios, type Inputs, type Frame } from './scenarios';
@@ -40,6 +41,7 @@ export interface Draft {
   inputs: Inputs;
   frames: Frame[];
   baseline: Frame[];
+  experiments?: Experiments;
   evidence: string[];
   checks: Check[];
   note: string;
@@ -135,6 +137,7 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
   )
     throw Error('Oštećen zapis sheme baze.');
   empty.evidence = v.evidence ?? [];
+  if (v.experiments !== undefined) empty.experiments = readExperiments(v.experiments, id.startsWith('I'));
   // Imported client assertions are always recomputed from the restored source.
   return empty;
 }

@@ -1,3 +1,4 @@
+import {schoolProfile} from '../src/grade4/rubrics.js';
 import {copyFileSync,readFileSync,writeFileSync} from 'node:fs';
 const pkg=JSON.parse(readFileSync('package.json','utf8'));
 const release={version:pkg.version,...pkg.labosRelease};
@@ -5,6 +6,11 @@ if(!/^\d+\.\d+\.\d+-beta\.\d+$/.test(release.version)||!/^\d{2}[A-Z]{1,2}\d*$/.t
 writeFileSync('school/release.json',JSON.stringify(release,null,2)+'\n');
 const profile=JSON.parse(readFileSync('school/profile.json','utf8'));profile.stage=release.stage;profile.sourceVersion=release.version;
 const registry=JSON.parse(readFileSync('school/grader/profiles.json','utf8'));
+for(const p of registry.profiles.filter(p=>p.checkerVersion==='28B.1')){
+  const [track,unit]=p.taskKey.split('/');
+  const expected=schoolProfile(track,unit,p.title.slice(unit.length+3));
+  if(JSON.stringify(expected)!==JSON.stringify(p))throw Error('Objavljena rubrika '+p.id+' mora ostati vezana uz istu inačicu.');
+}
 profile.grading.profiles=registry.profiles.map(p=>p.id);
 profile.grading.compatibleCheckerVersions=[...new Set(registry.profiles.map(p=>p.checkerVersion??registry.checkerVersion))];
 delete profile.grading.checkerVersion;

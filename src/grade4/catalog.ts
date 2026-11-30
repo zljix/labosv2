@@ -32,7 +32,7 @@ export const common = [
       10,
       '1–12/65–76',
       'Dodirni kontroler javlja koordinate. Pravokutna zona zaslona pretvara dodir u naredbu releju.',
-      'Dodirni sredinu, rub i područje izvan zone. Promijeni širinu aktivne zone u programu.',
+      'Dodirni sredinu, rub i područje izvan zone. Pomakni desni rub tako da je x = 265 unutar zone, a x = 285 izvan nje pri y = 100.',
       'Zabilježi položaj dodira i potvrđeno stanje releja. Na postaji spoji ILI9341 i XPT2046.',
     ],
     [
@@ -43,7 +43,7 @@ export const common = [
       10,
       '13–24/77–88',
       'Vremenska serija veže svako očitanje uz trenutak mjerenja. Prazno ili fizički nemoguće očitanje treba označiti.',
-      'Pokreni niz od deset uzoraka. Očitaj maksimum i pronađi nevaljan uzorak. Promijeni raspon valjanih temperatura.',
+      'Pokreni niz od deset uzoraka. Očitaj maksimum i pronađi nevaljan uzorak. Spusti gornju granicu valjane temperature na 60 °C i ponovi niz.',
       'Priloži graf s jedinicom, vrijeme maksimuma i objašnjenje odbačenog uzorka.',
     ],
     [
@@ -54,7 +54,7 @@ export const common = [
       10,
       '25–35/89–99',
       'Govorno sučelje povezuje prijepis izgovora s namjerom, izlazom i povratnom porukom.',
-      'Poslušaj obje naredbe i nepoznatu uputu. Dodaj vlastiti sinonim i isprobaj ga govorom ili prijepisom.',
+      'Poslušaj obje naredbe i nepoznatu uputu. Dodaj sinonim „upali svjetlo” i isprobaj ga govorom ili prijepisom.',
       'Usporedi namjeru, odgovor i izlaz. Na postaji demonstriraj naredbu vlastitim glasom.',
     ],
   ]),
@@ -126,7 +126,7 @@ export const webUnits = [
       11,
       '91–104',
       'Repozitorij sprema i čita objekte. Uvjet odabira izdvaja uređaj i vremensko razdoblje.',
-      'Spremi tri uzorka za dva uređaja. Dohvati jedan uređaj s mjerenjima, vremenski raspon i prazan rezultat.',
+      'Spremi tri uzorka za dva uređaja. Dohvati jedan uređaj s mjerenjima, vremenski raspon i prazan rezultat. Vrati objekt s poljima uredaj (oznaka uređaja), od i do (vrijeme u ms), raspon (niz zapisa s id) i prazan (rezultat upita za vrijeme bez mjerenja).',
       'Nakon ponovnog otvaranja ponovi dohvat i usporedi identifikatore.',
     ],
     [

@@ -1,4 +1,6 @@
-# Labos 0.18.0-beta.1 · Internet stvari 2 i Ugradbeni sustavi 2
+# Labos 0.18.0-beta.2 · Službeno bodovanje za IoT 2 i US 2
+
+Na školskoj instalaciji nove dodjele obiju putanja imaju rubriku od 10 bodova. Zabilježi pokus A, promijeni ulaz ili program, zabilježi B pa spremi školsku reviziju. U vježbi otvori **Moji bodovi** za rezultat po kriterijima.
 
 U početnom izborniku otvori **Nastavne putanje**, zatim odaberi predmet za **4. razred**. Internet stvari 2 sadrži 20 vježbi. Ugradbeni sustavi 2 sadrže 15 vježbi i pristup postojećem PLC panelu. Šest je vježbi zajedničko, a svaki predmet čuva zaseban učenički rad.
 

@@ -1,6 +1,10 @@
 # Školska predaja i automatsko ocjenjivanje
 
-## Labos 0.18.0-beta.1 · Nastavne putanje za 4. razred
+## Labos 0.18.0-beta.2 · Nastavne putanje i službeni bodovi za 4. razred
+
+Nova objava zadatka u IoT-u 2 ili US-u 2 predlaže službenu rubriku za 10 bodova. Učenik zabilježi pokus A, promijeni ulaz ili program, zabilježi B i spremi školsku reviziju. Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 provjeravač traži različite pokuse i aktualni program u B. Zadnja 2 boda ovise o izmjerenoj razlici. Otvori **Moji bodovi** za ishod svakog kriterija. Nastavnik vidi isti rezultat uz reviziju i pregledava dokaze na opremi ili pisani zaključak.
+
+Na Linux školskom poslužitelju koristi postojeći radnik za bodovanje. Za jednokratnu provjeru pokreni `node tools/grade-once.mjs` uz postojeću varijablu `LAB_SCHOOL_CONFIG`. U ovom izdanju radnik sadrži izoliranu JS postaju i TypeORM sa SQLiteom. Preuzmi i zamijeni cijeli školski paket, uključujući direktorij `checker/`. Za izdanje 28B vrijede migracije do 011. Već objavljene dodjele zadržavaju svoju rubriku i ranije bodove. Za bodovanje nove skupine objavi novu inačicu zadatka.
 
 U početnom izborniku otvori **Nastavne putanje** pa odaberi **Internet stvari 2** ili **Ugradbeni sustavi 2**. Za samostalan rad učenik može otvoriti vježbu iz putanje, mijenjati program, pokrenuti pokus te spremiti rad ili izvesti Word. Nakon prvog učitavanja i pripreme za izvanmrežni rad vježbe se mogu ponovno otvoriti bez pristupa poslužitelju.
 

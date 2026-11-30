@@ -158,6 +158,28 @@ function validateWorkProject(mixed $p, \stdClass $initial, int $depth = 0, int &
         if (!($w->inputs ?? null) instanceof \stdClass || !($w->request ?? null) instanceof \stdClass ||
             !in_array($w->request->metoda ?? '', ['GET','POST','PUT','DELETE'], true) || !is_string($w->request->putanja ?? null) || !is_string($w->request->tekst ?? null))
             fail(422,'project_request','Provjeri ulaze i zahtjev.');
+        if (isset($w->experiments)) {
+            if (!$w->experiments instanceof \stdClass) fail(422,'project_experiment','Neispravan par pokusa.');
+            foreach ($w->experiments as $slot=>$e) {
+                if (!in_array($slot,['A','B'],true) || !$e instanceof \stdClass) fail(422,'project_experiment','Odaberi pokus A ili B.');
+                if (str_starts_with($w->unit,'I')) {
+                    if (($e->kind??'')!=='web' || !($e->request??null) instanceof \stdClass ||
+                        !in_array($e->request->metoda??'', ['GET','POST','PUT','DELETE'],true) ||
+                        !is_string($e->request->putanja??null) || strlen($e->request->putanja)>8192 ||
+                        !is_string($e->request->tekst??null) || strlen($e->request->tekst)>64000) fail(422,'project_experiment','Provjeri zahtjev spremljenog pokusa.');
+                    $fields=['model','api','orm'];
+                } else {
+                    if (($e->kind??'')!=='koraci' || !is_array($e->inputs??null) || !array_is_list($e->inputs) ||
+                        count($e->inputs)<1 || count($e->inputs)>200) fail(422,'project_experiment','Pokus treba imati od 1 do 200 koraka.');
+                    foreach ($e->inputs as $input) {
+                        if (!$input instanceof \stdClass || count(get_object_vars($input))>20) fail(422,'project_experiment','Nevaljani ulazi pokusa.');
+                        foreach ($input as $k=>$v) if (strlen($k)>256 || (is_string($v) ? strlen($v)>1024 : !(is_int($v)||is_float($v)||is_bool($v)||$v===null))) fail(422,'project_experiment','Nevaljana vrijednost ulaza pokusa.');
+                    }
+                    $fields=['source'];
+                }
+                foreach ($fields as $field) if (!is_string($e->$field??null) || strlen($e->$field)>600000) fail(422,'project_experiment','Provjeri izvor spremljenog pokusa.');
+            }
+        }
         if (isset($w->bytes)) {
             if (!is_string($w->bytes) || strlen($w->bytes)>1398104) fail(422,'project_database','Baza je prevelika.');
             $db=base64_decode($w->bytes,true);

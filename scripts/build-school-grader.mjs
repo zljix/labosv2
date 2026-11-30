@@ -1,3 +1,4 @@
+import {buildGrade4Worker} from './build-grade4-worker.mjs';
 import {build} from 'esbuild';
 await build({
   entryPoints: ['school/grader/index.ts', 'school/grader/child.ts', 'school/grader/fixtures.ts', 'school/grader/official.ts', 'school/grader/collection-child.ts', 'school/grader/official-child.ts', 'school/grader/radio-child.ts'],
@@ -8,3 +9,5 @@ await build({
 console.log('Neovisna provjera 23A: izgrađeni ograničeni izvršni adapteri.');
 
 await build({entryPoints:['school/compiler/runner.mjs'],outfile:'.build/school-grader/runner.mjs',bundle:true,platform:'node',format:'esm',target:'node24'});
+
+await buildGrade4Worker();

@@ -17,6 +17,19 @@ export function report(d: Draft, u: Unit) {
     ...d.checks.map(
       (v) => (v.pass ? '✓ ' : '✗ ') + v.label + ' | očekivano ' + v.expected + ' | opaženo ' + v.actual,
     ),
+    ...(['A', 'B'] as const).flatMap((slot) => {
+      const e = d.experiments?.[slot];
+      if (!e) return ['Pokus ' + slot + ' · nije zabilježen'];
+      return [
+        'Pokus ' + slot,
+        ...(e.kind === 'koraci'
+          ? [JSON.stringify(e.inputs), ...e.source.split('\n')]
+          : [
+              e.request.metoda + ' ' + e.request.putanja + ' ' + e.request.tekst,
+              ...[e.model, e.api, e.orm].flatMap((source) => source.split('\n')),
+            ]),
+      ];
+    }),
     'Trag sadašnjeg pokusa',
     ...d.frames.map((f) => JSON.stringify(f.input) + ' → ' + JSON.stringify(f.output)),
     'Trag za usporedbu',

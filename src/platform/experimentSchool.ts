@@ -12,6 +12,7 @@ export interface ExperimentState<Project> {
   baseline: Project;
   notes: string;
   report?: any;
+  rubric?: any;
   word?: string;
   submissionId?: number;
   pending?: {
@@ -54,7 +55,7 @@ export function experimentSchool<Project extends object>(options: {
   }
   async function transaction(
     key: string,
-    change?: (old?: ExperimentState<Project>) => ExperimentState<Project>,
+    change?: (old?: ExperimentState<Project>) => ExperimentState<Project> | undefined,
   ): Promise<ExperimentState<Project> | undefined> {
     const db = await database();
     return new Promise((resolve, reject) => {
@@ -66,8 +67,9 @@ export function experimentSchool<Project extends object>(options: {
         try {
           value = request.result;
           if (change) {
+            const prev = value;
             value = change(value);
-            store.put(value);
+            if (value && value !== prev) store.put(value);
           }
         } catch (e) {
           reason = e;
@@ -93,6 +95,7 @@ export function experimentSchool<Project extends object>(options: {
       locked: work.attempt.status === 'locked',
       baseline,
       report: work.snapshot.grading,
+      rubric: work.assignment.task.rubric,
       notes: work.assignment.task.definition.teacherNotes ?? '',
       word: work.submission?.word?.name,
       submissionId: work.submission?.id,
@@ -201,5 +204,7 @@ export function experimentSchool<Project extends object>(options: {
     deliver: deliverSchoolProject,
     refresh: refreshSchoolPanel,
     record: schoolRecord,
+    rememberGrade: (key: string, revision: number, report: any) =>
+      transaction(key, (old) => (old?.revision === revision ? { ...old, report } : old)),
   };
 }

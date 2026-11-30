@@ -1,3 +1,5 @@
+import { capture, webReplayHint } from './experiments';
+import { criteriaFor } from './rubrics.js';
 import { SchoolOpening, SchoolControls, type SchoolContext } from './SchoolWork';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { useOffline } from '../platform/offline';
@@ -279,6 +281,52 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         </p>
       )}
       <Checks d={d} />
+      <section className="g4-panel">
+        <h2>Pokusi A i B</h2>
+        <p>
+          {unit.id === 'U9'
+            ? 'Zabilježi isti niz osvjetljenja prije i poslije promjene histereze.'
+            : unit.id === 'U6'
+              ? 'Zabilježi isti niz zahtjeva prije i poslije promjene pravila.'
+              : unit.id.startsWith('I')
+                ? webReplayHint(unit.id)
+                : 'Pokreni korak ili niz i zabilježi pokus A. Promijeni ulaz ili program, ponovi pokus i zabilježi B.'}
+        </p>
+        <div className="g4-actions">
+          {(['A', 'B'] as const).map((slot) => (
+            <button
+              key={slot}
+              disabled={busy || readOnly}
+              onClick={() =>
+                run(async () => {
+                  change({ experiments: { ...d.experiments, [slot]: capture(d) } });
+                })
+              }
+            >
+              {d.experiments?.[slot] ? 'Zamijeni pokus ' : 'Zabilježi pokus '}
+              {slot}
+            </button>
+          ))}
+        </div>
+        <p role="status">
+          Pokus A · {d.experiments?.A ? 'zabilježen' : 'prazan'} · Pokus B ·{' '}
+          {d.experiments?.B ? 'zabilježen' : 'prazan'}
+        </p>
+        <details>
+          <summary>Kriteriji za 10 bodova u novoj školskoj dodjeli</summary>
+          <p>
+            Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 trebaju različiti pokusi A i B s konačnim
+            programom u B. Posljednja 2 boda ovise o izmjerenoj razlici.
+          </p>
+          <ul>
+            {criteriaFor(unit.id).map((c) => (
+              <li key={c.id}>
+                {c.description} <strong>({c.maxPoints} b.)</strong>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
       <section className="g4-panel">
         <h2>Zapisnik učenika</h2>
         <label>

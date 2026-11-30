@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import SchoolGrading from '../platform/SchoolGrading';
+import { useEffect, useMemo, useState } from 'react';
 import { appAsset } from '../platform/assets';
 import { encodeWord } from '../platform/CollectionSubmission';
 import { documentOf, school, schoolDraft, parseDocument, type SchoolState } from './school';
@@ -86,6 +87,20 @@ export function SchoolControls({
 }) {
   const [file, setFile] = useState<File>(),
     [without, setWithout] = useState(false);
+  const saved = useMemo(() => {
+    const ordered = (_: string, value: any) =>
+      value && typeof value === 'object' && !Array.isArray(value)
+        ? Object.fromEntries(
+            Object.keys(value)
+              .sort()
+              .map((k) => [k, value[k]]),
+          )
+        : value;
+    return (
+      !state.pending &&
+      JSON.stringify(documentOf(draft, state.documentId), ordered) === JSON.stringify(state.baseline, ordered)
+    );
+  }, [draft, state.baseline, state.pending, state.documentId]);
   const transmit = (finish: boolean) =>
     run(async () => {
       let next = state.pending
@@ -107,6 +122,16 @@ export function SchoolControls({
         {state.locked ? 'Zaključana predaja' : 'Otvoreni pokušaj'} · revizija {state.revision}. {state.notes}
       </p>
       {state.word && <p>Predani Word · {state.word}</p>}
+      <SchoolGrading
+        binding={{ origin: location.origin, userId: state.userId, attemptId: state.attemptId }}
+        revision={state.revision}
+        saved={saved || state.locked}
+        rubric={state.rubric}
+        initialGrade={state.report}
+        onResult={(g) => {
+          void school.rememberGrade(state.key, state.revision, g).catch(() => {});
+        }}
+      />
       {!state.locked && (
         <fieldset disabled={busy}>
           <legend>Spremanje i predaja na školski poslužitelj</legend>

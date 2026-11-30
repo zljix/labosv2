@@ -283,6 +283,12 @@ body:has(.plc-loading) {
 .plc-canvas svg {
   display: block;
 }
+.plc-comfort {
+  margin-top: 12px;
+}
+.plc-comfort li + li {
+  margin-top: 6px;
+}
 .plc-ladder text,
 .plc-fbd text {
   font:
@@ -302,6 +308,11 @@ body:has(.plc-loading) {
 }
 .lad-rail {
   stroke-width: 3;
+}
+.lad-function rect {
+  fill: #eef5f7;
+  stroke: #6c8390;
+  stroke-width: 1.5;
 }
 .lad-contact {
   cursor: pointer;

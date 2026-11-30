@@ -40,7 +40,7 @@ test(
     await page.getByRole('button', { name: 'Priključnica L13 · X1.13', exact: true }).click();
     await page.getByRole('button', { name: 'Priključnica START-A · X4.1', exact: true }).click();
     await expect(page.getByText('Spremljen na uređaju', { exact: true })).toBeVisible();
-    await page.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, {timeout:90000});
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, { timeout: 90000 });
     const opened = context.waitForEvent('page');
     await page.getByRole('link', { name: /Usporedni pokusi i zapisnik/ }).click();
     const pilot = await opened;
@@ -50,18 +50,25 @@ test(
       ['PLC02', 11],
       ['PLC04', 12],
       ['PLC05', 12],
-      ['PLC10', 12],
+      ['PLC10', 14],
     ]) {
       await choose.selectOption(id);
       await expect(pilot.getByRole('status')).toContainText('svih ' + n + ' koraka');
       await expect(pilot.locator('.plc-pilot-sequence tbody tr')).toHaveCount(n);
+      if (id === 'PLC05') {
+        await pilot.getByText('Ogledni spoj i LAD dijagram', { exact: true }).click();
+        const drawing = pilot.getByRole('img', { name: 'Ljestvičasti dijagram' });
+        await expect(drawing.getByText('I2', { exact: true })).toBeVisible();
+        await expect(drawing.getByText('R', { exact: true })).toBeVisible();
+        await expect(drawing.getByText('≥ 3', { exact: true })).toBeVisible();
+      }
       assert.equal(
         await pilot.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
         true,
         id,
       );
     }
-    await pilot.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, {timeout:60000});
+    await pilot.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, { timeout: 60000 });
     const stopped = once(server, 'exit');
     server.kill();
     await stopped;
@@ -79,7 +86,14 @@ test(
         }),
       ).toBeVisible();
       await pilot.getByText('Ogledni spoj i ' + lang + ' dijagram', { exact: true }).click();
+      await pilot.getByText('Izrada u LOGO!Soft Comfortu · ' + lang, { exact: true }).click();
+      await expect(pilot.getByText(/M11 je memorija zvučnog zahtjeva/)).toBeVisible();
+      await expect(pilot.getByText(/U LOGO!Soft Comfortu 8.4 otvori novi/)).toContainText(
+        lang === 'LAD' ? '.lld' : '.lsc',
+      );
+      await pilot.getByText('Izrada u LOGO!Soft Comfortu · ' + lang, { exact: true }).click();
       const pending = pilot.waitForEvent('download');
+
       await pilot.getByRole('link', { name: 'Preuzmi Word za ' + lang }).click();
       const saved = await pending,
         name = 'Zapisnik_PLC_R4_' + lang + '.docx';

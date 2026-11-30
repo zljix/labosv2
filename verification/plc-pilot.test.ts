@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { strFromU8, unzipSync } from 'fflate';
 import { protocols, runPilot } from '../src/plc/pilot';
 import { referenceProgram, referenceWires } from '../src/plc/exercises';
+import { compile } from '../src/plc/program';
+import { siemensHelp, softComfort } from '../src/plc/softComfort';
 import { scanMs } from '../src/plc/runtime';
 import { version } from '../package.json';
 
@@ -49,6 +51,24 @@ test('changes to a single source or the actual wiring are visible and do not cha
   assert.deepEqual(sequence.rows.find((r) => !r.matches)?.expected, [1, 1, 1, 1]);
 });
 
+test('packing starts quietly and keeps the buzzer muted after F1 is released in both reference and saved beta.2 programs', () => {
+  const p = protocols.find((p) => p.id === 'PLC10')!;
+  const program = referenceProgram(p.id);
+  // The preceding release used M8 for this coil and both contacts.
+  const previous = JSON.parse(JSON.stringify(program).replaceAll('"M11"', '"M8"'));
+  assert(JSON.stringify(referenceWires(p.id)).includes('"M8"'), 'physical 0 V return');
+  for (const lang of ['LAD', 'FBD'] as const) {
+    const code = compile(program, lang);
+    assert.equal(code.filter((x) => x.tag === 'M11').length, 3);
+    assert(!code.some((x) => x.tag === 'M8'));
+    const [{ rows }] = runPilot(p, lang, program);
+    assert.equal(rows.length, 14);
+    assert.deepEqual(rows[0].values, [0, 0, 0, 0, 0, 0]);
+    assert.deepEqual(rows.find((r) => r.action.startsWith('Otpusti F1.'))?.values, [1, 1, 0, 0, 1, 0]);
+    assert.deepEqual(runPilot(p, lang, previous)[0].rows, rows);
+  }
+});
+
 test('both offline Word records include the release and reference results and reserve external observations for the teacher', () => {
   for (const language of ['LAD', 'FBD'] as const) {
     const files = unzipSync(readFileSync('public/pokusi/plc-r4/Zapisnik_PLC_R4_' + language + '.docx'));
@@ -56,9 +76,12 @@ test('both offline Word records include the release and reference results and re
     const links = strFromU8(files['word/_rels/document.xml.rels']);
     assert(doc.includes(version));
     assert(doc.includes('Ishod L4 čeka praktičnu provjeru'));
-    assert.equal([...doc.matchAll(/w:type="page"/g)].length, 4);
+    assert.equal([...doc.matchAll(/w:type="page"/g)].length, 6);
+    assert(links.includes(siemensHelp));
+    assert(doc.includes('M11') && doc.includes('2,00 s'));
     for (const p of protocols) {
       assert(links.includes('plc=' + p.id + '&amp;jezik=' + language + '&amp;pilot=1'));
+      assert(doc.includes(softComfort[p.id][language][0]));
     }
     const tables = [...doc.matchAll(/<w:tbl>.*?<\/w:tbl>/gs)].map((hit) => hit[0]);
     const sections = protocols.flatMap((p) => runPilot(p, language));

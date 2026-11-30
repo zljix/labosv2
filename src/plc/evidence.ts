@@ -2,9 +2,16 @@ import { strToU8, zipSync } from 'fflate';
 import { inputs, lamps, outputs } from './panel';
 import type { Project } from './project';
 import { replay, type Trace } from './runtime';
-import { compile } from './program';
+import { compile, ports, type Kind } from './program';
 import { signalText } from './exercises';
 import { diagnostics, exerciseById } from './course';
+
+function parameters(kind: Kind, preset: number, message: string) {
+  if (kind === 'TON' || kind === 'TOF') return ' · T = ' + preset + ' ms';
+  if (kind === 'CTU') return ' · prag = ' + preset;
+  if (kind === 'MSG') return ' · ' + message;
+  return '';
+}
 
 const xml = (s: string) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -73,7 +80,9 @@ async function diagramImage(drawing: SVGSVGElement) {
     height = Number(svg.getAttribute('height'));
   svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  const blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' });
+  const blob = new Blob([new XMLSerializer().serializeToString(svg)], {
+    type: 'image/svg+xml;charset=utf-8',
+  });
   const url = URL.createObjectURL(blob);
   try {
     const img = new Image();
@@ -164,7 +173,9 @@ export async function evidenceDocx(project: Project, rows: Trace[], drawing: SVG
             ' → ' +
             r.action +
             ' ' +
-            r.target,
+            (r.action === 'MSG' ? 'TDE' : r.target) +
+            (r.action === 'CTU' || r.action === 'RS' ? ' · R = ' + signalText(r.reset) : '') +
+            parameters(r.action, r.preset, r.message),
         )
       : project.program.fbd.map(
           (b) =>
@@ -174,7 +185,8 @@ export async function evidenceDocx(project: Project, rows: Trace[], drawing: SVG
             ' ' +
             (['IN', 'OUT'].includes(b.kind) ? b.tag : '') +
             '   ' +
-            b.inputs.map((v, i) => i + 1 + ' ← ' + (v ?? 'nespojen')).join('   '),
+            b.inputs.map((v, i) => ports[b.kind][i] + ' ← ' + (v ?? 'nespojen')).join('   ') +
+            parameters(b.kind, b.preset, b.message),
         );
   const body = [
     p(lesson.id + ' · ' + lesson.title, true),

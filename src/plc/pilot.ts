@@ -145,6 +145,11 @@ export const protocols: Protocol[] = [
       {
         title: 'Gubitak kutije tijekom automatske serije',
         steps: [
+          row(
+            'Pokreni novi pokus u ručnom načinu, bez kutije. Očitaj Q4 prije prve naredbe.',
+            {},
+            [0, 0, 0, 0, 0, 0],
+          ),
           row('Odaberi automatski rad i postavi kutiju (LS).', { SW1: true, LS: true }, [1, 0, 0, 0, 0, 0]),
           row('Kutija miruje još 2,0 s.', {}, [1, 0, 0, 0, 0, 0], 20),
           row('Pritisni START.', { START: true }, [1, 0, 1, 0, 0, 0]),
@@ -158,7 +163,12 @@ export const protocols: Protocol[] = [
           row('Ukloni kutiju dok je transport uključen.', { LS: false }, [0, 1, 0, 0, 1, 1]),
           row('Vrati kutiju. Pričekaj dulje od 2 s.', { LS: true }, [1, 1, 0, 0, 1, 1], 22),
           row('Pritisni F1 da utišaš zujalicu.', { F1: true }, [1, 1, 0, 0, 1, 0]),
-          row('Otpusti F1 i pritisni F2 za novu seriju.', { F1: false, F2: true }, [1, 0, 0, 0, 0, 0]),
+          row(
+            'Otpusti F1. Provjeri ostaje li prekid prikazan i zujalica utišana.',
+            { F1: false },
+            [1, 1, 0, 0, 1, 0],
+          ),
+          row('Pritisni F2 za novu seriju.', { F2: true }, [1, 0, 0, 0, 0, 0]),
           row('Otpusti F2. START je još otpušten.', { F2: false }, [1, 0, 0, 0, 0, 0]),
           row('Pritisni START za novu seriju.', { START: true }, [1, 0, 1, 0, 0, 0]),
         ],

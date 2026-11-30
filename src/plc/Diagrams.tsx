@@ -27,12 +27,18 @@ export function LadderDrawing({
 }) {
   let top = 8;
   const bands = rungs.map((r) => {
-    const h = Math.max(1, ...r.groups.map((g) => g.length)) * 37 + 36;
-    const band = { r, y: top, h };
+    const branches = Math.max(1, ...r.groups.map((g) => g.length));
+    const primaryHeight = branches * 37 + 36;
+    const hasReset = r.action === 'CTU' || r.action === 'RS';
+    const h = primaryHeight + (hasReset ? 42 : 0);
+    const band = { r, y: top, h, primaryHeight, hasReset, branches };
     top += h;
     return band;
   });
-  const width = Math.max(365, ...rungs.map((r) => 130 + Math.max(r.groups.length, 1) * 85));
+  const width = Math.max(
+    365,
+    ...bands.map(({ r, hasReset }) => 130 + Math.max(r.groups.length, 1) * 85 + (hasReset ? 106 : 0)),
+  );
   return (
     <svg
       className="plc-ladder"
@@ -41,9 +47,13 @@ export function LadderDrawing({
       role="img"
       aria-label="Ljestvičasti dijagram"
     >
-      {bands.map(({ r, y, h }) => {
-        const axis = y + h / 2 + 5,
+      {bands.map(({ r, y, h, hasReset, primaryHeight, branches }) => {
+        const axis = y + primaryHeight / 2 + 5,
           end = width - 25;
+        const lastContact = 18 + (r.groups.length - 1) * 85 + 72;
+        const blockX = end - 154,
+          blockWidth = 76;
+        const resetY = axis + (branches - 1) * 18 + 37;
         return (
           <g key={r.id}>
             <text x={5} y={y + 11} className="plc-diagram-label">
@@ -95,17 +105,59 @@ export function LadderDrawing({
                 </g>
               );
             })}
+            {hasReset && (
+              <>
+                {r.groups.length > 0 && (
+                  <path d={`M ${lastContact} ${axis} H ${blockX}`} className="lad-wire" />
+                )}
+                <g
+                  className={
+                    values[r.id + '_reset' + (r.reset.negated ? '_not' : '')]
+                      ? 'lad-contact active'
+                      : 'lad-contact'
+                  }
+                >
+                  <title>{'Ulaz R · ' + signalText(r.reset)}</title>
+                  <text x={54} y={resetY - 9} textAnchor="middle">
+                    {r.reset.tag}
+                  </text>
+                  <path
+                    d={`M 9 ${resetY} H 49 M 49 ${resetY - 7} v 14 M 59 ${resetY - 7} v 14 M 59 ${resetY} H ${blockX}${r.reset.negated ? ' M 46 ' + (resetY + 8) + ' l 16 -16' : ''}`}
+                  />
+                </g>
+                <g className="lad-function">
+                  <rect x={blockX} y={axis - 14} width={blockWidth} height={resetY - axis + 26} rx={3} />
+                  <text x={blockX + blockWidth / 2} y={axis - 20} textAnchor="middle">
+                    {r.action}
+                  </text>
+                  <text x={blockX + 6} y={axis + 4}>
+                    {r.action === 'CTU' ? 'CU' : 'S'}
+                  </text>
+                  <text x={blockX + 6} y={resetY + 4}>
+                    R
+                  </text>
+                  <text x={blockX + blockWidth - 5} y={axis + 4} textAnchor="end">
+                    Q
+                  </text>
+                  {r.action === 'CTU' && (
+                    <text x={blockX + blockWidth / 2} y={resetY - 6} textAnchor="middle">
+                      {'≥ ' + r.preset}
+                    </text>
+                  )}
+                </g>
+              </>
+            )}
             <g className={'lad-coil' + (values[r.id] ? ' active' : '')}>
               <path
-                d={`M ${r.groups.length ? 18 + (r.groups.length - 1) * 85 + 72 : end - 65} ${axis} H ${end - 58} M ${end - 48} ${axis - 9} q -12 9 0 18 M ${end - 33} ${axis - 9} q 12 9 0 18 M ${end - 29} ${axis} H ${end}`}
+                d={`M ${hasReset ? blockX + blockWidth : r.groups.length ? lastContact : end - 65} ${axis} H ${end - 58} M ${end - 48} ${axis - 9} q -12 9 0 18 M ${end - 33} ${axis - 9} q 12 9 0 18 M ${end - 29} ${axis} H ${end}`}
               />
               <text x={end - 43} y={axis - 13} textAnchor="middle">
                 {r.action === 'MSG' ? 'TDE' : r.target}
               </text>
-              {r.action !== 'OUT' && (
+              {r.action !== 'OUT' && !hasReset && (
                 <text x={end - 46} y={axis + 20} textAnchor="middle">
                   {r.action}
-                  {['TON', 'TOF', 'CTU'].includes(r.action) ? ' ' + r.preset : ''}
+                  {['TON', 'TOF'].includes(r.action) ? ' ' + r.preset + ' ms' : ''}
                 </text>
               )}
             </g>

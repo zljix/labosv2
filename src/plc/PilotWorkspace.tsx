@@ -7,6 +7,7 @@ import { jackByTag } from './panel';
 import { protocols, runPilot, type PilotId } from './pilot';
 import type { Language } from './program';
 import { plcUrl } from './project';
+import { packingTransfer, siemensHelp, simulatorSetup, softComfort } from './softComfort';
 
 export function pilotUrl(exercise: string, language: Language) {
   const protocol = protocols.find((p) => p.id === exercise) ?? protocols[0];
@@ -21,6 +22,7 @@ export default function Pilot({ initial, language }: { initial: string; language
   );
   const [diagramLanguage, showLanguage] = useState(language);
   const protocol = protocols.find((p) => p.id === selected)!;
+  const recipe = softComfort[selected];
   const reference = useMemo(() => referenceProgram(selected), [selected]);
   const traces = useMemo(
     () => ({
@@ -120,6 +122,31 @@ export default function Pilot({ initial, language }: { initial: string; language
               ))}
             </tbody>
           </table>
+        </details>
+        <details key={'comfort-' + selected + diagramLanguage} className="plc-comfort">
+          <summary>Izrada u LOGO!Soft Comfortu · {diagramLanguage}</summary>
+          <p>{simulatorSetup(diagramLanguage)}</p>
+          <h3>Ulazi simulacije</h3>
+          <p>{recipe.inputs}</p>
+          <h3>Izrada programa</h3>
+          <ol>
+            {recipe[diagramLanguage].map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+          {selected === 'PLC10' && (
+            <>
+              <h3>Brojilo, memorija i TDE</h3>
+              {packingTransfer.map((item) => (
+                <p key={item}>{item}</p>
+              ))}
+            </>
+          )}
+          <h3>Što očitati</h3>
+          <p>{recipe.check}</p>
+          <a href={siemensHelp} target="_blank" rel="noreferrer">
+            Siemensov priručnik za LOGO!Soft Comfort 8.4 (PDF)
+          </a>
         </details>
         <p role="status" className={failures.length ? 'plc-fault' : 'plc-pilot-result'}>
           {failures.length

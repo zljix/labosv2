@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { strToU8, zipSync } from 'fflate';
-import { protocols, runPilot } from '../src/plc/pilot';
+import { protocols, runPilot, type PilotId } from '../src/plc/pilot';
 import type { Language } from '../src/plc/program';
+import { packingTransfer, siemensHelp, simulatorSetup, softComfort } from '../src/plc/softComfort';
 
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 const w = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
@@ -13,6 +14,12 @@ const esc = (s: string) =>
 const txt = (s: string) => '<w:r><w:t xml:space="preserve">' + esc(s) + '</w:t></w:r>';
 const para = (s: string, style = 'Normal') =>
   '<w:p><w:pPr><w:pStyle w:val="' + style + '"/></w:pPr>' + txt(s) + '</w:p>';
+const link = (id: string, label: string) =>
+  '<w:p><w:pPr><w:pStyle w:val="Note"/></w:pPr><w:hyperlink r:id="' +
+  id +
+  '"><w:r><w:rPr><w:u w:val="single"/><w:color w:val="145D70"/></w:rPr><w:t>' +
+  esc(label) +
+  '</w:t></w:r></w:hyperlink></w:p>';
 const br =
   '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:br w:type="page"/></w:r></w:p>';
 const wordTypes = 'http://schemas.openxmlformats.org/package/2006/content-types';
@@ -142,26 +149,22 @@ function practical(language: Language) {
   ].join('');
 }
 function worksheet(language: Language) {
+  const pageHeader = (number: number) =>
+    para('Labosv2 ' + version + '     PLC-700 R4     ' + language + '     ' + number + ' / 7', 'Meta');
   const parts = protocols.map((p, idx) => {
     const sections = runPilot(p, language);
     const heading = p.id + ' ' + p.title.replace('START–STOP', 'START i STOP');
-    const start = [
-      para('Labosv2 ' + version + '     PLC-700 R4     ' + language + '     ' + (idx + 1) + ' / 5', 'Meta'),
-    ];
+    const start = [pageHeader(idx + 1)];
     if (idx === 0)
       start.push(
         para('Usporedni zapisnik za PLC panel R4', 'Title'),
         para(
-          'Ponovi četiri ogledna pokusa. U prazne stupce upiši stvarna očitanja iz LOGO!Soft Comforta i s postaje P01. Za nedostupan signal upiši crticu. Svaki slijed započni iz početnog stanja.',
+          'Prema uputama na stranicama 6 i 7 izradi četiri ogledna programa. U prazne stupce upiši stvarna očitanja iz LOGO!Soft Comforta i s postaje P01. Za nedostupan signal upiši crticu. Svaki slijed započni iz početnog stanja.',
         ),
         para('Učenik/ca ili oznaka pokusa _______________________    Datum ____________________'),
       );
     start.push(para(heading, 'Heading1'), para(p.purpose), para(p.readout, 'Note'));
-    start.push(
-      '<w:p><w:pPr><w:pStyle w:val="Note"/></w:pPr><w:hyperlink r:id="web' +
-        idx +
-        '"><w:r><w:rPr><w:u w:val="single"/><w:color w:val="145D70"/></w:rPr><w:t>Otvori ogledni spoj i dijagram u Labosu</w:t></w:r></w:hyperlink></w:p>',
-    );
+    start.push(link('web' + idx, 'Otvori ogledni spoj i dijagram u Labosu'));
     start.push(para('Redoslijed signala     ' + p.signals.join(' · '), 'Meta'));
     for (const section of sections) {
       if (section.rows.some((row) => !row.matches))
@@ -196,9 +199,37 @@ function worksheet(language: Language) {
     );
     return start.join('');
   });
+  parts.push(pageHeader(5) + practical(language));
+  const guide = (id: PilotId) => {
+    const recipe = softComfort[id];
+    const name = protocols.find((p) => p.id === id)!.title;
+    return [
+      para(id + ' ' + name, 'Heading2'),
+      para(recipe.inputs),
+      ...recipe[language].map((line, i) => para(i + 1 + '. ' + line)),
+    ].join('');
+  };
   parts.push(
-    para('Labosv2 ' + version + '     PLC-700 R4     ' + language + '     5 / 5', 'Meta') +
-      practical(language),
+    [
+      pageHeader(6),
+      para('Izrada programa u LOGO!Soft Comfortu', 'Heading1'),
+      para(simulatorSetup(language)),
+      ...protocols.slice(0, 3).map((p) => guide(p.id) + para(softComfort[p.id].check, 'Note')),
+      link('siemens', 'Siemensov priručnik za LOGO!Soft Comfort 8.4'),
+    ].join(''),
+  );
+  parts.push(
+    [
+      pageHeader(7),
+      para('Izrada programa za pakiranje', 'Heading1'),
+      guide('PLC10'),
+      para('Brojilo, memorija i TDE', 'Heading2'),
+      ...packingTransfer.map((s) => para(s)),
+      para('Očitanja za zapisnik', 'Heading2'),
+      para(softComfort.PLC10.check),
+      link('web3', 'Otvori ogledni program PLC10 i tablicu spojeva'),
+      link('siemens', 'Priručnik LOGO!Soft Comfort 8.4 · digitalni markeri, brojilo i poruke'),
+    ].join(''),
   );
   const files: Record<string, Uint8Array> = {};
   const put = (name: string, s: string) => {
@@ -243,6 +274,11 @@ function worksheet(language: Language) {
       rel +
       '/styles" Target="styles.xml"/>' +
       links +
+      '<Relationship Id="siemens" Type="' +
+      rel +
+      '/hyperlink" Target="' +
+      esc(siemensHelp) +
+      '" TargetMode="External"/>' +
       '</Relationships>',
   );
   put('word/styles.xml', styles());

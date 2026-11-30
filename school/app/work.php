@@ -60,7 +60,7 @@ function applyWorkIdentity(\stdClass $p, string $studentName, string $className)
 
 function newAttemptDocument(\stdClass $p, array $assignment, string $studentName): string
 {
-    if (($p->format ?? '') === 'labos-plc-panel') {
+    if (in_array($p->format ?? '', ['labos-plc-panel','labos-putanje4'], true)) {
         $p->id = bin2hex(random_bytes(16));
         $p->target = $assignment['target'];
         return canonicalJson($p);
@@ -144,6 +144,27 @@ function validatePlcWork(mixed $p, \stdClass $initial): void
 // Behavioural grading and full simulator validation are separate authorities.
 function validateWorkProject(mixed $p, \stdClass $initial, int $depth = 0, int &$total = 0): void
 {
+    if (($initial->format ?? '') === 'labos-putanje4') {
+        if (!$p instanceof \stdClass || ($p->format ?? '') !== $initial->format || ($p->version ?? null) !== 1 ||
+            ($p->id ?? null) !== $initial->id || ($p->target ?? '') !== 'postaja4' || !($p->work ?? null) instanceof \stdClass)
+            fail(422,'project_target','Projekt mora pripadati dodijeljenoj postaji.');
+        $w = $p->work;
+        if (($w->format ?? null) !== 1 || ($w->path ?? '') !== $initial->work->path || ($w->unit ?? '') !== $initial->work->unit)
+            fail(422,'project_target','Snimka mora pripadati dodijeljenoj putanji i vježbi.');
+        foreach (['source','model','api','orm','note'] as $name)
+            if (!is_string($w->$name ?? null) || strlen($w->$name) > 600000) fail(422,'project_files','Provjeri izvor i zaključak.');
+        foreach (['frames'=>200,'baseline'=>200,'logs'=>100,'checks'=>0] as $name=>$limit)
+            if (!is_array($w->$name ?? null) || !array_is_list($w->$name) || count($w->$name)>$limit) fail(422,'project_trace','Provjeri broj zapisa pokusa.');
+        if (!($w->inputs ?? null) instanceof \stdClass || !($w->request ?? null) instanceof \stdClass ||
+            !in_array($w->request->metoda ?? '', ['GET','POST','PUT','DELETE'], true) || !is_string($w->request->putanja ?? null) || !is_string($w->request->tekst ?? null))
+            fail(422,'project_request','Provjeri ulaze i zahtjev.');
+        if (isset($w->bytes)) {
+            if (!is_string($w->bytes) || strlen($w->bytes)>1398104) fail(422,'project_database','Baza je prevelika.');
+            $db=base64_decode($w->bytes,true);
+            if ($db===false || !str_starts_with($db, "SQLite format 3\0") || strlen($db)>1048576) fail(422,'project_database','Nevaljana baza SQLite.');
+        }
+        return;
+    }
     if (($initial->format ?? '') === 'labos-plc-panel') {
         validatePlcWork($p, $initial);
         return;

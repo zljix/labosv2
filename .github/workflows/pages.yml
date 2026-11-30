@@ -40,6 +40,7 @@ jobs:
       - name: Provjeri datoteke, kartice i radni prostor
         run: npm run test:workspace
       - run: npm run test:plc
+      - run: npm run test:putanje4
       - run: npm run test:school-pilot
       - run: npm run test:offline-ui
       - run: node --test verification/offline-storage.test.mjs
@@ -121,6 +122,7 @@ jobs:
           cp "${packages[0]}" .build/pages-public/paketi/Labos_IoT_US_skolska_predaja.zip
       - name: Provjeri PLC pilot i oba zapisnika bez mreže u Chromiumovu pregledniku i WebKitu
         run: |
+          node --test verification/grade4-browser.test.mjs
           node --test verification/plc-pilot-ui.test.mjs
           LAB_BROWSER_ENGINE=webkit node --test verification/plc-pilot-ui.test.mjs
       - uses: actions/configure-pages@v5

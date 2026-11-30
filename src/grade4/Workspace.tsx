@@ -1,0 +1,432 @@
+import { SchoolOpening, SchoolControls, type SchoolContext } from './SchoolWork';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useOffline } from '../platform/offline';
+import { download } from '../project/archive';
+import { courses, pathNames, pathUrl, plcLessons, plcRequired, type PathId, type Unit } from './catalog';
+import { fresh, importDraft, jsonDraft, readDraft, writeDraft, type Draft } from './drafts';
+import { report } from './report';
+import ScenarioLab from './ScenarioLab';
+import WebLab from './WebLab';
+import './grade4.css';
+
+function PlcList() {
+  const link = (id: string) => '?' + new URLSearchParams({ plc: id, povratak: 'us2' });
+  const render = (regular: boolean) =>
+    plcLessons
+      .filter((p) => plcRequired.includes(p.id) === regular)
+      .map((p) => (
+        <a key={p.id} href={link(p.id)}>
+          <b>{p.id}</b>
+          <span>{p.title}</span>
+          <small>90 min</small>
+        </a>
+      ));
+  return (
+    <section className="g4-group">
+      <h2>Programirljivi logički upravljači</h2>
+      <p>
+        Godišnji sati 33–64. Šest pokusa u simulatoru zauzima 12 nastavnih sati. Sljedećih 10 sati radiš na
+        školskom panelu i sastavljaš zapisnik puštanja u rad.
+      </p>
+      <div className="g4-list">{render(true)}</div>
+      <details>
+        <summary>Četiri zamjenska PLC pokusa</summary>
+        <div className="g4-list">{render(false)}</div>
+      </details>
+    </section>
+  );
+}
+function Catalog({ path }: { path: PathId }) {
+  const groups = [...new Set(courses[path].map((u) => u.group))];
+  return (
+    <>
+      {groups.map((group) => (
+        <div key={group}>
+          <section className="g4-group">
+            <h2>{group}</h2>
+            <div className="g4-list">
+              {courses[path]
+                .filter((u) => u.group === group)
+                .map((u) => (
+                  <a href={pathUrl(path, u.id)} key={u.id}>
+                    <b>{u.id}</b>
+                    <span>{u.title}</span>
+                    <small>{u.sim} nast. h</small>
+                  </a>
+                ))}
+            </div>
+          </section>
+          {path === 'us2' && group === 'Mikroupravljači' && <PlcList />}
+        </div>
+      ))}
+    </>
+  );
+}
+function Checks({ d }: { d: Draft }) {
+  if (!d.checks.length) return null;
+  return (
+    <section className="g4-panel" aria-live="polite">
+      <h2>Rezultat samoprovjere</h2>
+      <p>
+        {d.checks.filter((r) => r.pass).length} od {d.checks.length} provjera zadovoljava kriterij.
+      </p>
+      <ul>
+        {d.checks.map((c, i) => (
+          <li key={i}>
+            <b>
+              {c.pass ? 'Prolazi' : 'Doradi'} · {c.label}
+            </b>
+            {!c.pass && (
+              <p>
+                Očekivano {c.expected}. Opaženo {c.actual}.
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; context?: SchoolContext }) {
+  const [schoolState, setSchoolState] = useState(context?.state);
+  const scope = context?.scope ?? 'osobni';
+  const readOnly = Boolean(schoolState?.locked || schoolState?.pending);
+  const [d, setDraft] = useState<Draft>(),
+    latest = useRef<Draft | undefined>(undefined),
+    revision = useRef(0);
+  const updates = useRef<BroadcastChannel | undefined>(undefined);
+  const pending = useRef<Draft | undefined>(undefined),
+    writing = useRef<Promise<void> | undefined>(undefined);
+  const blocked = useRef(false),
+    alive = useRef(true);
+  const [message, setMessage] = useState(''),
+    [save, setSave] = useState('Učitavanje…'),
+    [busy, setBusy] = useState(false),
+    [reload, setReload] = useState(0);
+  useEffect(() => {
+    alive.current = true;
+    let current = true;
+    readDraft(path, unit.id, scope)
+      .then((row) => {
+        if (!current) return;
+        if (context && (row.revision === 0 || context.state?.locked)) row.draft = context.initial;
+        latest.current = row.draft;
+        revision.current = row.revision;
+        blocked.current = false;
+        setDraft(row.draft);
+        setSave(row.revision ? 'Spremljeno na uređaju' : 'Novi rad');
+        setMessage('');
+      })
+      .catch((e) => {
+        if (!current) return;
+        const initial = context?.initial ?? fresh(path, unit.id);
+        latest.current = initial;
+        setDraft(initial);
+        blocked.current = true;
+        setSave('Privremeni rad');
+        setMessage('Pohrana nije dostupna. Izvezi JSON prije odlaska. ' + e.message);
+      });
+    return () => {
+      current = false;
+      alive.current = false;
+    };
+  }, [path, unit.id, reload, scope]);
+  useEffect(() => {
+    if (!('BroadcastChannel' in window)) return;
+    const channel = new BroadcastChannel(
+      'labos-putanje4:' + location.pathname + ':' + scope + '/' + path + '/' + unit.id,
+    );
+    updates.current = channel;
+    channel.onmessage = () => {
+      if (blocked.current || pending.current || writing.current) return;
+      void readDraft(path, unit.id, scope)
+        .then((row) => {
+          if (
+            !alive.current ||
+            blocked.current ||
+            pending.current ||
+            writing.current ||
+            row.revision <= revision.current
+          )
+            return;
+          revision.current = row.revision;
+          latest.current = row.draft;
+          setDraft(row.draft);
+          setReload((n) => n + 1);
+        })
+        .catch((e) => {
+          if (alive.current) setMessage(e.message);
+        });
+    };
+    return () => {
+      channel.close();
+      updates.current = undefined;
+    };
+  }, [path, unit.id, scope]);
+  function flush(): Promise<void> {
+    if (writing.current) return writing.current;
+    if (!pending.current || blocked.current) return Promise.resolve();
+    writing.current = (async () => {
+      try {
+        while (pending.current) {
+          const next = pending.current;
+          pending.current = undefined;
+          revision.current = await writeDraft(next, revision.current, scope);
+        }
+        if (alive.current) {
+          setSave('Spremljeno na uređaju');
+          updates.current?.postMessage(revision.current);
+        }
+      } catch (e) {
+        blocked.current = true;
+        if (alive.current) {
+          setMessage((e as Error).message);
+          setSave('Lokalne promjene čekaju spremanje');
+        }
+      } finally {
+        writing.current = undefined;
+      }
+    })();
+    return writing.current;
+  }
+  function change(patch: Partial<Draft>) {
+    if (!latest.current || readOnly) return;
+    const next = { ...latest.current, ...patch };
+    latest.current = next;
+    setDraft(next);
+    pending.current = next;
+    if (!blocked.current) {
+      setSave('Spremanje…');
+      void flush();
+    }
+  }
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => {
+      if (writing.current || pending.current) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    addEventListener('beforeunload', warn);
+    return () => removeEventListener('beforeunload', warn);
+  }, []);
+  const lock = useRef(false);
+  async function run(task: () => Promise<void>) {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    setMessage('');
+    try {
+      await task();
+    } catch (e) {
+      setMessage((e as Error).message || 'Pokus nije uspio.');
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  }
+  const navigate = (e: MouseEvent<HTMLElement>) => {
+    const a = (e.target as Element).closest('a');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+    if (busy) {
+      e.preventDefault();
+      return;
+    }
+    if (writing.current || (blocked.current && pending.current)) {
+      e.preventDefault();
+      void flush().then(() => {
+        if (!blocked.current) location.assign(a.href);
+      });
+    }
+  };
+  if (!d) return <p role="status">Učitavanje spremljenog rada…</p>;
+  const base = path + '-' + unit.id,
+    order = courses[path],
+    idx = order.findIndex((u) => u.id === unit.id);
+  return (
+    <article onClickCapture={navigate}>
+      <nav className="g4-nav">
+        <a href={pathUrl(path)}>← {pathNames[path]}</a>
+        <a href="?izbornik=putanje">Sve nastavne putanje</a>
+      </nav>
+      <header className="g4-heading">
+        <span>
+          {unit.group} · {unit.id}
+        </span>
+        <h1>{unit.title}</h1>
+        <p>{unit.concept}</p>
+        <small>
+          Ishodi {unit.outcomes} · godišnji sati {unit.hours[path]} · {unit.sim} nastavnih sati u simulatoru
+        </small>
+      </header>
+      {context && <p>{context.label}</p>}
+      <section className="g4-panel g4-task">
+        <h2>Što treba izvesti</h2>
+        <p>{unit.task}</p>
+        <p>
+          <strong>Dokaz rada</strong> {unit.proof}
+        </p>
+      </section>
+      {d.unit.startsWith('I') ? (
+        <WebLab key={reload} draft={d} change={change} busy={busy || readOnly} run={run} />
+      ) : (
+        <ScenarioLab key={reload} draft={d} change={change} busy={busy || readOnly} run={run} />
+      )}
+      {busy && <p role="status">Izvođenje pokusa…</p>}
+      {message && (
+        <p className="g4-alert" role="alert">
+          {message}
+        </p>
+      )}
+      <Checks d={d} />
+      <section className="g4-panel">
+        <h2>Zapisnik učenika</h2>
+        <label>
+          Predviđanje, opažanja i zaključak
+          <textarea
+            disabled={readOnly}
+            value={d.note}
+            onChange={(e) => change({ note: e.target.value })}
+            placeholder="Koji si podatak promijenio? Što si očekivao i što se dogodilo?"
+          />
+        </label>
+        <div className="g4-actions">
+          <button
+            onClick={() =>
+              download(
+                base + '-zapisnik.docx',
+                report(d, unit),
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+              )
+            }
+          >
+            Preuzmi Word zapisnik
+          </button>
+          <button onClick={() => download(base + '.json', jsonDraft(d), 'application/json')}>
+            Izvezi rad (JSON)
+          </button>
+        </div>
+        <details>
+          <summary>Uvezi ranije spremljen rad</summary>
+          <p>
+            Uvezeni rad zamjenjuje trenutni sadržaj ove vježbe. Postojeći rad možeš prethodno izvesti kao
+            JSON.
+          </p>
+          <input
+            type="file"
+            accept=".json,application/json"
+            aria-label="Uvezi rad"
+            disabled={busy || readOnly}
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = '';
+              if (!f) return;
+              void run(async () => {
+                if (f.size > 8000000) throw Error('Prevelika datoteka.');
+                const imported = importDraft(await f.text(), path, unit.id);
+                change(imported);
+                await flush();
+                if (!blocked.current) setReload((n) => n + 1);
+              });
+            }}
+          />
+        </details>
+        <p role="status">{save}</p>
+        {blocked.current && (
+          <button
+            onClick={() => {
+              pending.current = undefined;
+              setReload((n) => n + 1);
+            }}
+          >
+            Učitaj spremljenu reviziju
+          </button>
+        )}
+      </section>
+      {schoolState && (
+        <SchoolControls
+          draft={d}
+          state={schoolState}
+          onState={setSchoolState}
+          onRemote={(remote) => {
+            latest.current = remote;
+            setDraft(remote);
+            pending.current = remote;
+            void flush().then(() => setReload((n) => n + 1));
+          }}
+          run={run}
+          busy={busy}
+        />
+      )}
+      <nav className="g4-nav">
+        {idx > 0 && (
+          <a href={pathUrl(path, order[idx - 1].id)}>
+            ← {order[idx - 1].id} · {order[idx - 1].title}
+          </a>
+        )}
+        {path === 'us2' && unit.id === 'U3' ? (
+          <a href="?plc=PLC01&povratak=us2">PLC01 · Panel i ciklus →</a>
+        ) : (
+          idx < order.length - 1 && (
+            <a href={pathUrl(path, order[idx + 1].id)}>
+              {order[idx + 1].id} · {order[idx + 1].title} →
+            </a>
+          )
+        )}
+      </nav>
+    </article>
+  );
+}
+export default function Grade4Workspace() {
+  useOffline();
+  const params = new URLSearchParams(location.search),
+    path = params.get('putanja'),
+    id = params.get('vjezba');
+  if (path !== 'iot2' && path !== 'us2')
+    return (
+      <main className="g4">
+        <p>Odaberi nastavnu putanju.</p>
+        <a href="?izbornik=putanje">Nastavne putanje</a>
+      </main>
+    );
+  const unit = courses[path].find((u) => u.id === id);
+  return (
+    <main className="g4">
+      {unit ? (
+        params.has('schoolAssignment') || params.has('snimka4') ? (
+          <SchoolOpening
+            path={path}
+            unit={unit}
+            assignment={params.get('schoolAssignment')}
+            copy={params.get('snimka4')}
+            open={(context) => <StudentWork path={path} unit={unit} context={context} />}
+          />
+        ) : (
+          <StudentWork path={path} unit={unit} />
+        )
+      ) : (
+        <>
+          <nav className="g4-nav">
+            <a href="?izbornik=putanje">← Nastavne putanje</a>
+          </nav>
+          {id && <p role="alert">Odabrana vježba ne pripada ovoj putanji.</p>}
+          <header className="g4-heading">
+            <span>Nastavne putanje · 4. razred</span>
+            <h1>{pathNames[path]}</h1>
+            <p>
+              {path === 'iot2'
+                ? 'Od dodirnog i govornog sučelja plastenika do vlastitog web API-ja i trajne baze mjerenja.'
+                : 'Od upravljanja ulazima i rada na PLC panelu do sigurnog prototipa rasvjete.'}
+            </p>
+            <small>
+              {path === 'iot2'
+                ? '20 vježbi · 114 nastavnih sati u simulatoru'
+                : '15 vježbi i PLC panel · 84 nastavna sata u simulatoru'}
+            </small>
+          </header>
+          <Catalog path={path} />
+        </>
+      )}
+    </main>
+  );
+}

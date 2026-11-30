@@ -102,7 +102,7 @@ function deadline(mixed $value): ?string
 function createAssignment(\PDO $pdo, array $actor, array $body): array
 {
     requireStaff($actor); $versionId = targetId($body['taskVersionId'] ?? null); $target = $body['target'] ?? '';
-    if (!in_array($target, ['micropython', 's3-cpp', 'uno', 'nano', 'plc-lad', 'plc-fbd', 'plc-choice'], true)) fail(422, 'target', 'Odaberi podržani cilj vježbe.');
+    if (!in_array($target, ['micropython', 's3-cpp', 'uno', 'nano', 'plc-lad', 'plc-fbd', 'plc-choice', 'postaja4'], true)) fail(422, 'target', 'Odaberi podržani cilj vježbe.');
     $due = deadline($body['dueAt'] ?? null);
     if (!is_bool($body['available'] ?? true)) fail(422, 'availability', 'Dostupnost mora biti da ili ne.');
     return transaction($pdo, function () use ($pdo, $actor, $body, $versionId, $target, $due) {

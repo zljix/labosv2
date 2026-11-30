@@ -1,6 +1,6 @@
 {
   "name": "esp32-micropython-lab",
-  "version": "0.17.0-beta.5",
+  "version": "0.18.0-beta.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -132,7 +132,8 @@
     "prototype:avr:integrated": "LAB_OFFLINE_AVR=1 npm run build",
     "prototype:avr:integration-test": "node --import tsx --test verification/offline-avr.test.ts",
     "prototype:avr:prepare-release": "node prototypes/avr-offline/prepare-release.mjs",
-    "test:station": "node --import tsx --test verification/station-course.test.ts"
+    "test:station": "node --import tsx --test verification/station-course.test.ts",
+    "test:putanje4": "node --import tsx --test verification/grade4.test.ts verification/iot-us-collections.test.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.8.1",
@@ -145,7 +146,11 @@
     "codemirror": "6.0.2",
     "fflate": "0.8.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "reflect-metadata": "0.2.2",
+    "sql.js": "1.13.0",
+    "sucrase": "3.35.0",
+    "typeorm": "0.3.28"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -160,8 +165,8 @@
     "vite": "8.3.8"
   },
   "labosRelease": {
-    "stage": "27E",
-    "title": "PLC panel R4 · deset vježbi po 90 minuta",
+    "stage": "28A",
+    "title": "Internet stvari 2 i Ugradbeni sustavi 2 · 4. razred",
     "acceptance": "technical-preview"
   }
 }

@@ -165,6 +165,7 @@ jobs:
           npm run test:plc
           npm run test:plc-school
           node --import tsx --test verification/plc-school-api.test.mjs
+          node --import tsx --test verification/grade4-school-api.test.mjs
         env:
           LAB_TEST_DB_DSN: mysql:host=127.0.0.1;port=3306;dbname=labosv2_test_plc;charset=utf8mb4
           LAB_TEST_DB_USER: labosv2_ci

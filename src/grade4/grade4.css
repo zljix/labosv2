@@ -1,0 +1,301 @@
+.g4 {
+  --g4-ink: #172e3b;
+  --g4-line: #cbd9dc;
+  --g4-accent: #08655c;
+  --g4-soft: #e9f4f1;
+  color: var(--g4-ink);
+  background: #f4f7f6;
+  max-width: 1040px;
+  min-height: 100vh;
+  margin: auto;
+  padding: clamp(14px, 3vw, 36px);
+  font:
+    16px/1.53 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+body:has(.g4) {
+  margin: 0;
+  background: #f4f7f6;
+  overflow: auto;
+  height: auto;
+}
+.g4 *,
+.g4 *::after {
+  box-sizing: border-box;
+}
+.g4 h1 {
+  font-size: clamp(28px, 5vw, 46px);
+  line-height: 1.08;
+  margin: 0.22em 0;
+}
+.g4 h2 {
+  font-size: 1.28rem;
+  margin: 0 0 0.45rem;
+}
+.g4 h3 {
+  font-size: 1.05rem;
+  margin: 0.75rem 0 0.2rem;
+}
+.g4 p {
+  margin: 0.45rem 0 0.85rem;
+}
+.g4 small {
+  color: #405c63;
+}
+.g4 a {
+  color: var(--g4-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.g4-nav,
+.g4-actions,
+.g4-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.g4-nav {
+  justify-content: space-between;
+  margin: 0.4rem 0 1.3rem;
+}
+.g4-heading {
+  border-left: 4px solid var(--g4-accent);
+  padding: 0.15rem 0 0.3rem 1rem;
+  margin: 1.25rem 0 1.6rem;
+}
+.g4-heading > span {
+  font-size: 0.87rem;
+  font-weight: 650;
+  color: var(--g4-accent);
+}
+.g4-panel,
+.g4-group {
+  border: 1px solid var(--g4-line);
+  border-radius: 12px;
+  padding: clamp(14px, 2.4vw, 25px);
+  background: white;
+  margin: 1rem 0;
+}
+.g4-task {
+  background: var(--g4-soft);
+}
+.g4-list {
+  display: grid;
+  gap: 0;
+}
+.g4-list a {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  padding: 0.75rem 0.4rem;
+  border-top: 1px solid var(--g4-line);
+}
+.g4-list a:hover,
+.g4-list a:focus-visible {
+  background: var(--g4-soft);
+}
+.g4-list b {
+  font:
+    600 0.94rem ui-monospace,
+    monospace;
+}
+.g4 button,
+.g4 select,
+.g4 input:not([type='checkbox']),
+.g4 textarea {
+  border: 1px solid #97aeb3;
+  border-radius: 6px;
+  color: var(--g4-ink);
+  background: white;
+  font: inherit;
+  min-height: 40px;
+  padding: 0.42rem 0.65rem;
+}
+.g4 button {
+  cursor: pointer;
+  font-weight: 550;
+}
+.g4 button.primary {
+  color: white;
+  background: var(--g4-accent);
+}
+.g4 button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.g4 button:focus-visible,
+.g4 a:focus-visible,
+.g4 :is(input, textarea, select):focus-visible {
+  outline: 3px solid #007eaa;
+  outline-offset: 2px;
+}
+.g4 fieldset {
+  margin: 0.8rem 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--g4-line);
+  min-width: 0;
+  border-radius: 8px;
+}
+.g4 legend {
+  padding: 0 0.4rem;
+  font-weight: 650;
+}
+.g4 label {
+  display: grid;
+  gap: 0.22rem;
+  max-width: 100%;
+  margin: 0.4rem 0;
+  font-weight: 550;
+}
+.g4 input[type='checkbox'] {
+  justify-self: start;
+  min-width: 20px;
+  min-height: 20px;
+}
+.g4-fields label {
+  min-width: 135px;
+  flex: 1;
+}
+.g4 input,
+.g4 select,
+.g4 audio {
+  max-width: 100%;
+}
+.g4 textarea {
+  width: 100%;
+  min-height: 82px;
+  resize: vertical;
+}
+.g4 textarea.g4-code {
+  min-height: 250px;
+  font:
+    14px/1.55 ui-monospace,
+    monospace;
+  white-space: pre;
+  tab-size: 2;
+  background: #f8fafb;
+}
+.g4 .g4-actions {
+  margin: 0.65rem 0;
+}
+.g4 details {
+  margin: 0.9rem 0;
+}
+.g4 summary {
+  color: #205d62;
+  cursor: pointer;
+  font-weight: 600;
+}
+.g4 .g4-scroll {
+  overflow: auto;
+  max-height: 350px;
+}
+.g4 table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.g4 th,
+.g4 td {
+  padding: 0.35rem 0.55rem;
+  border-bottom: 1px solid var(--g4-line);
+  text-align: left;
+}
+.g4 th {
+  background: var(--g4-soft);
+}
+.g4 caption {
+  text-align: left;
+  font-weight: bold;
+  margin: 0.4rem 0;
+}
+.g4 pre {
+  overflow: auto;
+  max-height: 270px;
+  padding: 0.65rem;
+  background: #eef3f4;
+  font-size: 0.87rem;
+  white-space: pre-wrap;
+}
+.g4-alert {
+  border-left: 4px solid #ad5a18;
+  padding: 0.65rem;
+  background: #fff0df;
+}
+.g4-response {
+  border-left: 3px solid var(--g4-accent);
+  padding: 0.45rem 0.8rem;
+}
+.g4 figure {
+  margin: 0.6rem 0;
+}
+.g4-plot {
+  width: 100%;
+  max-width: 620px;
+  color: var(--g4-accent);
+}
+.g4-plot text {
+  fill: currentColor;
+  font: 9px system-ui;
+}
+.g4-touch-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+.g4 button.g4-touch {
+  position: relative;
+  width: min(320px, 100%);
+  aspect-ratio: 4/3;
+  background: #183c4c;
+  color: white;
+  border: 2px solid #18313a;
+  padding: 0;
+  border-radius: 6px;
+}
+.g4-touch span {
+  position: absolute;
+  left: 21.875%;
+  width: 56.25%;
+  top: 27.08%;
+  height: 41.67%;
+  background: #167469;
+  border: 1px solid #b5efe5;
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 540px) {
+  .g4 {
+    padding: 12px;
+  }
+  .g4-panel,
+  .g4-group {
+    padding: 13px;
+  }
+  .g4-list a {
+    grid-template-columns: 42px 1fr;
+  }
+  .g4-list small {
+    grid-column: 2;
+  }
+  .g4 .g4-code {
+    font-size: 16px;
+  }
+  .g4-actions > * {
+    max-width: 100%;
+  }
+}
+.g4 label {
+  grid-template-columns: minmax(0, 1fr);
+}
+.g4 input:not([type='checkbox']),
+.g4 select {
+  width: 100%;
+  min-width: 0;
+}

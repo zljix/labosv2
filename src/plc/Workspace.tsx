@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { download } from '../project/archive';
 import { useOffline } from '../platform/offline';
 import { course, diagnostics, exerciseById, type ExerciseId } from './course';
+import { planFor } from './lessonPlan';
 import { referenceProgram, referenceWires } from './exercises';
 import { blankProject, parsePlcProject, plcUrl, readProjectText, type Project } from './project';
 import {
@@ -145,6 +146,7 @@ export function Workspace({
   const instance = useRef(crypto.randomUUID());
   const tdePort = useRef<MessagePort | null>(null);
   const lesson = exerciseById(project.exercise)!;
+  const plan = useMemo(() => planFor(project.exercise), [project.exercise]);
   const diagnostic = diagnostics[project.exercise];
   const compiled = useMemo(() => {
     try {
@@ -472,8 +474,27 @@ export function Workspace({
             ))}
           </div>
         </div>
+        <p className="plc-lesson-meta">Vježba {plan.number} · {plan.minutes} min (2 × 45 min)</p>
         <h1>{lesson.title}</h1>
         <p>{lesson.goal}</p>
+        <details className="plc-work-plan">
+          <summary>{plan.parts.length === 1 ? 'Plan rada · cjelovit zadatak' : 'Plan rada · ' + plan.parts.map((part) => part.label).join(' · ')}</summary>
+          <ol aria-label="Plan rada">
+            {plan.parts.map((part) => (
+              <li key={part.label}>
+                <h3>{part.label} · {part.title} <small>{part.minutes} min</small></h3>
+                <p>{part.activity}</p>
+                <p className="plc-plan-evidence"><strong>Za zapisnik</strong>{part.evidence}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="plc-hint">Cijelu vježbu radiš u jednom projektu. Prije pokusa s kvarom ili izmjenom odaberi „Izvezi JSON”. Izvorni spoj, program i trag kasnije možeš vratiti gumbom „Uvezi pokus”.</p>
+          {project.exercise === 'PLC10' && (
+            <button onClick={() => download('PLC10-radni-predlozak.json', JSON.stringify(blankProject('PLC10', project.language)), 'application/json')}>
+              Preuzmi nedovršeni radni predložak
+            </button>
+          )}
+        </details>
         {!schoolState && (example ? (
           <p className="plc-example-note">Ogledni pokus radi s pripremljenim spojem i programom. <a href={plcUrl(project.exercise, project.language).href}>Otvori vlastitu vježbu</a></p>
         ) : (

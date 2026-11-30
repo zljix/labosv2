@@ -1,5 +1,5 @@
 import { course, exerciseById, type ExerciseId } from './course';
-import { starterProgram } from './exercises';
+import { referenceWires, starterProgram } from './exercises';
 import { devices, validateWires, type Wire } from './panel';
 import { compile, validateProgram, type Language, type Program } from './program';
 import type { Event } from './runtime';
@@ -30,7 +30,8 @@ export function blankProject(exercise: ExerciseId, language: Language = 'LAD'): 
     rubric: 1,
     exercise,
     language,
-    wires: [],
+    // The final assignment reuses the input circuits. Pupils connect the four loads.
+    wires: exercise === 'PLC10' ? referenceWires(exercise).filter(([from]) => !/^Q[1-4]\.2$/.test(from)) : [],
     program: starterProgram(exercise),
     prediction: { output: '', lamp: '', terminal: '' },
     events: [],

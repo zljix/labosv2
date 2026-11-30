@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 // @ts-expect-error jsdom is a test-only dependency without bundled TypeScript declarations.
 import { JSDOM } from 'jsdom';
 import 'fake-indexeddb/auto';
+import { planFor } from '../src/plc/lessonPlan';
 import { course, diagnostics } from '../src/plc/course';
 import { electrical, jacks, validateWires, type Controls, type Wire } from '../src/plc/panel';
 import { compile, newBlock } from '../src/plc/program';
@@ -14,6 +15,45 @@ import { grade } from '../src/plc/check';
 import { replay } from '../src/plc/runtime';
 import { traceCsv } from '../src/plc/evidence';
 import { tdeLines } from '../src/plc/Tde';
+
+test('all ten lessons have one 90-minute plan with progressively fewer numbered activities', () => {
+  const counts = [4, 4, 3, 3, 3, 3, 2, 2, 2, 1];
+  assert.equal(course.length, counts.length);
+  for (const [index, lesson] of course.entries()) {
+    const plan = planFor(lesson.id);
+    const number = index + 1;
+    assert.equal(plan.number, number);
+    assert.equal(plan.minutes, 90);
+    assert.equal(plan.parts.length, counts[index]);
+    for (const [partIndex, part] of plan.parts.entries()) {
+      assert.equal(part.label, counts[index] === 1 ? String(number) : number + '.' + (partIndex + 1));
+      assert.ok(Number.isInteger(part.minutes) && part.minutes > 0);
+      assert.ok(part.title && part.activity && part.evidence);
+    }
+  }
+});
+
+test('the packing starter needs its four load cables and three control decisions in either language', () => {
+  const decisions = ['M6', 'Q1', 'Q2'];
+  for (const language of ['LAD', 'FBD'] as const) {
+    const p = blankProject('PLC10', language);
+    assert.deepEqual(parsePlcProject(p), p);
+    assert.throws(() => compile(p.program, language));
+    const reference = referenceProgram('PLC10');
+    const missing = referenceWires('PLC10').filter((wire) => !p.wires.some(([a, b]) => a === wire[0] && b === wire[1]));
+    assert.deepEqual(missing.map(([a, b]) => a + '→' + b), ['Q1.2→H1+', 'Q2.2→H2+', 'Q3.2→H3+', 'Q4.2→BZ+']);
+    assert.deepEqual(p.program.lad.filter((r) => r.groups.length === 0).map((r) => r.target), decisions);
+    assert.deepEqual(p.program.fbd.filter((b) => b.inputs.includes(null)).map((b) => b.tag), decisions);
+    p.wires.push(...missing);
+    for (const rung of p.program.lad.filter((r) => r.groups.length === 0))
+      rung.groups = reference.lad.find((r) => r.id === rung.id)!.groups;
+    for (const block of p.program.fbd.filter((b) => b.inputs.includes(null)))
+      block.inputs = reference.fbd.find((b) => b.id === block.id)!.inputs;
+    const fault = diagnostics.PLC10;
+    p.prediction = { output: fault.expected[0], lamp: fault.expected[1], terminal: fault.terminal };
+    assert.equal(grade(p).score, 10);
+  }
+});
 
 test('R4 has 76 different sockets and terminals at their original drawing centres', () => {
   const svg = new JSDOM(readFileSync('src/plc/panel-r4.svg', 'utf8'), { contentType: 'image/svg+xml' }).window

@@ -4,6 +4,7 @@ import { APP_VERSION, appAsset } from '../platform/assets';
 import { BlockDrawing, LadderDrawing } from './Diagrams';
 import { referenceProgram, referenceWires } from './exercises';
 import { jackByTag } from './panel';
+import { planFor } from './lessonPlan';
 import { protocols, runPilot, type PilotId } from './pilot';
 import type { Language } from './program';
 import { plcUrl } from './project';
@@ -23,6 +24,7 @@ export default function Pilot({ initial, language }: { initial: string; language
   const [diagramLanguage, showLanguage] = useState(language);
   const protocol = protocols.find((p) => p.id === selected)!;
   const recipe = softComfort[selected];
+  const plan = planFor(selected);
   const reference = useMemo(() => referenceProgram(selected), [selected]);
   const traces = useMemo(
     () => ({
@@ -91,6 +93,7 @@ export default function Pilot({ initial, language }: { initial: string; language
         <h2>
           {protocol.id} · {protocol.title}
         </h2>
+        <p>Ovaj usporedni pokus pripada vježbi {plan.number} koja traje {plan.minutes} minuta.</p>
         <p>{protocol.purpose}</p>
         <p>{protocol.readout}</p>
         <details key={selected + diagramLanguage}>

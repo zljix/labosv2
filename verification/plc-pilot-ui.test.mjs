@@ -5,6 +5,8 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 
+import { strFromU8, unzipSync } from 'fflate';
+
 const require = createRequire(import.meta.url);
 const { chromium, webkit } = require('../prototypes/avr-offline/ci/node_modules/playwright');
 const { expect } = require('../prototypes/avr-offline/ci/node_modules/playwright/test');
@@ -206,4 +208,39 @@ test('panel presses, short taps and the three TDE views drive the same running P
   await draft.reload();
   await expect(draft.getByText('Spojeni vodovi (0)', { exact: true })).toBeVisible();
   await expect(draft.getByRole('button', { name: 'Pokreni', exact: true })).toBeDisabled();
+});
+
+
+test('each mobile lesson and its Word report use the same 90-minute work plan', { timeout: 120000 }, async (t) => {
+  const server = spawn(process.execPath, ['start-local.mjs'], { env: { ...process.env, LAB_LOCAL_PORT: '0' } });
+  t.after(() => server.kill());
+  const [startup] = await once(server.stdout, 'data');
+  const url = /http:\/\/127\.0\.0\.1:\d+\//.exec(String(startup))[0];
+  const engine = process.env.LAB_BROWSER_ENGINE === 'webkit' ? webkit : chromium;
+  const browser = await engine.launch({ executablePath: process.env.LAB_BROWSER_EXECUTABLE });
+  t.after(() => browser.close());
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true });
+  const page = await context.newPage();
+  await page.goto(url + '?plc=PLC01');
+  const counts = [4, 4, 3, 3, 3, 3, 2, 2, 2, 1];
+  for (const [index, size] of counts.entries()) {
+    const number = index + 1;
+    await page.getByRole('combobox', { name: 'Vježba', exact: true }).selectOption('PLC' + String(number).padStart(2, '0'));
+    await expect(page.getByText('Vježba ' + number + ' · 90 min (2 × 45 min)', { exact: true })).toBeVisible();
+    const plan = page.locator('.plc-work-plan');
+    if (!(await plan.evaluate((element) => element.open))) await plan.locator('summary').click();
+    const headings = await plan.getByRole('heading').allTextContents();
+    assert.equal(headings.length, size);
+    assert.equal(headings.reduce((sum, heading) => sum + Number(/(\d+) min$/.exec(heading)[1]), 0), 90);
+    assert.ok(headings.every((heading, k) => heading.startsWith((size === 1 ? '10' : number + '.' + (k + 1)) + ' · ')));
+    assert.ok(await plan.evaluate((element) => element.getBoundingClientRect().right <= innerWidth));
+    if ([1, 6, 10].includes(number)) {
+      await page.getByRole('button', { name: 'Trag i provjera', exact: true }).click();
+      const pending = page.waitForEvent('download');
+      await page.getByRole('button', { name: 'Preuzmi Word' }).click();
+      const document = strFromU8(unzipSync(await readFile(await (await pending).path()))['word/document.xml']);
+      assert.ok(document.includes('90 min (2 × 45 min)'));
+      for (const heading of headings) assert.ok(document.includes(heading.replace(/ (\d+ min)$/, ' · $1')), heading);
+    }
+  }
 });

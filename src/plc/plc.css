@@ -143,6 +143,36 @@ body:has(.plc-loading) {
 .plc-course p {
   max-width: 86ch;
 }
+.plc-course .plc-lesson-meta {
+  margin: 1rem 0 0.25rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+.plc-work-plan {
+  max-width: 86ch;
+  margin: 0.8rem 0;
+}
+.plc-work-plan ol {
+  margin: 0.6rem 0;
+  padding: 0;
+  list-style: none;
+}
+.plc-work-plan li {
+  border-left: 3px solid var(--rule);
+  padding: 0.3rem 0.85rem;
+  margin: 0.8rem 0;
+}
+.plc-work-plan h3, .plc-work-plan li p {
+  margin: 0.3rem 0;
+}
+.plc-plan-evidence strong {
+  display: block;
+}
+.plc-work-plan h3 small {
+  color: var(--teal);
+  margin-left: 0.4rem;
+  white-space: nowrap;
+}
 .plc-languages {
   gap: 0;
 }

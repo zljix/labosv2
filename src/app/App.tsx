@@ -1502,7 +1502,7 @@ export default function App() {
           {dialog==='paths' && <nav className="lesson-catalog lesson-cards" aria-label="Odaberi predmet">
             <button className="lesson-card" onClick={()=>openCollection('urs-lv')}><span><strong>URS</strong><small>Ugradbeni računalni sustavi · LV01–LV16 i LV15B · P1–P3</small></span></button>
             {(['iot','us'] as const).map(track=><button className="lesson-card" key={track} onClick={()=>openCollection(track)}>{tracks[track]}</button>)}
-            <button className="lesson-card" onClick={()=>void openPlc('PLC01')}><span><strong>PLC panel</strong><small>LOGO! 8.4 · PLC01–PLC10 · LAD i FBD</small></span></button>
+            <button className="lesson-card" onClick={()=>void openPlc('PLC01')}><span><strong>PLC panel</strong><small>LOGO! 8.4 · 10 vježbi po 90 min · LAD i FBD</small></span></button>
             <button onClick={()=>openDialog('start')}>Natrag na početni izbornik</button>
           </nav>}
           {dialog==='class-review'&&<Suspense fallback={<p className="dialog-form">Učitavanje pregleda predaja…</p>}><ClassReviewPanel session={reviewSession} change={setReviewSession} busy={reviewBusy} setBusy={setReviewBusy} current={p} open={openClassSubmission}/></Suspense>}

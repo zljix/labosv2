@@ -194,7 +194,20 @@ export function referenceProgram(id: ExerciseId): Program {
   return { lad, fbd: id === 'PLC02' ? fbdE06() : graphFor(lad) };
 }
 export function starterProgram(id: ExerciseId): Program {
-  // The student starts with an editable contact and coil, not a completed program.
+  if (id === 'PLC10') {
+    const program = referenceProgram(id);
+    // Reuse the sensor, counter and message networks from the preceding exercises.
+    // Leave the same three control decisions to the pupil in either language.
+    const decisions = new Set(['M6', 'Q1', 'Q2']);
+    for (const network of program.lad) {
+      if (network.action === 'OUT' && decisions.has(network.target)) network.groups = [];
+    }
+    for (const block of program.fbd) {
+      if (block.kind === 'OUT' && decisions.has(block.tag)) block.inputs = [null];
+    }
+    return program;
+  }
+  // Begin with a contact and coil that the pupil can edit.
   const lad = [newRung('r1')];
   const fbd = [newBlock('n1', 'IN', 25, 55), newBlock('n2', 'OUT', 245, 55)];
   if (id === 'PLC01') {

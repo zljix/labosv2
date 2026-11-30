@@ -8,20 +8,20 @@ export const course = [
     task: 'Spoji START na I1 i H1 preko Q1. Za oba položaja tipkala usporedi I1, Q1 i H1.',
   },
   {
+    id: 'PLC02',
+    title: 'Samodržanje START–STOP',
+    goal: 'Nakon otpuštanja START-a H1 ostaje upaljena. Pritisak na STOP prekida rad.',
+    concept:
+      'STOP je fizički zatvoren u mirovanju (NC), zato otpušten daje I2 = 1. Obični programski kontakt I2 tada dopušta rad. Povratni kontakt Q1 čita prethodni ciklus.',
+    task: 'Izvedi spoj E-06 sa sedam vodova. Usporedi povratnu granu u LAD-u i blok RS s prednošću resetiranja u FBD-u. Ispitaj šest stanja i predaj rješenje u zadanom jeziku.',
+  },
+  {
     id: 'PLC03',
     title: 'Logički uvjeti',
     goal: 'Usporedi serijsku i paralelnu vezu dvaju tipkala.',
     concept:
       'Serijski kontakti predstavljaju AND, a paralelni OR. Negirani kontakt propušta uvjet kada je vrijednost signala 0.',
     task: 'Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Predvidi sva četiri para ulaza.',
-  },
-  {
-    id: 'PLC02',
-    title: 'Samodržanje START–STOP',
-    goal: 'Nakon otpuštanja START-a H1 ostaje upaljena. Pritisak na STOP prekida rad.',
-    concept:
-      'STOP je fizički zatvoren u mirovanju (NC), zato otpušten daje I2 = 1. Obični programski kontakt I2 tada dopušta rad. Povratni kontakt Q1 čita prethodni ciklus.',
-    task: 'Izvedi spoj E-06 sa sedam vodova. U LAD-u sastavi paralelnu granu samodržanja, a u FBD-u blok RS s prednošću resetiranja. Usporedi šest koraka.',
   },
   {
     id: 'PLC04',

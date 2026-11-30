@@ -4,6 +4,7 @@ import type { Project } from './project';
 import { replay, type Trace } from './runtime';
 import { compile, ports, type Kind } from './program';
 import { signalText } from './exercises';
+import { planFor } from './lessonPlan';
 import { diagnostics, exerciseById } from './course';
 
 function parameters(kind: Kind, preset: number, message: string) {
@@ -140,6 +141,7 @@ function tableOfChanges(rows: Trace[]) {
 export async function evidenceDocx(project: Project, rows: Trace[], drawing: SVGSVGElement) {
   const lesson = exerciseById(project.exercise)!;
   const fault = diagnostics[project.exercise];
+  const plan = planFor(project.exercise);
   const images = await diagramImage(drawing);
   const format = 'http://schemas.openxmlformats.org/';
   const rels = format + 'package/2006/relationships',
@@ -190,10 +192,15 @@ export async function evidenceDocx(project: Project, rows: Trace[], drawing: SVG
         );
   const body = [
     p(lesson.id + ' · ' + lesson.title, true),
-    p('PLC-700 R4 · ' + project.language),
+    p('Vježba ' + plan.number + ' · ' + plan.minutes + ' min (2 × 45 min) · PLC-700 R4 · ' + project.language),
     p('Učenik/ca _____________________    Razred ______    Datum __________'),
     p('Zadatak', true),
     p(lesson.task),
+    ...plan.parts.flatMap((part) => [
+      p(part.label + ' · ' + part.title + ' · ' + part.minutes + ' min', true),
+      p(part.evidence),
+      p('Moja opažanja ________________________________________________________'),
+    ]),
     p('Spojni vodovi', true),
     table([['Od', 'Do'], ...project.wires]),
     p('Moj dijagram', true),

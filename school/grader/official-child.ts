@@ -1,3 +1,8 @@
+import {optionalTrial,type Sample} from '../../src/radni-listovi/pokusi';
+import {trackCalendar,calendarScores} from '../../src/radni-listovi/calendarCheck';
+import {trackLayout,layoutScores,layoutRows} from '../../src/radni-listovi/layoutCheck';
+import {trackBlocks,blockScores} from '../../src/radni-listovi/blockCheck';
+import {trackAht,ahtConditions,ahtDurations,ahtScores} from '../../src/radni-listovi/ahtWorksheet.js';
 import {trackOled,oledScores,oledWindowMs} from '../../src/radni-listovi/oledCheck';
 import {isIntroductoryContract,createIntroductoryCheck} from './introductory';
 import {isLevelContract,createLevelCheck} from './levels';
@@ -22,7 +27,7 @@ import {isActuatorContract,createActuatorCheck} from './actuators';
 import {isStepperContract,createStepperCheck} from './steppers';
 
 let raw='';for await(const chunk of process.stdin){raw+=chunk;if(Buffer.byteLength(raw)>4194304)throw Error('Prevelika snimka.');}
-const {project:input,artifact,profile,seed}=JSON.parse(raw),project=parseProject(input);
+const {project:input,artifact,profile,seed,cardState,repeatCard}=JSON.parse(raw),project=parseProject(input);
 const config=compileCircuit(project.circuit as any,project.language==='micropython'?'micropython':'avr');
 const kind=profile.kind,led=config.leds[0],button=config.buttons[0],pot=config.pots[0];
 const sensor:any=kind==='lm35'?config.analogInputs[0]:config.i2cDevices[0];
@@ -48,8 +53,49 @@ const oledCheck=oled && {
   record:()=>({command:oled.evidence.command,data:oled.evidence.data,aMs:oled.evidence.a?.timeMs,bMs:oled.evidence.b?.timeMs}),
   outcomes:(_samples:any[],wiring:boolean)=>oledScores(oled.evidence).map(c=>wiring&&c.passed),
 };
-const extendedCheck=oledCheck??introductoryCheck??levelCheck??opticalCheck??storageCheck??touchCheck??environmentCheck??displayCheck??stepperCheck??actuatorCheck??eventCheck??sensorCheck??analogCheck;
-const protocolClock=!!(introductoryCheck?.protocolClock||levelCheck?.protocolClock||opticalCheck||storageCheck||touchCheck||environmentCheck||displayCheck||sensorCheck||eventCheck||stepperCheck);
+const aht = kind === "aht-worksheet" ? trackAht(config.i2cDevices[0].id) : null;
+const ahtCheck = aht && {
+  stimuli: [...ahtConditions],
+  duration: ahtDurations[0],
+  durations: ahtDurations,
+  inputs: (value:any) => [{ component: config.i2cDevices[0].id, ...value }],
+  observe: (e:any) => {
+    if (e.type === "simulation") aht.observe(e);
+    else if (e.type === "console") aht.consoleChunk(e.text);
+  },
+  record: () => ({ ...aht.evidence }),
+  outcomes: (_samples:any[], wiring2:boolean) => ahtScores(aht.evidence).map((c) => wiring2 && c.passed)
+};
+const layout=kind==='layout-worksheet'?trackLayout(config.i2cDevices[0].id):null;
+const layoutCheck=layout&&{
+  stimuli:[{}],duration:5000,inputs:()=>[],
+  observe:(e:any)=>{if(e.type==='simulation')layout.observe(e);},
+  record:()=>({rows:layoutRows(layout.evidence)}),
+  outcomes:(_samples:any[],wiring:boolean)=>layoutScores(layout.evidence).map(ok=>wiring&&ok)
+};
+const sd=kind==='block-worksheet'?config.spiDevices[0]:undefined;
+if(sd)sd.sdState=cardState;
+const blocks=sd?trackBlocks(sd.id,cardState,!!repeatCard):undefined;
+let savedCard:any;
+const blockCheck=blocks&&{
+  stimuli:[{}],duration:2500,inputs:()=>[],
+  observe:(e:any)=>{if(e.type==='simulation'){blocks.observe(e);savedCard=e.sdCards?.[sd!.id]?.state;}},
+  record:()=>({evidence:blocks.evidence,card:blocks.evidence.verified&&!blocks.evidence.unexpectedWrite?savedCard:undefined}),
+  outcomes:(_samples:any[],wiring:boolean)=>blockScores(blocks.evidence).map(ok=>wiring&&ok)
+};
+const calendar=kind==='calendar-worksheet'?trackCalendar(config.rtcDevices[0].id):undefined;
+const calendarCheck=calendar&&{stimuli:[{}],duration:9500,inputs:()=>[],
+  observe:(e:any)=>{if(e.type==='simulation')calendar.observe(e);},record:()=>calendar.evidence,
+  outcomes:(_samples:any[],wiring:boolean)=>calendarScores(calendar.evidence).map(ok=>wiring&&ok)};
+const trial=kind==='optional-trial'?optionalTrial(profile.taskKey.split('/')[1],config,parseInt(seed.slice(0,8),16)):undefined;
+const trialCheck=trial&&{
+  stimuli:trial.stages,duration:trial.duration,inputs:(s:typeof trial.stages[number])=>s.inputs,
+  observe:(e:any)=>{if(e.type==='simulation')trial.observe(e);},
+  record:(i:number,_frame:any,lines:{text:string}[])=>trial.finish(i,lines.map(l=>l.text)),
+  outcomes:(samples:Sample[],wiring:boolean)=>trial.scores(samples).map(ok=>wiring&&ok)
+};
+const extendedCheck=trialCheck??calendarCheck??blockCheck??layoutCheck??ahtCheck??oledCheck??introductoryCheck??levelCheck??opticalCheck??storageCheck??touchCheck??environmentCheck??displayCheck??stepperCheck??actuatorCheck??eventCheck??sensorCheck??analogCheck;
+const protocolClock=!!(trialCheck||calendarCheck||blockCheck||introductoryCheck?.protocolClock||levelCheck?.protocolClock||opticalCheck||storageCheck||touchCheck||environmentCheck||displayCheck||sensorCheck||eventCheck||stepperCheck);
 // ADC receives a voltage, never a fabricated ADC return value. S3's 11 dB
 // transfer saturates at 3.1 V, whereas the Uno/Nano full scale is 5 V.
 const thresholdPosition=backend!=='avr'?3.1/3.3*2048/4095:512/1023;
@@ -148,7 +194,7 @@ if(backend==='s3-cpp'){
     clock.now=clockUs=target;
     // Bound observation cost independently of the student's polling frequency.
     // Legacy GPIO uses 1 ms; sensor telemetry uses 20 ms inside its 100 ms tolerance.
-    if(target-lastObservation>=(levelCheck?.protocolClock||opticalCheck||sensorCheck||environmentCheck||touchCheck||storageCheck?20000:1000)){engine.snapshot();lastObservation=target;}
+    if(target-lastObservation>=(trialCheck||calendarCheck||levelCheck?.protocolClock||opticalCheck||sensorCheck||environmentCheck||touchCheck||storageCheck?20000:1000)){engine.snapshot();lastObservation=target;}
   }};
   engine=await createS3Engine(wasmBytes(artifact.wasm),config,observe,{clock});
   try{applyStimulus(engine,stimuli[0]);await engine.run();}
@@ -158,7 +204,7 @@ if(backend==='s3-cpp'){
   const engine=new AVREngine(artifact.hex,config,observe,project.board.id.includes('nano')?8:6,artifact.staticRamBytes);
   try{for(stage=0;stage<stimuli.length;stage++){
     applyStimulus(engine,stimuli[stage]);
-    const step=levelCheck?.protocolClock||opticalCheck||sensorCheck||environmentCheck||touchCheck||storageCheck?20:4;
+    const step=trialCheck||calendarCheck||ahtCheck||levelCheck?.protocolClock||opticalCheck||sensorCheck||environmentCheck||touchCheck||storageCheck?20:4;
     for(let tick=0;tick<durations[stage]/step;tick++){engine.runCycles(16000*(levelCheck||(extendedCheck as any)?.durations?Math.min(step,durations[stage]-tick*step):step));engine.frame();}
     record();
   }}catch(e){programError=(e as Error).message.slice(0,500);}finally{engine.dispose();}
@@ -196,7 +242,7 @@ if(backend==='s3-cpp'){
   }
   const running=mp.runPython("exec(compile(open('/main.py').read(), 'main.py', 'exec'))").then(()=>{
     if(stage<stimuli.length){
-      if(storageCheck?.finite||opticalCheck?.finite){host.flush();record();stage++;}
+      if((trial&&trial.stages.length===1)||calendarCheck||blockCheck||storageCheck?.finite||opticalCheck?.finite){host.flush();record();stage++;}
       else programError='Program je završio prije završetka scenarija.';
       complete();
     }

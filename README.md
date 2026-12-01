@@ -1,4 +1,8 @@
-# Labos 0.18.0-beta.3 · Mjerenja i nastavak učeničkih projekata
+# Labos 0.18.0-beta.16 · Izborni pokusi
+
+Školsko izdanje 28P (0.18.0-beta.16) uključuje svih 17 izbornih pokusa, učeničke radne listove za 90 minuta i provjeru izvedbe. Upute za pokretanje i školsko bodovanje nalaze se u [školskom priručniku](school/README.md).
+
+## Labos 0.18.0-beta.3 · Mjerenja i nastavak učeničkih projekata
 
 U **Internetu stvari 2** otvori **Nastavi projekt iz I5** na početku I6. Prenose se tvoj model, API, program ORM-a i SQLite baza sa zapisima. Na drugom računalu možeš učitati izvezeni JSON prethodne vježbe. Isti postupak vrijedi između svih susjednih vježbi od I1 do I14. Za novu vježbu snimi vlastite pokuse A i B.
 

@@ -708,7 +708,8 @@
     "goal": "SPI šalje podatke samo u zadani prozor zaslona.",
     "example": "Oboji cijeli zaslon pa ažuriraj mali pravokutnik. Za oba upisa zabilježi njegove granice.",
     "probe": "Povećaj samo širinu prozora. Predvidi koliko se piksela šalje i provjeri trag.",
-    "proof": "Iscrtaj cijeli ILI9341 pa osvježi samo polje koje se mijenja. Usporedi područja i obujam prijenosa za jednak novi prikaz."
+    "proof": "Iscrtaj cijeli ILI9341 pa osvježi samo polje koje se mijenja. Usporedi područja i obujam prijenosa za jednak novi prikaz. U uputama odaberi „Pokreni mjerni slijed”, pričekaj završetak i preuzmi Word s rezultatima.",
+    "change": "U izvedbi bez rotacije ispuni cijeli ILI9341 plavom bojom RGB565 0x001F. Pričekaj 500 ms. Na (20,30) ispuni zeleno (0x07E0) polje 8 × 6, pričekaj 500 ms, zatim na istom mjestu crveno (0xF800) polje 16 × 6. Zadrži posljednju sliku. Ukloni ostale crteže. Usporedi broj promijenjenih piksela i bajtova s punim iscrtavanjem."
   },
   "example/iliDashboard": {
     "code": "OP-02",
@@ -716,7 +717,8 @@
     "goal": "CS odabire uređaj na zajedničkoj SPI sabirnici.",
     "example": "Očitaj jedan tlak i označi kada je odabran senzor, a kada zaslon.",
     "probe": "Promijeni samo tlak pa provjeri zadnju točku grafa i redoslijed odabira.",
-    "proof": "Na ILI9341 prikaži dva poznata mjerenja BMP280. Predaj slijed odabira uređaja i odgovarajući pikselni prikaz."
+    "proof": "Na ILI9341 prikaži dva poznata mjerenja BMP280. Predaj slijed odabira uređaja i odgovarajući pikselni prikaz. U uputama odaberi „Pokreni mjerni slijed”, pričekaj završetak i preuzmi Word s rezultatima.",
+    "change": "Zadrži čitanje tlaka s BMP280 na zajedničkom SPI-ju. Na crnoj pozadini iscrtaj žuti kvadrat 3 × 3 (0xFFE0), s gornjim lijevim kutom na y=100 i x=20 + zaokruženi tlak u hPa − 980. Očisti prethodnu točku prije nove. Pri 980 hPa predvidi x=20. U mjernom slijedu prati položaj za tri uzastopna tlaka, usporedi očitanja i označi CS senzora i zaslona."
   },
   "example/tmCounter": {
     "code": "OP-03",
@@ -724,7 +726,8 @@
     "goal": "Četiri mjesta dijele znamenke i predznak.",
     "example": "Prikaži 0, zatim −1. Nacrtaj u kojim se mjestima vidi broj i gdje je predznak.",
     "probe": "Prije ispisa broja duljeg od raspoloživih mjesta predvidi prikaz pa ga usporedi s opaženim.",
-    "proof": "Ispitaj nulu, negativan broj, najveći podržani prikaz i prekoračenje. Predaj četiri para ulaz–prikaz i pravilo formatiranja."
+    "proof": "Ispitaj nulu, negativan broj, najveći podržani prikaz i prekoračenje. Predaj četiri para ulaz–prikaz i pravilo formatiranja. U uputama odaberi „Pokreni mjerni slijed”, pričekaj završetak i preuzmi Word s rezultatima.",
+    "change": "Umjesto običnog brojača prikaži redom 0, −1, 9999 i pokušaj 10000. Nakon odbijanja broja 10000 prikaži četiri crtice (segment G, bajt 0x40 na svakom mjestu). Zadani upravljački program MicroPythona prijavljuje ValueError, a C++ vraća neuspjeh. Svaki prikaz zadrži po 500 ms. Objasni gdje stane predznak i zašto zadnji broj nema prikaz."
   },
   "example/tmBrightness": {
     "code": "OP-04",
@@ -732,7 +735,8 @@
     "goal": "Naredba za svjetlinu i podatak o segmentima imaju različite uloge.",
     "example": "Zadrži znamenku 8 i usporedi najnižu i najvišu uključenu razinu.",
     "probe": "Odvoji potpuno gašenje od najniže uključene razine čitanjem naredbe i prikaza.",
-    "proof": "Na istoj znamenki prođi osam razina i isključenje. Predaj poslane naredbe i opaženi prikaz na rubnim postavkama."
+    "proof": "Na istoj znamenki prođi osam razina i isključenje. Predaj poslane naredbe i opaženi prikaz na rubnim postavkama. U uputama odaberi „Pokreni mjerni slijed”, pričekaj završetak i preuzmi Word s rezultatima.",
+    "change": "U početnom programu zamijeni broj 1234 jednom znamenkom 8 na krajnjem desnom mjestu bez dvotočke. Prođi razine 0 do 7 po 500 ms pa isključi zaslon na jednu sekundu. Predvidi koje će naredbe promijeniti svjetlinu i usporedi bajtove segmenata prije i nakon gašenja."
   },
   "example/irNEC": {
     "code": "OP-05",
@@ -740,7 +744,8 @@
     "goal": "NEC okvir sadrži adresu i naredbu. Držanje tipke može proizvesti kraće okvire ponavljanja.",
     "example": "Pošalji jedan kratki pritisak i označi adresu, naredbu i vrijeme.",
     "probe": "Usporedi držanje s dvama zasebnim pritiscima iste tipke.",
-    "proof": "Ispitaj kratak dodir i držanje tipke. Predaj adresu, naredbu i označene ponovljene okvire te očekivani broj radnji."
+    "proof": "Ispitaj kratak dodir i držanje tipke. Predaj adresu, naredbu i označene ponovljene okvire te očekivani broj radnji. U uputama odaberi „Pokreni mjerni slijed”, pričekaj završetak i preuzmi Word s rezultatima.",
+    "change": "Zadrži format ispisa iz početnog programa (NEC A=… C=… R=…). Pokreni mjerni slijed i usporedi jedan kratki dodir, držanje od 220 ms i dva odvojena kratka pritiska. Za svaki puni okvir zapiši adresu i naredbu. Za ponavljanje utvrdi od kojeg punog okvira potječe. Izračunaj koliko bi se puta uključilo svjetlo kada bi se računali samo novi pritisci."
   },
   "example/encoderPWM": {
     "code": "OP-06",
@@ -748,7 +753,8 @@
     "goal": "Enkoder javlja smjer i korake, a PWM upravlja udjelom vremena uključenja.",
     "example": "Iz sredine zakreni jedan korak u svakom smjeru i izmjeri promjenu izlaza.",
     "probe": "Na gornjoj i donjoj granici zadaj još jedan korak te provjeri zadržava li se izlaz u rasponu.",
-    "proof": "Jedan korak prijavi kao poznatu promjenu PWM-a, ispuni raspon u oba smjera i provjeri zasićenje. Predaj tablicu korak–izlaz."
+    "proof": "Jedan korak prijavi kao poznatu promjenu PWM-a, ispuni raspon u oba smjera i provjeri zasićenje. Predaj tablicu korak–izlaz. U uputama odaberi „Pokreni mjerni slijed”, pričekaj završetak i preuzmi Word s rezultatima.",
+    "change": "Počni s radnim omjerom 50 %. Jedan zub enkodera mijenja ga za pet postotnih bodova. Mjerni slijed zadaje pomake u odnosu na početni položaj: 0, +1, 0, +10, +11, −9, −10. Predvidi izlaz za svaki pomak. Posebno provjeri korak nakon dosezanja granice. Zapiši položaj, radni omjer i struju LED-a."
   },
   "example/ds18b20": {
     "code": "OP-07",
@@ -756,7 +762,8 @@
     "goal": "ROM je identitet sonde. CRC služi provjeri primljenih bajtova.",
     "example": "Prati odabir ROM-a, nalog za pretvorbu i čitanje jednog dovršenog uzorka.",
     "probe": "U modelu izazovi pogrešan CRC, zatim vrati valjane podatke. Usporedi oznake valjanosti.",
-    "proof": "Očitaj ROM, pokreni pretvorbu i provjeri CRC. Predaj slijed naredbi i dokaz razlikovanja pripremljenog nevaljanog očitanja."
+    "proof": "Očitaj ROM, pokreni pretvorbu i provjeri CRC. Predaj slijed naredbi i dokaz razlikovanja pripremljenog nevaljanog očitanja. U uputama odaberi „Pokreni mjerni slijed”, pričekaj završetak i preuzmi Word s rezultatima.",
+    "change": "Pokreni mjerni slijed s valjanim očitanjem, zatim oštećenim CRC-om i naposljetku novom temperaturom uz valjane podatke. Zadrži ispis ROM=… T=… iz početnog programa. Za pogrešan CRC zabilježi poruku o pogrešci i odvoji je od valjane temperature. Objasni po čemu se vidi nova pretvorba nakon oporavka."
   },
   "example/dhtCompare": {
     "code": "OP-08",
@@ -764,7 +771,8 @@
     "goal": "Razlučivost određuje najmanju promjenu koju očitanje razlikuje.",
     "example": "Zadaj jednaku temperaturu i vlagu pa usporedi oba čitanja i vremenske razmake.",
     "probe": "Zadaj decimalnu temperaturu i zatim novu pobudu unutar podržanog raspona. Provjeri promjenu svakog očitanja.",
-    "proof": "Zadaj isti okoliš i usporedi vrijeme, razlučivost i prikaz negativne ili decimalne vrijednosti prema podržanom rasponu senzora. Predaj tablicu oba modela."
+    "proof": "Zadaj isti okoliš i usporedi vrijeme, razlučivost i prikaz negativne ili decimalne vrijednosti prema podržanom rasponu senzora. Predaj tablicu oba modela. U uputama odaberi „Pokreni mjerni slijed”, pričekaj završetak i preuzmi Word s rezultatima.",
+    "change": "Pokreni isti program za oba senzora i zadrži označene ispise DHT11 i DHT22 s poljima T i RH. Scenarij postavlja jednaku temperaturu i vlagu na oba senzora, zatim decimalnu pobudu i treći okoliš. Usporedi stvarne povratne bajtove i ispis. Iz vremenskih oznaka izračunaj razmak uzoraka te navedi na kojem se senzoru vide desetinke."
   },
   "example/lcdWeather": {
     "code": "OP-09",
@@ -772,39 +780,44 @@
     "goal": "LCD1602 raspolaže dvama redcima od po 16 mjesta.",
     "example": "Očitaj tlak i temperaturu, označi položaje vrijednosti i jedinica u oba retka.",
     "probe": "Zamijeni dulji tekst kraćim. Pregledaj prazna mjesta i ukloni preostale znakove.",
-    "proof": "Prenesi BMP280 vrijednosti na LCD1602 i promijeni broj znamenaka. Predaj dva prikaza s jedinicama i dokaz da nema ostataka starog teksta."
+    "proof": "Prenesi BMP280 vrijednosti na LCD1602 i promijeni broj znamenaka. Predaj dva prikaza s jedinicama i dokaz da nema ostataka starog teksta. U uputama odaberi „Pokreni mjerni slijed”, pričekaj završetak i preuzmi Word s rezultatima.",
+    "change": "Na LCD-u zadrži oznake T: i P:, temperaturu s jednom decimalom i jedinicom C te tlak s jednom decimalom i jedinicom hPa. U mjernom slijedu temperatura prelazi s 24 na 8 °C, a tlak s 1013 na 980 hPa, potom se ponovno mijenja. Provjeri svih 16 mjesta u svakom retku. Isprobaj ispis bez čišćenja, vrati čišćenje i usporedi zapise."
   },
   "example/rtcSet": {
     "code": "OP-10",
     "title": "Prijelaz datuma na RTC-u",
-    "goal": "RTC sprema kalendarsko vrijeme neovisno o brojanju prolazaka programa.",
-    "example": "Postavi vrijeme neposredno prije ponoći 28. veljače te očitaj datum prije i poslije prijelaza.",
-    "probe": "Ponovi za 2023. i 2024. godinu na istoj virtualnoj postaji.",
-    "proof": "Postavi dva kontrolna datuma prema pravilima kalendara. Uz ponovna očitanja predaj opažene prijelaze veljača–ožujak za dvije različite godine."
+    "goal": "RTC je sat s vlastitim kalendarom. Nakon što mu program upiše datum i vrijeme, RTC sam prelazi u novi dan. Predvidi koji dan slijedi iza 28. veljače 2023. i 2024.",
+    "example": "Pokreni početni primjer za 2028. i prati sekunde oko ponoći. U kodu pronađi odvojene postupke postavljanja i čitanja. Pri čitanju cijelog kalendara DS1302 prima naredbu 0xBF i vraća osam bajtova.",
+    "probe": "Privremeno vrati upis početnog vremena u svaku iteraciju čitanja. Predvidi hoće li se pojaviti sljedeći datum, zatim provjeri u tragu. Ukloni taj upis i ponovi cijeli pokus.",
+    "proof": "Predaj Word s četiri stvarna očitanja, po jednim prije i poslije svake ponoći. Objasni zašto 2023. i 2024. daju različite datume i zašto stalni upis vremena ometa provjeru.",
+    "change": "U jednom izvođenju ispitaj najprije 2023., zatim 2024. godinu. Na početku svakog pokusa postavi 28. veljače u 23:59:58 pomoću set_datetime u MicroPythonu ili sat.set u C++. Argument za dan u tjednu preuzmi iz opisa upravljačkog programa. Četiri puta očitaj i ispiši kalendar s razmakom od jedne sekunde. Nakon četvrtog očitanja započni pokus za drugu godinu. Oba pokusa moraju završiti u prvih 9,5 simuliranih sekundi."
   },
   "example/sdBlocks": {
     "code": "OP-11",
     "title": "Pouzdan upis bloka na kopiji virtualne kartice",
-    "goal": "Blok virtualne kartice adresira se brojem. Susjedni blok služi kao kontrola.",
-    "example": "Na kopiji medija pročitaj odabrani podatkovni blok i susjedni blok te spremi početne bajtove.",
-    "probe": "Nakon upisa spremi medij, ponovno ga otvori i usporedi oba bloka s početnim stanjem.",
-    "proof": "Spremi prepoznatljiv niz u zadani podatkovni blok i pročitaj ga u novoj sesiji. Predaj usporedbu bajtova i kontrolu susjednog bloka."
+    "goal": "Virtualna kartica ima blokove od 512 bajtova. Blok 16383 služi za podatke pokusa, a susjedni blok 16382 za provjeru da je program pisao na ispravnu adresu. Radi na kopiji virtualne kartice.",
+    "example": "Pokreni početni program. U tragu pronađi upis i čitanje bloka 16383. Usporedi prvih osam bajtova s izrazom (7 × i + 19) modulo 256, pri čemu je i položaj od 0 do 511. Prije samostalnog pokusa otvori novi primjer s čistom karticom.",
+    "probe": "Zaustavi pa ponovno pokreni isti program na istoj virtualnoj kartici. Program treba pročitati oba bloka, prepoznati već spremljeni uzorak i preskočiti upis. Usporedi zapise iz prve i nove sesije. Školski provjeravač ponavlja izvođenje s vlastitom kopijom kartice.",
+    "proof": "Predaj Word s vremenima, adresama i početnim bajtovima iz obje sesije. Navedi koliko je bajtova uspoređeno i objasni što dokazuje čitanje susjednog bloka. Zabilježi i što bi početni program učinio kada bi ponovno naišao na već spremljeni uzorak.",
+    "change": "Na početku pročitaj blokove 16383 i 16382. Usporedi svih 512 bajtova ciljnog bloka s uzorkom iz primjera. Samo ako se razlikuju, upiši uzorak u 16383 i ponovno pročitaj taj blok. U MicroPythonu koristi readblocks i writeblocks, a u C++ postojeće metode readBlock, writeBlock i buffer. U C++ obradi svaki blok prije sljedećeg čitanja jer se međuspremnik ponovo koristi."
   },
   "example/oled64": {
     "code": "OP-12",
     "title": "Raspored informacija na OLED-u 128 × 64",
-    "goal": "Koordinate piksela počinju u gornjem lijevom kutu zaslona.",
-    "example": "Postavi kutne oznake na četiri ruba površine 128 × 64 pa provjeri njihove koordinate.",
-    "probe": "Pomakni drugi redak u prvi, pronađi preklapanje pa ga ukloni pomakom po osi y.",
-    "proof": "Nacrtaj kutne oznake i dva retka teksta na većem zaslonu. Predaj koordinate i primjer ispravka preklapanja."
+    "goal": "OLED ima 128 stupaca (x od 0 do 127) i 64 retka (y od 0 do 63). Koordinata y u drawStr označava osnovnu crtu teksta. Znat ćeš predvidjeti gdje će se dva natpisa preklopiti.",
+    "example": "Pokreni početni ESP32-S3 program i pronađi natpis, brojač i okvir. Prati kako firstPage i nextPage prenose jednu sliku u dijelovima. Skiciraj četiri kuta i izračunaj za koliko treba promijeniti y da se redak pomakne s 20 na 40.",
+    "probe": "Prevedi program i pokreni ga. U prvih pet simuliranih sekundi promatraj slike A i B. Svaka mora biti stabilna barem 100 ms. Privremeno ostavi y=20 i provjeri koji kriterij izostaje. Vrati ispravak i ponovi izvođenje.",
+    "proof": "Predaj Word s obje slike i njihovim koordinatama. Označi koji su se znakovi preklopili u slici A i izračunaj okomiti pomak. Objasni zašto osnovna crta slova nije gornji rub natpisa.",
+    "change": "Zadrži početni font 6x10 i prije crtanja uključi prozirnu pozadinu pomoću oled.setFontMode(1). Umjesto brojača i okvira nacrtaj po jedan piksel u svakom kutu naredbom drawPixel(x,y). Ispiši LAB na (8,20) i BUS na (14,20) pomoću drawStr. To je slika A. U sljedećem prolasku kroz loop promijeni samo položaj BUS na (14,40). To je slika B. Za izbor slike koristi brojač iz primjera. Koordinate zadrži iste kroz sve stranice jedne slike, a između slika ostavi početno čekanje od 1000 ms."
   },
   "example/aht10": {
     "code": "OP-13",
     "title": "Jedan AHT10 na I2C sabirnici",
-    "goal": "I2C adresa određuje koji uređaj odgovara na poziv kontrolera.",
-    "example": "Pri poznatoj temperaturi očitaj °C i % RH. Promijeni samo vlagu i ponovi čitanje.",
-    "probe": "Na modelu odaberi pogrešnu adresu pa vrati ispravnu. Usporedi odgovore sabirnice.",
-    "proof": "Očitaj temperaturu i vlagu pri dvije poznate pobude te provjeri odgovor kada u simulaciji odgovarajuća adresa nije dostupna. Predaj tri opažanja."
+    "goal": "AHT10 mjeri temperaturu i relativnu vlažnost zraka (% RH). Na istoj temperaturi usporedit ćeš dva očitanja, zatim provjeriti što se dogodi kada Arduino pozove adresu na kojoj nema uređaja.",
+    "example": "Na UNO-u ili Nanu pronađi SDA na A4 i SCL na A5. Pokreni početni program. U uputama odaberi uvjet A (24 °C, 50 % RH). Pričekaj redak A, zatim odaberi B (24 °C, 70 % RH). Naredba AC 33 00 pokreće pretvorbu. Nakon što senzor bude spreman, program čita šest bajtova s rezultatom. U retku zapisa potraži vrijeme upisa naredbe i vrijeme čitanja rezultata. R označava čitanje, W upis, a ACK potvrdu prijenosa. Usporedi očitanja s ispisom u serijskoj konzoli.",
+    "probe": "Prevedi i pokreni izmijenjeni program te ponovi A i B u istom izvođenju. Nakon retka B pričekaj pokušaj na 0x39 i novo mjerenje na 0x38. Usporedi vremena i vrijednosti. Ispitaj što se događa ako izostaviš provjeru prazne adrese pa vrati program za predaju.",
+    "proof": "Preuzmi Word dok su u uputama prikazana oba mjerenja, odbijeni zahtjev i novo očitanje. Izračunaj promjenu relativne vlage u postotnim bodovima. Objasni po čemu vidiš da je senzor nakon pogrešne adrese obavio novu pretvorbu. Školska provjera sama postavlja uvjete A i B i izvodi predani program.",
+    "change": "Zaustavi program. U loop(), nakon ispisa mjerenja i prije čekanja, dodaj provjeru prazne adrese 0x39. Wire.beginTransmission(adresa) odabire adresu, a Wire.endTransmission() šalje zahtjev i vraća kod rezultata. Za provjeru adrese pošalji zahtjev bez podatkovnih bajtova. Povratni kod 2 znači da uređaj nije potvrdio adresu (NACK). U tom slučaju odmah ispiši zaseban redak 0x39: NACK. Zadrži očitavanje pomoću senzor.read() i postojeće čekanje."
   },
   "example/oled": {
     "code": "OP-14",

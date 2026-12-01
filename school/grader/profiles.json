@@ -19310,6 +19310,547 @@
           "cpuSecondsPerTrial": 58
         }
       }
+    },
+    {
+      "id": "28L-OP-13@1",
+      "taskKey": "izborni/OP-13",
+      "kind": "aht-worksheet",
+      "checkerVersion": "28L.1",
+      "title": "OP-13 · Jedan AHT10 na I2C sabirnici",
+      "targets": [
+        "uno",
+        "nano"
+      ],
+      "instructions": "Pri 24 °C očitaj 50 % i 70 % relativne vlage. Nakon drugog očitanja provjeri praznu adresu 0x39 i potvrdi povratak novim mjerenjem na 0x38.",
+      "criteria": [
+        {
+          "id": "mjerenje-a",
+          "description": "Na 0x38 očitaj 24 °C i 50 % relativne vlage.",
+          "maxPoints": 2
+        },
+        {
+          "id": "mjerenje-b",
+          "description": "Pri istoj temperaturi očitaj novu vrijednost od 70 % relativne vlage.",
+          "maxPoints": 2
+        },
+        {
+          "id": "kriva-adresa",
+          "description": "Nakon mjerenja B provjeri praznu adresu 0x39 i na NACK odgovori serijskim ispisom 0x39: NACK.",
+          "maxPoints": 3
+        },
+        {
+          "id": "povrat",
+          "description": "Nakon NACK-a pokreni novu pretvorbu na 0x38 i ponovno očitaj uvjete B.",
+          "maxPoints": 3
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "temperature": 24,
+          "humidity": [
+            50,
+            70
+          ],
+          "durationsMs": [
+            2400,
+            4800
+          ],
+          "address": 56,
+          "absentAddress": 57
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28M-OP-12@1",
+      "taskKey": "izborni/OP-12",
+      "kind": "layout-worksheet",
+      "checkerVersion": "28M.1",
+      "title": "OP-12 · Raspored informacija na OLED-u 128 × 64",
+      "targets": [
+        "s3-cpp"
+      ],
+      "instructions": "Zadrži početni font 6x10 i prije crtanja uključi prozirnu pozadinu pomoću oled.setFontMode(1). Umjesto brojača i okvira nacrtaj po jedan piksel u svakom kutu naredbom drawPixel(x,y). Ispiši LAB na (8,20) i BUS na (14,20) pomoću drawStr. To je slika A. U sljedećem prolasku kroz loop promijeni samo položaj BUS na (14,40). To je slika B. Za izbor slike koristi brojač iz primjera. Koordinate zadrži iste kroz sve stranice jedne slike, a između slika ostavi početno čekanje od 1000 ms.",
+      "criteria": [
+        {
+          "id": "kutovi",
+          "description": "Četiri kutna piksela označuju granice 128 × 64.",
+          "maxPoints": 2
+        },
+        {
+          "id": "preklapanje",
+          "description": "Slika A prikazuje LAB i BUS na istoj osnovnoj crti.",
+          "maxPoints": 4
+        },
+        {
+          "id": "ispravak",
+          "description": "Nakon slike A, LAB ostaje na mjestu, a BUS je u zasebnom retku.",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "source": "layout",
+          "windowMs": 5000,
+          "stableMs": 100
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28N-OP-11@1",
+      "taskKey": "izborni/OP-11",
+      "kind": "block-worksheet",
+      "checkerVersion": "28N.1",
+      "title": "OP-11 · Pouzdan upis bloka na kopiji virtualne kartice",
+      "targets": [
+        "micropython",
+        "s3-cpp",
+        "uno",
+        "nano"
+      ],
+      "instructions": "Na početku pročitaj blokove 16383 i 16382. Usporedi svih 512 bajtova ciljnog bloka s uzorkom iz primjera. Samo ako se razlikuju, upiši uzorak u 16383 i ponovno pročitaj taj blok. U MicroPythonu koristi readblocks i writeblocks, a u C++ postojeće metode readBlock, writeBlock i buffer. U C++ obradi svaki blok prije sljedećeg čitanja jer se međuspremnik ponovo koristi.",
+      "criteria": [
+        {
+          "id": "pocetno",
+          "description": "Prije prvog upisa pročitaj cijeli ciljni i susjedni blok.",
+          "maxPoints": 2
+        },
+        {
+          "id": "zapis",
+          "description": "Upiši i ponovno pročitaj svih 512 bajtova uzorka u ciljnom bloku.",
+          "maxPoints": 4
+        },
+        {
+          "id": "ponovni-rad",
+          "description": "U novoj sesiji pročitaj sačuvani uzorak i jednaki susjedni blok bez upisa.",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "source": "block",
+          "dataSector": 16383,
+          "controlSector": 16382,
+          "sessions": 2
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28O-OP-10@1",
+      "taskKey": "izborni/OP-10",
+      "kind": "calendar-worksheet",
+      "checkerVersion": "28O.1",
+      "title": "OP-10 · Prijelaz datuma na RTC-u",
+      "targets": [
+        "micropython",
+        "s3-cpp",
+        "uno",
+        "nano"
+      ],
+      "instructions": "U jednom izvođenju ispitaj najprije 2023., zatim 2024. godinu. Na početku svakog pokusa postavi 28. veljače u 23:59:58 pomoću set_datetime u MicroPythonu ili sat.set u C++. Argument za dan u tjednu preuzmi iz opisa upravljačkog programa. Četiri puta očitaj i ispiši kalendar s razmakom od jedne sekunde. Nakon četvrtog očitanja započni pokus za drugu godinu. Oba pokusa moraju završiti u prvih 9,5 simuliranih sekundi.",
+      "criteria": [
+        {
+          "id": "postavljanje",
+          "description": "Za oba pokusa postavi 28. veljače u 23:59:58 i očitaj isti datum prije ponoći.",
+          "maxPoints": 2
+        },
+        {
+          "id": "2023",
+          "description": "Pročitaj prijelaz s 28. veljače na 1. ožujka 2023.",
+          "maxPoints": 4
+        },
+        {
+          "id": "2024",
+          "description": "Pročitaj prijelaz s 28. na 29. veljače 2024.",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "years": [
+            2023,
+            2024
+          ],
+          "durationMs": 9500
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28P-OP-01@1",
+      "taskKey": "izborni/OP-01",
+      "kind": "optional-trial",
+      "checkerVersion": "28P.1",
+      "title": "OP-01 · Puno ili djelomično osvježavanje zaslona",
+      "targets": [
+        "micropython",
+        "nano",
+        "uno"
+      ],
+      "instructions": "U izvedbi bez rotacije ispuni cijeli ILI9341 plavom bojom RGB565 0x001F. Pričekaj 500 ms. Na (20,30) ispuni zeleno (0x07E0) polje 8 × 6, pričekaj 500 ms, zatim na istom mjestu crveno (0xF800) polje 16 × 6. Zadrži posljednju sliku. Ukloni ostale crteže. Usporedi broj promijenjenih piksela i bajtova s punim iscrtavanjem.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Puni plavi zaslon",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Mali zeleni prozor",
+          "maxPoints": 4
+        },
+        {
+          "id": "k3",
+          "description": "Prošireni crveni prozor",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "exercise": "OP-01",
+          "revision": 1
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28P-OP-02@1",
+      "taskKey": "izborni/OP-02",
+      "kind": "optional-trial",
+      "checkerVersion": "28P.1",
+      "title": "OP-02 · Tlak i graf na istom SPI sučelju",
+      "targets": [
+        "micropython",
+        "nano",
+        "uno"
+      ],
+      "instructions": "Zadrži čitanje tlaka s BMP280 na zajedničkom SPI-ju. Na crnoj pozadini iscrtaj žuti kvadrat 3 × 3 (0xFFE0), s gornjim lijevim kutom na y=100 i x=20 + zaokruženi tlak u hPa − 980. Očisti prethodnu točku prije nove. Pri 980 hPa predvidi x=20. U mjernom slijedu prati položaj za tri uzastopna tlaka, usporedi očitanja i označi CS senzora i zaslona.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Očitanje i prva točka grafa",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Pomak točke nakon promjene tlaka",
+          "maxPoints": 4
+        },
+        {
+          "id": "k3",
+          "description": "Treće očitanje bez stare točke",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "exercise": "OP-02",
+          "revision": 1
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28P-OP-03@1",
+      "taskKey": "izborni/OP-03",
+      "kind": "optional-trial",
+      "checkerVersion": "28P.1",
+      "title": "OP-03 · Kako četveroznamenkasti zaslon prikazuje broj?",
+      "targets": [
+        "micropython",
+        "nano",
+        "uno"
+      ],
+      "instructions": "Umjesto običnog brojača prikaži redom 0, −1, 9999 i pokušaj 10000. Nakon odbijanja broja 10000 prikaži četiri crtice (segment G, bajt 0x40 na svakom mjestu). Zadani upravljački program MicroPythona prijavljuje ValueError, a C++ vraća neuspjeh. Svaki prikaz zadrži po 500 ms. Objasni gdje stane predznak i zašto zadnji broj nema prikaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Prikazi 0 i −1 u zadanom redoslijedu",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Najveći broj 9999",
+          "maxPoints": 4
+        },
+        {
+          "id": "k3",
+          "description": "Prekoračenje označeno s četiri crtice",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "exercise": "OP-03",
+          "revision": 1
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28P-OP-04@1",
+      "taskKey": "izborni/OP-04",
+      "kind": "optional-trial",
+      "checkerVersion": "28P.1",
+      "title": "OP-04 · Koja postavka upravlja svjetlinom TM1637?",
+      "targets": [
+        "micropython",
+        "nano",
+        "uno"
+      ],
+      "instructions": "U početnom programu zamijeni broj 1234 jednom znamenkom 8 na krajnjem desnom mjestu bez dvotočke. Prođi razine 0 do 7 po 500 ms pa isključi zaslon na jednu sekundu. Predvidi koje će naredbe promijeniti svjetlinu i usporedi bajtove segmenata prije i nakon gašenja.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Znamenka 8 na najnižoj uključenoj razini",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Osam uzastopnih razina s istom znamenkom",
+          "maxPoints": 4
+        },
+        {
+          "id": "k3",
+          "description": "Gašenje zadržava segmente znamenke 8",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "exercise": "OP-04",
+          "revision": 1
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28P-OP-05@1",
+      "taskKey": "izborni/OP-05",
+      "kind": "optional-trial",
+      "checkerVersion": "28P.1",
+      "title": "OP-05 · Nova IR naredba ili ponavljanje iste?",
+      "targets": [
+        "micropython",
+        "nano",
+        "s3-cpp",
+        "uno"
+      ],
+      "instructions": "Zadrži format ispisa iz početnog programa (NEC A=… C=… R=…). Pokreni mjerni slijed i usporedi jedan kratki dodir, držanje od 220 ms i dva odvojena kratka pritiska. Za svaki puni okvir zapiši adresu i naredbu. Za ponavljanje utvrdi od kojeg punog okvira potječe. Izračunaj koliko bi se puta uključilo svjetlo kada bi se računali samo novi pritisci.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Kratak dodir daje jedan puni okvir",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Držanje daje puni okvir i ponavljanja",
+          "maxPoints": 4
+        },
+        {
+          "id": "k3",
+          "description": "Dva odvojena pritiska daju dva nova okvira",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "exercise": "OP-05",
+          "revision": 1
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28P-OP-06@1",
+      "taskKey": "izborni/OP-06",
+      "kind": "optional-trial",
+      "checkerVersion": "28P.1",
+      "title": "OP-06 · Radni omjer kojim upravlja enkoder",
+      "targets": [
+        "micropython",
+        "nano",
+        "s3-cpp",
+        "uno"
+      ],
+      "instructions": "Počni s radnim omjerom 50 %. Jedan zub enkodera mijenja ga za pet postotnih bodova. Mjerni slijed zadaje pomake u odnosu na početni položaj: 0, +1, 0, +10, +11, −9, −10. Predvidi izlaz za svaki pomak. Posebno provjeri korak nakon dosezanja granice. Zapiši položaj, radni omjer i struju LED-a.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Korak u oba smjera mijenja izlaz za 5 postotnih bodova",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Gornja granica ostaje 100 %",
+          "maxPoints": 4
+        },
+        {
+          "id": "k3",
+          "description": "Donja granica ostaje 0 %",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "exercise": "OP-06",
+          "revision": 1
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28P-OP-07@1",
+      "taskKey": "izborni/OP-07",
+      "kind": "optional-trial",
+      "checkerVersion": "28P.1",
+      "title": "OP-07 · Jedna DS18B20 sonda od identifikacije do valjanog uzorka",
+      "targets": [
+        "micropython",
+        "nano",
+        "uno"
+      ],
+      "instructions": "Pokreni mjerni slijed s valjanim očitanjem, zatim oštećenim CRC-om i naposljetku novom temperaturom uz valjane podatke. Zadrži ispis ROM=… T=… iz početnog programa. Za pogrešan CRC zabilježi poruku o pogrešci i odvoji je od valjane temperature. Objasni po čemu se vidi nova pretvorba nakon oporavka.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "ROM i prvo dovršeno očitanje",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Program prepoznaje neispravan CRC",
+          "maxPoints": 4
+        },
+        {
+          "id": "k3",
+          "description": "Nakon kvara program opet vraća valjani uzorak",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "exercise": "OP-07",
+          "revision": 1
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28P-OP-08@1",
+      "taskKey": "izborni/OP-08",
+      "kind": "optional-trial",
+      "checkerVersion": "28P.1",
+      "title": "OP-08 · Usporedno čitanje DHT11 i DHT22",
+      "targets": [
+        "micropython",
+        "nano",
+        "uno"
+      ],
+      "instructions": "Pokreni isti program za oba senzora i zadrži označene ispise DHT11 i DHT22 s poljima T i RH. Scenarij postavlja jednaku temperaturu i vlagu na oba senzora, zatim decimalnu pobudu i treći okoliš. Usporedi stvarne povratne bajtove i ispis. Iz vremenskih oznaka izračunaj razmak uzoraka te navedi na kojem se senzoru vide desetinke.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Oba senzora očitavaju isto početno stanje",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Decimalna pobuda daje različitu razlučivost",
+          "maxPoints": 4
+        },
+        {
+          "id": "k3",
+          "description": "Oba senzora prate novu pobudu",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "exercise": "OP-08",
+          "revision": 1
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
+    },
+    {
+      "id": "28P-OP-09@1",
+      "taskKey": "izborni/OP-09",
+      "kind": "optional-trial",
+      "checkerVersion": "28P.1",
+      "title": "OP-09 · Može li mjerenje tlaka stati u dva retka?",
+      "targets": [
+        "micropython",
+        "nano",
+        "uno"
+      ],
+      "instructions": "Na LCD-u zadrži oznake T: i P:, temperaturu s jednom decimalom i jedinicom C te tlak s jednom decimalom i jedinicom hPa. U mjernom slijedu temperatura prelazi s 24 na 8 °C, a tlak s 1013 na 980 hPa, potom se ponovno mijenja. Provjeri svih 16 mjesta u svakom retku. Isprobaj ispis bez čišćenja, vrati čišćenje i usporedi zapise.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Dulji početni prikaz s jedinicama",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Kraći zapis briše stare znakove",
+          "maxPoints": 4
+        },
+        {
+          "id": "k3",
+          "description": "Oba retka prate sljedeće mjerenje",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "exercise": "OP-09",
+          "revision": 1
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
     }
   ]
 }

@@ -57,6 +57,11 @@ test('collection assignment, locked Word, incomplete hand-in, rework and exact t
   }
 
   for (const [code,profile,fixture,points,target] of [
+    ['OP-09','28P-OP-09@1',null,[2,4,4],'micropython'],
+    ['OP-10','28O-OP-10@1',null,[0,0,0],'micropython'],
+    ['OP-11','28N-OP-11@1',null,[0,4,0],'micropython'],
+    ['OP-12','28M-OP-12@1',null,[0,0,0],'s3-cpp'],
+    ['OP-13','28L-OP-13@1',null,[2,2,0,0],'uno'],
     ['OP-14','28K-OP-14@1',null,[2,0,0],'uno'],
     ['OP-14','28K-OP-14@1',null,[2,0,0],'nano'],
     ['OP-15','28J-OP-15@1','loop',[2,3,2,3]],

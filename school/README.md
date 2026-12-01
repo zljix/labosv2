@@ -1,5 +1,21 @@
 # Školska predaja i automatsko ocjenjivanje
 
+## Labos 0.18.0-beta.16 · Završetak izbornih pokusa (28P)
+
+Svih 17 izbornih dvosata ima rubriku od 10 bodova. Za OP-01 do OP-09 u uputama odaberi „Pokreni mjerni slijed”. Simulator izvodi spremljeni program uz zadane pobude. Usporedi rezultate po fazama, upiši zaključak i preuzmi Word. Školski provjeravač zasebno izvodi predanu inačicu. U mjerenjima s promjenjivom pobudom očitaj vrijednost iz svojeg zapisa.
+
+## Labos 0.18.0-beta.15 · Dvije ponoći na DS1302 (28O)
+
+Za OP-10 pokreni isti program s dva kontrolna datuma. Provjeravač prati početni upis i stvarna čitanja s RTC-a te razlikuje kalendarski prijelaz od ručnog prepisivanja datuma. U uputama i u Wordu prikazuju se očitanja za 2023. i 2024.
+
+## Labos 0.18.0-beta.14 · OP-11 i OP-12 (28M–28N)
+
+U Zbirci odaberi OP-12 za ESP32-S3 C++. U uputama se po izvršenju prikazuju slika preklapanja i slika s ispravljenim drugim retkom. Word uključuje piksele stvarnog zaslona. OP-11 koristi kopiju kartice. Nakon upisa ponovno pokreni program da očita ciljni i susjedni blok. Word bilježi prijenose. Nova školska dodjela OP-11 izvodi isti program u zasebnim sesijama uz prijenos stanja kartice. Izmijenjeni C++ izvori zahtijevaju odgovarajući školski prevoditelj.
+
+## Labos 0.18.0-beta.12 · OP-13 na pločicama Uno i Nano (28L)
+
+Učenik pri 24 °C promijeni relativnu vlažnost s 50 % na 70 %, provjeri praznu adresu 0x39 i nastavi mjeriti na 0x38. Upute i Word prikazuju vrijeme, izmjerene vrijednosti i šest primljenih bajtova. U novoj školskoj dodjeli provjeravač postavlja obje pobude i boduje redoslijed stvarnih prijenosa. Izmijenjeni Arduino program zahtijeva uključen školski AVR prevoditelj.
+
 ## Labos 0.18.0-beta.11 · OP-14 na pločicama UNO i Nano (28K)
 
 Učenik mijenja širinu trake na OLED-u. Radni list i Word povezuju dvije slike s primjerima naredbenog i podatkovnog I2C upisa. Školski provjeravač ponovno izvodi spremljeni program i provjerava memoriju zaslona. Za izmijenjene Arduino programe uključi školski AVR prevoditelj prema uputama za postavljanje u nastavku.
@@ -90,18 +106,18 @@ U pregledu razreda nastavnik odabere vježbu, učenika i zaključanu reviziju. M
 
 ## Prethodno izdanje 0.15.0-beta.1 · 25A
 
-Školski C++ prevoditelj za Uno, Nano i ESP32-S3, dostupan u repozitoriju **labos**. Upute: [STAGE25A_SKOLSKI_PREVODITELJ.md](../docs/STAGE25A_SKOLSKI_PREVODITELJ.md). Školsko prevođenje zahtijeva konfiguriranu PHP/MySQL instalaciju i Linux radni proces; GitHub Pages ostaje statički laboratorij.
+Školski C++ prevoditelj za Uno, Nano i ESP32-S3, dostupan u repozitoriju **labos**. Upute: [STAGE25A_SKOLSKI_PREVODITELJ.md](docs/STAGE25A_SKOLSKI_PREVODITELJ.md). Školsko prevođenje zahtijeva konfiguriranu PHP/MySQL instalaciju i Linux radni proces; GitHub Pages ostaje statički laboratorij.
 
 # Pripremljeno izdanje · 0.14.15-beta.1 / 24Q
 
-24Q donosi čitljivije panele, istraživačku kopiju, jasniji završetak rada i upute za svih 67 URS varijanti. Lokalna tehnička provjera, ciljani 24Q CI i stolni pregled su provedeni; prihvat stvarnih mobitela i učenički pilot ostaju otvoreni. [Opseg i provjere](../docs/STAGE24Q_PLAN_I_PROVJERA.md).
+24Q donosi čitljivije panele, istraživačku kopiju, jasniji završetak rada i upute za svih 67 URS varijanti. Lokalna tehnička provjera, ciljani 24Q CI i stolni pregled su provedeni; prihvat stvarnih mobitela i učenički pilot ostaju otvoreni. [Opseg i provjere](docs/STAGE24Q_PLAN_I_PROVJERA.md).
 
-Izgradi `npm ci` i `npm run build:school`. Novi paket je `release/Labosv2_0.14.15_24Q_Skolski.zip`. Nema SQL migracije ni novih bodovnih pragova. Nove verzije školskih zadataka preuzimaju novi katalog; već objavljene upute/rubrike i zaključane predaje ostaju na svojoj inačici. Novi radni list ima `guideVersion: 2`, dok raniji čuva izvorna pitanja. Web beta 24Q je objavljena. Potpuni CI prihvat školskog paketa još traje; nemoj status web objave smatrati potvrdom završenog školskog prihvata. [Stanje pri objavi](../docs/stage24q-evidence/publication.json).
+Izgradi `npm ci` i `npm run build:school`. Novi paket je `release/Labosv2_0.14.15_24Q_Skolski.zip`. Nema SQL migracije ni novih bodovnih pragova. Nove verzije školskih zadataka preuzimaju novi katalog; već objavljene upute/rubrike i zaključane predaje ostaju na svojoj inačici. Novi radni list ima `guideVersion: 2`, dok raniji čuva izvorna pitanja. Web beta 24Q je objavljena. Potpuni CI prihvat školskog paketa još traje; nemoj status web objave smatrati potvrdom završenog školskog prihvata. [Stanje pri objavi](docs/stage24q-evidence/publication.json).
 
 ## Prethodno prihvaćena instalacija · 24P
 
 
-[Tehnički CI prihvat 24P](https://github.com/zljix/labosv2/actions/runs/44105942453) uspješno je dovršen. Stvarni školski pilot ostaje otvoren. [Izmjene, četiri nove rubrike, uputa učeniku/nastavniku i postupak povrata](../docs/stage24p-remediation.md).
+[Tehnički CI prihvat 24P](https://github.com/zljix/labosv2/actions/runs/44105942453) uspješno je dovršen. Stvarni školski pilot ostaje otvoren. [Izmjene, četiri nove rubrike, uputa učeniku/nastavniku i postupak povrata](docs/stage24p-remediation.md).
 
 Iz jednog izvora izgradi `npm ci` i `npm run build:school`. Paket je `release/Labosv2_0.14.14_24P_Skolski.zip`. Apache poslužuje samo njegov `web/`; aplikacija, ključevi i konfiguracija ostaju privatni. Koristi postojeći Apache/PHP/MySQL profil i Linux provjeravač. Nema nove SQL migracije. Prije nadogradnje sačuvaj bazu, konfiguraciju, ključ i paket; testni oporavak obavi u zasebnoj praznoj bazi. Tehnički CI prihvat ne potvrđuje ciljnu uporabu na Windowsu ni stvarni Safari/iOS. Detaljne zajedničke instalacijske korake vidi niže u odjeljcima za pripremu poslužitelja.
 
@@ -111,71 +127,71 @@ Za novu dodjelu tipkala/regulatora izričito objavi novu 24P rubriku. Stare dodj
 
 ## 24O — uvodne MicroPython vježbe V1–V5
 
-[Završni prihvat 24O](https://github.com/zljix/labosv2/actions/runs/44068540213) potvrđuje 56 ciljanih izvedbi, pet zaključanih uvodnih dodjela, ranije obitelji, pokus s 30 simuliranih učenika, izvještaje i povrat kopije. [Sažetak i otisak provjeravača](../docs/stage24o-evidence/acceptance-summary.json). Provjereno je svih 938 datoteka inventure i 205 web resursa; ZIP je neizmijenjen izlaz prihvaćenog CI-ja.
+[Završni prihvat 24O](https://github.com/zljix/labosv2/actions/runs/44068540213) potvrđuje 56 ciljanih izvedbi, pet zaključanih uvodnih dodjela, ranije obitelji, pokus s 30 simuliranih učenika, izvještaje i povrat kopije. [Sažetak i otisak provjeravača](docs/stage24o-evidence/acceptance-summary.json). Provjereno je svih 938 datoteka inventure i 205 web resursa; ZIP je neizmijenjen izlaz prihvaćenog CI-ja.
 
-Izdanje **0.14.13-beta.1** dodaje pet zasebnih školskih zadataka, svaki do 10 bodova, s revizijama i zaključavanjem. Obuhvat ostaje **268/268 URS + 5/5 uvodnih**. Učenici dobivaju izvorne uvodne predloške s nedovršenim zadatkom. Lokalna provjera služi povratnoj informaciji; službeni bodovi nastaju iz točne spremljene snimke. [Uvjeti, provjere i nadogradnja](../docs/stage24o-introductory.md).
+Izdanje **0.14.13-beta.1** dodaje pet zasebnih školskih zadataka, svaki do 10 bodova, s revizijama i zaključavanjem. Obuhvat ostaje **268/268 URS + 5/5 uvodnih**. Učenici dobivaju izvorne uvodne predloške s nedovršenim zadatkom. Lokalna provjera služi povratnoj informaciji; službeni bodovi nastaju iz točne spremljene snimke. [Uvjeti, provjere i nadogradnja](docs/stage24o-introductory.md).
 
 Nema nove SQL migracije. Nakon sigurnosne kopije sačuvaj konfiguraciju, ključ i sesije, zamijeni kompletan paket, pokreni postojeći migrate i ponovno pokreni Linux provjeravače. Pri objavi nove inačice odaberi odgovarajuću V rubriku. Stare dodjele ostaju sačuvane. Slijedi 24P: potpuna regresija i stvarni školski pilot.
 
 ## 24N — digitalni i I2C pretvornici razina
 
-[Završni prihvat 24N](https://github.com/zljix/labosv2/actions/runs/44052504254) potvrđuje 253 ciljane izvedbe, 48 neovisnih C++ prijevoda i 16 zaključanih novih dodjela. Potvrđeni su i ranije obitelji, 30 simuliranih učenika, izvještaji te povrat kopije. [Sažetak i izvorni provjereni paket](../docs/stage24n-evidence/acceptance-summary.json).
+[Završni prihvat 24N](https://github.com/zljix/labosv2/actions/runs/44052504254) potvrđuje 253 ciljane izvedbe, 48 neovisnih C++ prijevoda i 16 zaključanih novih dodjela. Potvrđeni su i ranije obitelji, 30 simuliranih učenika, izvještaji te povrat kopije. [Sažetak i izvorni provjereni paket](docs/stage24n-evidence/acceptance-summary.json).
 
-Izdanje **0.14.12-beta.1** dodaje četiri rubrike i završnih 16 kombinacija: **268/268**, odnosno svih 67 URS varijanti na sva četiri cilja. U ovoj povijesnoj etapi uvodne V1–V5 još su bile lokalne; njihove školske rubrike dodane su u 24O. Bodovi dolaze iz stvarnih odvojenih domena i DIR-a, novog BMP280 čitanja te primljenih OLED piksela. Postojeća trajanja primjera zadržana su i objavljena po cilju. [Uvjeti i nadogradnja](../docs/stage24n-levels.md).
+Izdanje **0.14.12-beta.1** dodaje četiri rubrike i završnih 16 kombinacija: **268/268**, odnosno svih 67 URS varijanti na sva četiri cilja. U ovoj povijesnoj etapi uvodne V1–V5 još su bile lokalne; njihove školske rubrike dodane su u 24O. Bodovi dolaze iz stvarnih odvojenih domena i DIR-a, novog BMP280 čitanja te primljenih OLED piksela. Postojeća trajanja primjera zadržana su i objavljena po cilju. [Uvjeti i nadogradnja](docs/stage24n-levels.md).
 
 Nema nove SQL migracije. Sačuvaj bazu, privatnu konfiguraciju, ključ i sesije; zamijeni kompletan paket, pokreni postojeći migrate i ponovno pokreni Linux provjeravače. Nove rubrike izričito odaberi pri objavi nove inačice zadatka. Stare dodjele i zaključani bodovi ostaju uz svoje stare rubrike.
 
 ## 24M — NRF24L01+ i dva programa
 
-Izdanje **0.14.11-beta.1** dodaje rubriku za radio par na četiri glavna cilja: **252/268 kombinacija**. Oba izvora, oba sklopa i dovršena RX čitanja ulaze u istu provjeru. Podržani su i svi mješoviti parovi. [Uvjeti i nadogradnja](../docs/stage24m-radio.md). Nema nove SQL migracije. Zamijeni kompletan paket i ponovno pokreni provjeravače nakon sigurnosne kopije i postojećeg migrate. Samo novi radio posao ima rezervaciju 300 s.
+Izdanje **0.14.11-beta.1** dodaje rubriku za radio par na četiri glavna cilja: **252/268 kombinacija**. Oba izvora, oba sklopa i dovršena RX čitanja ulaze u istu provjeru. Podržani su i svi mješoviti parovi. [Uvjeti i nadogradnja](docs/stage24m-radio.md). Nema nove SQL migracije. Zamijeni kompletan paket i ponovno pokreni provjeravače nakon sigurnosne kopije i postojećeg migrate. Samo novi radio posao ima rezervaciju 300 s.
 
-[Završni prihvat 24M](https://github.com/zljix/labosv2/actions/runs/44037558293) povezuje 60 ciljanih provjera, 24 zasebna C++ prijevoda i četiri zaključane školske dodjele. Prošle su ranije obitelji, pokus s 30 simuliranih učenika, izvještaji i povrat sigurnosne kopije. [Sažetak i podrijetlo](../docs/stage24m-evidence/acceptance-summary.json).
+[Završni prihvat 24M](https://github.com/zljix/labosv2/actions/runs/44037558293) povezuje 60 ciljanih provjera, 24 zasebna C++ prijevoda i četiri zaključane školske dodjele. Prošle su ranije obitelji, pokus s 30 simuliranih učenika, izvještaji i povrat sigurnosne kopije. [Sažetak i podrijetlo](docs/stage24m-evidence/acceptance-summary.json).
 
 ## 24L — MAX30102
 
-[Završni prihvat 24L](https://github.com/zljix/labosv2/actions/runs/43981733195) povezuje 162 izvedbe, 48 neovisnih C++ prijevoda i 16 zaključanih dodjela s isporučenim provjeravačem. [Sažetak i podrijetlo](../docs/stage24l-evidence/acceptance-summary.json).
+[Završni prihvat 24L](https://github.com/zljix/labosv2/actions/runs/43981733195) povezuje 162 izvedbe, 48 neovisnih C++ prijevoda i 16 zaključanih dodjela s isporučenim provjeravačem. [Sažetak i podrijetlo](docs/stage24l-evidence/acceptance-summary.json).
 
-Izdanje **0.14.10-beta.1** dodaje četiri rubrike i 16 kombinacija, ukupno **248/268**. Registri, šestobajtni uzorci, promjene sintetskog kontakta/frekvencije i puni FIFO provjeravaju se iz stvarnih I2C prijenosa. [Uvjeti i provjere 24L](../docs/stage24l-optical.md). Nema nove SQL migracije. Sačuvaj bazu, privatnu konfiguraciju, ključ i sesije, zamijeni kompletan paket, pokreni postojeći migrate i ponovno pokreni provjeravače.
+Izdanje **0.14.10-beta.1** dodaje četiri rubrike i 16 kombinacija, ukupno **248/268**. Registri, šestobajtni uzorci, promjene sintetskog kontakta/frekvencije i puni FIFO provjeravaju se iz stvarnih I2C prijenosa. [Uvjeti i provjere 24L](docs/stage24l-optical.md). Nema nove SQL migracije. Sačuvaj bazu, privatnu konfiguraciju, ključ i sesije, zamijeni kompletan paket, pokreni postojeći migrate i ponovno pokreni provjeravače.
 
 ## 24K — RTC i SD
 
-[Potpuni prihvat 24K](https://github.com/zljix/labosv2/actions/runs/43968133436) potvrđuje 238 ciljanih izvedbi, 72 neovisna C++ prijevoda, 24 zaključane školske dodjele, ranije obitelji, izvještaje, povrat kopije i sintetski razred od 30 učenika. [Sažetak i otisak provjeravača](../docs/stage24k-evidence/acceptance-summary.json).
+[Potpuni prihvat 24K](https://github.com/zljix/labosv2/actions/runs/43968133436) potvrđuje 238 ciljanih izvedbi, 72 neovisna C++ prijevoda, 24 zaključane školske dodjele, ranije obitelji, izvještaje, povrat kopije i sintetski razred od 30 učenika. [Sažetak i otisak provjeravača](docs/stage24k-evidence/acceptance-summary.json).
 
-Izdanje **0.14.9-beta.1** dodaje šest rubrika i 24 kombinacije, ukupno **232/268**. Provjera koristi dovršene RTC bajtove, stvarne SD sektore i FAT16 datoteke te primljene TM1637 segmente. [Uvjeti i provjere 24K](../docs/stage24k-storage.md). Nema nove SQL migracije. Sačuvaj bazu i privatnu konfiguraciju, zamijeni kompletan paket, zadrži ključ i sesije, pokreni postojeći migrate i ponovno pokreni provjeravače.
+Izdanje **0.14.9-beta.1** dodaje šest rubrika i 24 kombinacije, ukupno **232/268**. Provjera koristi dovršene RTC bajtove, stvarne SD sektore i FAT16 datoteke te primljene TM1637 segmente. [Uvjeti i provjere 24K](docs/stage24k-storage.md). Nema nove SQL migracije. Sačuvaj bazu i privatnu konfiguraciju, zamijeni kompletan paket, zadrži ključ i sesije, pokreni postojeći migrate i ponovno pokreni provjeravače.
 
 ## 24J — ILI9341 i dodir XPT2046
 
-Izdanje **0.14.8-beta.1** dodaje šest rubrika i 24 kombinacije, ukupno **208/268**. Grafika, rotacije, sirova očitanja, izmjerena kalibracija i tipkalo provjeravaju se preko stvarnih SPI bajtova, fizičkih TFT piksela i struje LED-ice. [Uvjeti, kriteriji i provjere 24J](../docs/stage24j-touch.md). Nema nove SQL migracije. Sačuvaj bazu, privatnu konfiguraciju i sesije; zamijeni kompletan paket, pokreni postojeći migrate i ponovno pokreni provjeravače. Stare dodjele i zaključane predaje ostaju sačuvane.
+Izdanje **0.14.8-beta.1** dodaje šest rubrika i 24 kombinacije, ukupno **208/268**. Grafika, rotacije, sirova očitanja, izmjerena kalibracija i tipkalo provjeravaju se preko stvarnih SPI bajtova, fizičkih TFT piksela i struje LED-ice. [Uvjeti, kriteriji i provjere 24J](docs/stage24j-touch.md). Nema nove SQL migracije. Sačuvaj bazu, privatnu konfiguraciju i sesije; zamijeni kompletan paket, pokreni postojeći migrate i ponovno pokreni provjeravače. Stare dodjele i zaključane predaje ostaju sačuvane.
 
-[Završni prihvat 24J](https://github.com/zljix/labosv2/actions/runs/43959526722) potvrđuje sva četiri cilja, 72 neovisna C++ prijevoda i 24 stvarne dodjele. [Sažetak i otisci](../docs/stage24j-evidence/acceptance-summary.json) povezuju provjere s isporučenim provjeravačem.
+[Završni prihvat 24J](https://github.com/zljix/labosv2/actions/runs/43959526722) potvrđuje sva četiri cilja, 72 neovisna C++ prijevoda i 24 stvarne dodjele. [Sažetak i otisci](docs/stage24j-evidence/acceptance-summary.json) povezuju provjere s isporučenim provjeravačem.
 
 ## 24I — meteorološka stanica i regulator
 
-Izdanje **0.14.7-beta.1** dodaje dvije rubrike i osam kombinacija, ukupno **184/268**. Stanica provjerava tri neovisna nova očitanja i primljene OLED piksele; regulator dodaje oba smjera histereze, granične AHT10 uzorke i stvarne servo impulse. [Opseg, kriteriji i provjere 24I](../docs/stage24i-environment.md). Nema nove SQL migracije. Sačuvaj bazu, konfiguraciju i sesije; zamijeni kompletan paket, pokreni postojeći migrate i ponovno pokreni provjeravače. Stare dodjele i zaključane predaje ostaju sačuvane.
+Izdanje **0.14.7-beta.1** dodaje dvije rubrike i osam kombinacija, ukupno **184/268**. Stanica provjerava tri neovisna nova očitanja i primljene OLED piksele; regulator dodaje oba smjera histereze, granične AHT10 uzorke i stvarne servo impulse. [Opseg, kriteriji i provjere 24I](docs/stage24i-environment.md). Nema nove SQL migracije. Sačuvaj bazu, konfiguraciju i sesije; zamijeni kompletan paket, pokreni postojeći migrate i ponovno pokreni provjeravače. Stare dodjele i zaključane predaje ostaju sačuvane.
 
 Provjera OLED-a uspoređuje cijele brojeve, uključujući predznak i decimalni dio. Privatni red provjera nakon SQL deadlocka ograničeno ponavlja DB preuzimanje ili potpuno vraćenu transakciju rezultata; dva vala po 30 sintetičkih predaja prošla su bez udvostručavanja.
 
 ## 24H — zasloni i SPI uređaji
 
-Izdanje **0.14.6-beta.1** dodaje osam rubrika i 32 kombinacije: ukupno **176/268**. OLED, LCD, TM1637, ST7735 i BMP280 SPI provjeravaju se iz stvarnih prijenosa i memorije uređaja. [Opseg, kriteriji i provjere 24H](../docs/stage24h-displays.md). Nema nove SQL migracije. Sačuvaj bazu, konfiguraciju i sesije; zamijeni kompletan paket, pokreni postojeći migrate i ponovno pokreni provjeravače. Ranije predaje ostaju vezane uz svoje uvjete.
+Izdanje **0.14.6-beta.1** dodaje osam rubrika i 32 kombinacije: ukupno **176/268**. OLED, LCD, TM1637, ST7735 i BMP280 SPI provjeravaju se iz stvarnih prijenosa i memorije uređaja. [Opseg, kriteriji i provjere 24H](docs/stage24h-displays.md). Nema nove SQL migracije. Sačuvaj bazu, konfiguraciju i sesije; zamijeni kompletan paket, pokreni postojeći migrate i ponovno pokreni provjeravače. Ranije predaje ostaju vezane uz svoje uvjete.
 
 ## 24G — A4988 i koračni motor
 
-Izdanje **0.14.5-beta.1** dodaje tri rubrike i 12 kombinacija: ukupno **144/268**. [Opseg i provjere 24G](../docs/stage24g-steppers.md). ENABLE isključuje pobudu, translator broji dalje; RESET ne referencira osovinu. Upute za nadogradnju i kriteriji nalaze se u odjeljku 24G na kraju dokumenta. Nema nove SQL migracije.
+Izdanje **0.14.5-beta.1** dodaje tri rubrike i 12 kombinacija: ukupno **144/268**. [Opseg i provjere 24G](docs/stage24g-steppers.md). ENABLE isključuje pobudu, translator broji dalje; RESET ne referencira osovinu. Upute za nadogradnju i kriteriji nalaze se u odjeljku 24G na kraju dokumenta. Nema nove SQL migracije.
 
 ## 24F — relej, zvuk, servo i DC motori
 
-Izdanje 0.14.4-beta.1 dodaje sedam rubrika 24F-…@1 i 28 kombinacija (ukupno 132/268). Objavljene upute opisuju stvarne kontakte, impulse, tonove, potpisani prosječni napon, vremenski slijed i tolerancije. [Opseg i provjere 24F](../docs/stage24f-actuators.md).
+Izdanje 0.14.4-beta.1 dodaje sedam rubrika 24F-…@1 i 28 kombinacija (ukupno 132/268). Objavljene upute opisuju stvarne kontakte, impulse, tonove, potpisani prosječni napon, vremenski slijed i tolerancije. [Opseg i provjere 24F](docs/stage24f-actuators.md).
 
 Nema nove SQL migracije. Prije nadogradnje sačuvaj bazu i privatnu konfiguraciju. Zamijeni programski paket, zadrži sesije/konfiguraciju, pokreni postojeći migrate i ponovno pokreni Linux provjeravače. Ranije verzije rubrika i zaključane predaje ostaju izvršive uz stare uvjete. Nova objava izričito bira novu rubriku.
 
 # Labosv2 · školski paket · etapa 24N
 
-Prethodno izdanje 0.13.8-beta.1 pripremilo je školski pilot, obrazac opažanja i razvojni pokus 30 + 1; vidi [23I](../docs/stage23i-pilot.md). Etapa 23H dodala je postignuća, izvoze, komentare i korekcije, arhiviranje, čuvanje međurevizija te privatne kopije i povrat. Postupak i provjere su u [izvješću 23H](../docs/stage23h-reports-administration.md). [Raniji zapis integracije 23F](https://github.com/zljix/labosv2/actions/runs/43738711916) ostaje povijesni dokaz. Stvarni školski pilot ostaje zasebna provjera.
+Prethodno izdanje 0.13.8-beta.1 pripremilo je školski pilot, obrazac opažanja i razvojni pokus 30 + 1; vidi [23I](docs/stage23i-pilot.md). Etapa 23H dodala je postignuća, izvoze, komentare i korekcije, arhiviranje, čuvanje međurevizija te privatne kopije i povrat. Postupak i provjere su u [izvješću 23H](docs/stage23h-reports-administration.md). [Raniji zapis integracije 23F](https://github.com/zljix/labosv2/actions/runs/43738711916) ostaje povijesni dokaz. Stvarni školski pilot ostaje zasebna provjera.
 
 Etapa 23A priprema postojeći laboratorij za školski Apache/PHP/MySQL smjer i dokazuje ponovno izvršavanje izvan učenikova preglednika. Polazište je `zljix/labos@3c4a281` (0.12.9), uključujući posljednju doradu vodova. Ovaj razvoj objavljuje se u `zljix/labosv2`.
 
-**Dostupno:** simulator, postojeći projekti i izvozi, školski paket, PHP provjera preduvjeta, MySQL migracije, početni administrator, prijava/odjava, uloge, upravljanje računima i lozinkama, razredi, CSV uvoz, pozivni kodovi, potvrda učenika i verzionirane dodjele vježbi te raniji ograničeni dokaz tipkala/LED-ice, poslužiteljski pokušaji, nepromjenjive radne revizije, automatsko spremanje, usporedba sukoba i nastavnički pregled rada. **Službeno bodovanje sada pokriva 268 od 268 kombinacija.** Etapa 24E dodaje šest rubrika enkodera i IR-a; [upute i provjere](../docs/stage24e-events.md). Završetak, zaključavanje, povijest i dopuštena dorada dostupni su u 23F. Izvorni plan od 14. 11. 2026. zadržan je.
+**Dostupno:** simulator, postojeći projekti i izvozi, školski paket, PHP provjera preduvjeta, MySQL migracije, početni administrator, prijava/odjava, uloge, upravljanje računima i lozinkama, razredi, CSV uvoz, pozivni kodovi, potvrda učenika i verzionirane dodjele vježbi te raniji ograničeni dokaz tipkala/LED-ice, poslužiteljski pokušaji, nepromjenjive radne revizije, automatsko spremanje, usporedba sukoba i nastavnički pregled rada. **Službeno bodovanje sada pokriva 268 od 268 kombinacija.** Etapa 24E dodaje šest rubrika enkodera i IR-a; [upute i provjere](docs/stage24e-events.md). Završetak, zaključavanje, povijest i dopuštena dorada dostupni su u 23F. Izvorni plan od 14. 11. 2026. zadržan je.
 
 ## Izgradnja
 
@@ -452,7 +468,7 @@ Učenik vidi **Moji bodovi**, kriterije i scenarije; nastavnik iste bodove vidi 
 
 Radnik ima 180 sekundi za isporuku. Istekla isporuka se odbija, a sljedeći prolaz označava tehnički neuspjeh. Učenik nakon tehničke pogreške ili ograničenja može zatražiti **Provjeri spremljenu reviziju / ponovi**. Aktivna i već uspješno dovršena provjera ne udvostručuju se. Nakon prestanka radnika poslovi ostaju na čekanju do njegova ponovnog pokretanja. Pri punom redu spremanje rada nastavlja se, a provjeru treba zatražiti naknadno.
 
-Bodovi su povratna informacija prema objavljenoj rubrici; nisu automatska školska ocjena niti dokaz autorstva. Završetak i zaključavanje predaje dostupni su u 23F. [Dokazi i ograničenja](../docs/stage23e-grading.md).
+Bodovi su povratna informacija prema objavljenoj rubrici; nisu automatska školska ocjena niti dokaz autorstva. Završetak i zaključavanje predaje dostupni su u 23F. [Dokazi i ograničenja](docs/stage23e-grading.md).
 
 
 ## 23F · završetak, zaključana predaja i dopuštena dorada
@@ -471,7 +487,7 @@ Zaključani sadržaj ostaje za pregled. Lokalni pokus otvori u zasebnoj kopiji. 
 
 Provjere: `npm run test:school-finish-ui`, `npm run test:school-sync`, `npm run test:school-submissions`, `npm run test:school-work-ui`. API integracija predaja koristi vlastitu praznu bazu `labosv2_test_submissions`, a React tijek svoju `labosv2_test_work_ui`.
 
-[Detaljan postupak, model predaja i granice 23F](../docs/stage23f-submissions.md). Javna Pages adresa nema PHP/MySQL; prijavu i službenu evidenciju omogućuje školska instalacija.
+[Detaljan postupak, model predaja i granice 23F](docs/stage23f-submissions.md). Javna Pages adresa nema PHP/MySQL; prijavu i službenu evidenciju omogućuje školska instalacija.
 
 
 ## 23G · registar i proširenje bodovanja
@@ -550,7 +566,7 @@ php tools/console.php restore /srv/labosv2-private/povrat.php /srv/labosv2-backu
 
 Povrat odbija nepraznu bazu, neodgovarajuće migracije ili ključ, postojeće sesije i oštećenu ili nepotpunu kopiju. Uvoz ostaje jedna transakcija, uz uključene strane ključeve. Raniji izvještaji se čuvaju; nezavršene isporuke provjeravača vraćaju se u red. Stare prijave ne prenose se i korisnici se ponovno prijavljuju. Nema automatskog prepisivanja žive školske baze. Windows koristi iste CLI naredbe uz stvarne lokalne putanje; ciljna Windows provjera ostaje zasebna stavka.
 
-[Opseg, provjere i ograničenja 23H](../docs/stage23h-reports-administration.md). Stvarni školski pilot 23I zahtijeva školsku instalaciju i učeničke uređaje.
+[Opseg, provjere i ograničenja 23H](docs/stage23h-reports-administration.md). Stvarni školski pilot 23I zahtijeva školsku instalaciju i učeničke uređaje.
 
 
 ## 23I · priprema i mjerenje pilota
@@ -561,7 +577,7 @@ Na stranici **Školski račun → Školski pilot** otvori obrazac opažanja. Pra
 
 Razvojni izvor sadrži test:school-load. Koristi PHP CLI i zasebnu praznu MySQL bazu labosv2_test_* s ograničenim testnim računom, iste testne varijable kao ostale integracije te Linux izolaciju. Ne usmjerava se na školsku adresu ni evidenciju. Actions pokreće pokus za 30 sintetskih učenika, 90 spremanja i 30 neovisno ocijenjenih predaja; rezultat i obnovljeni ZIP čuva kao artefakte 23I.
 
-Na stvarnom školskom Apacheu provedi i zasebnu provjeru točnih resursa i MIME tipova iz razvojnog izvora naredbom school:host, uz LAB_SCHOOL_URL s pouzdanim HTTPS certifikatom. Ta provjera ne zamjenjuje prijavu i školski pilot. [Postupak i granice 23I](../docs/stage23i-pilot.md).
+Na stvarnom školskom Apacheu provedi i zasebnu provjeru točnih resursa i MIME tipova iz razvojnog izvora naredbom school:host, uz LAB_SCHOOL_URL s pouzdanim HTTPS certifikatom. Ta provjera ne zamjenjuje prijavu i školski pilot. [Postupak i granice 23I](docs/stage23i-pilot.md).
 
 
 ## 24A–24B · zamrznuti uvjeti i ESP32-S3 C++
@@ -574,32 +590,32 @@ S3 C++ koristi funkcionalni simulator, a WASM nije firmware za fizičku pločicu
 
 Bez prevoditelja prihvaća se samo identičan izvor iz instaliranog pouzdanog kataloga. Izmijenjeni izvor ostaje bez bodova uz objašnjenje. Učenikov `s3-build.json` nikad nije izvor službenog rezultata. Pogreška programa razlikuje se od nedostupnog alata i prekoračenja izvršnih ograničenja.
 
-[Potpuni opseg, provjere i otvorene etape](../docs/stage24ab-contract.md). Stvarni školski pilot, Windows posrednik i skupno memorijsko ograničenje ostaju zasebni uvjeti prihvata.
+[Potpuni opseg, provjere i otvorene etape](docs/stage24ab-contract.md). Stvarni školski pilot, Windows posrednik i skupno memorijsko ograničenje ostaju zasebni uvjeti prihvata.
 
 ## 24C Analogni ulazi i ADC PWM
 
 Izdanje 0.14.2-beta.1 dodaje osam novih rubrika s provjeravačem 24C.1, ukupno 52/268 kombinacija. Nova ADC/PWM rubrika provjerava stvarni radni omjer kroz raspon, a prethodni digitalni prag ostaje zaseban. NTC, TEMT6000, joystick, plamen, zvuk, LM35/NTC i četiri neovisna ulaza koriste iste izolirane izvršne putove na MicroPythonu S3, S3 C++, Unu i Nanu.
 
-Pri nadogradnji sačuvaj konfiguraciju, sesije i bazu, zamijeni paket, pokreni postojeći migrate i ponovno pokreni provjeravače. Nema nove SQL migracije. Ranije objavljene rubrike, bodovi i zaključane predaje ostaju neizmijenjeni. [Potpuni opseg i provjere](../docs/stage24c-analog.md). Sljedeća etapa je 24D.
+Pri nadogradnji sačuvaj konfiguraciju, sesije i bazu, zamijeni paket, pokreni postojeći migrate i ponovno pokreni provjeravače. Nema nove SQL migracije. Ranije objavljene rubrike, bodovi i zaključane predaje ostaju neizmijenjeni. [Potpuni opseg i provjere](docs/stage24c-analog.md). Sljedeća etapa je 24D.
 
 
 ## 24D Senzori, CRC i svježina
 
 Izdanje 0.14.2-beta.1 pokriva 80/268 kombinacija. AM2320, DHT11/DHT22, pogreške DHT-a te DS18B20 ROM, razlučivost i pogreške imaju zasebne rubrike na sva četiri cilja. Učenik prije rada vidi rokove, jedinice i kriterije. Početni MicroPython pokus prečestog DHT čitanja treba prilagoditi intervalu senzora.
 
-Nema nove SQL migracije. Sačuvaj konfiguraciju, sesije i bazu, pokreni postojeći migrate i ponovno pokreni provjeravače. Novi dulji senzorski scenariji imaju granice 65 s zidnog i 58 s CPU vremena uz postojeću 180-sekundnu isporuku. [Opseg, provjere i ograničenja](../docs/stage24d-sensors.md). Sljedeća etapa je 24E.
+Nema nove SQL migracije. Sačuvaj konfiguraciju, sesije i bazu, pokreni postojeći migrate i ponovno pokreni provjeravače. Novi dulji senzorski scenariji imaju granice 65 s zidnog i 58 s CPU vremena uz postojeću 180-sekundnu isporuku. [Opseg, provjere i ograničenja](docs/stage24d-sensors.md). Sljedeća etapa je 24E.
 
 ## 24E Enkoder i infracrveno upravljanje
 
 Izdanje 0.14.3-beta.1 pokriva 104/268 kombinacija. Sirovi CLK/DT/SW, dekoder i poskakivanje te NEC impulsi, LED i TX/RX imaju zasebne rubrike na sva četiri cilja. Kriteriji i rokovi su vidljivi prije početka. Novi provjeravač koristi stvarne tragove bridova i električni izlaz; fizički položaj enkodera ne zamjenjuje programski brojač.
 
-Nema nove SQL migracije. Sačuvaj konfiguraciju, sesije i bazu, pokreni postojeći migrate i ponovno pokreni provjeravače. Ranije rubrike i zaključane predaje ostaju neizmijenjene. Novi scenariji zadržavaju 65 s zidnog i 58 s CPU ograničenja. [Opseg i provjere](../docs/stage24e-events.md). Sljedeća etapa je 24F.
+Nema nove SQL migracije. Sačuvaj konfiguraciju, sesije i bazu, pokreni postojeći migrate i ponovno pokreni provjeravače. Ranije rubrike i zaključane predaje ostaju neizmijenjene. Novi scenariji zadržavaju 65 s zidnog i 58 s CPU ograničenja. [Opseg i provjere](docs/stage24e-events.md). Sljedeća etapa je 24F.
 
 
 ## 24G · A4988 i koračni motor
 
 Izdanje 0.14.5-beta.1 uvodi tri rubrike `24G-…@1`, ukupno 144/268 podržanih kombinacija. Broje se valjani STEP impulsi, DIR, svih pet MS načina i stanje translatora. ENABLE HIGH isključuje pobudu motora, dok translator nastavlja brojiti; RESET nije referenciranje fizičke osovine. RESET/SLEEP ignoriraju zadane impulse, a buđenje mora završiti prije novih pogonskih koraka.
 
-Upute prije rada objavljuju motor s 200 punih koraka/okret, napajanje 8–35 V (predložak 12 V), vremenske uvjete i kriterije 3 + 5 + 2 boda. Rubrike za broj koraka i mikrostep provjeravaju tri ciklusa; kontrolna rubrika jedan potpuni slijed s ENABLE, RESET i SLEEP. [Opseg i provjere](../docs/stage24g-steppers.md).
+Upute prije rada objavljuju motor s 200 punih koraka/okret, napajanje 8–35 V (predložak 12 V), vremenske uvjete i kriterije 3 + 5 + 2 boda. Rubrike za broj koraka i mikrostep provjeravaju tri ciklusa; kontrolna rubrika jedan potpuni slijed s ENABLE, RESET i SLEEP. [Opseg i provjere](docs/stage24g-steppers.md).
 
 Nema nove SQL migracije. Sačuvaj privatnu konfiguraciju, sesije i bazu; zamijeni paket, pokreni postojeći migrate i ponovno pokreni provjeravače. Nastavnik novu rubriku izričito bira pri objavi zadatka. Sljedeća je etapa 24H.

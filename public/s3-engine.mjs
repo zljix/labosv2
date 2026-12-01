@@ -46,7 +46,7 @@ export async function createS3Engine(bytes,circuit,send,options={}){
   lab_clock:us=>{const now=host.ticksUs();return (us?Math.floor(now):Math.floor(now/1000))|0;},
   // Zero-duration yield uses wrap()'s bounded 8 ms scheduling budget. Creating
   // a browser timer for every DS18B20 busy-bit poll slowed 750 ms to seconds.
-  lab_delay:(amount,micro)=>{const us=(amount>>>0)*(micro?1:1000);step(us);frame(!micro&&(amount>>>0)>=16);return options.clock||micro||!us?0:pause(options.fast?0:amount>>>0);},
+  lab_delay:(amount,micro)=>{const us=(amount>>>0)*(micro?1:1000);if(options.observeDelay&&us>=100000)frame(true);step(us);frame(!micro&&(amount>>>0)>=16);return options.clock||micro||!us?0:pause(options.fast?0:amount>>>0);},
   lab_serial:(op,value)=>{if(op===0){if(value<=0)return -22;baud=value;return 0;}if(op===1)return rx.length;if(op===2)return rx.shift()??-1;if(op===3)return rx[0]??-1;if(op===4){if(!baud)return -16;if(serialBytes.length<8192)serialBytes+=String.fromCharCode(value&255);else dropped++;return 0;}return -22;},
   lab_i2c_config:(id,sda,scl,freq)=>{if(freq){pin(sda);pin(scl);}return host.i2cConfig(id,sda,scl,freq);},
   lab_i2c_tx:(id,addr,ptr,n,stop)=>{if(n<0||n>128)return -22;const bytes=new Uint8Array(instance.exports.memory.buffer,ptr,n).slice();return n?host.i2cTx(id,addr,bytes,!!stop):host.i2cProbe(id,addr)?0:-19;},

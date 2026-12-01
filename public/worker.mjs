@@ -5,7 +5,7 @@ import { observeLoopOutput } from './loop-worksheet.mjs';
 import { observeEchoBus } from './i2c-worksheet.mjs';
 
 let active = false;
-let host;
+let host, sampleTimer;
 let session = 0;
 let consoleChunk = '';
 let dropped = 0;
@@ -26,13 +26,32 @@ function stdout(bytes) {
 }
 
 self.onmessage = async ({ data }) => {
-  if (data.type === 'input') { host?.input(data); return; }
+  if (data.type === 'input') {
+    if (data.endWorksheetClock) clearInterval(sampleTimer);
+    else host?.input(data);
+    return;
+  }
   if (data.type !== 'run' || active) return;
   active = true;
   session = data.session;
   let echo, loop;
   try {
-    host = createHost(send, data.config);
+    // A polling quadrature decoder must see each simulated edge even when a
+    // background browser delays worker timers. Python sleeps advance the clock
+    // by their declared duration. Yield to incoming inputs at least every 10 ms.
+    let encoderUs = 0;
+    const preciseEncoder = data.config?.measureEncoder === true;
+    host = createHost(send, preciseEncoder ? { ...data.config, nowUs: () => encoderUs } : data.config);
+    if (preciseEncoder) {
+      let nextYield = 0;
+      host.scheduleSleep = (resume, ms) => {
+        const elapsed = Math.max(0.05, ms);
+        encoderUs += 1000 * elapsed;
+        if (encoderUs < nextYield) { queueMicrotask(resume); return; }
+        nextYield = encoderUs + 10000;
+        setTimeout(resume, Math.min(100, Math.max(10, elapsed)));
+      };
+    }
     if (data.config?.loopWorksheet) loop = observeLoopOutput(host, text => send({type:'loopFirstLine',text}));
     if (data.config?.echoWorksheet) echo = observeEchoBus(host);
     const frames = data.config?.frameWorksheet ? observeFramePair(host) : undefined;
@@ -57,6 +76,7 @@ self.onmessage = async ({ data }) => {
     }
     mp.FS.writeFile('/main.py', data.code);
     send({ type: 'ready' });
+    if (data.config?.worksheetClock) sampleTimer = setInterval(() => host.flush(), 35);
     host.flush();
     await mp.runPython("exec(compile(open('/main.py').read(), 'main.py', 'exec'))");
     host.flush();
@@ -70,5 +90,7 @@ self.onmessage = async ({ data }) => {
     host?.flush();
     flushConsole();
     send({ type: 'error', message: String(error?.message ?? error).slice(0, 8192) });
+  } finally {
+    clearInterval(sampleTimer);
   }
 };

@@ -732,9 +732,9 @@ export default function App() {
   const sheetKey=lab?'lab/'+lab:ursWork?'guided/'+ursWork.lessonId+'/'+ursWork.variantId:
     introWork?'intro/'+introWork.lessonId:standaloneKey && Object.hasOwn(starterCodes,standaloneKey)?standaloneKey:'';
   const worksheet=worksheetFor(sheetKey);
-  const currentWorksheetRun = (worksheet?.code==='OP-14'||worksheet?.code==='OP-16'||worksheet?.code==='OP-17') && runtime.runSource?.id===p.id && runtime.runSource.entryFile===p.entryFile &&
+  const currentWorksheetRun = (/^OP-0[1-9]$/.test(worksheet?.code??'')||worksheet?.code==='OP-10'||worksheet?.code==='OP-11'||worksheet?.code==='OP-12'||worksheet?.code==='OP-13'||worksheet?.code==='OP-14'||worksheet?.code==='OP-16'||worksheet?.code==='OP-17') && runtime.runSource?.id===p.id && runtime.runSource.entryFile===p.entryFile &&
               runtime.runSource.board.id===p.board.id && JSON.stringify(runtime.runSource.circuit)===JSON.stringify(p.circuit) &&
-              [runtime.runSource.files,p.files].every(files=>Object.keys(files).every(name=>name==='radni-list-biljeske.txt'||(worksheet?.code==='OP-14' && name==='avr-build.json')||p.files[name]===runtime.runSource?.files[name]));
+              [runtime.runSource.files,p.files].every(files=>Object.keys(files).every(name=>name==='radni-list-biljeske.txt'||(/^OP-(0[1-9]|1[0-4])$/.test(worksheet?.code??'') && ['avr-build.json','s3-build.json'].includes(name))||p.files[name]===runtime.runSource?.files[name]));
   const assigned=assignment?.task?.definition;
   const taskKey = lab ? 'urs-lv/'+lab : practice ? practice.track+'/'+practice.exercise : '';
   const rubricVersion = projectCollectionVersion(taskKey,p,assignment?.task?.rubric?.profileId);
@@ -1076,6 +1076,13 @@ export default function App() {
           {worksheet && <WorksheetPanel sheet={worksheet} source={p.title}
             loopProject={worksheet.code==='OP-15'?p:undefined}
             saveFile={readSchoolBinding(p)?.status==='locked'?undefined:(file,text)=>ws.change('Dnevnik OP-15',doc=>{if(doc.id===p.id)doc.files[file]=text;})}
+            measure={/^OP-0[1-9]$/.test(worksheet.code)?()=>runtime.run(p,false,undefined,worksheet.code):undefined}
+            trialLog={currentWorksheetRun?runtime.trialLog:undefined}
+            calendar={worksheet.code==='OP-10' && currentWorksheetRun?runtime.calendarEvidence:undefined}
+            layout={worksheet.code==='OP-12' && currentWorksheetRun?runtime.layoutEvidence:undefined}
+            blocks={worksheet.code==='OP-11' && currentWorksheetRun?runtime.blockRun:undefined}
+            aht={worksheet.code==='OP-13' && currentWorksheetRun ? runtime.ahtEvidence:undefined}
+            setHumidity={worksheet.code==='OP-13' && currentWorksheetRun && p.circuit.kind==='editable' ? (humidity:number)=>{const device=p.circuit.kind==='editable' && p.circuit.components.find(d=>d.kind==='aht10');if(device)runtime.input(device.id,{humidity,temperature:24});}:undefined}
             oled={worksheet.code==='OP-14' && currentWorksheetRun ? runtime.oledEvidence:undefined}
             frames={worksheet.code==='OP-17' && currentWorksheetRun ? runtime.worksheetFrames:undefined}
             echo={worksheet.code==='OP-16' && currentWorksheetRun ? runtime.echoResult:undefined}

@@ -80,3 +80,15 @@ export function createHost(send, initial = {}) {
     flush: publish,
   };
 }
+
+// Capture the submitted program's last two display writes before UI frame throttling.
+export function observeFramePair(host) {
+  const frames = [];
+  const display = host.frame.bind(host);
+  host.frame = bytes => {
+    if (frames.length === 2) frames.shift();
+    frames.push(bytes.length === 1024 ? Array.from(bytes) : []);
+    display(bytes);
+  };
+  return frames;
+}

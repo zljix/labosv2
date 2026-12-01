@@ -87,7 +87,7 @@ print("Procitano:", i2c.readfrom(0x38, len(podaci)))
   },
   frame: {
     title: 'Izvorni framebuf',
-    hint: 'Piksele crta izvorni MicroPython framebuf. Ovo je dokaz modula; upravljački program SSD1306 slijedi u etapi 4.',
+    hint: 'Piksele crta izvorni MicroPython framebuf. Promijeni položaj natpisa i provjeri koji se pikseli promijene.',
     code: `# Nacrtaj okvir i tekst u memoriji, zatim pošalji cijelu sliku u simulirani
 # prikaz.
 

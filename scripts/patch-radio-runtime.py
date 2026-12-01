@@ -13,3 +13,20 @@ marker='// Lab: proxy state is scoped to this ES module instance, never shared b
 if not s.startswith(marker):
     if s.count('    let Module = {};')!=1: raise RuntimeError('MicroPython proxy scope context mismatch')
     p.write_text(marker+s.replace('    let Module = {};','    Module = {};',1))
+
+# A finalizer can run while the next replay is loading, or after it reuses an ID.
+before = '''    globalThis.pyProxyFinalizationRegistry = new FinalizationRegistry(
+        (cRef) => {
+            globalThis.proxy_js_map.delete(cRef);
+            Module.ccall("proxy_c_free_obj", "null", ["number"], [cRef]);'''
+after = '''    const ownerModule = Module;
+    const ownerProxyMap = globalThis.proxy_js_map;
+    globalThis.pyProxyFinalizationRegistry = new FinalizationRegistry(
+        (cRef) => {
+            ownerProxyMap.delete(cRef);
+            ownerModule.ccall("proxy_c_free_obj", "null", ["number"], [cRef]);'''
+s = p.read_text()
+if after not in s:
+    if s.count(before) != 1:
+        raise RuntimeError('MicroPython finalizer context mismatch')
+    p.write_text(s.replace(before, after))

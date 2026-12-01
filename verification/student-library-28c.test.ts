@@ -109,6 +109,36 @@ async function compileInBrowser(project: Project) {
   });
 }
 
+test('delayed proxy cleanup belongs to the MicroPython run that created it', async (t) => {
+  const cleanups: Array<(id: number) => void> = [];
+  const registry = globalThis.FinalizationRegistry;
+  t.after(() => { globalThis.FinalizationRegistry = registry; });
+  globalThis.FinalizationRegistry = class<T> extends registry<T> {
+    constructor(cleanup: (held: T) => void) {
+      super(() => {});
+      cleanups.push((id) => cleanup(id as T));
+    }
+  };
+
+  const previous = await loadMicroPython({});
+  const oldMap = (globalThis as any).proxy_js_map as Map<number, WeakRef<object>>;
+  previous.pyimport('sys');
+  previous.pyimport('os');
+  const [sysId, osId] = [...oldMap.keys()].slice(-2);
+  const nextLoad = loadMicroPython({});
+  cleanups[0](sysId);
+  const next = await nextLoad;
+  next.pyimport('sys');
+  const os = next.pyimport('os');
+  const nextMap = (globalThis as any).proxy_js_map as Map<number, WeakRef<object>>;
+  assert.equal(nextMap.get(osId)?.deref(), os);
+  cleanups[0](osId);
+  assert.equal(oldMap.has(sysId), false);
+  assert.equal(oldMap.has(osId), false);
+  assert.equal(nextMap.get(osId)?.deref(), os);
+  assert.equal(typeof os.getcwd(), 'string');
+});
+
 for (const target of ['micropython', 's3-cpp']) {
   test(
     '28C library A/B and actual S1–S3 outputs · ' + target,

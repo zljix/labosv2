@@ -6187,10 +6187,12 @@ function proxy_js_init() {
     globalThis.proxy_js_ref_map.set(globalThis, 0);
     globalThis.proxy_js_map = new Map();
     globalThis.proxy_js_existing = [undefined];
+    const ownerModule = Module;
+    const ownerProxyMap = globalThis.proxy_js_map;
     globalThis.pyProxyFinalizationRegistry = new FinalizationRegistry(
         (cRef) => {
-            globalThis.proxy_js_map.delete(cRef);
-            Module.ccall("proxy_c_free_obj", "null", ["number"], [cRef]);
+            ownerProxyMap.delete(cRef);
+            ownerModule.ccall("proxy_c_free_obj", "null", ["number"], [cRef]);
         },
     );
 }

@@ -54,7 +54,8 @@ test(
     await expect(button('Pokreni program A')).toBeVisible();
     await go('?izbornik=putanje');
     await p.getByRole('button', { name: /Internet stvari 2/ }).click();
-    await expect(p.locator('.g4-list a')).toHaveCount(20);
+    await expect(p.locator('.g4-list a')).toHaveCount(21);
+    await expect(p.getByRole('link', { name: /Z5\.3.*90 min/ })).toHaveAttribute('href', '?putanja=iot2&vjezba=Z5.3');
     await p.getByRole('link', { name: /I14.*Završna postaja/ }).click();
     await button('Pošalji mjerenje s čvora').click();
     await expect(p.getByText('Odgovor 201', { exact: true })).toBeVisible({ timeout: 18000 });
@@ -136,7 +137,8 @@ test(
     assert.match(u9xml,/Podražaji i vremena oba pokusa su isti/);
     assert.match(u9xml,/Bez odziva u promatranom intervalu/);
     await go('?putanja=us2');
-    await expect(p.locator('.g4-list a')).toHaveCount(25);
+    await expect(p.locator('.g4-list a')).toHaveCount(26);
+    await expect(p.getByRole('link', { name: /Z5\.3.*90 min/ })).toHaveAttribute('href', '?putanja=us2&vjezba=Z5.3');
     await p.getByRole('link', { name: /PLC01.*Panel i ciklus/ }).click();
     await expect(p.getByRole('heading', { name: 'Panel i ciklus' })).toBeVisible();
     await p

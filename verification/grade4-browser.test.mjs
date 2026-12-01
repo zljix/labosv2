@@ -256,7 +256,8 @@ test('28F combines both programs, carries the real I5 database to I6 and freezes
  assert.equal(JSON.parse(strFromU8(client['predaja/I12.3.json'])).clientLabels.empty,'Nema uzoraka za odabrani raspon.');
  await p.goto(root+'?putanja=us2&vjezba='+encodeURIComponent('Š-Z1.1'));
  await p.getByLabel(/Dodaj dokaz/).setInputFiles({name:'dodiri.csv',mimeType:'text/csv',buffer:Buffer.from('x,y\n2,3')});
- await expect(btn('Ukloni prilog dodiri.csv')).toBeVisible();
+ await expect(p.getByRole('combobox',{name:'Vrsta dokaza za dodiri.csv'})).toBeVisible();
+ await expect(btn('Ukloni dodiri.csv')).toBeVisible();
  await p.getByLabel('Predviđanje, opažanja i zaključak').fill('Dodir je izmjeren na fizičkoj postaji.');
  const school=await seal();assert.equal(strFromU8(school['predaja/prilozi/dodiri.csv']),'x,y\n2,3');
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);

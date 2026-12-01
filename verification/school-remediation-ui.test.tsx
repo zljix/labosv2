@@ -18,6 +18,9 @@ collect(JSON.parse(readFileSync('verification/fixtures/24o-report-samples.json',
 reports.push(JSON.parse(readFileSync('verification/fixtures/26n-v21-report.json','utf8')));
 reports.push(JSON.parse(readFileSync('verification/fixtures/27a-plc02-report.json','utf8')));
 reports.push(JSON.parse(readFileSync('verification/fixtures/28c-us2-u9-report.json','utf8')));
+// Saved results of the school worker for the published worksheet and pilot starters.
+const worksheetReports = JSON.parse(readFileSync('verification/fixtures/28p-report-samples.json','utf8'));
+reports.push(...worksheetReports);
 test('renders saved reports from every published family using their recorded observations or criteria',()=>{
   assert(reports.length>=19);
   const families=new Set<string>();
@@ -28,6 +31,15 @@ test('renders saved reports from every published family using their recorded obs
     assert.equal(rows.length,report.samples?.length??0);
     const html=renderToStaticMarkup(<GradingReport grading={{points:report.points,maxPoints:report.maxPoints,status:report.status,report}}/>);
     assert(!/undefined|NaN|Infinity/.test(html),report.profileId);
+    if (worksheetReports.includes(report)) {
+      assert(report.criteria.length > 0);
+      assert.equal(report.criteria.reduce((sum:number, c:any) => sum + c.points, 0), report.points);
+      assert(html.includes(report.points + ' / ' + report.maxPoints + ' potvrđenih bodova'));
+      for (const criterion of report.criteria) {
+        assert(html.includes(renderToStaticMarkup(<>{criterion.description}</>)), criterion.id);
+        assert(html.includes(renderToStaticMarkup(<small>{criterion.explanation}</small>)), criterion.id);
+      }
+    }
     if(schema.kind==='collection'){
       assert.equal(report.points,10);
       assert.match(html,/10 \/ 10 potvrđenih bodova/);

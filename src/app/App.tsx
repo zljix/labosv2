@@ -1073,6 +1073,8 @@ export default function App() {
             {p.radio && <button onClick={()=>openDialog('radio')}>Otvori radijsku postaju</button>}
           </div>}
           {worksheet && <WorksheetPanel sheet={worksheet} source={p.title}
+            loopProject={worksheet.code==='OP-15'?p:undefined}
+            saveFile={readSchoolBinding(p)?.status==='locked'?undefined:(file,text)=>ws.change('Dnevnik OP-15',doc=>{if(doc.id===p.id)doc.files[file]=text;})}
             frames={worksheet.code==='OP-17' && currentWorksheetRun ? runtime.worksheetFrames:undefined}
             echo={worksheet.code==='OP-16' && currentWorksheetRun ? runtime.echoResult:undefined}
             notes={p.files['radni-list-biljeske.txt']} save={assignment && (!standaloneKey || readSchoolBinding(p)?.status==='locked')?undefined:text=>ws.change('Dnevnik radnog lista',doc=>{if(doc.id===p.id)doc.files['radni-list-biljeske.txt']=text;})}

@@ -1,6 +1,7 @@
 import { loadMicroPython } from './runtime/micropython.mjs';
 import { createHost, observeFramePair } from './host.mjs';
 
+import { observeLoopOutput } from './loop-worksheet.mjs';
 import { observeEchoBus } from './i2c-worksheet.mjs';
 
 let active = false;
@@ -29,15 +30,16 @@ self.onmessage = async ({ data }) => {
   if (data.type !== 'run' || active) return;
   active = true;
   session = data.session;
-  let echo;
+  let echo, loop;
   try {
     host = createHost(send, data.config);
+    if (data.config?.loopWorksheet) loop = observeLoopOutput(host, text => send({type:'loopFirstLine',text}));
     if (data.config?.echoWorksheet) echo = observeEchoBus(host);
     const frames = data.config?.frameWorksheet ? observeFramePair(host) : undefined;
     const mp = await loadMicroPython({
       heapsize: 4 * 1024 * 1024,
       pystack: 16384,
-      stdout, stderr: stdout, linebuffer: false,
+      stdout: loop ? bytes => { loop.output(bytes); stdout(bytes); } : stdout, stderr: stdout, linebuffer: false,
     });
     mp._module.labHost = host;
     mp.FS.writeFile('/machine.py', data.machine);
@@ -59,6 +61,7 @@ self.onmessage = async ({ data }) => {
     await mp.runPython("exec(compile(open('/main.py').read(), 'main.py', 'exec'))");
     host.flush();
     flushConsole();
+    if (loop) send({type:'loopResult', result:loop.finish(true)});
     if (echo) send({type:'echoWorksheet', result:echo()});
     if (frames) send({ type: 'worksheetFrames', frames });
     send({ type: 'done' });

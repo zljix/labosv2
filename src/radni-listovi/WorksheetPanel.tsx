@@ -1,3 +1,5 @@
+import {LoopPanel, loopReport} from './LoopPanel';
+import type {Project} from '../project/model';
 import type { EchoResult } from '../runtime/useRuntime';
 import { useMemo } from 'react';
 import { frameImage } from './frameImages';
@@ -12,6 +14,7 @@ export function WorksheetPanel({
   notes = '',
   save,
   answers = [],
+  loopProject, saveFile,
   frames,
   echo,
 }: {
@@ -20,6 +23,8 @@ export function WorksheetPanel({
   notes?: string;
   save?: (s: string) => void;
   answers?: string[];
+  loopProject?: Project;
+  saveFile?: (file:string,text:string)=>void;
   frames?: number[][];
   echo?: EchoResult;
 }) {
@@ -32,6 +37,7 @@ export function WorksheetPanel({
       return [{ label: i ? 'B · nakon pomaka' : 'A · prije pomaka', bytes }];
     });
     const text = notes ? [...answers, 'Moj zapis pokusa', notes] : [...answers];
+    if (loopProject) text.push(...loopReport(loopProject));
     if (echo) text.push('Trag transakcija na adresi 0x38',
       ...echo.rows.map(r => [r.phase, r.operation, r.value].join(' · ')),
       ...(echo.omitted ? ['Dodatni događaji: ' + echo.omitted] : []),
@@ -58,6 +64,7 @@ export function WorksheetPanel({
       <p>
         <strong>Dokaz za predaju</strong> {sheet.proof}
       </p>
+      {loopProject && <LoopPanel key={loopProject.id} project={loopProject} save={saveFile}/> }
       {sheet.code === 'OP-16' && <section>
         <h4>Trag I2C prijenosa</h4>
         {!echo ? <p>Pokreni MicroPython program. Zatim ovdje usporedi povratne bajtove i stanje uređaja.</p> : <>

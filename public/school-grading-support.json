@@ -1,11 +1,11 @@
 {
   "format": "labosv2-grading-coverage",
   "version": 1,
-  "sourceVersion": "0.18.0-beta.9",
+  "sourceVersion": "0.18.0-beta.10",
   "totals": {
     "exercises": 226,
     "combinations": 529,
-    "supported": 486
+    "supported": 487
   },
   "collections": [
     {
@@ -12101,19 +12101,40 @@
       "id": "izborni/OP-15/micropython",
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
-        "U pripremljenom simulatoru usporedi petlju s čekanjem i zadani primjer bez čekanja. Predaj opaženi odziv na Zaustavi i dokaz novog uspješnog pokretanja."
+        "Predaj Word s vremenima ispisa A, načinom završetka B i porukom C. U zaključku navedi oba izmjerena razmaka i objasni razliku između završetka programa i prisilnog prekida. Vrijeme povrata upravljanja nakon pritiska tipke opažanje je na tvojem uređaju."
       ],
       "grading": {
-        "status": "unsupported",
-        "profileId": null,
-        "checkerVersion": null,
-        "title": null,
-        "instructions": null,
-        "criteria": [],
-        "maxPoints": null,
-        "reason": "Nastavnik pregledava program, trag i Word s učeničkim opažanjima.",
-        "requirement": "Simulator i pripremni kriteriji ostaju dostupni. Službeni bodovi nisu dodijeljeni.",
-        "evidence": null
+        "status": "supported",
+        "profileId": "28J-OP-15@1",
+        "checkerVersion": "28J.1",
+        "title": "OP-15 · Odziv programa i zaustavljanje petlje",
+        "instructions": "U main.py pripremi pokus A, zaustavi izvornu petlju B, odaberi tumačenje i u oporavak.py pripremi pokus C.",
+        "criteria": [
+          {
+            "id": "ispis",
+            "description": "Program A završava nakon tri retka RADIM.",
+            "maxPoints": 2
+          },
+          {
+            "id": "razmak",
+            "description": "Između uzastopnih ispisa u A protekne po 200 ms programskog čekanja.",
+            "maxPoints": 3
+          },
+          {
+            "id": "prekid",
+            "description": "Objasni kako simulator zaustavlja zadanu beskonačnu petlju.",
+            "maxPoints": 2
+          },
+          {
+            "id": "restart",
+            "description": "Program C u novom interpreteru ispisuje samo NOVI POKUS i završava.",
+            "maxPoints": 3
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
+        "evidence": "verification/loop-worksheet.test.ts"
       }
     },
     {

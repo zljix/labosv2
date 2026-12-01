@@ -19227,6 +19227,49 @@
           "wallMsPerTrial": 22000
         }
       }
+    },
+    {
+      "id": "28J-OP-15@1",
+      "taskKey": "izborni/OP-15",
+      "kind": "loop-worksheet",
+      "checkerVersion": "28J.1",
+      "title": "OP-15 · Odziv programa i zaustavljanje petlje",
+      "targets": [
+        "micropython"
+      ],
+      "instructions": "U main.py pripremi pokus A, zaustavi izvornu petlju B, odaberi tumačenje i u oporavak.py pripremi pokus C.",
+      "criteria": [
+        {
+          "id": "ispis",
+          "description": "Program A završava nakon tri retka RADIM.",
+          "maxPoints": 2
+        },
+        {
+          "id": "razmak",
+          "description": "Između uzastopnih ispisa u A protekne po 200 ms programskog čekanja.",
+          "maxPoints": 3
+        },
+        {
+          "id": "prekid",
+          "description": "Objasni kako simulator zaustavlja zadanu beskonačnu petlju.",
+          "maxPoints": 2
+        },
+        {
+          "id": "restart",
+          "description": "Program C u novom interpreteru ispisuje samo NOVI POKUS i završava.",
+          "maxPoints": 3
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "source": "micropython-loop",
+          "intervalMs": 200
+        },
+        "limits": {
+          "wallMsPerTrial": 5000
+        }
+      }
     }
   ]
 }

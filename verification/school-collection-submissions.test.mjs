@@ -57,6 +57,7 @@ test('collection assignment, locked Word, incomplete hand-in, rework and exact t
   }
 
   for (const [code,profile,fixture,points] of [
+    ['OP-15','28J-OP-15@1','loop',[2,3,2,3]],
     ['OP-17','28H-OP-17@1','frame',[2,4,4]],
     ['OP-16','28I-OP-16@1','echo',[1,3,3,3]],
   ]) {
@@ -68,6 +69,7 @@ test('collection assignment, locked Word, incomplete hand-in, rework and exact t
     const started = await ok(student.client.call('begin-attempt', {assignmentId:assignment.id}));
     const attemptId = started.attempt.id, project = started.snapshot.project;
     project.files[project.entryFile] = readFileSync('verification/fixtures/'+fixture+'-worksheet.py', 'utf8');
+    if (code==='OP-15') Object.assign(project.files,{'op15-tumacenje.txt':'worker','oporavak.py':'print("NOVI POKUS")'});
     const saved = (await ok(student.client.call('save-work', {attemptId, project,
       expectedRevision:started.snapshot.revision, requestKey:randomUUID()}))).saved;
     await ok(student.client.call('finish-attempt', {attemptId, expectedRevision:saved.revision,

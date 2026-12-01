@@ -1,5 +1,9 @@
 # Školska predaja i automatsko ocjenjivanje
 
+## Labos 0.18.0-beta.10 · Odziv i prekid petlje (28J)
+
+U Zbirci otvori OP-15. U radnom listu A izvodi učenikov main.py, B izvornu petlju bez čekanja, a C učenikov oporavak.py. Prije izvoza Worda spremi opažanja i izvedi sva tri pokusa. Školski provjeravač zasebno izvodi programe A i C. Tri ispisa donose 2 boda, razmaci od 200 ms još 3, točno tumačenje prekida 2 i uspješan završetak C još 3. Brzinu uređaja i zabilježeni ručni prekid nastavnik vidi u zapisniku.
+
 ## Labos 0.18.0-beta.9 · I2C prijenos i oporavak (28I)
 
 U Zbirci otvori OP-16. U jednom izvođenju ispitaj dvije poruke i prekid napajanja probnog I2C uređaja. U uputama se prikazuju očitane transakcije. Word zapisnik uključuje isti trag i učenički zaključak. U novoj školskoj dodjeli poslužitelj izvodi predani MicroPython program. Otkrivanje adrese nosi 1 bod, poruke A i B po 3, a provjera prekida i oporavka 3 boda. Ovaj simulirani uređaj tijekom prekida zadržava zadnju poruku.

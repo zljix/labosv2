@@ -19,6 +19,7 @@ import {UNO,NANO,S3} from '../../src/boards/profiles';
 import {inputHash,validateArtifact,buildInput} from '../../public/avr-contract.mjs';
 import {inputHash as s3InputHash,validateArtifact as validateS3Artifact} from '../../public/s3-contract.mjs';
 import {jobBinding,validContractJob} from './contract';
+import {gradeLoop} from './loop-official';
 import {sandboxCommand,runSandbox} from './sandbox.mjs';
 import registry from './profiles.json';
 import {isAnalogContract,validAnalogConfig} from './analog';
@@ -37,7 +38,7 @@ export async function gradeJob(job:any,options:{root:string;compile?:boolean;cli
   // console transcript, score or binary from a browser chooses this report.
   const checker=createHash('sha256');
   try{
-    for(const file of ['official.mjs','official-child.mjs',...(['28H.1','28I.1'].includes(job.checkerVersion)?['worksheet-child.mjs']:[]),'radio-child.mjs',...(['28B.1','28D.1','28E.1'].includes(job.checkerVersion)?['grade4-child.mjs']:[]),...(['28E.2','28C.1','26M.1','26C.1','26D.1','26H.1','26G.1','26F.1', '26E.1'].includes(job.checkerVersion)?['collection-child.mjs']:[])])checker.update(await readFile(resolve(root,'.build/school-grader',file)));
+    for(const file of ['official.mjs','official-child.mjs',...(['28H.1','28I.1','28J.1'].includes(job.checkerVersion)?['worksheet-child.mjs']:[]),'radio-child.mjs',...(['28B.1','28D.1','28E.1'].includes(job.checkerVersion)?['grade4-child.mjs']:[]),...(['28E.2','28C.1','26M.1','26C.1','26D.1','26H.1','26G.1','26F.1', '26E.1'].includes(job.checkerVersion)?['collection-child.mjs']:[])])checker.update(await readFile(resolve(root,'.build/school-grader',file)));
     for(const file of ['machine.py','runtime/micropython.mjs','runtime/micropython.wasm','avr-examples.json','s3-examples.json','s3-core-lock.mjs','radio-examples.json'])checker.update(await readFile(resolve(root,'public',file)));
     for(const file of ['scripts/avr-compile.mjs','scripts/s3-compile.mjs','school/grader/compile-child.mjs','school/grader/s3-compile-child.mjs','vendor/arduino/lock.json'])checker.update(await readFile(resolve(root,file)));
   }catch{return {...base,checkerHash:digest('unavailable-checker:'+registry.checkerVersion),status:'technical_error',message:'Provjeravač nije potpuno instaliran. Bodovi nisu dodijeljeni.'};}
@@ -68,6 +69,10 @@ export async function gradeJob(job:any,options:{root:string;compile?:boolean;cli
   const target=project.language==='micropython'&&project.board.id===S3?'micropython':project.language==='arduino-cpp'&&project.board.id===S3?'s3-cpp':project.language==='arduino-cpp'&&project.board.id===UNO?'uno':project.language==='arduino-cpp'&&project.board.id===NANO?'nano':null;
   if(target===job.target&&isRadioContract(profile))return gradeRadio(project,profile,job.seed,base,options);
   if(!target||target!==job.target||project.radio)return {...base,status:'unsupported',message:'Ovaj cilj još nema službenu provjeru.'};
+  if(profile.kind==='loop-worksheet'){
+    if(project.circuit.kind!=='stage0-fixture')return failProgram('Otvori probnu postaju OP-15.');
+    return {...base,...await gradeLoop(project,root,options.timeoutMs),durationMs:Math.round(performance.now()-started)};
+  }
   if(profile.kind==='frame-worksheet'||profile.kind==='i2c-echo'){
     if(project.circuit.kind!=='stage0-fixture')return failProgram('Otvori probnu postaju iz zadane vježbe.');
     try{

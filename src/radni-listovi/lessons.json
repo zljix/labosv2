@@ -817,10 +817,11 @@
   "core/busy": {
     "code": "OP-15",
     "title": "Odziv programa i zaustavljanje petlje",
-    "goal": "Petlja bez čekanja stalno izvršava naredbe. Zaustavljanje prekida pokus u simulatoru.",
-    "example": "Za vođeni pokus u kopiji uvezi sleep_ms iz modula time i u tijelu zadane petlje zamijeni pass naredbama print(\"radim\") i sleep_ms(200). Pokreni, promatraj ispis i klikni Zaustavi.",
-    "probe": "Pokreni zadanu petlju bez čekanja, zaustavi je i ponovno pokreni kratki program s prepoznatljivom porukom.",
-    "proof": "U pripremljenom simulatoru usporedi petlju s čekanjem i zadani primjer bez čekanja. Predaj opaženi odziv na Zaustavi i dokaz novog uspješnog pokretanja."
+    "goal": "Petlja ponavlja niz naredbi. Uvjet True uvijek je istinit, a pass samo propušta izvođenje u sljedeći prolaz. Predvidi hoće li se zadana petlja sama zaustaviti i može li se nakon prekida pokrenuti novi program.",
+    "example": "U uputama odaberi Pokreni pokus B. Izvodi se spremljena kopija početne petlje bez čekanja. Nakon početne poruke odaberi Zaustavi pokus. Promatraj dnevnik. Nakon 15 s simulator sam prekida promatranje ako nisi pritisnuo tipku.",
+    "probe": "Ponovi pokus B i zaustavi ga tipkom. U polje Program C upiši samostalan program koji jednom ispisuje NOVI POKUS i završava. Pokreni C. Usporedi završetak A i C s ručnim prekidom B. Odaberi objašnjenje kako je prekid uspio.",
+    "proof": "Predaj Word s vremenima ispisa A, načinom završetka B i porukom C. U zaključku navedi oba izmjerena razmaka i objasni razliku između završetka programa i prisilnog prekida. Vrijeme povrata upravljanja nakon pritiska tipke opažanje je na tvojem uređaju.",
+    "change": "Uredi main.py za pokus A. Uvezi sleep_ms iz modula time. Napiši petlju for koja tri puta ispisuje točno RADIM, svaki put u novom retku, s čekanjem 200 ms između ispisa. Pokreni pokus A u uputama. Iz triju vremena izračunaj dva razmaka. Promijeni čekanje na 100 ms i usporedi, zatim vrati 200 ms za predaju."
   },
   "core/i2c": {
     "code": "OP-16",

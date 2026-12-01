@@ -1,11 +1,11 @@
 {
   "format": "labosv2-grading-coverage",
   "version": 1,
-  "sourceVersion": "0.18.0-beta.10",
+  "sourceVersion": "0.18.0-beta.11",
   "totals": {
     "exercises": 226,
     "combinations": 529,
-    "supported": 487
+    "supported": 489
   },
   "collections": [
     {
@@ -12049,19 +12049,35 @@
       "id": "izborni/OP-14/uno",
       "targetTitle": "Uno R3 · Arduino C++",
       "preparationCriteria": [
-        "Izmijeni jedan tekst ili oblik pa pronađi pripadni I2C upis. Predaj zapis prometa i novi prikaz."
+        "Predaj Word s oba prikaza i primjerima potvrđenih upisa naredbe i podataka. U zaključku navedi razliku širina i broja upaljenih piksela te objasni zašto u tragu prijenosa podataka sudjeluje više bajtova. Provjera promatra prve tri simulirane sekunde i traži svaki prikaz stabilan najmanje 100 ms."
       ],
       "grading": {
-        "status": "unsupported",
-        "profileId": null,
-        "checkerVersion": null,
-        "title": null,
-        "instructions": null,
-        "criteria": [],
-        "maxPoints": null,
-        "reason": "Nastavnik pregledava program, trag i Word s učeničkim opažanjima.",
-        "requirement": "Simulator i pripremni kriteriji ostaju dostupni. Službeni bodovi nisu dodijeljeni.",
-        "evidence": null
+        "status": "supported",
+        "profileId": "28K-OP-14@1",
+        "checkerVersion": "28K.1",
+        "title": "OP-14 · Od naredbe na sabirnici do prikaza OLED-a",
+        "instructions": "Na OLED-u 0x3C prikaži okvir s trakom širine 8 pa 16 piksela. Zadrži svaku sliku najmanje 100 ms unutar prve tri simulirane sekunde.",
+        "criteria": [
+          {
+            "id": "sabirnica",
+            "description": "Zaslon 0x3C potvrđuje upis naredbe i upis podataka.",
+            "maxPoints": 2
+          },
+          {
+            "id": "slika-a",
+            "description": "U okviru se stabilno prikazuje traka širine 8 piksela.",
+            "maxPoints": 4
+          },
+          {
+            "id": "slika-b",
+            "description": "Nakon slike A u istom se okviru stabilno prikazuje traka širine 16 piksela.",
+            "maxPoints": 4
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
+        "evidence": "verification/oled-worksheet.test.ts"
       }
     },
     {
@@ -12075,19 +12091,35 @@
       "id": "izborni/OP-14/nano",
       "targetTitle": "Nano classic · Arduino C++",
       "preparationCriteria": [
-        "Izmijeni jedan tekst ili oblik pa pronađi pripadni I2C upis. Predaj zapis prometa i novi prikaz."
+        "Predaj Word s oba prikaza i primjerima potvrđenih upisa naredbe i podataka. U zaključku navedi razliku širina i broja upaljenih piksela te objasni zašto u tragu prijenosa podataka sudjeluje više bajtova. Provjera promatra prve tri simulirane sekunde i traži svaki prikaz stabilan najmanje 100 ms."
       ],
       "grading": {
-        "status": "unsupported",
-        "profileId": null,
-        "checkerVersion": null,
-        "title": null,
-        "instructions": null,
-        "criteria": [],
-        "maxPoints": null,
-        "reason": "Nastavnik pregledava program, trag i Word s učeničkim opažanjima.",
-        "requirement": "Simulator i pripremni kriteriji ostaju dostupni. Službeni bodovi nisu dodijeljeni.",
-        "evidence": null
+        "status": "supported",
+        "profileId": "28K-OP-14@1",
+        "checkerVersion": "28K.1",
+        "title": "OP-14 · Od naredbe na sabirnici do prikaza OLED-a",
+        "instructions": "Na OLED-u 0x3C prikaži okvir s trakom širine 8 pa 16 piksela. Zadrži svaku sliku najmanje 100 ms unutar prve tri simulirane sekunde.",
+        "criteria": [
+          {
+            "id": "sabirnica",
+            "description": "Zaslon 0x3C potvrđuje upis naredbe i upis podataka.",
+            "maxPoints": 2
+          },
+          {
+            "id": "slika-a",
+            "description": "U okviru se stabilno prikazuje traka širine 8 piksela.",
+            "maxPoints": 4
+          },
+          {
+            "id": "slika-b",
+            "description": "Nakon slike A u istom se okviru stabilno prikazuje traka širine 16 piksela.",
+            "maxPoints": 4
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Za promijenjeni Arduino izvor uključi lokalno izolirano prevođenje. Bez prevoditelja vrijedi samo točan izvor iz pouzdanog kataloga.",
+        "evidence": "verification/oled-worksheet.test.ts"
       }
     },
     {

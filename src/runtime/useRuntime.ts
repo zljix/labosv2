@@ -1,3 +1,4 @@
+import {trackOled,type OledEvidence} from '../radni-listovi/oledCheck';
 import {OFFLINE_AVR,offlineInput} from './offlineAvr';
 import {validateResult} from '../../prototypes/avr-offline/compiler.mjs';
 import {projectWithBuild} from './arduinoBuild';
@@ -23,6 +24,7 @@ export function useRuntime() {
     [consoleText, setConsole] = useState(""),
     [led, setLed] = useState(false),
     [button, setButton] = useState(false),
+    [oledEvidence,setOledEvidence]=useState<OledEvidence>(),
     [echoResult,setEchoResult] = useState<EchoResult>(),
     [worksheetFrames,setWorksheetFrames] = useState<number[][]>(),
     [frame, setFrame] = useState<number[]>([]),
@@ -50,7 +52,7 @@ export function useRuntime() {
     if (reset) { pressed.current = false; setButton(false); }
     setHttp(undefined);setMqtt(undefined);setStation(undefined);setHttpBusy(false);
     runSource.current=undefined;runInputs.current={};
-    setState("loading");setConsole("");setLed(false);setFrame([]);setWorksheetFrames(undefined);setEchoResult(undefined);setSimulation(undefined);setLiveInputs({});setRunRevision(p.revision);setRunProjectId(p.id);
+    setState("loading");setConsole("");setLed(false);setFrame([]);setOledEvidence(undefined);setWorksheetFrames(undefined);setEchoResult(undefined);setSimulation(undefined);setLiveInputs({});setRunRevision(p.revision);setRunProjectId(p.id);
     try {
       const prototype=offlineArtifact!==undefined;
       if(prototype&&!OFFLINE_AVR)throw Error('Offline prototip nije uključen u ovoj izgradnji.');
@@ -61,6 +63,8 @@ export function useRuntime() {
       runSource.current=ready;
       runInputs.current={...rtcMemory.current.prepare(p,snapshot.circuit),...sdMemory.current.prepare(p,snapshot.circuit)};
       setLiveInputs(runInputs.current);
+      const panel=snapshot.circuit?.i2cDevices.find(d=>d.kind==='ssd1306');
+      const oled=panel && (ready.files['radni-list-izvor.txt']==='example/oled' || ready.settings.example==='avr-oled')?trackOled(panel.id):undefined;
       const observe=(event:any)=>{
         if(ticket!==launch.current)return;
         if(event.type==='station'){setStation(event.view);setHttpBusy(event.busy);}
@@ -72,7 +76,7 @@ export function useRuntime() {
         if(event.type==='echoWorksheet')setEchoResult(event.result);
         if(event.type==='worksheetFrames')setWorksheetFrames(event.frames);
         if(event.type==='frame')setFrame(event.bytes);
-        if(event.type==='simulation'){rtcMemory.current.observe(event);sdMemory.current.observe(event);setSimulation(event);}
+        if(event.type==='simulation'){if(oled?.observe(event))setOledEvidence({...oled.evidence});rtcMemory.current.observe(event);sdMemory.current.observe(event);setSimulation(event);}
         if(event.type==='done')setState('done');
         if(event.type==='error'){append(event.message+'\n');setState('error');void session.current?.stop();}
       };
@@ -130,5 +134,5 @@ export function useRuntime() {
     session.current.input({component,...values});
   }
   useEffect(() => () => {++launch.current;void session.current?.stop();},[]);
-  return {state,echoResult,worksheetFrames,stopBoard,http,mqtt,station,httpBusy,network:(action:Action|MqttAction|StationAction)=>{if(session.current instanceof HttpSession){if(action.kind==='next')setHttpBusy(true);session.current.input({http:action});}},runSource:runSource.current,runInputs:runInputs.current,busy:state === "loading" || state === "running",consoleText,led,button,frame,simulation,liveInputs,runProjectId,runRevision,run,stop,toggleButton,input,sendSerial:(serial:string)=>session.current?.input({serial}),clear:()=>setConsole("")};
+  return {state,oledEvidence,echoResult,worksheetFrames,stopBoard,http,mqtt,station,httpBusy,network:(action:Action|MqttAction|StationAction)=>{if(session.current instanceof HttpSession){if(action.kind==='next')setHttpBusy(true);session.current.input({http:action});}},runSource:runSource.current,runInputs:runInputs.current,busy:state === "loading" || state === "running",consoleText,led,button,frame,simulation,liveInputs,runProjectId,runRevision,run,stop,toggleButton,input,sendSerial:(serial:string)=>session.current?.input({serial}),clear:()=>setConsole("")};
 }

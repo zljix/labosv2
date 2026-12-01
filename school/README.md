@@ -1,5 +1,9 @@
 # Školska predaja i automatsko ocjenjivanje
 
+## Labos 0.18.0-beta.11 · OP-14 na pločicama UNO i Nano (28K)
+
+Učenik mijenja širinu trake na OLED-u. Radni list i Word povezuju dvije slike s primjerima naredbenog i podatkovnog I2C upisa. Školski provjeravač ponovno izvodi spremljeni program i provjerava memoriju zaslona. Za izmijenjene Arduino programe uključi školski AVR prevoditelj prema uputama za postavljanje u nastavku.
+
 ## Labos 0.18.0-beta.10 · Odziv i prekid petlje (28J)
 
 U Zbirci otvori OP-15. U radnom listu A izvodi učenikov main.py, B izvornu petlju bez čekanja, a C učenikov oporavak.py. Prije izvoza Worda spremi opažanja i izvedi sva tri pokusa. Školski provjeravač zasebno izvodi programe A i C. Tri ispisa donose 2 boda, razmaci od 200 ms još 3, točno tumačenje prekida 2 i uspješan završetak C još 3. Brzinu uređaja i zabilježeni ručni prekid nastavnik vidi u zapisniku.

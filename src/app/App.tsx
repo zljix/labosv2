@@ -732,8 +732,9 @@ export default function App() {
   const sheetKey=lab?'lab/'+lab:ursWork?'guided/'+ursWork.lessonId+'/'+ursWork.variantId:
     introWork?'intro/'+introWork.lessonId:standaloneKey && Object.hasOwn(starterCodes,standaloneKey)?standaloneKey:'';
   const worksheet=worksheetFor(sheetKey);
-  const currentWorksheetRun = (worksheet?.code==='OP-16'||worksheet?.code==='OP-17') && runtime.runSource?.id===p.id && runtime.runSource.entryFile===p.entryFile &&
-              [runtime.runSource.files,p.files].every(files=>Object.keys(files).every(name=>name==='radni-list-biljeske.txt'||p.files[name]===runtime.runSource?.files[name]));
+  const currentWorksheetRun = (worksheet?.code==='OP-14'||worksheet?.code==='OP-16'||worksheet?.code==='OP-17') && runtime.runSource?.id===p.id && runtime.runSource.entryFile===p.entryFile &&
+              runtime.runSource.board.id===p.board.id && JSON.stringify(runtime.runSource.circuit)===JSON.stringify(p.circuit) &&
+              [runtime.runSource.files,p.files].every(files=>Object.keys(files).every(name=>name==='radni-list-biljeske.txt'||(worksheet?.code==='OP-14' && name==='avr-build.json')||p.files[name]===runtime.runSource?.files[name]));
   const assigned=assignment?.task?.definition;
   const taskKey = lab ? 'urs-lv/'+lab : practice ? practice.track+'/'+practice.exercise : '';
   const rubricVersion = projectCollectionVersion(taskKey,p,assignment?.task?.rubric?.profileId);
@@ -1075,6 +1076,7 @@ export default function App() {
           {worksheet && <WorksheetPanel sheet={worksheet} source={p.title}
             loopProject={worksheet.code==='OP-15'?p:undefined}
             saveFile={readSchoolBinding(p)?.status==='locked'?undefined:(file,text)=>ws.change('Dnevnik OP-15',doc=>{if(doc.id===p.id)doc.files[file]=text;})}
+            oled={worksheet.code==='OP-14' && currentWorksheetRun ? runtime.oledEvidence:undefined}
             frames={worksheet.code==='OP-17' && currentWorksheetRun ? runtime.worksheetFrames:undefined}
             echo={worksheet.code==='OP-16' && currentWorksheetRun ? runtime.echoResult:undefined}
             notes={p.files['radni-list-biljeske.txt']} save={assignment && (!standaloneKey || readSchoolBinding(p)?.status==='locked')?undefined:text=>ws.change('Dnevnik radnog lista',doc=>{if(doc.id===p.id)doc.files['radni-list-biljeske.txt']=text;})}

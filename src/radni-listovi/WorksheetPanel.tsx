@@ -1,3 +1,4 @@
+import {oledScores,oledTraceText,type OledEvidence} from './oledCheck';
 import {LoopPanel, loopReport} from './LoopPanel';
 import type {Project} from '../project/model';
 import type { EchoResult } from '../runtime/useRuntime';
@@ -15,7 +16,7 @@ export function WorksheetPanel({
   save,
   answers = [],
   loopProject, saveFile,
-  frames,
+  oled, frames,
   echo,
 }: {
   sheet: Worksheet;
@@ -25,18 +26,20 @@ export function WorksheetPanel({
   answers?: string[];
   loopProject?: Project;
   saveFile?: (file:string,text:string)=>void;
+  oled?: OledEvidence;
   frames?: number[][];
   echo?: EchoResult;
 }) {
-  const images = useMemo(() => (frames ?? []).map(f => f.length === 1024 ? frameImage(f) : undefined), [frames]);
+  const images = useMemo(() => (oled ? [oled.a?.bytes,oled.b?.bytes] : frames ?? []).map(f => f?.length === 1024 ? frameImage(f) : undefined), [frames,oled]);
   const checks = frames && checkFrames(frames);
   function downloadWord() {
     const pictures = images.flatMap((url, i) => {
       if (!url) return [];
       const bytes = Uint8Array.from(atob(url.split(',')[1]), c => c.charCodeAt(0));
-      return [{ label: i ? 'B · nakon pomaka' : 'A · prije pomaka', bytes }];
+      return [{ label: oled ? (i ? 'B · traka od 16 piksela' : 'A · traka od 8 piksela') : i ? 'B · nakon pomaka' : 'A · prije pomaka', bytes }];
     });
     const text = notes ? [...answers, 'Moj zapis pokusa', notes] : [...answers];
+    if (oled) text.push(...oledTraceText(oled), ...oledScores(oled).map(c=>c.points+'/'+c.maxPoints+' · '+c.description));
     if (loopProject) text.push(...loopReport(loopProject));
     if (echo) text.push('Trag transakcija na adresi 0x38',
       ...echo.rows.map(r => [r.phase, r.operation, r.value].join(' · ')),
@@ -65,6 +68,17 @@ export function WorksheetPanel({
         <strong>Dokaz za predaju</strong> {sheet.proof}
       </p>
       {loopProject && <LoopPanel key={loopProject.id} project={loopProject} save={saveFile}/> }
+      {sheet.code === 'OP-14' && <section>
+        <h4>Trag sabirnice i slike s OLED-a</h4>
+        {!oled ? <p>Pokreni Arduino program i prati potvrđene upise na 0x3C.</p> : <>
+          <p>{oled.finished?'Promatranje je dovršeno.':'Promatranje prvih triju simuliranih sekundi…'}</p>
+          {oled.finished && !oled.data && <p>Provjeri napajanje, adresu i vodove SDA i SCL pa ponovi pokus.</p>}
+          <ul>{oledTraceText(oled).map(row=><li key={row}>{row}</li>)}</ul>
+          {images.map((url,i)=>url && <figure key={i}><img src={url} alt={i?'Slika B s duljom trakom':'Slika A s kraćom trakom'} width="512" height="256" style={{maxWidth:'100%',height:'auto'}}/><figcaption>{i?'B · 16 piksela':'A · 8 piksela'} · {Math.round((i?oled.b:oled.a)!.timeMs)} ms</figcaption></figure>)}
+          <ul>{oledScores(oled).map(c=><li key={c.id}>{c.points}/{c.maxPoints} · {c.description}</li>)}</ul>
+          <p>Samoprovjera: {oledScores(oled).reduce((sum,c)=>sum+c.points,0)}/10 bodova.</p>
+        </>}
+      </section>}
       {sheet.code === 'OP-16' && <section>
         <h4>Trag I2C prijenosa</h4>
         {!echo ? <p>Pokreni MicroPython program. Zatim ovdje usporedi povratne bajtove i stanje uređaja.</p> : <>
@@ -83,7 +97,7 @@ export function WorksheetPanel({
         {checks ? <>
           {images.map((url, i) => url && <figure key={i}>
             <img src={url} alt={'Memorijski crtež ' + (i ? 'B nakon pomaka' : 'A prije pomaka')} width="512" height="256" style={{maxWidth:'100%',height:'auto',border:'1px solid currentColor'}} />
-            <figcaption>{i ? 'B · nakon pomaka' : 'A · prije pomaka'}</figcaption>
+            <figcaption>{oled ? (i ? 'B · traka od 16 piksela' : 'A · traka od 8 piksela') : i ? 'B · nakon pomaka' : 'A · prije pomaka'}</figcaption>
           </figure>)}
           <ul>{checks.map(c => <li key={c.id}>{c.points}/{c.maxPoints} · {c.explanation}</li>)}</ul>
           <p>Samoprovjera: {checks.reduce((n, c) => n + c.points, 0)}/10 bodova.</p>

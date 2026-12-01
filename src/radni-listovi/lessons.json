@@ -809,10 +809,11 @@
   "example/oled": {
     "code": "OP-14",
     "title": "Od naredbe na sabirnici do prikaza OLED-a",
-    "goal": "Prijenos na OLED nosi naredbe i podatke koji određuju piksele.",
-    "example": "Prikaži jedan kratak natpis. U tragu pronađi adresu zaslona i skupinu upisanih bajtova.",
-    "probe": "Promijeni jedan znak i ponovi pokus. Usporedi promet i položaj promijenjenih piksela.",
-    "proof": "Izmijeni jedan tekst ili oblik pa pronađi pripadni I2C upis. Predaj zapis prometa i novi prikaz."
+    "goal": "OLED razlučivosti 128 × 64 pohranjuje piksele u memoriji zaslona. SDA prenosi podatke, SCL daje takt. Usporedit ćeš dva stanja iste trake i pronaći obje vrste upisa na sabirnici.",
+    "example": "Na UNO-u ili Nanu prati vezu D6 → SDA i D7 → SCL. Pokreni početni program. Gornji redci prikazuju natpis i brojač. U tragu potraži W na adresi 0x3C. ACK znači da je uređaj potvrdio prijenos. Kontrolni bajt 0x00 najavljuje naredbe, a 0x40 podatke za piksele.",
+    "probe": "U uputama usporedi slike A i B i izračunaj koliko se dodatnih piksela upalilo unutar trake. Privremeno zadaj istu širinu u obje slike, prevedi i provjeri koji kriterij izostaje. Vrati izmjenu, prevedi i ponovi ispitivanje.",
+    "proof": "Predaj Word s oba prikaza i primjerima potvrđenih upisa naredbe i podataka. U zaključku navedi razliku širina i broja upaljenih piksela te objasni zašto u tragu prijenosa podataka sudjeluje više bajtova. Provjera promatra prve tri simulirane sekunde i traži svaki prikaz stabilan najmanje 100 ms.",
+    "change": "U main.ino pronađi drawBox(x, y, širina, visina). Zadrži položaj (2, 47), visinu 8 i vanjski okvir iz drawFrame. Izmijeni širinu tako da u prvoj slici A iznosi 8, a u drugoj slici B 16 piksela. Iskoristi parni i neparni broj brojača. Za svaku sliku širina mora ostati ista kroz sve prolaze firstPage/nextPage. Zadrži čekanje od 600 ms. Zaustavi prethodno izvođenje, prevedi i pokreni program."
   },
   "core/busy": {
     "code": "OP-15",

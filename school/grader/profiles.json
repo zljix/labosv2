@@ -19270,6 +19270,46 @@
           "wallMsPerTrial": 5000
         }
       }
+    },
+    {
+      "id": "28K-OP-14@1",
+      "taskKey": "izborni/OP-14",
+      "kind": "oled-worksheet",
+      "checkerVersion": "28K.1",
+      "title": "OP-14 · Od naredbe na sabirnici do prikaza OLED-a",
+      "targets": [
+        "uno",
+        "nano"
+      ],
+      "instructions": "Na OLED-u 0x3C prikaži okvir s trakom širine 8 pa 16 piksela. Zadrži svaku sliku najmanje 100 ms unutar prve tri simulirane sekunde.",
+      "criteria": [
+        {
+          "id": "sabirnica",
+          "description": "Zaslon 0x3C potvrđuje upis naredbe i upis podataka.",
+          "maxPoints": 2
+        },
+        {
+          "id": "slika-a",
+          "description": "U okviru se stabilno prikazuje traka širine 8 piksela.",
+          "maxPoints": 4
+        },
+        {
+          "id": "slika-b",
+          "description": "Nakon slike A u istom se okviru stabilno prikazuje traka širine 16 piksela.",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "address": 60,
+          "stageDurationMs": 3000,
+          "minimumStableMs": 100
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58
+        }
+      }
     }
   ]
 }

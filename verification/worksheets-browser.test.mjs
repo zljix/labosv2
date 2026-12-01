@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { compileProject } from '../scripts/avr-compile.mjs';
 import { once } from 'node:events';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
@@ -108,6 +109,42 @@ test(
     await expect(page.getByText('Samoprovjera: 10/10 bodova.')).toBeVisible();
     await page.getByLabel('Program C · oporavak.py').fill('print("drugo")');
     await expect(page.getByText('Samoprovjera: 7/10 bodova.')).toBeVisible();
+    await open('OP-14');
+    await page.getByRole('button',{name:'Uredi program pokusa'}).click();
+    await page.getByRole('button',{name:'Pokreni',exact:true}).click();
+    await page.getByRole('button',{name:'Upute',exact:true}).filter({visible:true}).first().click();
+    await expect(page.getByText('Samoprovjera: 2/10 bodova.')).toBeVisible({timeout:20000});
+    const oledDownload=page.waitForEvent('download');
+    await page.getByRole('button',{name:'Preuzmi radni list OP-14 za Word'}).click();
+    const oledZip=unzipSync(await readFile(await (await oledDownload).path()));
+    const oledText=strFromU8(oledZip['word/document.xml']);
+    for(const word of ['W 0x3C','ACK','0x40','2/2'])assert(oledText.includes(word),word);
+    if(process.env.LAB_ARDUINO_CLI){
+      await page.getByRole('button',{name:'Zaustavi',exact:true}).click();
+      // Seed the same local build cache used after a successful school compilation.
+      const artifacts=[];
+      let source;
+      for(const board of ['uno','nano']){
+        const project=JSON.parse(await readFile('.build/school-catalog/OP-14-'+board+'.json','utf8'));
+        source=project.files['main.ino'].replace('broj % 125','(broj % 2 == 0 ? 8 : 16)');
+        project.files['main.ino']=source;
+        artifacts.push(await compileProject(project));
+      }
+      await page.evaluate(rows=>localStorage.setItem('esp32-lab-avr-cache-v2',JSON.stringify(rows)),artifacts);
+      await page.getByRole('button',{name:'Uredi program pokusa'}).click();
+      await editor.click();
+      await editor.press('ControlOrMeta+a');
+      await page.keyboard.insertText(source);
+      await page.getByRole('button',{name:'Upute',exact:true}).filter({visible:true}).first().click();
+      await expect(page.getByText('Samoprovjera: 2/10 bodova.')).toHaveCount(0);
+      await page.getByRole('button',{name:'Pokreni',exact:true}).click();
+      await expect(page.getByText('Samoprovjera: 10/10 bodova.')).toBeVisible({timeout:30000});
+      const resultDownload=page.waitForEvent('download');
+      await page.getByRole('button',{name:'Preuzmi radni list OP-14 za Word'}).click();
+      const completed=unzipSync(await readFile(await (await resultDownload).path()));
+      assert(completed['word/media/slika-1.png'] && completed['word/media/slika-2.png']);
+      assert.notDeepEqual(completed['word/media/slika-1.png'],completed['word/media/slika-2.png']);
+    }
     await open('UV2');
     await expect(page.getByRole('button', { name: 'Preuzmi radni list UV2 za Word' })).toBeVisible();
     assert.deepEqual(errors, []);

@@ -1,3 +1,4 @@
+import {trackOled,oledScores,oledWindowMs} from '../../src/radni-listovi/oledCheck';
 import {isIntroductoryContract,createIntroductoryCheck} from './introductory';
 import {isLevelContract,createLevelCheck} from './levels';
 import {isOpticalContract,createOpticalCheck} from './optical';
@@ -40,7 +41,14 @@ const storageCheck=isStorageContract(profile)?createStorageCheck(config,profile,
 const opticalCheck=isOpticalContract(profile)?createOpticalCheck(config,profile,seed):null;
 const levelCheck=isLevelContract(profile)?createLevelCheck(config,profile,seed,backend):null;
 const introductoryCheck=isIntroductoryContract(profile)?createIntroductoryCheck(config,profile,seed):null;
-const extendedCheck=introductoryCheck??levelCheck??opticalCheck??storageCheck??touchCheck??environmentCheck??displayCheck??stepperCheck??actuatorCheck??eventCheck??sensorCheck??analogCheck;
+const oled=kind==='oled-worksheet'?trackOled(config.i2cDevices[0].id):null;
+const oledCheck=oled && {
+  stimuli:[{}],duration:oledWindowMs,inputs:()=>[],
+  observe:(e:any)=>{if(e.type==='simulation')oled.observe(e);},
+  record:()=>({command:oled.evidence.command,data:oled.evidence.data,aMs:oled.evidence.a?.timeMs,bMs:oled.evidence.b?.timeMs}),
+  outcomes:(_samples:any[],wiring:boolean)=>oledScores(oled.evidence).map(c=>wiring&&c.passed),
+};
+const extendedCheck=oledCheck??introductoryCheck??levelCheck??opticalCheck??storageCheck??touchCheck??environmentCheck??displayCheck??stepperCheck??actuatorCheck??eventCheck??sensorCheck??analogCheck;
 const protocolClock=!!(introductoryCheck?.protocolClock||levelCheck?.protocolClock||opticalCheck||storageCheck||touchCheck||environmentCheck||displayCheck||sensorCheck||eventCheck||stepperCheck);
 // ADC receives a voltage, never a fabricated ADC return value. S3's 11 dB
 // transfer saturates at 3.1 V, whereas the Uno/Nano full scale is 5 V.

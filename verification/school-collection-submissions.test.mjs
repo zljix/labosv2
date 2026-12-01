@@ -56,7 +56,9 @@ test('collection assignment, locked Word, incomplete hand-in, rework and exact t
     assert.equal(originalAttempt.submission.word,null);
   }
 
-  for (const [code,profile,fixture,points] of [
+  for (const [code,profile,fixture,points,target] of [
+    ['OP-14','28K-OP-14@1',null,[2,0,0],'uno'],
+    ['OP-14','28K-OP-14@1',null,[2,0,0],'nano'],
     ['OP-15','28J-OP-15@1','loop',[2,3,2,3]],
     ['OP-17','28H-OP-17@1','frame',[2,4,4]],
     ['OP-16','28I-OP-16@1','echo',[1,3,3,3]],
@@ -64,11 +66,11 @@ test('collection assignment, locked Word, incomplete hand-in, rework and exact t
     const task = (await ok(teacher.client.call('publish-task', {taskKey:'izborni/'+code}), 201)).task;
     assert.equal(task.rubric.profileId, profile);
     const assignment = (await ok(teacher.client.call('create-assignment', {
-      classId:group.id, taskVersionId:task.id, target:'micropython'
+      classId:group.id, taskVersionId:task.id, target:target??'micropython'
     }), 201)).assignment;
     const started = await ok(student.client.call('begin-attempt', {assignmentId:assignment.id}));
     const attemptId = started.attempt.id, project = started.snapshot.project;
-    project.files[project.entryFile] = readFileSync('verification/fixtures/'+fixture+'-worksheet.py', 'utf8');
+    if(fixture) project.files[project.entryFile] = readFileSync('verification/fixtures/'+fixture+'-worksheet.py', 'utf8');
     if (code==='OP-15') Object.assign(project.files,{'op15-tumacenje.txt':'worker','oporavak.py':'print("NOVI POKUS")'});
     const saved = (await ok(student.client.call('save-work', {attemptId, project,
       expectedRevision:started.snapshot.revision, requestKey:randomUUID()}))).saved;
@@ -85,8 +87,9 @@ test('collection assignment, locked Word, incomplete hand-in, rework and exact t
     }
     const teacherView = await ok(teacher.client.call('attempt&id='+attemptId));
     const pupilView = (await ok(student.client.call('grading&id='+attemptId+'&revision='+saved.revision))).grading;
-    assert.equal(teacherView.submission.grading.points, 10);
-    assert.equal(pupilView.points, 10);
+    const expected=points.reduce((sum,n)=>sum+n,0);
+    assert.equal(teacherView.submission.grading.points, expected);
+    assert.equal(pupilView.points, expected);
     assert.deepEqual(pupilView.report.criteria.map(c=>c.points), points);
   }
 });

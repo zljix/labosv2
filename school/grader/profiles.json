@@ -18020,6 +18020,1128 @@
           "runMs": 35000
         }
       }
+    },
+    {
+      "id": "28E-iot2-Z5.1@1",
+      "taskKey": "iot2/Z5.1",
+      "kind": "grade4-station",
+      "checkerVersion": "28E.1",
+      "title": "Z5.1 · Može li poslužitelj primiti jedno mjerenje?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.",
+      "criteria": [
+        {
+          "id": "postupak",
+          "description": "Pošalji valjano mjerenje s čvora P1.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Pošalji novo mjerenje istog čvora s promjenom samo jedne mjerene veličine i novim vremenom.",
+          "maxPoints": 3
+        },
+        {
+          "id": "provjera",
+          "description": "Ispitaj nevaljanu vlagu nakon valjanog upisa.",
+          "maxPoints": 3
+        },
+        {
+          "id": "odgovor",
+          "description": "Točno upiši konačan broj spremljenih uzoraka.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "iot2",
+        "unit": "Z5.1",
+        "suite": "28E.1",
+        "scenario": {
+          "maxOperations": 80
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "28E-us2-Z5.1@1",
+      "taskKey": "us2/Z5.1",
+      "kind": "grade4-station",
+      "checkerVersion": "28E.1",
+      "title": "Z5.1 · Može li poslužitelj primiti jedno mjerenje?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.",
+      "criteria": [
+        {
+          "id": "postupak",
+          "description": "Pošalji valjano mjerenje s čvora P1.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Pošalji novo mjerenje istog čvora s promjenom samo jedne mjerene veličine i novim vremenom.",
+          "maxPoints": 3
+        },
+        {
+          "id": "provjera",
+          "description": "Ispitaj nevaljanu vlagu nakon valjanog upisa.",
+          "maxPoints": 3
+        },
+        {
+          "id": "odgovor",
+          "description": "Točno upiši konačan broj spremljenih uzoraka.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "Z5.1",
+        "suite": "28E.1",
+        "scenario": {
+          "maxOperations": 80
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "28E-iot2-Z5.2@1",
+      "taskKey": "iot2/Z5.2",
+      "kind": "grade4-station",
+      "checkerVersion": "28E.1",
+      "title": "Z5.2 · Može li preglednik pronaći baš taj uzorak?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.",
+      "criteria": [
+        {
+          "id": "postupak",
+          "description": "Spremi dva različita mjerenja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Dohvati raniji uzorak nakon kasnijeg upisa.",
+          "maxPoints": 3
+        },
+        {
+          "id": "provjera",
+          "description": "Dohvati dva različita ID-a obrnutim redom upisa.",
+          "maxPoints": 3
+        },
+        {
+          "id": "odgovor",
+          "description": "Nakon statusa 404 ponovi uspješan dohvat i navedi pronađeni ID.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "iot2",
+        "unit": "Z5.2",
+        "suite": "28E.1",
+        "scenario": {
+          "maxOperations": 80
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "28E-us2-Z5.2@1",
+      "taskKey": "us2/Z5.2",
+      "kind": "grade4-station",
+      "checkerVersion": "28E.1",
+      "title": "Z5.2 · Može li preglednik pronaći baš taj uzorak?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.",
+      "criteria": [
+        {
+          "id": "postupak",
+          "description": "Spremi dva različita mjerenja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Dohvati raniji uzorak nakon kasnijeg upisa.",
+          "maxPoints": 3
+        },
+        {
+          "id": "provjera",
+          "description": "Dohvati dva različita ID-a obrnutim redom upisa.",
+          "maxPoints": 3
+        },
+        {
+          "id": "odgovor",
+          "description": "Nakon statusa 404 ponovi uspješan dohvat i navedi pronađeni ID.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "Z5.2",
+        "suite": "28E.1",
+        "scenario": {
+          "maxOperations": 80
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "28E-iot2-Z5.4@1",
+      "taskKey": "iot2/Z5.4",
+      "kind": "grade4-station",
+      "checkerVersion": "28E.1",
+      "title": "Z5.4 · Može li se slijed mjerenja rekonstruirati?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.",
+      "criteria": [
+        {
+          "id": "postupak",
+          "description": "S oba čvora spremi barem tri uzorka.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Zadaj kasniji upis sa starijim vremenom mjerenja.",
+          "maxPoints": 3
+        },
+        {
+          "id": "provjera",
+          "description": "Ponovno dohvati uzorak za povezivanje triju zapisa.",
+          "maxPoints": 3
+        },
+        {
+          "id": "odgovor",
+          "description": "Navedi ID-eve prva tri uzorka prema vremenu mjerenja.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "iot2",
+        "unit": "Z5.4",
+        "suite": "28E.1",
+        "scenario": {
+          "maxOperations": 80
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "28E-us2-Z5.4@1",
+      "taskKey": "us2/Z5.4",
+      "kind": "grade4-station",
+      "checkerVersion": "28E.1",
+      "title": "Z5.4 · Može li se slijed mjerenja rekonstruirati?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.",
+      "criteria": [
+        {
+          "id": "postupak",
+          "description": "S oba čvora spremi barem tri uzorka.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Zadaj kasniji upis sa starijim vremenom mjerenja.",
+          "maxPoints": 3
+        },
+        {
+          "id": "provjera",
+          "description": "Ponovno dohvati uzorak za povezivanje triju zapisa.",
+          "maxPoints": 3
+        },
+        {
+          "id": "odgovor",
+          "description": "Navedi ID-eve prva tri uzorka prema vremenu mjerenja.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "Z5.4",
+        "suite": "28E.1",
+        "scenario": {
+          "maxOperations": 80
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "28E-us2-U9.1@1",
+      "taskKey": "us2/U9.1",
+      "kind": "grade4-station",
+      "checkerVersion": "28E.1",
+      "title": "U9.1 · Koliko se puta rasvjeta preklopi?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.",
+      "criteria": [
+        {
+          "id": "postupak",
+          "description": "Izvedi početni pokus bez histereze.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Predvidi broj preklapanja za osnovni niz.",
+          "maxPoints": 3
+        },
+        {
+          "id": "provjera",
+          "description": "Ponovi bez histereze s drugim razmakom uzoraka.",
+          "maxPoints": 3
+        },
+        {
+          "id": "odgovor",
+          "description": "Navedi izmjereno kašnjenje trajnog zahtjeva u ms.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U9.1",
+        "suite": "28E.1",
+        "scenario": {
+          "maxOperations": 80
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "28E-us2-U9.2@1",
+      "taskKey": "us2/U9.2",
+      "kind": "grade4-station",
+      "checkerVersion": "28E.1",
+      "title": "U9.2 · Histereza s dvama pragovima",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.",
+      "criteria": [
+        {
+          "id": "postupak",
+          "description": "Spremi osnovni niz bez histereze.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Izvedi istu pobudu i razmak s poluširinom 5 lx.",
+          "maxPoints": 3
+        },
+        {
+          "id": "provjera",
+          "description": "Predvidi smanjeni broj preklapanja.",
+          "maxPoints": 3
+        },
+        {
+          "id": "odgovor",
+          "description": "Navedi obje granice za poluširinu 5 lx, u rastućem poretku.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U9.2",
+        "suite": "28E.1",
+        "scenario": {
+          "maxOperations": 80
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "28E-us2-U9.3@1",
+      "taskKey": "us2/U9.3",
+      "kind": "grade4-station",
+      "checkerVersion": "28E.1",
+      "title": "U9.3 · Stabilnost ili brzina odziva?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.",
+      "criteria": [
+        {
+          "id": "postupak",
+          "description": "Ispitaj poluširine 2 i 8 lx uz isti razmak.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Ispitaj treću različitu poluširinu uz iste uvjete.",
+          "maxPoints": 3
+        },
+        {
+          "id": "provjera",
+          "description": "Točno predvidi broj preklapanja barem jedne od usporedivih izvedbi.",
+          "maxPoints": 3
+        },
+        {
+          "id": "odgovor",
+          "description": "Odaberi najmirniju pravodobnu izvedbu za rok od 400 ms.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U9.3",
+        "suite": "28E.1",
+        "scenario": {
+          "maxOperations": 80
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "28E-iot-IO1-11@1",
+      "taskKey": "iot/IO1-11",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "IO1-11 · Isto mjerenje na senzoru i u pregledniku",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Samostalno identificiraj senzor po mjernom paru. Proslijedi označeni uzorak pripremljenom HTTP poslužitelju.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "description": "Uspoređen je prvi valjani uzorak uređaja i preglednika.",
+          "maxPoints": 2
+        },
+        {
+          "id": "pocetni.2",
+          "description": "Uspoređen je drugi različiti uzorak istog pokretanja.",
+          "maxPoints": 3
+        },
+        {
+          "id": "pocetni.3",
+          "description": "Uspoređen je treći različiti uzorak istog pokretanja.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Koliko iznosi manje apsolutno odstupanje u tvojem referentnom paru (°C)?",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 2,
+        "parent": "iot/V2.1",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-iot-IO1-12@1",
+      "taskKey": "iot/IO1-12",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "IO1-12 · Od zahtjeva u pregledniku do potvrde uređaja",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "U simuliranom pregledniku očitaj status, zadaj dopuštenu naredbu i promatraj njezinu obradu na poslužitelju i uređaju.",
+      "criteria": [
+        {
+          "id": "izmjena.1",
+          "description": "Pločica je preuzela i obradila OPEN te poslala odgovarajući ACK.",
+          "maxPoints": 2
+        },
+        {
+          "id": "izmjena.2",
+          "description": "Pločica je preuzela i obradila CLOSE te poslala odgovarajući ACK.",
+          "maxPoints": 3
+        },
+        {
+          "id": "izmjena.3",
+          "description": "Pločica je preuzela i obradila AUTO te poslala odgovarajući ACK.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "OPEN ima ID 11, CLOSE ID 12. Koji ID treba imati potvrda druge naredbe?",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 2,
+        "parent": "iot/V2.1",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-iot-IO1-13@1",
+      "taskKey": "iot/IO1-13",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "IO1-13 · Što interval uzorkovanja propušta?",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Pusti kratki temperaturni događaj pri dva intervala. Usporedi stvarne trenutke opažanja i odluke.",
+      "criteria": [
+        {
+          "id": "pocetni.2",
+          "description": "Ispravno je izračunan prvi početni razmak od približno 2000 ms.",
+          "maxPoints": 2
+        },
+        {
+          "id": "izmjena.1",
+          "description": "U izmijenjenom programu prvi izmjereni razmak iznosi približno 3000 ms.",
+          "maxPoints": 3
+        },
+        {
+          "id": "izmjena.3",
+          "description": "U novom pokretanju nakon vraćanja oba izmjerena razmaka ponovno su približno 2000 ms.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "U brojevnik upiši koliko očitanja otkrije tvoju pobudu pri razmaku 2 s, a u nazivnik broj pri razmaku 3 s (npr. 1/0).",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 2,
+        "parent": "iot/V2.2",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-iot-IO1-14@1",
+      "taskKey": "iot/IO1-14",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "IO1-14 · Svježina uzorka pri dohvatu i pretplati",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Prati isti niz koristeći HTTP dohvat i MQTT pretplatu. Promijeni interval samo jednom.",
+      "criteria": [
+        {
+          "id": "pocetni.1",
+          "description": "Označen je isti svježi uzorak u izlazu pločice i na mrežnoj stranici.",
+          "maxPoints": 2
+        },
+        {
+          "id": "izmjena.3",
+          "description": "Označen je valjan uzorak s istim uređajem, pokretanjem, brojem, vremenom i temperaturom na pločici i stranici.",
+          "maxPoints": 3
+        },
+        {
+          "id": "izmjena.4",
+          "description": "Označen je par MQTT objava command–ack za potvrđeni OPEN s izmjerenim otvorenim ciljem.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Navedi ID-eve koje je prenio MQTT, ali ih pri tvojem razmaku dohvata nije prikazao HTTP. Odvoji ih razmakom. Ako nema takvih ID-eva upiši 0.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "iot/V2.3",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-iot-IO1-15@1",
+      "taskKey": "iot/IO1-15",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "IO1-15 · Tko potvrđuje udaljenu naredbu?",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Vođeno prati HTTP zahtjev i MQTT poruku. Samostalno za novu naredbu odredi gdje je potvrđena.",
+      "criteria": [
+        {
+          "id": "pocetni.3",
+          "description": "Broj odabrane razmjene odgovara potvrđenom OPEN s otvorenim ciljem i izmjerenim izlazima.",
+          "maxPoints": 2
+        },
+        {
+          "id": "izmjena.4",
+          "description": "Označen je par MQTT objava command–ack za potvrđeni OPEN s izmjerenim otvorenim ciljem.",
+          "maxPoints": 3
+        },
+        {
+          "id": "izmjena.5",
+          "description": "Pločica je potvrdila AUTO i izmjereni izlaz odgovara automatskom cilju.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Poslužitelj potvrđuje primitak u 1250 ms, a uređaj prijavljuje novo stanje u 1580 ms. Koliko je vremena proteklo (ms)?",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "iot/V2.3",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-iot-C4-03@1",
+      "taskKey": "iot/C4-03",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "C4-03 · Iz programa u vlastitu biblioteku",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Izdvoji korekciju i odluku u učeničku biblioteku. Zapiši argumente, jedinice i povratne vrijednosti.",
+      "criteria": [
+        {
+          "id": "S1",
+          "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+          "maxPoints": 2
+        },
+        {
+          "id": "S2",
+          "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+          "maxPoints": 3
+        },
+        {
+          "id": "izracun",
+          "description": "Pri pomaku +2 °C odredi najveće dopušteno sirovo očitanje za gornju granicu 125 °C.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Za sirovo očitanje 23,5 °C i pomak −0,75 °C upiši korigiranu temperaturu (°C).",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "iot/V4.2",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-iot-C4-04@1",
+      "taskKey": "iot/C4-04",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "C4-04 · Ispitni program za biblioteku",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Napiši kratki program koji poziva biblioteku na poznatim i graničnim vrijednostima. Ispravi jedno odstupanje.",
+      "criteria": [
+        {
+          "id": "S1",
+          "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+          "maxPoints": 2
+        },
+        {
+          "id": "test-valjan",
+          "description": "Vlastiti ispitni program potvrđuje početnu, donju, gornju i nevaljanu točku.",
+          "maxPoints": 3
+        },
+        {
+          "id": "test-kvar",
+          "description": "Isti ispitni program otkriva namjerno neispravnu korekciju.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Valjani raspon je od −55 do 125 °C, uključivo. Koliko su od četiri sirova ulaza −56, −55, 125 i 126 °C valjana uz pomak 0?",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "iot/V4.2",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-iot-C4-05@1",
+      "taskKey": "iot/C4-05",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "C4-05 · Može li drugi program upotrijebiti moje sučelje?",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Samostalno dokaži ugovor biblioteke na zadanom primjeru. Uključi istu datoteku u drugi program bez kopiranja funkcija.",
+      "criteria": [
+        {
+          "id": "S1",
+          "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+          "maxPoints": 2
+        },
+        {
+          "id": "S3",
+          "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+          "maxPoints": 3
+        },
+        {
+          "id": "AB",
+          "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Model je prihvatio OPEN, zatim odbio nevaljanu naredbu. Koji cilj treba ostati aktivan (OPEN/CLOSED)?",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "iot/V4.3",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-iot-C4-06@1",
+      "taskKey": "iot/C4-06",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "C4-06 · Ista biblioteka u interaktivnom i vremenskom programu",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "U prvom programu zadaj pojedinačni uzorak, u drugom rasporedi uzorke kroz vrijeme. Usporedi rezultat na zajedničkom ulazu.",
+      "criteria": [
+        {
+          "id": "S2",
+          "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+          "maxPoints": 2
+        },
+        {
+          "id": "S3",
+          "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+          "maxPoints": 3
+        },
+        {
+          "id": "AB",
+          "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Servo je otvoren 1700 µs svakih 20 ms. Izračunaj radni omjer u postocima.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "iot/V4.3",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-iot-C4-07@1",
+      "taskKey": "iot/C4-07",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "C4-07 · Jedna izmjena biblioteke mijenja oba klijenta",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Uredi jedno pravilo biblioteke. Pojedinačno dokaži učinak promjene i provjeri drugi nepromijenjeni slučaj.",
+      "criteria": [
+        {
+          "id": "prije",
+          "description": "Oba početna klijenta upravljaju izlazom pomoću iste biblioteke.",
+          "maxPoints": 2
+        },
+        {
+          "id": "promjena-a",
+          "description": "Mjerenje klijenta A potvrđuje povećanje impulsa otvaranja za 20 µs i očuvan zatvoreni položaj.",
+          "maxPoints": 3
+        },
+        {
+          "id": "promjena-b",
+          "description": "Ista promjena potvrđena je na izlazu klijenta B.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Izračunaj novi otvoreni impuls za prijašnjih 1700 µs i zadanu promjenu od 20 µs.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "iot/V4.3",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-us-C4-03@1",
+      "taskKey": "us/C4-03",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "C4-03 · Iz programa u vlastitu biblioteku",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Izdvoji korekciju i odluku u učeničku biblioteku. Zapiši argumente, jedinice i povratne vrijednosti.",
+      "criteria": [
+        {
+          "id": "S1",
+          "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+          "maxPoints": 2
+        },
+        {
+          "id": "S2",
+          "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+          "maxPoints": 3
+        },
+        {
+          "id": "izracun",
+          "description": "Pri pomaku +2 °C odredi najveće dopušteno sirovo očitanje za gornju granicu 125 °C.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Za sirovo očitanje 23,5 °C i pomak −0,75 °C upiši korigiranu temperaturu (°C).",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "us/V4.2",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-us-C4-04@1",
+      "taskKey": "us/C4-04",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "C4-04 · Ispitni program za biblioteku",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Napiši kratki program koji poziva biblioteku na poznatim i graničnim vrijednostima. Ispravi jedno odstupanje.",
+      "criteria": [
+        {
+          "id": "S1",
+          "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+          "maxPoints": 2
+        },
+        {
+          "id": "test-valjan",
+          "description": "Vlastiti ispitni program potvrđuje početnu, donju, gornju i nevaljanu točku.",
+          "maxPoints": 3
+        },
+        {
+          "id": "test-kvar",
+          "description": "Isti ispitni program otkriva namjerno neispravnu korekciju.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Valjani raspon je od −55 do 125 °C, uključivo. Koliko su od četiri sirova ulaza −56, −55, 125 i 126 °C valjana uz pomak 0?",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "us/V4.2",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-us-C4-05@1",
+      "taskKey": "us/C4-05",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "C4-05 · Može li drugi program upotrijebiti moje sučelje?",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Samostalno dokaži ugovor biblioteke na zadanom primjeru. Uključi istu datoteku u drugi program bez kopiranja funkcija.",
+      "criteria": [
+        {
+          "id": "S1",
+          "description": "S1 primjenjuje jednu korekciju te odbija nevaljano i izvanrasponsko mjerenje.",
+          "maxPoints": 2
+        },
+        {
+          "id": "S3",
+          "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+          "maxPoints": 3
+        },
+        {
+          "id": "AB",
+          "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Model je prihvatio OPEN, zatim odbio nevaljanu naredbu. Koji cilj treba ostati aktivan (OPEN/CLOSED)?",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "us/V4.3",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-us-C4-06@1",
+      "taskKey": "us/C4-06",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "C4-06 · Ista biblioteka u interaktivnom i vremenskom programu",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "U prvom programu zadaj pojedinačni uzorak, u drugom rasporedi uzorke kroz vrijeme. Usporedi rezultat na zajedničkom ulazu.",
+      "criteria": [
+        {
+          "id": "S2",
+          "description": "S2 odabire impuls za oba položaja i odbija nedopušteni cilj ili konfiguraciju.",
+          "maxPoints": 2
+        },
+        {
+          "id": "S3",
+          "description": "S3 prihvaća valjan cilj nakon inicijalizacije. Odbijena naredba čuva prethodno stanje i izlaze.",
+          "maxPoints": 3
+        },
+        {
+          "id": "AB",
+          "description": "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Servo je otvoren 1700 µs svakih 20 ms. Izračunaj radni omjer u postocima.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "us/V4.3",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
+    },
+    {
+      "id": "28E-us-C4-07@1",
+      "taskKey": "us/C4-07",
+      "kind": "pilot-native",
+      "checkerVersion": "28E.2",
+      "title": "C4-07 · Jedna izmjena biblioteke mijenja oba klijenta",
+      "targets": [
+        "micropython",
+        "s3-cpp"
+      ],
+      "instructions": "Uredi jedno pravilo biblioteke. Pojedinačno dokaži učinak promjene i provjeri drugi nepromijenjeni slučaj.",
+      "criteria": [
+        {
+          "id": "prije",
+          "description": "Oba početna klijenta upravljaju izlazom pomoću iste biblioteke.",
+          "maxPoints": 2
+        },
+        {
+          "id": "promjena-a",
+          "description": "Mjerenje klijenta A potvrđuje povećanje impulsa otvaranja za 20 µs i očuvan zatvoreni položaj.",
+          "maxPoints": 3
+        },
+        {
+          "id": "promjena-b",
+          "description": "Ista promjena potvrđena je na izlazu klijenta B.",
+          "maxPoints": 3
+        },
+        {
+          "id": "primjena",
+          "description": "Izračunaj novi otvoreni impuls za prijašnjih 1700 µs i zadanu promjenu od 20 µs.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 3,
+        "parent": "us/V4.3",
+        "scenario": {
+          "source": "pilot-replay"
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 58,
+          "outputBytes": 1048576,
+          "wallMsPerTrial": 65000
+        }
+      }
     }
   ]
 }

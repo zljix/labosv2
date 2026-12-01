@@ -1,0 +1,110 @@
+{
+  "IO1-11": {
+    "title": "Isto mjerenje na senzoru i u pregledniku",
+    "task": "Samostalno identificiraj senzor po mjernom paru. Proslijedi označeni uzorak pripremljenom HTTP poslužitelju.",
+    "proof": "Referentni par i isti identifikator uzorka na uređaju i klijentu.",
+    "hours": ["V1.10 · P", "V2.1 · R"]
+  },
+  "IO1-12": {
+    "title": "Od zahtjeva u pregledniku do potvrde uređaja",
+    "task": "U simuliranom pregledniku očitaj status, zadaj dopuštenu naredbu i promatraj njezinu obradu na poslužitelju i uređaju.",
+    "proof": "Zahtjev, odgovor i opažena promjena izlaza imaju istu naredbu.",
+    "hours": ["V2.1 · R", "V2.1 · R"]
+  },
+  "IO1-13": {
+    "title": "Što interval uzorkovanja propušta?",
+    "task": "Pusti kratki temperaturni događaj pri dva intervala. Usporedi stvarne trenutke opažanja i odluke.",
+    "proof": "Dvije vremenske crte i objašnjenje kada je alarm registriran.",
+    "hours": ["V2.2 · R", "V2.2 · R"]
+  },
+  "IO1-14": {
+    "title": "Svježina uzorka pri dohvatu i pretplati",
+    "task": "Prati isti niz koristeći HTTP dohvat i MQTT pretplatu. Promijeni interval samo jednom.",
+    "proof": "ID i vrijeme triju uzoraka za oba načina prijenosa, uz objašnjenu razliku.",
+    "hours": ["V2.2 · R", "V2.3 · R"]
+  },
+  "IO1-15": {
+    "title": "Tko potvrđuje udaljenu naredbu?",
+    "task": "Vođeno prati HTTP zahtjev i MQTT poruku. Samostalno za novu naredbu odredi gdje je potvrđena.",
+    "proof": "Dva označena traga, potvrda primitka i opaženo stanje uređaja.",
+    "hours": ["V2.3 · R", "V2.3 · P"]
+  },
+  "C4-03": {
+    "title": "Iz programa u vlastitu biblioteku",
+    "task": "Izdvoji korekciju i odluku u učeničku biblioteku. Zapiši argumente, jedinice i povratne vrijednosti.",
+    "proof": "Datoteka biblioteke, javno sučelje i prvi uspješan poziv.",
+    "hours": ["V4.2 · R", "V4.2 · R"]
+  },
+  "C4-04": {
+    "title": "Ispitni program za biblioteku",
+    "task": "Napiši kratki program koji poziva biblioteku na poznatim i graničnim vrijednostima. Ispravi jedno odstupanje.",
+    "proof": "Ponovljiv niz testova i rezultat nakon ispravka.",
+    "hours": ["V4.2 · R", "V4.2 · R"]
+  },
+  "C4-05": {
+    "title": "Može li drugi program upotrijebiti moje sučelje?",
+    "task": "Samostalno dokaži ugovor biblioteke na zadanom primjeru. Uključi istu datoteku u drugi program bez kopiranja funkcija.",
+    "proof": "Prolaz nepoznatog testa i dva programa koja upućuju na istu biblioteku.",
+    "hours": ["V4.2 · P", "V4.3 · R"]
+  },
+  "C4-06": {
+    "title": "Ista biblioteka u interaktivnom i vremenskom programu",
+    "task": "U prvom programu zadaj pojedinačni uzorak, u drugom rasporedi uzorke kroz vrijeme. Usporedi rezultat na zajedničkom ulazu.",
+    "proof": "Dva različita glavna programa i podudarna odluka za isti ulaz.",
+    "hours": ["V4.3 · R", "V4.3 · R"]
+  },
+  "C4-07": {
+    "title": "Jedna izmjena biblioteke mijenja oba klijenta",
+    "task": "Uredi jedno pravilo biblioteke. Pojedinačno dokaži učinak promjene i provjeri drugi nepromijenjeni slučaj.",
+    "proof": "Stari i novi ishod obaju programa, uz navedenu verziju biblioteke.",
+    "hours": ["V4.3 · R", "V4.3 · P"]
+  },
+  "Z5.1": {
+    "title": "Može li poslužitelj primiti jedno mjerenje?",
+    "task": "S čvora pošalji jedan označeni uzorak temperature i vlage. U dnevniku usluge pronađi pripadni zahtjev i odgovor.",
+    "proof": "Tijelo zahtjeva, odgovor i vrijednosti s jedinicama iz istog uzorka.",
+    "hours": ["Z5 · R", "Z5 · R"]
+  },
+  "Z5.2": {
+    "title": "Može li preglednik pronaći baš taj uzorak?",
+    "task": "Pošalji dva različita mjerenja i u simuliranom klijentu pronađi ranije mjerenje prema oznaci.",
+    "proof": "Isti identifikator i iste vrijednosti na čvoru, poslužitelju i klijentu.",
+    "hours": ["Z5 · R", "Z5 · R"]
+  },
+  "Z5.4": {
+    "title": "Može li se slijed mjerenja rekonstruirati?",
+    "task": "Izvedi slijed dvaju čvorova ili dvaju označenih izvora. Iz pomiješanih zapisa rekonstruiraj put jednoga uzorka.",
+    "proof": "Tri povezana zapisa s identitetom, vremenom i jedinicama te objašnjen redoslijed.",
+    "hours": ["Z5 · R", "Z5 · R"]
+  },
+  "U9.1": {
+    "title": "Koliko se puta rasvjeta preklopi?",
+    "task": "Na oscilirajućem slijedu oko jednoga praga prebroji preklapanja i izmjeri odziv. Spremi niz za ponavljanje.",
+    "proof": "Početni vremenski trag, broj promjena i izmjereno kašnjenje.",
+    "hours": ["U9 · R", "U9 · R"]
+  },
+  "U9.2": {
+    "title": "Histereza s dvama pragovima",
+    "task": "Uvedi odvojene pragove uključenja i isključenja. Zadaj isti ulazni slijed kao prije dorade.",
+    "proof": "Novi trag, broj promjena i isti ulazni podaci za poštenu usporedbu.",
+    "hours": ["U9 · R", "U9 · R"]
+  },
+  "U9.3": {
+    "title": "Stabilnost ili brzina odziva?",
+    "task": "Ispitaj dvije širine histereze na istom nizu i odaberi postavku prema kriteriju rasvjete.",
+    "proof": "Usporedba broja preklapanja i kašnjenja te obrazložen izbor postavke.",
+    "hours": ["U9 · R", "U9 · R"]
+  },
+  "UV1": {
+    "title": "LED i vrijeme",
+    "task": "Sačuvaj početno treptanje, predvidi ritam za 250 i 750 ms te izmjeri tri perioda. Osamostali se promjenom samo jedne faze i otklanjanjem prekida u simulaciji.",
+    "proof": "Skica spoja, tri perioda i usporedba predviđenog i opaženog ritma.",
+    "hours": ["Uvod · R", "Uvod · R"]
+  },
+  "ZB17.1": {
+    "title": "Tipkalo kroz drugu naponsku domenu",
+    "task": "Pritisni i otpusti tipkalo, zatim usporedi LOW/HIGH prije i nakon pretvornika te smjer DIR-a.",
+    "proof": "Usporedi stanje tipkala i opažene razine s obiju strana pretvornika. Predaj četiri vrijednosti i logički ishod.",
+    "hours": ["Zbirka · R", "Zbirka · R"]
+  }
+}

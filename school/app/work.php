@@ -158,6 +158,21 @@ function validateWorkProject(mixed $p, \stdClass $initial, int $depth = 0, int &
         if (!($w->inputs ?? null) instanceof \stdClass || !($w->request ?? null) instanceof \stdClass ||
             !in_array($w->request->metoda ?? '', ['GET','POST','PUT','DELETE'], true) || !is_string($w->request->putanja ?? null) || !is_string($w->request->tekst ?? null))
             fail(422,'project_request','Provjeri ulaze i zahtjev.');
+        if (in_array($w->unit,['Z5.1','Z5.2','Z5.4','U9.1','U9.2','U9.3'],true)) {
+            $s=$w->station??null;
+            if (!is_array($s->ops??null)||!array_is_list($s->ops)||count($s->ops)>80||!is_string($s->answer??null)||strlen($s->answer)>720)
+                fail(422,'project_trace','Provjeri zapis dvosata.');
+            foreach($s->ops as $o){
+                $rest=str_starts_with($w->unit,'Z');
+                $ok=match($o->kind??''){
+                    'send'=>$rest&&in_array($o->node??null,['P1','P2'],true)&&is_numeric($o->temp??null)&&!is_string($o->temp)&&is_finite($o->temp)&&is_numeric($o->rh??null)&&!is_string($o->rh)&&is_finite($o->rh)&&is_int($o->time??null)&&$o->time>=0&&$o->time<=9007199254740991,
+                    'get'=>$rest&&is_string($o->id??null)&&preg_match('/^[A-Za-z0-9-]{1,24}$/D',$o->id),
+                    'light'=>!$rest&&is_int($o->width??null)&&$o->width>=0&&$o->width<=20&&in_array($o->interval??null,[100,200,500],true)&&is_int($o->predicted??null)&&$o->predicted>=0&&$o->predicted<=20,
+                    default=>false
+                };
+                if(!$ok)fail(422,'project_trace','Nevaljan ulaz pokusa.');
+            }
+        }
         if ($w->unit === 'Z5.3') {
             if (!is_array($w->trials ?? null) || !array_is_list($w->trials) || count($w->trials) > 100 ||
                 !in_array($w->interpretation ?? null, ['', 'retained', 'replaced', 'removed'], true))

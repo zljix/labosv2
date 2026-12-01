@@ -1,3 +1,4 @@
+import {Guide} from '../dvosati/LessonGuide';
 import LessonSteps from './LessonSteps';
 import FinishGuidance from './FinishGuidance';
 import {readSchoolBinding} from '../platform/schoolSync';
@@ -51,7 +52,7 @@ export function LessonCatalog({open,busy,openUrs,openStandalone,initialTarget,in
         courseMaterials={key=>setCollection(key.track,key)}/> : <>
     <p>Pet koraka od izlaza do regulatora. Svaka vježba otvara novi lokalni projekt s uputama i početnim kodom.</p>
     <div className="lesson-cards">{lessons.map(l=><button className="lesson-card" key={l.id} onClick={()=>open(l.id)} disabled={busy}>
-      <span className="lesson-number">{String(l.number).padStart(2,'0')}</span><span><strong>{l.title}</strong><small>{l.goal}</small><em>{l.minutes} · upute, zadatak i provjera</em></span><span aria-hidden="true">›</span>
+      <span className="lesson-number">{String(l.number).padStart(2,'0')}</span><span><strong>{l.title}</strong><small>{l.goal}</small><em>UV{l.number} · {l.minutes} · upute, zadatak i provjera</em></span><span aria-hidden="true">›</span>
     </button>)}</div>
     <details className="teacher-reference"><summary>Nastavnički uzorci i priprema pilota</summary><p>Uzorci otvaraju zaseban riješeni projekt za pripremu nastave. Učenički projekt ostaje sačuvan. Riješeni uzorci javno su dostupni za vježbanje. Funkcionalni prolaz preuzetog rješenja ne potvrđuje samostalnost ni razumijevanje. Pri samostalnoj provjeri nastavnik traži dodatno obrazloženje ili demonstraciju.</p><div className="lesson-inline-actions">{lessons.map(l=><button key={l.id} disabled={busy} onClick={()=>open(l.id,true)}>V{l.number} · uzorak</button>)}</div><a href={appAsset('pilot.html')} target="_blank" rel="noreferrer">Otvori obrazac za stvarni pilot ↗</a></details></>}
   </div>;
@@ -68,6 +69,7 @@ export default function LessonPanel({project:p,change,busy,progress,run,cancel,s
   if(!work||!l)return <div className="lesson-empty"><span className="lesson-kicker">UČENJE KROZ POKUS</span><h2>Odaberi nastavnu vježbu.</h2><p>Upute uvode svaki novi pojam prije primjene. U Zbirci možeš odabrati projekt po temi i pločici. Za laboratorijske vježbe s tri podzadatka izmjene koda odaberi URS.</p><button className="primary" onClick={catalog}>Otvori katalog vježbi</button>{teacher&&<button onClick={importReview}>Uvezi predaju za pregled</button>}{p.files['vjezba.json']&&<p role="alert">Podaci vježbe nisu podržani ili su neispravni. Kôd i sklop možeš pregledati u Sastavljanju.</p>}</div>;
   const passed=r?.checks.filter(c=>c.passed).length??0;
   return <article className="lesson-content" aria-label={`Vježba ${l.number}: ${l.title}`}>
+    {l.id==='led-time'&&<Guide id="UV1"/>}
     <div className="lesson-title"><div><span className="lesson-kicker">VJEŽBA {l.number} / 5 · {l.minutes}</span><h2>{l.title}</h2></div><button onClick={catalog}>Sve vježbe</button></div>
     <p className="lesson-goal">{l.goal}</p>
     <LessonSteps steps={["Priprema", "Primjer", "Zadatak", "Provjera", "Odgovori", "Završetak"]}/>

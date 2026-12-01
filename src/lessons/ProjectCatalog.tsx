@@ -1,3 +1,4 @@
+import {worksheetFor} from '../radni-listovi/catalog';
 import type {PathId} from '../grade4/catalog';
 import {useState} from 'react';
 import type {PracticeKey} from './collectionSimulation';
@@ -36,6 +37,7 @@ export function ProjectCatalog({busy, initialTarget, open, openUrs, openLab, ope
   const route = item?.route;
   const radio = route?.kind==='radio' || (route?.kind==='guided' && route.variant==='radio');
   const edition = target==='micropython' ? 'MicroPython' : 'Arduino';
+  const worksheet=item && worksheetFor(item.key);
   const info = target && target!=='postaja4' && target!=='plc' && target!=='plc-lad' && target!=='plc-fbd' ? item?.editions?.[target] : undefined;
 
   function launch() {
@@ -74,13 +76,14 @@ export function ProjectCatalog({busy, initialTarget, open, openUrs, openLab, ope
         {Object.entries(groupLabels).map(([id,label])=>{
           const entries = matches.filter(p=>p.group===id);
           return entries.length>0 && <optgroup key={id} label={label}>{entries.map(p=>
-            <option key={p.key} value={p.key}>{p.title}</option>)}</optgroup>;
+            <option key={p.key} value={p.key}>{worksheetFor(p.key)?.code ? worksheetFor(p.key)!.code+' · ' : ''}{p.title}</option>)}</optgroup>;
         })}
       </select></label>
       <div className="variant-preview">
         <span className="lesson-kicker">{groupLabels[item.group]}</span>
         <h4>{info?.title ?? item.title}</h4>
         <p>{info?.hint ?? item.description}</p>
+        {worksheet&&<p>Radni list <strong>{worksheet.code} · {worksheet.title}</strong> · 90 min</p>}
         {route.kind==='lab' && <p>Tri podzadatka izmjene koda · P1, P2 i P3.</p>}
         <div className="project-targets">
           {board==='all' && item.targets.length>1 ?

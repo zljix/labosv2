@@ -1,0 +1,841 @@
+{
+  "guided/gpio/blink": {
+    "code": "ZB01.1",
+    "title": "LED i čekanje",
+    "goal": "Povezati zatvoren LED krug i objasniti period treptanja.",
+    "example": "U istraživačkoj kopiji postavi 250 ms uključeno i 750 ms isključeno. Izračunaj period prije pokretanja.",
+    "proof": "Programiraj dva ritma jednakog perioda i različitog radnog omjera. Predaj izmjerena trajanja i izračun frekvencije."
+  },
+  "guided/gpio/button": {
+    "code": "ZB01.2",
+    "title": "Tipkalo",
+    "goal": "Povezati stanje tipkala, digitalni ulaz i stanje LED-a.",
+    "example": "Pritisni i otpusti tipkalo dva puta. Za svako stanje zapiši 0/1 u programu i izlaz LED-a.",
+    "proof": "Na istom ulazu usporedi kratak i dug pritisak. Predaj slijed razine pina i izlaza te objasni aktivno nisku logiku."
+  },
+  "guided/gpio/adc": {
+    "code": "ZB01.3",
+    "title": "ADC i PWM",
+    "goal": "Povezati položaj klizača, ADC broj i PWM radni omjer.",
+    "example": "Zadaj 0, 25, 50 i 100 % klizača, zatim zapiši ADC i PWM uz raspon svojeg cilja.",
+    "proof": "Kalibriraj pet točaka potenciometra i predvidi PWM za međutočku. Predaj tablicu i najveće odstupanje."
+  },
+  "guided/regulator/regulator": {
+    "code": "ZB02.1",
+    "title": "Regulator s dva praga",
+    "goal": "Objasniti pamćenje stanja između dva temperaturna praga.",
+    "example": "Najprije zadaj 24 → 29 → 27 → 25 → 27 → 29 °C uz pragove 28/26 °C. Tek u istraživačkoj kopiji promijeni pragove i ponovi pokus.",
+    "proof": "Za istu temperaturu dođi jednom odozdo, jednom odozgo. Dokaži kada zaklopka pamti prethodno stanje."
+  },
+  "guided/weather/bmp180": {
+    "code": "ZB03.1",
+    "title": "BMP180",
+    "goal": "Očitati temperaturu i tlak BMP180 uz ispravnu jedinicu.",
+    "example": "Promijeni temperaturu, zatim tlak, zatim pričekaj pretvorbu i zapiši dva para vrijednosti.",
+    "proof": "Usporedi dva zadana okoliša i provjeri pretvorbu Pa u hPa. Predaj izvorne vrijednosti i neovisni izračun."
+  },
+  "guided/weather/bmp280": {
+    "code": "ZB03.2",
+    "title": "BMP280 I2C",
+    "goal": "Povezati I2C čitanje BMP280 s temperaturom i tlakom.",
+    "example": "Odvojeno promijeni temperaturu i tlak, zatim usporedi I2C čitanja i konzolu nakon nove pretvorbe.",
+    "proof": "Za isti tlak zadaj dvije temperature, zatim promijeni samo tlak. Predaj tablicu koja razdvaja dvije veličine."
+  },
+  "guided/weather/am2320": {
+    "code": "ZB03.3",
+    "title": "AM2320",
+    "goal": "Razlikovati prethodni i novi uzorak temperature i vlage AM2320.",
+    "example": "Promijeni temperaturu i vlagu pa usporedi prvo i sljedeće očitanje, uz najmanje 2 s između ciklusa.",
+    "proof": "Promijeni vlagu između dvaju očitanja. Vremenskim oznakama dokaži koji uzorak pripada prijašnjem ciklusu."
+  },
+  "guided/weather/weather": {
+    "code": "ZB03.4",
+    "title": "Zajednička stanica",
+    "goal": "Povezati temperaturu, tlak i vlagu s odgovarajućim senzorom stanice.",
+    "example": "Zadaj jednak okoliš svim senzorima, zatim promijeni jedan senzor i pronađi njegov podatak u izlazu.",
+    "proof": "Uskladi okoliš svim senzorima, promijeni jednu veličinu i odredi koji senzori je mogu izravno mjeriti. Predaj usporedni dnevnik."
+  },
+  "guided/analog/lm35": {
+    "code": "ZB04.1",
+    "title": "LM35",
+    "goal": "Pretvoriti napon LM35 u temperaturu.",
+    "example": "Zadaj tri temperature, zatim za svaku izračunaj napon prema 10 mV/°C i usporedi ADC.",
+    "proof": "Iz tri napona predvidi temperaturu, provjeri je i procijeni novu nepoznatu točku. Predaj kalibracijsku tablicu."
+  },
+  "guided/analog/ntc": {
+    "code": "ZB04.2",
+    "title": "NTC",
+    "goal": "Objasniti djelilo s NTC-om i pretvorbu u temperaturu.",
+    "example": "Zadaj tri temperature i usporedi otpor, napon i rezultat formule s postavljenim R25/Beta parametrima.",
+    "proof": "U tri točke usporedi promjenu temperature i izlaza djelitelja. Opiši smjer i usporedi veličinu dvaju uzastopnih koraka."
+  },
+  "guided/analog/temt6000": {
+    "code": "ZB04.3",
+    "title": "TEMT6000",
+    "goal": "Povezati relativnu svjetlosnu pobudu s ADC očitanjem.",
+    "example": "Zadaj tri razine osvjetljenja u modelu i zapiši odgovarajuća ADC očitanja.",
+    "proof": "Uredi prag rasvjete i ponovi put od slabog prema jakom svjetlu. Predaj prag i dva izmjerena susjedna slučaja."
+  },
+  "guided/analog/ky023": {
+    "code": "ZB04.4",
+    "title": "Joystick",
+    "goal": "Razdvojiti dvije analogne osi joysticka i digitalno tipkalo.",
+    "example": "Pomakni samo X, zatim samo Y, vrati središte i pritisni tipkalo, zatim bilježi sva tri ulaza.",
+    "proof": "Odredi neutralno područje joysticka i razlikuj četiri smjera. Predaj parove X/Y i jednu rubnu odluku."
+  },
+  "guided/analog/flame": {
+    "code": "ZB04.5",
+    "title": "Plamen AO/DO",
+    "goal": "Usporediti analogni AO i prag digitalnog DO izlaza.",
+    "example": "Povećaj pa smanji pobudu oko zadanog praga, zatim zapiši AO i DO s obje strane.",
+    "proof": "U modelu usporedi analogni izlaz s digitalnim pragom na istoj seriji nadražaja. Predaj točku prijelaza."
+  },
+  "guided/analog/sound": {
+    "code": "ZB04.6",
+    "title": "Zvuk DO",
+    "goal": "Povezati pobudu zvučnog modula s digitalnim pragom.",
+    "example": "Zadaj pobudu ispod i iznad praga pa je smanji, zatim zapiši DO.",
+    "proof": "Na modelu usporedi kratki i dugi zvučni događaj. Dokaži koliko prijelaza javlja digitalni izlaz u oba slučaja."
+  },
+  "guided/analog/analogCompare": {
+    "code": "ZB04.7",
+    "title": "LM35 i NTC",
+    "goal": "Usporediti LM35 i NTC pri istoj temperaturi.",
+    "example": "Za tri jednake temperature usporedi napone i formule obaju senzora.",
+    "proof": "Na istom temperaturnom nizu usporedi LM35 i NTC. Predaj razliku za tri točke i obrazloži najveću."
+  },
+  "guided/analog/dualInputs": {
+    "code": "ZB04.8",
+    "title": "Dva potenciometra i tipkala",
+    "goal": "Pratiti neovisnost dvaju potenciometara i tipkala.",
+    "example": "Mijenjaj jedan ulaz dok ostale držiš stalnima, zatim za svaki zabilježi odgovarajući izlaz programa.",
+    "proof": "Mijenjaj samo jedan ulaz, a ostale drži stalnima. Tablicom dokaži koji izlaz ovisi o kojoj pobudi."
+  },
+  "guided/dht/dht11": {
+    "code": "ZB05.1",
+    "title": "DHT11",
+    "goal": "Očitati cjelobrojnu temperaturu i vlagu DHT11 uz dopušteni interval.",
+    "example": "Zadaj dva okoliša i pričekaj novi uzorak, zatim usporedi prikazane cijele vrijednosti.",
+    "proof": "Usporedi male i velike promjene zadanog okoliša. Očitanjima pokaži koji je korak ovog modela vidljiv."
+  },
+  "guided/dht/dht22": {
+    "code": "ZB05.2",
+    "title": "DHT22",
+    "goal": "Očitati decimalnu i negativnu temperaturu DHT22.",
+    "example": "Zadaj −12,3 °C i 67,8 %RH, pričekaj valjan uzorak pa promijeni okoliš.",
+    "proof": "Na dva dopuštena intervala čitanja provjeri kada se pojavljuje nova vrijednost. Zapiši čitljiv slijed s vremenima."
+  },
+  "guided/dht/dhtErrors": {
+    "code": "ZB05.3",
+    "title": "Checksum, timeout i prečesto čitanje",
+    "goal": "Razlikovati checksum pogrešku, timeout i predmemorirani DHT podatak.",
+    "example": "Isprobaj po jednu pogrešku prijenosa i prebrzo čitanje, zatim nakon svake vrati uredan prijenos.",
+    "proof": "Za checksum, istek čekanja i ponovljeno očitanje predvidi rezultat. Predaj tri poruke i dokaz oporavka."
+  },
+  "guided/onewire/ds18Multi": {
+    "code": "ZB06.1",
+    "title": "Tri senzora na DQ",
+    "goal": "Pridružiti temperaturu ROM identitetu jednog od triju DS18B20 senzora.",
+    "example": "Promijeni samo jedan senzor, pronađi njegov ROM i ponovi s drugim.",
+    "proof": "Promijeni redoslijed adresiranja triju sondi. Dokaži da logički naziv i temperatura ostaju vezani uz isti identitet."
+  },
+  "guided/onewire/ds18Resolution": {
+    "code": "ZB06.2",
+    "title": "9–12 bita",
+    "goal": "Povezati razlučivost DS18B20 s korakom temperature i trajanjem pretvorbe.",
+    "example": "Usporedi 9 i 12 bita pri istoj temperaturi te zapiši korak i čekanje.",
+    "proof": "Na istom ulazu usporedi dvije razlučivosti. Predaj korak mjerenja i trajanje pretvorbe u oba slučaja."
+  },
+  "guided/onewire/ds18Errors": {
+    "code": "ZB06.3",
+    "title": "CRC i svježina",
+    "goal": "Razlikovati CRC, početni registar i svježinu DS18B20 pretvorbe.",
+    "example": "Usporedi početno čitanje, dovršenu pretvorbu i zadanu CRC pogrešku.",
+    "proof": "Usporedi nevaljan CRC i ponovno čitanje starog uzorka. Dokaži kako ih dnevnik razlikuje od svježeg valjanog mjerenja."
+  },
+  "guided/displays/oled32": {
+    "code": "ZB07.1",
+    "title": "OLED 128×32",
+    "goal": "Povezati sadržaj OLED-a 128×32 s pikselima koje šalje program.",
+    "example": "Sačuvaj osnovni tekst i koordinate objavljene rubrike. U istraživačkoj kopiji promijeni jedan tekst pa njegov položaj i usporedi prikaz.",
+    "proof": "Postavi oznake u kutove zaslona pa promijeni jednu koordinatu. Predaj očekivani i opaženi prikaz na rubu."
+  },
+  "guided/displays/lcd1602": {
+    "code": "ZB07.2",
+    "title": "LCD tekst i vlastiti znak",
+    "goal": "Razlikovati znakovni tekst i vlastiti znak na LCD1602.",
+    "example": "U kopiji promijeni tekst u jednom retku i jedan vlastiti znak, zatim usporedi položaje znakova.",
+    "proof": "Dizajniraj vlastiti znak i postavi ga uz promjenjiv broj na oba kraja retka. Predaj nacrt piksela i dva prikaza."
+  },
+  "guided/displays/tmSegments": {
+    "code": "ZB07.3",
+    "title": "TM1637 segmenti",
+    "goal": "Povezati bitove segmentnog bajta i vidljive segmente TM1637.",
+    "example": "U kopiji promijeni jedan bit segmentnog bajta, potom svjetlinu, zatim opažaj zasebne učinke.",
+    "proof": "Izaberi znamenku i simbol koje dobivaš iz različitih maski. Predaj mapu segmenata i opažene maske."
+  },
+  "guided/displays/tmClock": {
+    "code": "ZB07.4",
+    "title": "TM1637 programsko vrijeme",
+    "goal": "Objasniti programsko vrijeme prikazano na TM1637.",
+    "example": "U kopiji izmijeni početno programsko vrijeme, zatim usporedi Stop i ponovno pokretanje.",
+    "proof": "Na prijelazu minute provjeri prikaz i treptanje razdjelnika. Predaj tri vremenske oznake i prikazane znamenke."
+  },
+  "guided/encoder/encoderRaw": {
+    "code": "ZB08.1",
+    "title": "Sirovi CLK/DT",
+    "goal": "Prepoznati smjer vrtnje iz redoslijeda CLK/DT bridova.",
+    "example": "Zadaj jedan spor CW i jedan CCW korak te zapiši slijed parova CLK/DT.",
+    "proof": "Prati redoslijed CLK/DT za oba smjera. Predaj dvije tablice bridova i obrazloži gdje se smjer razlikuje."
+  },
+  "guided/encoder/ky040": {
+    "code": "ZB08.2",
+    "title": "Dekoder i brojač",
+    "goal": "Usporediti kvadraturni dekoder, brojač programa i položaj enkodera.",
+    "example": "Zadaj 3 CW i 2 CCW koraka, a zatim pritisni tipku za programski reset.",
+    "proof": "Zadaj poznat broj koraka naprijed i natrag. Predaj predviđeni i izmjereni završni brojač."
+  },
+  "guided/encoder/encoderBounce": {
+    "code": "ZB08.3",
+    "title": "Poskakivanje kontakata",
+    "goal": "Objasniti poskakivanje kontakata i izgubljene bridove pri čitanju enkodera.",
+    "example": "Usporedi isti broj koraka s uključenim i isključenim poskakivanjem te sporijim čitanjem.",
+    "proof": "Usporedi isti niz s čistim i poskakujućim kontaktom. Predaj broj lažnih pomaka i odluku o filtriranju."
+  },
+  "guided/ir/irPulses": {
+    "code": "ZB09.1",
+    "title": "Impulsi",
+    "goal": "Prepoznati NEC okvir i ponavljanje u nizu IR impulsa.",
+    "example": "Pošalji kratki pa dugi pritisak iste naredbe i usporedi trajanja i okvire.",
+    "proof": "Iz vremenskog traga označi vodeći impuls i dva različita podatkovna razmaka. Obrazloži kako ih razlikuješ."
+  },
+  "guided/ir/irLED": {
+    "code": "ZB09.2",
+    "title": "Naredba upravlja LED-icom",
+    "goal": "Povezati dekodiranu IR naredbu s uvjetom koji upravlja LED-om.",
+    "example": "Pošalji dvije naredbe te dugi pritisak jedne, zatim zapiši dekodiranje i LED stanje.",
+    "proof": "Mapiraj dvije IR naredbe na izlaz te dodaj nepoznatu naredbu. Predaj tri poruke i stvarna stanja LED-a."
+  },
+  "guided/ir/irTransmit": {
+    "code": "ZB09.3",
+    "title": "Predajnik i prijamnik",
+    "goal": "Povezati emitirani NEC paket, nositelj i dekodiranje prijamnika.",
+    "example": "Usporedi dvije emitirane naredbe i izlaz prijamnika pri usklađenoj optičkoj skupini.",
+    "proof": "Usporedi poslani i primljeni okvir za dva koda. Predaj adrese, naredbe i potvrdu ispravnog prijama."
+  },
+  "guided/actuators/relayContacts": {
+    "code": "ZB10.1",
+    "title": "Relej COM/NO/NC",
+    "goal": "Pratiti strujni put preko COM, NO i NC releja.",
+    "example": "Usporedi oba stanja releja i za svako navedi koji je kontakt povezan s COM.",
+    "proof": "U tablici predvidi COM–NO i COM–NC za oba stanja zavojnice. Tragom u simulatoru provjeri sva četiri polja."
+  },
+  "guided/actuators/activeAlarm": {
+    "code": "ZB10.2",
+    "title": "Aktivna zujalica",
+    "goal": "Uključiti aktivnu zujalicu digitalnim signalom.",
+    "example": "Usporedi uključeno i isključeno stanje te očitani izlaz modela.",
+    "proof": "Zadaj dva uzorka uključenja i u vremenskom tragu izmjeri trajanje zvučne dojave. Predaj period obaju uzoraka."
+  },
+  "guided/actuators/piezoTone": {
+    "code": "ZB10.3",
+    "title": "Pasivna piezo zujalica",
+    "goal": "Povezati frekvenciju pobude i pasivnu piezo zujalicu.",
+    "example": "U kopiji zadaj dvije frekvencije i usporedi prikaz frekvencije, zatim slušanje je opcionalno.",
+    "proof": "Programiraj dva tona istog trajanja i dvije duljine istog tona. Predaj frekvencije, duljine i objašnjenu razliku."
+  },
+  "guided/actuators/sg90Sweep": {
+    "code": "ZB10.4",
+    "title": "SG90 impuls i kut",
+    "goal": "Povezati širinu upravljačkog impulsa i kut SG90 profila.",
+    "example": "Zapiši impuls i kut u tri položaja te ih usporedi s kalibracijom profila.",
+    "proof": "Zadaj tri širine impulsa pri istom periodu. Predaj krivulju širina–kut i provjeru nove međutočke."
+  },
+  "guided/actuators/dcDrive": {
+    "code": "ZB10.5",
+    "title": "L298N i jedan motor",
+    "goal": "Povezati EN/PWM, smjer H-mosta i izlaz jednog DC motora.",
+    "example": "Usporedi dva radna omjera u oba smjera, zatim zapiši polaritet i prosječni napon.",
+    "proof": "Usporedi dva smjera i dva radna omjera u modelu pogona. Predaj tablicu izlaza i opaženi smjer motora."
+  },
+  "guided/actuators/dualDrive": {
+    "code": "ZB10.6",
+    "title": "Dva kanala L298N",
+    "goal": "Neovisno upravljati dvama kanalima L298N.",
+    "example": "Mijenjaj radni omjer i smjer jednog kanala dok drugi ostaje stalan, zatim zamijeni uloge.",
+    "proof": "Ispitaj neovisno lijevi i desni kanal pa zadaj skretanje. Predaj tablicu obaju smjerova i radnih omjera."
+  },
+  "guided/actuators/servoMotorTone": {
+    "code": "ZB10.7",
+    "title": "Timeri i kombinirani pogoni",
+    "goal": "Provjeriti zajednički rad serva, motora i tona na odabranom cilju.",
+    "example": "Usporedi svaki izlaz zasebno i tijekom zajedničkog rada, zatim zapiši korištene pinove i timere.",
+    "proof": "Pokreni pogone odvojeno pa zajedno. Vremenskim tragom dokaži utječe li druga aktivnost na odabrani signal."
+  },
+  "guided/stepper/stepperBasic": {
+    "code": "ZB11.1",
+    "title": "Broj koraka",
+    "goal": "Iz broja punih STEP impulsa izračunati kut koračnog motora.",
+    "example": "Pročitaj broj koraka po okretu u svojstvima, zatim izračunaj i u kopiji zadaj impulse za 90°.",
+    "proof": "Zadaj dva broja koraka i promijeni smjer. Predaj obračun očekivanog pomaka i modelirani završni kut."
+  },
+  "guided/stepper/stepperMicro": {
+    "code": "ZB11.2",
+    "title": "Mikrokoraci",
+    "goal": "Uskladiti mikrokoračni način, broj impulsa i zadani kut.",
+    "example": "U kopiji usporedi puni i 1/16 korak, zatim uskladi MS pinove i broj STEP impulsa za isti kut.",
+    "proof": "Za isti ciljni kut usporedi puni korak i mikrokorak. Predaj odgovarajući broj impulsa u oba načina."
+  },
+  "guided/stepper/stepperControl": {
+    "code": "ZB11.3",
+    "title": "ENABLE i RESET",
+    "goal": "Razlikovati ENABLE, RESET i mehanički položaj osovine.",
+    "example": "Usporedi izlaze i translator prije/poslije ENABLE i RESET te ponovi STEP niz.",
+    "proof": "Isti niz impulsa izvedi pri različitim stanjima ENABLE i RESET. Predaj usporedbu prihvaćenih koraka."
+  },
+  "guided/spi/tftGraphics": {
+    "code": "ZB12.1",
+    "title": "ST7735 grafika",
+    "goal": "Povezati RGB565 boju i prozorski upis s grafikom ST7735.",
+    "example": "U kopiji promijeni boju jednog lika i njegove koordinate, zatim usporedi SPI upis i piksele.",
+    "proof": "Nacrtaj referentne točke i pravokutnik uz rub. Predaj skicu koordinata i prikaz nakon pomaka jednog vrha."
+  },
+  "guided/spi/tftRotation": {
+    "code": "ZB12.2",
+    "title": "Rotacija ST7735",
+    "goal": "Objasniti rotaciju osi i vidljivu geometriju ST7735.",
+    "example": "U kopiji usporedi dvije rotacije i položaj istog označenog lika.",
+    "proof": "Isti skup koordinata ispitaj u dvjema orijentacijama. Predaj položaje kutnih oznaka i novu veličinu crtaćeg područja."
+  },
+  "guided/spi/bmp280SPI": {
+    "code": "ZB12.3",
+    "title": "BMP280 SPI",
+    "goal": "Očitati temperaturu i tlak BMP280 preko SPI-a.",
+    "example": "Promijeni temperaturu, zatim tlak i prati novo SPI čitanje i kompenzirane podatke.",
+    "proof": "Prati odabir uređaja i razmjenu pri dvama tlakovima. Predaj odabranu liniju, očitanja i pretvorbu jedinica."
+  },
+  "guided/spi/spiDashboard": {
+    "code": "ZB12.4",
+    "title": "BMP280 → ST7735",
+    "goal": "Povezati SPI mjerenje BMP280 i prikaz na ST7735.",
+    "example": "Promijeni okoliš i usporedi novi podatak u konzoli, SPI prometu i na zaslonu.",
+    "proof": "Promijeni samo tlak pa samo temperaturu. Predaj mjerni zapis i odgovarajuće dvije izmjene prikaza."
+  },
+  "guided/touch/iliGraphics": {
+    "code": "ZB13.1",
+    "title": "ILI9341 grafika",
+    "goal": "Povezati RGB565 prozorski upis s grafikom ILI9341.",
+    "example": "U kopiji promijeni boju i položaj jednog lika, zatim usporedi piksele i prijenos.",
+    "proof": "Nacrtaj oblik s koordinatnim oznakama i provjeri rubno izrezivanje. Predaj dvije slike s predviđenim granicama."
+  },
+  "guided/touch/iliRotation": {
+    "code": "ZB13.2",
+    "title": "ILI9341 rotacija",
+    "goal": "Pratiti promjenu geometrije ILI9341 pri rotaciji.",
+    "example": "Usporedi dvije rotacije i koordinate označenog lika u kopiji programa.",
+    "proof": "Istu oznaku iscrtaj pri dvjema rotacijama. Dokumentiraj novi ishodišni kut i granice koordinata."
+  },
+  "guided/touch/touchRaw": {
+    "code": "ZB13.3",
+    "title": "Sirovi dodir",
+    "goal": "Razlikovati sirove X/Y/Z1/Z2 podatke XPT2046 od piksela zaslona.",
+    "example": "Dodirni središte i dva kuta, zatim zapiši sirove vrijednosti i stanje otpuštenog dodira.",
+    "proof": "Na pet označenih mjesta zabilježi sirove koordinate, uključujući središte. Predaj tablicu orijentacije osi."
+  },
+  "guided/touch/touchCalibration": {
+    "code": "ZB13.4",
+    "title": "Kalibracija",
+    "goal": "Preslikati sirovi dodir u zaslonsku koordinatu.",
+    "example": "Usporedi središte i dva kuta, zatim u kopiji promijeni jedan kalibracijski kraj pa vrati ispravnu vrijednost.",
+    "proof": "Kalibriraj pomoću referentnih točaka, zatim provjeri novu točku. Predaj odstupanje prije i poslije."
+  },
+  "guided/touch/touchButton": {
+    "code": "ZB13.5",
+    "title": "Zaslonsko tipkalo",
+    "goal": "Povezati preslikani dodir s granicama zaslonskog tipkala.",
+    "example": "Dodirni unutrašnjost, rub i područje izvan tipkala, zatim zapiši koordinate i stanje LED-a.",
+    "proof": "Pomakni rub tipke pa ispitaj unutarnji, granični i vanjski dodir. Predaj koordinate i stvarno stanje izlaza."
+  },
+  "guided/touch/touchRotation": {
+    "code": "ZB13.6",
+    "title": "Rotacija dodira",
+    "goal": "Uskladiti rotaciju prikaza i preslikavanje dodira.",
+    "example": "U kopiji promijeni rotaciju, zatim provjeri središte i kutove prije i nakon prilagodbe osi.",
+    "proof": "Provjeri četiri ruba nakon rotacije prikaza i prilagodi preslikavanje dodira. Predaj dvije tablice položaja."
+  },
+  "guided/storage/rtcRead": {
+    "code": "ZB14.1",
+    "title": "RTC čitanje",
+    "goal": "Razlikovati RTC vrijeme, BCD zapis i vrijeme izvođenja programa.",
+    "example": "Zapiši sat prije Stop, nakon nastavka i nakon Reset, zatim zabilježi koju si RTC snimku sačuvao.",
+    "proof": "Očitaj vrijeme neposredno prije i poslije prijelaza minute. Predaj dva potpuna očitanja i objašnjen prijenos."
+  },
+  "guided/storage/rtcMemory": {
+    "code": "ZB14.2",
+    "title": "RTC RAM i zaštita",
+    "goal": "Provjeriti RTC RAM i zaštitu pisanja.",
+    "example": "Usporedi upis pri isključenoj i uključenoj zaštiti, zatim vrati dopušten upis i pročitaj podatak.",
+    "proof": "Upiši prepoznatljiv niz i ponovi s uključenom zaštitom. Predaj usporedna čitanja i izvornu vrijednost nakon odbijanja."
+  },
+  "guided/storage/rtcClock": {
+    "code": "ZB14.3",
+    "title": "RTC → TM1637",
+    "goal": "Povezati RTC očitanje s TM1637 prikazom vremena.",
+    "example": "Usporedi RTC podatak i znamenke TM1637 tijekom rada te nakon Stop/Reset.",
+    "proof": "Usporedi RTC i četveroznamenkasti prikaz preko prijelaza sata. Predaj tri usklađena para."
+  },
+  "guided/storage/sdInspect": {
+    "code": "ZB14.4",
+    "title": "SD boot sektor",
+    "goal": "Prepoznati sektorski prijenos i podatke SD boot sektora.",
+    "example": "Usporedi inicijalizaciju i čitanje sektora s umetnutom i izvađenom karticom.",
+    "proof": "Na kopiji kartice pročitaj osnovne parametre boot sektora. S pomoću njih izračunaj položaj odabranog područja i provjeri ga."
+  },
+  "guided/storage/sdFiles": {
+    "code": "ZB14.5",
+    "title": "FAT16 datoteka",
+    "goal": "Povezati sadržaj FAT16 datoteke sa spremljenom slikom SD medija.",
+    "example": "Dodaj redak u kopiji, zaustavi, sačuvaj karticu u projekt, izvezi i ponovno uvezi ZIP.",
+    "proof": "Stvori datoteku, dopiši drugi zapis i ponovno je otvori. Predaj redoslijed redaka i utvrđenu duljinu."
+  },
+  "guided/storage/sdLogger": {
+    "code": "ZB14.6",
+    "title": "RTC → CSV na SD",
+    "goal": "Zapisati RTC vremensku oznaku u CSV datoteku na SD kartici.",
+    "example": "Usporedi RTC očitanje i novi CSV redak, zatim sačuvaj SD i RTC snimku te provjeri ponovni uvoz.",
+    "proof": "U dvije sesije dodaj vremenski označena mjerenja u CSV. Predaj datoteku i dokaz nastavka bez gubitka prvog retka."
+  },
+  "guided/optical/opticalRegisters": {
+    "code": "ZB15.1",
+    "title": "Registri i identitet",
+    "goal": "Prepoznati identitet i postavke MAX30102 u registrima.",
+    "example": "Usporedi pročitani identitet s očekivanjem drivera i pronađi postavke načina rada.",
+    "proof": "U dva stanja modela pročitaj identitet i postavku senzora. Predaj adresu registra i dokaz što promjena postavke mijenja."
+  },
+  "guided/optical/opticalRaw": {
+    "code": "ZB15.2",
+    "title": "Sirovi RED/IR",
+    "goal": "Usporediti sirove RED/IR uzorke pri različitoj pobudi.",
+    "example": "Promijeni amplitudu pa frekvenciju sintetiziranog signala, zatim usporedi nizove i graf.",
+    "proof": "Pri dvije modelirane pobude usporedi RED i IR kanal. Predaj dva vremenska niza s jedinicama brojača."
+  },
+  "guided/optical/opticalFrequency": {
+    "code": "ZB15.3",
+    "title": "Procjena frekvencije",
+    "goal": "Procijeniti frekvenciju sintetiziranog signala iz više perioda.",
+    "example": "Zadaj dvije frekvencije, zatim za svaku pričekaj više ciklusa i usporedi procjenu.",
+    "proof": "Na poznatom sintetskom periodičnom signalu procijeni frekvenciju pri dvama prozorima. Predaj račun i odstupanje od zadanog signala."
+  },
+  "guided/optical/opticalOverflow": {
+    "code": "ZB15.4",
+    "title": "Pun FIFO",
+    "goal": "Objasniti gubitak uzoraka pri punom FIFO-u.",
+    "example": "Usporedi čekanje 700 ms bez čitanja pri usrednjavanju 1 i 4, zatim zapiši brojač odbačenih uzoraka.",
+    "proof": "Usporedi brzo i sporo pražnjenje spremnika FIFO. Predaj broj izgubljenih uzoraka i dokaz oporavka toka."
+  },
+  "guided/radio/radio": {
+    "code": "ZB16.1",
+    "title": "TX/RX par čvorova",
+    "goal": "Razlikovati radijski primitak, ACK i obradu u drugom programu.",
+    "example": "Pokreni oba čvora, zatim usporedi TX/RX 1–10, zatim izgubi prvi ACK i usporedi promet.",
+    "proof": "Na dva čvora izgubi jednu potvrdu pa ponovi prijenos. Predaj brojeve poruka, potvrde i broj stvarno obrađenih poruka."
+  },
+  "guided/levels/levelInput": {
+    "code": "ZB17.1",
+    "title": "Tipkalo kroz drugu naponsku domenu",
+    "goal": "Pratiti stanje tipkala kroz dvije naponske domene.",
+    "example": "Pritisni i otpusti tipkalo, zatim usporedi LOW/HIGH prije i nakon pretvornika te smjer DIR-a.",
+    "proof": "Usporedi stanje tipkala i opažene razine s obiju strana pretvornika. Predaj četiri vrijednosti i logički ishod."
+  },
+  "guided/levels/levelOutput": {
+    "code": "ZB17.2",
+    "title": "LED kroz drugu naponsku domenu",
+    "goal": "Pratiti GPIO izlaz do LED-a kroz drugu naponsku domenu.",
+    "example": "Usporedi napone obiju strana u LOW/HIGH, zatim u kopiji promijeni trajanje treptanja.",
+    "proof": "Promijeni trajanje uključenja i prati isti logički izlaz u dvjema domenama. Predaj razine i trajanje svjetljenja."
+  },
+  "guided/i2cLevels/i2cBmp280": {
+    "code": "ZB18.1",
+    "title": "BMP280 kroz I2C pretvornik",
+    "goal": "Potvrditi BMP280 I2C čitanje kroz dvije naponske domene.",
+    "example": "Usporedi SDA/SCL LOW/HIGH na objema stranama, promijeni okoliš i potvrdi novo očitanje.",
+    "proof": "Prati razine SDA/SCL na objema stranama za valjani pa prekinuti prijenos u modelu. Predaj odgovor senzora i potvrdu oporavka."
+  },
+  "guided/i2cLevels/i2cOled32": {
+    "code": "ZB18.2",
+    "title": "OLED128×32 kroz I2C pretvornik",
+    "goal": "Povezati OLED piksele s I2C upisom kroz naponski pretvornik.",
+    "example": "Usporedi napone obiju strana i I2C upis, zatim u kopiji promijeni tekst i potvrdi nove piksele.",
+    "proof": "Izmijeni kratki tekst, prati upis kroz pretvornik i potvrdi novi prikaz. Predaj zapis prijenosa i promijenjene piksele."
+  },
+  "intro/led-time": {
+    "code": "UV1",
+    "title": "LED i vrijeme",
+    "proof": "Skica spoja, tri perioda i usporedba predviđenog i opaženog ritma.",
+    "goal": "Period je vrijeme od jednog uključenja do sljedećeg. Radni omjer je udio perioda tijekom kojeg LED svijetli.",
+    "example": "Prati LED i vrijeme triju uzastopnih perioda.",
+    "change": "Sačuvaj početno treptanje, predvidi ritam za 250 i 750 ms te izmjeri tri perioda. Osamostali se promjenom samo jedne faze i otklanjanjem prekida u simulaciji.",
+    "probe": "Usporedi dva ritma jednakog perioda i različitog radnog omjera."
+  },
+  "intro/button": {
+    "code": "UV2",
+    "title": "Tipkalo kao ulaz",
+    "proof": "Tablica pina i LED-a za svaki korak te dokaz oporavka.",
+    "goal": "Pull-up drži otvoreni ulaz na logičkoj jedinici. Tipkalo pritiskom spaja ulaz s masom.",
+    "example": "Očitaj pin dok je tipkalo otpušteno i dok je pritisnuto. Na vremenskoj crti označi oba stanja.",
+    "change": "Objasni pull-up na otvorenom ulazu. Predvidi četiri koraka pritisni–drži–otpusti–pritisni i uredi ponašanje LED-a. Ispitaj pripremljeni prekid signala.",
+    "probe": "U simulaciji odspoji signalni vod, ponovi ista četiri koraka i ponovno ga spoji. Zapiši što se vratilo u početno stanje."
+  },
+  "intro/adc-pwm": {
+    "code": "UV3",
+    "title": "Potenciometar i PWM",
+    "proof": "Tablica pet točaka, ispitna procjena i jedan zaključak o zasićenju ili rasponu.",
+    "goal": "ADC prikazuje napon kao broj. PWM određuje koliko je vremena izlaz uključen unutar jednog perioda.",
+    "example": "Na oba kraja potenciometra očitaj ADC i zadani radni omjer. Njihove raspone koristi za procjenu sredine.",
+    "change": "Izmjeri pet položaja, odredi raspon ADC-a i preslikaj ga u radni omjer. Za nepoznat položaj prvo procijeni pa izmjeri vrijednost.",
+    "probe": "Izaberi šesti položaj. Prije očitanja upiši očekivani ADC i PWM, zatim izračunaj odstupanje."
+  },
+  "intro/aht-oled": {
+    "code": "UV4",
+    "title": "AHT10 i OLED",
+    "proof": "Vremenski usklađen ispis i slika prikaza, odvojena provjera senzora i prikaza.",
+    "goal": "AHT10 vraća temperaturu i relativnu vlagu. OLED prikazuje ono što program pošalje na adresu zaslona.",
+    "example": "Pri stalnoj temperaturi mijenjaj vlagu. Upari °C i % RH na zaslonu s retkom serijskog ispisa.",
+    "change": "Očitaj dvije veličine, označi jedinice na zaslonu i promijeni samo vlagu. U modelu uvedi pa ukloni neslaganje adrese zaslona.",
+    "probe": "U kopiji promijeni adresu OLED-a u njegovu programu. Provjeri što senzor još ispisuje, vrati adresu i ponovi prikaz."
+  },
+  "intro/regulator": {
+    "code": "UV5",
+    "title": "Regulator sa servom",
+    "proof": "Dva vremenska traga, kut između pragova i zaključak o histerezi.",
+    "goal": "Histereza koristi dva praga. Između pragova izlaz zadržava prethodno stanje.",
+    "example": "Prijeđi gornji prag, vrati se između pragova, prijeđi donji pa se opet vrati na istu temperaturu. Očitaj kut.",
+    "change": "Predvidi kut za zagrijavanje i hlađenje kroz dva praga. Promijeni pragove i ponovi isti niz. Objasni dva moguća stanja pri istoj temperaturi.",
+    "probe": "Ponovi zagrijavanje i hlađenje s novim pragovima. Usporedi dva opažena kuta na istoj međutemperaturi."
+  },
+  "lab/LV01": {
+    "code": "LV01",
+    "title": "Upoznavanje kompleta i prvo pokretanje Arduino Nano pločice",
+    "proof": "Dva različita ritma i tri treptaja iz petlje uz pripadni ispis.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Promijeni PAUSE_MS s 500 na 200, ponovno prenesi program i zapiši kako se promijenilo treperenje.\nP2 · Samostalno napiši loop() u kojem LED dvaput kratko zatreperi (200 ms uključena i 200 ms isključena), a zatim ostane isključena 1000 ms.\nP3 · Uvedi konstantu BROJ_TREPTAJA = 3. Napiši for-petlju koja LED uključi i isključi zadani broj puta, a nakon petlje napravi stanku od 1000 ms."
+  },
+  "lab/LV02": {
+    "code": "LV02",
+    "title": "Prikaz podataka na OLED zaslonu 0,91 inča",
+    "proof": "Vlastiti tekst, zvjezdica u parnoj sekundi i traka napretka na rubovima minute.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Promijeni tekst URS - OLED u svoje ime i u sljedećem retku prikaži oznaku razreda 4.f.\nP2 · Napiši uvjet koji svake parne sekunde prikazuje znak * u gornjem desnom kutu zaslona, a tijekom neparne sekunde znak ne prikazuje.\nP3 · Na dnu zaslona nacrtaj okvir i traku napretka sekunde 0-59. Duljinu ispune izračunaj funkcijom map(), a prikaz osvježavaj bez titranja."
+  },
+  "lab/LV03": {
+    "code": "LV03",
+    "title": "LM35 i Dallas DS18B20",
+    "proof": "Razlike i ekstremi obaju senzora te prosjeci iz serije od deset očitanja. Za DS18B20 u prosjek ulaze samo valjani uzorci.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Uz valjano očitanje DS18B20 izračunaj i ispiši razliku LM35 − DS18B20. Za pogrešku DS18B20 ispiši GRESKA bez računanja razlike.\nP2 · Samostalno dopuni program minimumom i maksimumom za oba senzora. Početne vrijednosti postavi tek nakon prvog valjanog mjerenja.\nP3 · Za deset očitanja izračunaj zaseban prosjek svakog senzora. Za DS18B20 broji samo valjana očitanja, ako nema nijednog, ne dijeli nulom."
+  },
+  "lab/LV04": {
+    "code": "LV04",
+    "title": "DHT11 i DHT22",
+    "proof": "Razlike za zajednički valjane uzorke, zasebni brojači pogrešaka i četiri prosjeka.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Izračunaj T11 − T22 i RH11 − RH22 samo kad su oba odgovarajuća očitanja valjana. U ispisu razlikuj °C i postotne bodove RH.\nP2 · Dodaj zasebne brojače nevaljanih mjerenja za DHT11 i DHT22. Brojač drugog senzora ne smije rasti zbog pogreške prvoga.\nP3 · Iz deset ciklusa izračunaj četiri prosjeka: dvije temperature i dvije vlažnosti. Uz svaki navedi broj valjanih mjerenja."
+  },
+  "lab/LV05": {
+    "code": "LV05",
+    "title": "AHT10 i usporedba svih pet senzora",
+    "proof": "Broj valjanih očitanja, pet prosjeka i odstupanja od zajedničkog prosjeka, uz objašnjenje razlike prema usporedbi s etalonom.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Uz svaki redak ispiši broj valjanih temperaturnih mjerenja od 0 do 5. Za sve valjane temperature odredi najmanju i najveću vrijednost te njihov raspon.\nP2 · Prikupi deset ciklusa. Za svaki od pet senzora izračunaj njegov prosjek, uz zaseban zbroj i broj valjanih očitanja. Jednako učini za sve tri vlažnosti. Ne dijeli nulom.\nP3 · Za svaki od pet temperaturnih prosjeka izračunaj odstupanje od prosjeka dostupnih temperaturnih prosjeka. U izvještaju objasni zašto to nije pogreška prema etalonu. Ako nedostaje senzor, ispravi izvedbu i ponovi seriju."
+  },
+  "lab/LV06": {
+    "code": "LV06",
+    "title": "Servo motor i zadavanje položaja",
+    "proof": "Zabilježeni krajevi raspona, dokaz promjene naredbe i slijed postupnog pomaka.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Promijeni raspon na 30–150° i provjeri oba kraja i sredinu.\nP2 · Dodaj prethodniKut. Pozovi servo.write() samo kada se novi kut razlikuje za najmanje 2°, prvi položaj ipak mora biti zadan.\nP3 · Dodaj postupno približavanje zadanom kutu po 1° svakih 20 ms uz millis(). Potenciometar se mora nastaviti očitavati tijekom kretanja."
+  },
+  "lab/LV07": {
+    "code": "LV07",
+    "title": "Relej i prikaz stanja na TFT zaslonu",
+    "proof": "Stanja na TFT-u, broj stvarnih promjena i trenutak automatskog isključivanja.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Promijeni boje i dodaj svoje inicijale, uz zadržavanje jasnih poruka UKLJUCEN i ISKLJUCEN.\nP2 · Dodaj brojač promjena stanja i prikaži ga na TFT-u. Broji promjenu, ne prolazak kroz loop().\nP3 · Dodaj automatsko isključivanje nakon pet sekundi pomoću millis(). Ažuriraj relej, tekst, boju i brojač istim događajem."
+  },
+  "lab/LV08": {
+    "code": "LV08",
+    "title": "Nadzor temperature tlaka i modela razine",
+    "proof": "Prikaz modelirane razine, odstupanje od početnog tlaka i obje stranice OLED-a.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Dodaj oznaku NISKA RAZINA za model ispod 20 % i VISOKA RAZINA iznad 80 %, između prikaži NORMALNO.\nP2 · Spremi prvo valjano mjerenje tlaka i uz svako sljedeće ispiši odstupanje u hPa. Ne postavljaj referencu iz nevaljanog podatka.\nP3 · Na OLED-u izmjenjuj stranicu svih veličina i stranicu s min/maks tlakom. Pomoću millis() odvoji interval mjerenja od intervala izmjene stranice."
+  },
+  "lab/LV09": {
+    "code": "LV09",
+    "title": "Automatsko upravljanje rasvjetom",
+    "proof": "Pragovi određeni mjerenjem, prosjek pet uzoraka i dokaz uvjeta trajanja zatamnjenja.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Prilagodi oba praga izmjerenim uvjetima i obrazloži izbor razmaka.\nP2 · Uvedi prosjek pet uzastopnih ADC očitanja te njime upravljaj relejem.\nP3 · Za uključivanje zahtijevaj da zatamnjenje traje neprekidno dvije sekunde. Ako se uvjet prekine, vrijeme se računa iznova. Koristi millis()."
+  },
+  "lab/LV10": {
+    "code": "LV10",
+    "title": "IR daljinsko upravljanje relejem",
+    "proof": "Prihvaćene i nepoznate naredbe, broj promjena i automatsko gašenje nakon prihvaćenog ON-a.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Omogući samo dvije potvrđene naredbe vlastitog daljinskog. Dodaj ispis stanja releja nakon obrade.\nP2 · Dodaj brojač stvarnih promjena stanja. Nepoznata tipka, ponavljanje i ON dok je već uključen ne povećavaju brojač.\nP3 · Dodaj automatsko isključivanje pet sekundi nakon prihvaćene naredbe ON. Nova valjana ON naredba obnavlja vrijeme, koristi millis()."
+  },
+  "lab/LV11": {
+    "code": "LV11",
+    "title": "Dvopoložajna regulacija modela razine",
+    "proof": "Rubovi histereze, broj početaka pumpanja i dokaz vremenskog ograničenja.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Promijeni pragove na 25 % i 75 %. Provjeri točno na pragovima i neposredno s obje strane.\nP2 · Broji stvarna uključivanja pumpe. Držanje razine ispod donjeg praga nije novo uključivanje u svakom ciklusu.\nP3 · Uvedi vremensko ograničenje: ako je pumpa neprekidno uključena dulje od pet sekundi, isključi je i zadrži stanje KVAR do reseta pločice."
+  },
+  "lab/LV12": {
+    "code": "LV12",
+    "title": "Sekvencijsko upravljanje s odbrojavanjem",
+    "proof": "Zapis stanja, prekida te zasebne inačice s pauzom i nastavkom odbrojavanja.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Postavi trajanje na pet sekundi i ispiši naziv stanja samo kada se stanje promijeni.\nP2 · Iz P1 napravi inačicu u kojoj pritisak tijekom rada prekida ciklus, vraća SPREMNO, gasi relej i prikazuje 0000.\nP3 · Ponovno kreni od P1. Dodaj PAUZA: pritisak zaustavlja i nastavlja odbrojavanje bez gubitka preostalog vremena. U PAUZA relej mora biti isključen."
+  },
+  "lab/LV13": {
+    "code": "LV13",
+    "title": "Regulacija temperature s DS18B20",
+    "proof": "Odaziv na promjenu pojasa, vrijeme i broj uključenja te blokada izlaza nakon pogreške.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Promijeni H na 1,0 °C. Izračunaj novu širinu pojasa i provjeri ponašanje na oba praga.\nP2 · Dodaj ispis proteklog vremena i broj uključenja. Vrijeme očitanja ažuriraj tek kada je dobiveno novo valjano mjerenje.\nP3 · Dodaj zaključavanje nakon pogreške senzora: izlaz ostaje ugašen i nakon povratka očitanja, sve do reseta. Izričito prikaži ZAKLJUCANO."
+  },
+  "lab/LV14": {
+    "code": "LV14",
+    "title": "PWM upravljanje DC motorom i prekid",
+    "proof": "Rubovi preslikavanja ADC/PWM, postupno povećanje te trag rada i mirovanja s odzivom na STOP.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Za ADC ispod 200 zadaj PWM 0, a raspon 200–1023 preslikaj u PWM 80–200. Usporedi opažanja s početnim programom.\nP2 · Dodaj postupno povećavanje PWM-a najviše za 5 svakih 50 ms. STOP mora odmah zatražiti nulu, bez postupnog spuštanja.\nP3 · Dodaj prekidni pogon: dvije sekunde rada i jednu sekundu mirovanja pomoću millis(). STOP mora djelovati u oba dijela ciklusa."
+  },
+  "lab/LV15": {
+    "code": "LV15",
+    "title": "Koračni motor 28BYJ 48 i ULN2003",
+    "proof": "Usporedba dvaju pomaka, dokaz promjene smjera i stanje izlaza pri prekidu.",
+    "goal": "Osnovna vježba",
+    "example": "P1 · Promijeni BROJ_KORAKA s 512 na 256. Usporedi dva pomaka i obrazloži očekivani odnos kutova.\nP2 · Dodaj promjenu smjera nakon završenog pomaka. Za obrnuti slijed koristi faza = (faza + 7) % 8. Izvedi jednak broj koraka u oba smjera.\nP3 · Novi pritisak tijekom kretanja neka prekine pomak i ugasi sva četiri izlaza. Ispiši broj poslanih polukoraka. Sljedeći pritisak pokreće nov zadani pomak."
+  },
+  "lab/LV15B": {
+    "code": "LV15B",
+    "title": "Dodatna izvedba s NEMA 17 i A4988",
+    "proof": "Četvrtina okretaja, smjer pri istom broju impulsa i broj impulsa izvršenih do prekida.",
+    "goal": "Dodatna izvedba uz LV15",
+    "example": "P1 · Postavi broj impulsa za četvrtinu okretaja prema stvarnom motoru. Ako broj nije cijeli, navedi zaokruživanje i očekivani kut.\nP2 · Između dvaju završenih pomaka promijeni DIR pa izvedi isti broj koraka unatrag. Smjer ne mijenjaj usred impulsa.\nP3 · Dodaj mogućnost prekida pokreta novim pritiskom tipke. Zapiši koliko je impulsa poslano do prekida, jasno razlikuj taj broj od izmjerenog položaja."
+  },
+  "lab/LV16": {
+    "code": "LV16",
+    "title": "PLC upravljanje motorom u simulatoru",
+    "proof": "Tablica dopuštenja, istek TON-a i dokaz da reset zaključane pogreške sam ne pokreće motor.",
+    "goal": "PLC u jeziku ST",
+    "example": "P1 · Dodaj varijablu Ready koja je true samo kada su oba dopuštenja prisutna i motor ne radi. Provjeri sva četiri spoja dopuštenja.\nP2 · Dodaj TON od dvije sekunde prije uključenja. Zahtjev rada pamti zasebno, a nestanak bilo kojeg dopuštenja mora poništiti zahtjev i vrijeme, novi start traži novi pritisak.\nP3 · Dodaj FaultLatched za prekid ProtectionOK i zasebni Reset. Reset prihvati samo uz oba dopuštenja i otpušten Start, reset ne smije sam pokrenuti motor."
+  },
+  "plc-r4/PLC01": {
+    "code": "PLC01",
+    "title": "Panel i ciklus",
+    "proof": "Vrijednosti I1, Q1 i H1 prije pritiska, tijekom pritiska i nakon otpuštanja.",
+    "goal": "Uključeno u US 2",
+    "example": "Pritiskom na START uključi zelenu lampicu, a otpuštanjem je ugasi. Spoji START na I1 i H1 preko Q1. Za oba položaja tipkala usporedi I1, Q1 i H1."
+  },
+  "plc-r4/PLC02": {
+    "code": "PLC02",
+    "title": "Samodržanje START–STOP",
+    "proof": "Šest provjerenih stanja, uključujući istodobni START i STOP.",
+    "goal": "Uključeno u US 2",
+    "example": "Nakon otpuštanja START-a H1 ostaje upaljena. Pritisak na STOP prekida rad. Izvedi spoj E-06 sa sedam vodova. Usporedi povratnu granu u LAD-u i blok RS s prednošću resetiranja u FBD-u. Ispitaj šest stanja i predaj rješenje u zadanom jeziku."
+  },
+  "plc-r4/PLC03": {
+    "code": "PLC03",
+    "title": "Logički uvjeti",
+    "proof": "Četiri ulazne kombinacije i izlazi za AND, OR i negaciju.",
+    "goal": "Uključeno u US 2",
+    "example": "Usporedi serijsku i paralelnu vezu dvaju tipkala. Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Predvidi sva četiri para ulaza."
+  },
+  "plc-r4/PLC04": {
+    "code": "PLC04",
+    "title": "Vremenski članovi",
+    "proof": "Vremenski trag i opaženi prijelaz prije i nakon zadanih odgoda.",
+    "goal": "Uključeno u US 2",
+    "example": "Usporedi odgodu uključenja i odgodu isključenja. Poveži S1 na I1. Za H1 zadaj TON od 3000 ms, a za H2 TOF od 2000 ms. Ispitaj pragove i kratki pritisak."
+  },
+  "plc-r4/PLC05": {
+    "code": "PLC05",
+    "title": "Brojanje događaja",
+    "proof": "Trag triju novih bridova, držanja i zasebnog reseta.",
+    "goal": "Uključeno u US 2",
+    "example": "Upali H1 nakon trećeg novog pritiska. Spoji S1 na I1, a S2 na I2. Podesi brojilo na 3 i resetiraj ga tipkalom S2."
+  },
+  "plc-r4/PLC06": {
+    "code": "PLC06",
+    "title": "Krajnji prekidač",
+    "proof": "Opaženi kontakti LS i neposredan prestanak izlaza pri otpuštanju.",
+    "goal": "Izborna zamjena u US 2",
+    "example": "Dopusti rad samo uz aktiviran krajnji prekidač. Spoji LS-NO na I1, LS-NC na I2 i S1 na I3. H1 smije svijetliti samo dok su aktivni LS i S1. Pri otpuštanju LS mora se ugasiti."
+  },
+  "plc-r4/PLC07": {
+    "code": "PLC07",
+    "title": "Induktivni senzor",
+    "proof": "Dokaz razlike između trajne prisutnosti i tri dolaska mete.",
+    "goal": "Izborna zamjena u US 2",
+    "example": "Razlikuj prisutnost metalne mete od broja dolazaka. Spoji signal B1 na I1 i reset S1 na I2. H1 pokazuje prisutnost. H2 uključuje se nakon trećeg dolaska i gasi resetom."
+  },
+  "plc-r4/PLC08": {
+    "code": "PLC08",
+    "title": "Relejni međusklop",
+    "proof": "Usporedba stanja zavojnice i dvaju kontakata pri promjeni izlaza.",
+    "goal": "Izborna zamjena u US 2",
+    "example": "Upravljaj lampicom preko dodatnog releja R1. Spoji START na I1. Preko Q1 napajaj zavojnicu R1, a H1 preko kontakta R1 11–14. Ispitaj učinak premještanja voda s 14 na 12."
+  },
+  "plc-r4/PLC09": {
+    "code": "PLC09",
+    "title": "Tekstni zaslon TDE",
+    "proof": "Fotografija prikaza ili snimka TDE-a i rad fizičkih ili zaslonskih tipaka u modelu.",
+    "goal": "Izborna zamjena u US 2",
+    "example": "Prikaži stanje i broj predmeta te upravljaj pokusom s tekstnog zaslona. START ili F1 pokreće rad, fizički STOP ga prekida, a F2 ga zaustavlja i poništava brojilo. Broji dolaske mete B1 te prikaži poruke o stanju i broju."
+  },
+  "plc-r4/PLC10": {
+    "code": "PLC10",
+    "title": "Pakiranje serije",
+    "proof": "Slijed triju komada, prekida i povratka uz praćenje brojila i stanja.",
+    "goal": "Uključeno u US 2",
+    "example": "Izvedi seriju od tri komada, prekid procesa i kontroliran ponovni start. SW1 odabire automatski rad. Kutija mora biti prisutna 2 s prije novog START-a. Treći dolazak završava seriju. Gubitak kutije gasi transport i aktivira alarm. F1 utišava BZ, F2 priprema novu seriju. U ručnom načinu novi pritisak S1 daje jedan pomak."
+  },
+  "example/iliPartial": {
+    "code": "OP-01",
+    "title": "Puno ili djelomično osvježavanje zaslona",
+    "goal": "SPI šalje podatke samo u zadani prozor zaslona.",
+    "example": "Oboji cijeli zaslon pa ažuriraj mali pravokutnik. Za oba upisa zabilježi njegove granice.",
+    "probe": "Povećaj samo širinu prozora. Predvidi koliko se piksela šalje i provjeri trag.",
+    "proof": "Iscrtaj cijeli ILI9341 pa osvježi samo polje koje se mijenja. Usporedi područja i obujam prijenosa za jednak novi prikaz."
+  },
+  "example/iliDashboard": {
+    "code": "OP-02",
+    "title": "Tlak i graf na istom SPI sučelju",
+    "goal": "CS odabire uređaj na zajedničkoj SPI sabirnici.",
+    "example": "Očitaj jedan tlak i označi kada je odabran senzor, a kada zaslon.",
+    "probe": "Promijeni samo tlak pa provjeri zadnju točku grafa i redoslijed odabira.",
+    "proof": "Na ILI9341 prikaži dva poznata mjerenja BMP280. Predaj slijed odabira uređaja i odgovarajući pikselni prikaz."
+  },
+  "example/tmCounter": {
+    "code": "OP-03",
+    "title": "Kako četveroznamenkasti zaslon prikazuje broj?",
+    "goal": "Četiri mjesta dijele znamenke i predznak.",
+    "example": "Prikaži 0, zatim −1. Nacrtaj u kojim se mjestima vidi broj i gdje je predznak.",
+    "probe": "Prije ispisa broja duljeg od raspoloživih mjesta predvidi prikaz pa ga usporedi s opaženim.",
+    "proof": "Ispitaj nulu, negativan broj, najveći podržani prikaz i prekoračenje. Predaj četiri para ulaz–prikaz i pravilo formatiranja."
+  },
+  "example/tmBrightness": {
+    "code": "OP-04",
+    "title": "Koja postavka upravlja svjetlinom TM1637?",
+    "goal": "Naredba za svjetlinu i podatak o segmentima imaju različite uloge.",
+    "example": "Zadrži znamenku 8 i usporedi najnižu i najvišu uključenu razinu.",
+    "probe": "Odvoji potpuno gašenje od najniže uključene razine čitanjem naredbe i prikaza.",
+    "proof": "Na istoj znamenki prođi osam razina i isključenje. Predaj poslane naredbe i opaženi prikaz na rubnim postavkama."
+  },
+  "example/irNEC": {
+    "code": "OP-05",
+    "title": "Nova IR naredba ili ponavljanje iste?",
+    "goal": "NEC okvir sadrži adresu i naredbu. Držanje tipke može proizvesti kraće okvire ponavljanja.",
+    "example": "Pošalji jedan kratki pritisak i označi adresu, naredbu i vrijeme.",
+    "probe": "Usporedi držanje s dvama zasebnim pritiscima iste tipke.",
+    "proof": "Ispitaj kratak dodir i držanje tipke. Predaj adresu, naredbu i označene ponovljene okvire te očekivani broj radnji."
+  },
+  "example/encoderPWM": {
+    "code": "OP-06",
+    "title": "Radni omjer kojim upravlja enkoder",
+    "goal": "Enkoder javlja smjer i korake, a PWM upravlja udjelom vremena uključenja.",
+    "example": "Iz sredine zakreni jedan korak u svakom smjeru i izmjeri promjenu izlaza.",
+    "probe": "Na gornjoj i donjoj granici zadaj još jedan korak te provjeri zadržava li se izlaz u rasponu.",
+    "proof": "Jedan korak prijavi kao poznatu promjenu PWM-a, ispuni raspon u oba smjera i provjeri zasićenje. Predaj tablicu korak–izlaz."
+  },
+  "example/ds18b20": {
+    "code": "OP-07",
+    "title": "Jedna DS18B20 sonda od identifikacije do valjanog uzorka",
+    "goal": "ROM je identitet sonde. CRC služi provjeri primljenih bajtova.",
+    "example": "Prati odabir ROM-a, nalog za pretvorbu i čitanje jednog dovršenog uzorka.",
+    "probe": "U modelu izazovi pogrešan CRC, zatim vrati valjane podatke. Usporedi oznake valjanosti.",
+    "proof": "Očitaj ROM, pokreni pretvorbu i provjeri CRC. Predaj slijed naredbi i dokaz razlikovanja pripremljenog nevaljanog očitanja."
+  },
+  "example/dhtCompare": {
+    "code": "OP-08",
+    "title": "Usporedno čitanje DHT11 i DHT22",
+    "goal": "Razlučivost određuje najmanju promjenu koju očitanje razlikuje.",
+    "example": "Zadaj jednaku temperaturu i vlagu pa usporedi oba čitanja i vremenske razmake.",
+    "probe": "Zadaj decimalnu temperaturu i zatim novu pobudu unutar podržanog raspona. Provjeri promjenu svakog očitanja.",
+    "proof": "Zadaj isti okoliš i usporedi vrijeme, razlučivost i prikaz negativne ili decimalne vrijednosti prema podržanom rasponu senzora. Predaj tablicu oba modela."
+  },
+  "example/lcdWeather": {
+    "code": "OP-09",
+    "title": "Može li mjerenje tlaka stati u dva retka?",
+    "goal": "LCD1602 raspolaže dvama redcima od po 16 mjesta.",
+    "example": "Očitaj tlak i temperaturu, označi položaje vrijednosti i jedinica u oba retka.",
+    "probe": "Zamijeni dulji tekst kraćim. Pregledaj prazna mjesta i ukloni preostale znakove.",
+    "proof": "Prenesi BMP280 vrijednosti na LCD1602 i promijeni broj znamenaka. Predaj dva prikaza s jedinicama i dokaz da nema ostataka starog teksta."
+  },
+  "example/rtcSet": {
+    "code": "OP-10",
+    "title": "Prijelaz datuma na RTC-u",
+    "goal": "RTC sprema kalendarsko vrijeme neovisno o brojanju prolazaka programa.",
+    "example": "Postavi vrijeme neposredno prije ponoći 28. veljače te očitaj datum prije i poslije prijelaza.",
+    "probe": "Ponovi za 2023. i 2024. godinu na istoj virtualnoj postaji.",
+    "proof": "Postavi dva kontrolna datuma prema pravilima kalendara. Uz ponovna očitanja predaj opažene prijelaze veljača–ožujak za dvije različite godine."
+  },
+  "example/sdBlocks": {
+    "code": "OP-11",
+    "title": "Pouzdan upis bloka na kopiji virtualne kartice",
+    "goal": "Blok virtualne kartice adresira se brojem. Susjedni blok služi kao kontrola.",
+    "example": "Na kopiji medija pročitaj odabrani podatkovni blok i susjedni blok te spremi početne bajtove.",
+    "probe": "Nakon upisa spremi medij, ponovno ga otvori i usporedi oba bloka s početnim stanjem.",
+    "proof": "Spremi prepoznatljiv niz u zadani podatkovni blok i pročitaj ga u novoj sesiji. Predaj usporedbu bajtova i kontrolu susjednog bloka."
+  },
+  "example/oled64": {
+    "code": "OP-12",
+    "title": "Raspored informacija na OLED-u 128 × 64",
+    "goal": "Koordinate piksela počinju u gornjem lijevom kutu zaslona.",
+    "example": "Postavi kutne oznake na četiri ruba površine 128 × 64 pa provjeri njihove koordinate.",
+    "probe": "Pomakni drugi redak u prvi, pronađi preklapanje pa ga ukloni pomakom po osi y.",
+    "proof": "Nacrtaj kutne oznake i dva retka teksta na većem zaslonu. Predaj koordinate i primjer ispravka preklapanja."
+  },
+  "example/aht10": {
+    "code": "OP-13",
+    "title": "Jedan AHT10 na I2C sabirnici",
+    "goal": "I2C adresa određuje koji uređaj odgovara na poziv kontrolera.",
+    "example": "Pri poznatoj temperaturi očitaj °C i % RH. Promijeni samo vlagu i ponovi čitanje.",
+    "probe": "Na modelu odaberi pogrešnu adresu pa vrati ispravnu. Usporedi odgovore sabirnice.",
+    "proof": "Očitaj temperaturu i vlagu pri dvije poznate pobude te provjeri odgovor kada u simulaciji odgovarajuća adresa nije dostupna. Predaj tri opažanja."
+  },
+  "example/oled": {
+    "code": "OP-14",
+    "title": "Od naredbe na sabirnici do prikaza OLED-a",
+    "goal": "Prijenos na OLED nosi naredbe i podatke koji određuju piksele.",
+    "example": "Prikaži jedan kratak natpis. U tragu pronađi adresu zaslona i skupinu upisanih bajtova.",
+    "probe": "Promijeni jedan znak i ponovi pokus. Usporedi promet i položaj promijenjenih piksela.",
+    "proof": "Izmijeni jedan tekst ili oblik pa pronađi pripadni I2C upis. Predaj zapis prometa i novi prikaz."
+  },
+  "core/busy": {
+    "code": "OP-15",
+    "title": "Odziv programa i zaustavljanje petlje",
+    "goal": "Petlja bez čekanja stalno izvršava naredbe. Zaustavljanje prekida pokus u simulatoru.",
+    "example": "Za vođeni pokus u kopiji uvezi sleep_ms iz modula time i u tijelu zadane petlje zamijeni pass naredbama print(\"radim\") i sleep_ms(200). Pokreni, promatraj ispis i klikni Zaustavi.",
+    "probe": "Pokreni zadanu petlju bez čekanja, zaustavi je i ponovno pokreni kratki program s prepoznatljivom porukom.",
+    "proof": "U pripremljenom simulatoru usporedi petlju s čekanjem i zadani primjer bez čekanja. Predaj opaženi odziv na Zaustavi i dokaz novog uspješnog pokretanja."
+  },
+  "core/i2c": {
+    "code": "OP-16",
+    "title": "Što probni I2C uređaj vraća?",
+    "goal": "Probni uređaj na adresi prihvaća niz bajtova. Čitanjem se ispituje njegovo trenutačno stanje.",
+    "example": "U primjeru pronađi adresu i prvi poslani niz, zatim usporedi poslano i pročitano.",
+    "probe": "Isključi pa vrati napajanje simulirane postaje. Ponovi isti slijed te odredi što se sačuvalo.",
+    "proof": "Pošalji dva različita niza bajtova probnom uređaju, provjeri povrat i ponovi nakon vraćanja napajanja u simulatoru. Predaj oba traga i opis oporavka."
+  },
+  "core/frame": {
+    "code": "OP-17",
+    "title": "Od memorijskog koordinatnog sustava do slike",
+    "goal": "Međuspremnik slike drži vrijednosti piksela u memoriji. Koordinate određuju gdje se crta.",
+    "example": "Označi ishodište i dvije referentne točke, nacrtaj mali oblik i provjeri zapis piksela.",
+    "probe": "Pomakni oblik tako da dio prijeđe granicu. Usporedi dva prikaza i označi preostale vidljive koordinate.",
+    "proof": "U memorijski crtež dodaj referentne piksele i oblik. Predaj koordinate i dvije slike koje dokazuju učinak pomaka ili izrezivanja."
+  }
+}

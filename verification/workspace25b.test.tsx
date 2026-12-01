@@ -188,7 +188,7 @@ test('Zbirka and URS launch the selected projects and open course materials for 
   await click('Otvori projekt');assert.deepEqual(calls.pop(),['practice',{track:'us',exercise:'V4.3',edition:'Arduino'}]);
   await click('Radni list i programi za postaju');
   assert.equal(document.querySelector('.lesson-catalog h4')?.textContent?.startsWith('V4.3'),true);
-  assert.equal(document.querySelector<HTMLSelectElement>('.urs-catalog select')?.value,'Arduino');
+  assert.equal(select('Programska izvedba ').value,'Arduino');
   await click('URS');assert.equal(document.querySelector('.urs-lab-catalog h3')?.textContent,'URS');
   assert.equal(document.querySelectorAll('.urs-lab-catalog select option').length,17);
   assert.equal(document.querySelectorAll('.urs-lab-catalog details ol li').length,3);

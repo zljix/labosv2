@@ -1,3 +1,5 @@
+import {forTrack,parent} from '../src/dvosati/native';
+import {lessons as pilots,steps} from '../src/dvosati/guide';
 import {studentInstructions} from '../src/grading/studentLibrary';
 import {benchGroup,benchGoals} from '../src/grading/benchEvidence';
 import {stationVersion,type StationId} from '../src/network/stationLab';
@@ -53,6 +55,16 @@ export async function* schoolCollections() {
       ...(student?{templatesByProfile:{['26C-'+track+'-'+id+'@1']:previousTemplates,['26C-'+track+'-'+id+'@2']:previousTemplates}}:{}),
       guideVersion:st?'v17':md?'v16':isHttpExercise(id)?'v15':'v14',wordHashes:words,goal:sheet.goal,before:sheet.hours,change:student?studentInstructions:group?benchGoals[group].join(' '):details?details.instructions:id==='V2.1'?'Pošalji OPEN, CLOSE i AUTO iz virtualnog preglednika te usporedi potvrde i izlaze.':practices[id as keyof typeof titles].change,fault:'',
       expected:student?studentInstructions:group?benchGoals[group].join(' '):details?details.instructions:'Zabilježi početni i izmijenjeni pokus te odgovori na pitanje za bodovanje. U Word upiši opažanja sa školske postaje.',concepts:[],questions:[details?details.question:practices[id as keyof typeof titles].question],criteria:['Postupak i tehnička ispravnost','Praktični dokazi iz učeničkog Worda','Objašnjenje opažanja i zaključak'],targets:Object.keys(templates),templates}};
+  }
+  for(const track of Object.keys(tracks) as Track[])for(const id of forTrack(track)){
+    const key=track+'/'+id,l=pilots[id],templates:Record<string,string>={};
+    for(const edition of ['Arduino','MicroPython'] as const){
+      const target=edition==='Arduino'?'s3-cpp':'micropython',filename=track+'-'+id+'-'+target+'.json';
+      templates[target]=filename;
+      const project=await createPractice({track,edition,exercise:parent[id],pilotId:id});
+      yield {starter:{filename,project,key:key+'/'+target}};
+    }
+    yield {entry:{set:track,key,lessonId:parent[id],variantId:track,code:id,title:l.title,variantTitle:tracks[track],guideVersion:'28E',minutes:90,wordHashes:{},goal:l.task,before:steps[id][0],change:steps[id][2],fault:steps[id][3],expected:l.proof,concepts:[],questions:[l.proof],criteria:[...steps[id].slice(1)],targets:Object.keys(templates),templates}};
   }
   yield* schoolUrsLabs();
 }

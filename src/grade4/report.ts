@@ -1,3 +1,6 @@
+import {fourthLesson} from '../putanje/plan';
+import {isStation} from '../dvosati/guide';
+import {lightRun, restTrace, stationAssess} from '../dvosati/station';
 import { replayTrials, assessHumidity } from './humidity';
 import { criteriaFor } from './rubrics.js';
 import { lightTiming, lightResponse, sameLightStimuli } from './lightTiming';
@@ -6,6 +9,7 @@ import { pathNames, type Unit } from './catalog';
 import type { Draft } from './drafts';
 const esc = (x: string) => x.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 export function report(d: Draft, u: Unit) {
+  const physical=fourthLesson(d.path,d.unit)?.kind==='postaja';
   const lines = [
     pathNames[d.path] + ' · 4. razred',
     u.id + ' · ' + u.title,
@@ -20,7 +24,14 @@ export function report(d: Draft, u: Unit) {
     ...d.checks.map(
       (v) => (v.pass ? '✓ ' : '✗ ') + v.label + ' | očekivano ' + v.expected + ' | opaženo ' + v.actual,
     ),
-    ...(u.id === 'Z5.3' ? [
+    ...(physical?['Prilozi praktičnog rada',...(d.attachments??[]).map(f=>f.name)]:isStation(u.id) && d.station ? [
+      'Dnevnik izvedenih pokusa',
+      ...restTrace(d.station.ops).map(r=>JSON.stringify(r.o)+' → HTTP '+r.status+' · '+r.id+' · broj zapisa '+r.count+(r.sample?' · '+JSON.stringify(r.sample):'')),
+      ...d.station.ops.flatMap(o=>{if(o.kind!=='light')return [];const r=lightRun(o);return [
+        'Poluširina '+o.width+' lx · razmak '+o.interval+' ms · predviđeno '+o.predicted+' · izmjereno '+r.switches+' · kašnjenje '+(r.delay===null?'bez odziva':r.delay+' ms'),
+        ...r.frames.map(f=>f.input.vrijeme+' ms · '+f.input.lux+' lx · '+(f.output.relej?'uključeno':'isključeno'))];}),
+      'Odgovor učenika · '+d.station.answer,...stationAssess(u.id,d.station).map((v,i)=>criteriaFor(u.id)[i].description+' · '+(v.pass?criteriaFor(u.id)[i].maxPoints:0)+' b.')
+    ] : u.id === 'Z5.3' ? [
       '90 min · dnevnik zahtjeva',
       ...replayTrials(d.trials ?? []).map((r,i) => (i+1) + '. ' + r.method + ' ' + r.value +
         (r.method === 'POST' ? ' %' : ' (ID)') + ' · predviđanje ' + r.predictedStatus + ' / ' + r.predictedCount +
@@ -41,7 +52,7 @@ export function report(d: Draft, u: Unit) {
             ]),
       ];
     })),
-    ...(d.unit === 'Z5.3' ? [] : ['Trag sadašnjeg pokusa',
+    ...(physical||d.unit==='Z5.3'||isStation(d.unit) ? [] : ['Trag sadašnjeg pokusa',
     ...d.frames.map((f) => JSON.stringify(f.input) + ' → ' + JSON.stringify(f.output)),
     'Trag za usporedbu',
     ...d.baseline.map((f) => JSON.stringify(f.input) + ' → ' + JSON.stringify(f.output)),
@@ -57,6 +68,7 @@ export function report(d: Draft, u: Unit) {
     ] : []),
     'Dokazi sheme i sadržaja baze',
     ...(d.evidence ?? []).flatMap((v) => v.split('\n')),
+    ...(d.clientLabels ? ['Prikaz klijenta', ...Object.values(d.clientLabels)] : []),
     'HTTP zahtjevi i odgovori',
     ...d.logs.map(
       (l) =>
@@ -77,6 +89,19 @@ export function report(d: Draft, u: Unit) {
     'Sklop i korišteni ulaz / izlaz: ____________________',
     'Zadani podražaj, očekivani i izmjereni odziv: ____________________',
     'Opažanje učenika i potvrda nastavnika: ____________________');
+  return wordLines(lines);
+}
+export function wordLines(lines:string[]){
+  return wordDocument(lines
+          .map(
+            (s) =>
+              '<w:p><w:r><w:t xml:space="preserve">' +
+              esc(s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')) +
+              '</w:t></w:r></w:p>',
+          )
+          .join(''));
+}
+export function wordDocument(body:string){
   const xml = (s: string) => strToU8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + s);
   return zipSync({
     '[Content_Types].xml': xml(
@@ -87,15 +112,8 @@ export function report(d: Draft, u: Unit) {
     ),
     'word/document.xml': xml(
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
-        lines
-          .map(
-            (s) =>
-              '<w:p><w:r><w:t xml:space="preserve">' +
-              esc(s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')) +
-              '</w:t></w:r></w:p>',
-          )
-          .join('') +
+        body +
         '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>',
     ),
-  });
+  }, {mtime:new Date(2000,0,1)});
 }

@@ -1,3 +1,4 @@
+import {worksheetFor} from '../radni-listovi/catalog';
 import { strToU8, zipSync } from 'fflate';
 import { inputs, lamps, outputs } from './panel';
 import type { Project } from './project';
@@ -196,6 +197,7 @@ export async function evidenceDocx(project: Project, rows: Trace[], drawing: SVG
     p('Učenik/ca _____________________    Razred ______    Datum __________'),
     p('Zadatak', true),
     p(lesson.task),
+    p('Dokaz za predaju',true),p(worksheetFor('plc-r4/'+project.exercise)!.proof),
     ...plan.parts.flatMap((part) => [
       p(part.label + ' · ' + part.title + ' · ' + part.minutes + ' min', true),
       p(part.evidence),

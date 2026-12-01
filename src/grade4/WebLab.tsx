@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { checkApi, compileProgram, type WebMode, type WebResult } from './web-check';
-import type { RequestData } from './drafts';
+import {defaultClientLabels, type ClientLabels, type RequestData} from './drafts';
 import type { WorkProps } from './ScenarioLab';
 
-export default function WebLab({ draft: d, change, run, busy }: WorkProps) {
+export default function WebLab({ draft: d, change, run, busy, editClient }: WorkProps & {editClient?: boolean}) {
   const [view, setView] = useState<WebResult>(),
     [notice, setNotice] = useState(''),
     [file, setFile] = useState<'model' | 'api' | 'orm'>(Number(d.unit.slice(1)) <= 5 ? 'orm' : 'api');
@@ -69,6 +69,9 @@ export default function WebLab({ draft: d, change, run, busy }: WorkProps) {
   const field = (k: keyof RequestData, v: string) => change({ request: { ...d.request, [k]: v } });
   const req = d.request,
     response = d.logs.at(-1)?.response;
+  const labels = d.clientLabels ?? defaultClientLabels;
+  const responseKind = !response || response.status >= 400 ? 'error'
+    : Array.isArray(response.tijelo) ? (response.tijelo.length ? 'list' : 'empty') : 'object';
   return (
     <>
       <section className="g4-panel">
@@ -152,9 +155,15 @@ export default function WebLab({ draft: d, change, run, busy }: WorkProps) {
             </button>
           </div>
         </fieldset>
+        {editClient && <fieldset disabled={busy}><legend>Prikaz odgovora u klijentu</legend>
+          <p>Upiši poruku koju klijent treba prikazati za svaki oblik odgovora. Isprobaj svaku poruku slanjem odgovarajućeg zahtjeva.</p>
+          {(Object.entries({object:'Jedan zapis',list:'Niz sa zapisima',empty:'Prazan niz',error:'HTTP pogreška'}) as [keyof ClientLabels,string][]).map(([k,label]) =>
+            <label key={k}>{label}<input maxLength={100} value={labels[k]} onChange={e=>change({clientLabels:{...labels,[k]:e.target.value}})}/></label>)}
+        </fieldset>}
         {response && (
           <div className="g4-response">
             <strong>Odgovor {response.status}</strong>
+            {(editClient || d.clientLabels) && <p>{labels[responseKind]}</p>}
             <pre>{JSON.stringify(response.tijelo ?? null, null, 2)}</pre>
           </div>
         )}

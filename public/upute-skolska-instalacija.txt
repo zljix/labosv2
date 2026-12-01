@@ -1,5 +1,23 @@
 # Školska predaja i automatsko ocjenjivanje
 
+## Labos 0.18.0-beta.7 · Radni listovi za dvosate (28G)
+
+U Uvodu, Zbirci, URS-u i PLC-u ista oznaka označava isti dvosat. U Zbirci pretraži oznaku ili komponentu pa odaberi pločicu i jezik. Svaki od 87 početnih projekata otvara pripadni radni list uz vlastiti kod i sklop. Oznake OP-01 do OP-17 predstavljaju izborne pokuse. Nastavnik ih može zadati razredu, otvoriti spremljenu reviziju te pregledati program i opažanja. Automatske bodovne rubrike za njih pripadaju sljedećoj etapi. U URS-u jedan dvosat obuhvaća P1, P2 i P3, a LV15B je dodatna izvedba. PLC01–PLC10 zadržavaju unutarnje dijelove te LAD i FBD. Šest redovnih PLC pokusa iz US-a 2 otvara isti PLC projekt.
+
+U školskom sučelju preuzmi paket od 116 Word dokumenata i tablicu koja povezuje početne programe s radnim listovima. U simulatoru se Word pojedinačnog dvosata može preuzeti tijekom rada. U PLC-u za predaju koristi “Preuzmi Word” s dijagramom i tragom. Dosadašnji URS materijali za postaju i Word predlošci pojedinih programa ostaju dostupni. Ove su minutaže planirane za učioničku provjeru.
+
+## Labos 0.18.0-beta.6 · Godišnji slijed dvosata (28F)
+
+U Nastavnim putanjama IoT 1 i US 1 izaberi redni broj dvosata i programsku izvedbu. Svaka putanja ima 38 termina. Ako pokus povezuje dvije teme, gumbi u radnom listu otvaraju pripadne programe i sklopove. Oba dijela ulaze u jednu lokalnu predaju. U četvrtom razredu godišnji slijed uključuje simulatore, razvojne projekte i školske postaje. U IoT-u 2 ponuđena su 84 termina, a u US-u 2 njih 78.
+
+Za dvosate I1–I14 možeš otvoriti početni primjer s dva mjerenja ili prenijeti vlastiti projekt iz prethodnog simuliranog dvosata. Pri prijenosu se kopiraju izvori i baza. Novi pokus ima vlastiti dnevnik. Za školske postaje pripremi traženu opremu i priloži zapis stvarne izvedbe. Gumb „Spremi inačicu za predaju” sprema na uređaj novu kopiju s Word zapisnikom koju učenik može preuzeti za nastavnika. Zasebne školske dodjele i automatske rubrike iz 28E dostupne su kroz postojeći školski katalog.
+
+## Labos 0.18.0-beta.5 · Pilot-vježbe od 90 minuta
+
+U katalogu odaberi IO1-11–15 za IoT 1, C4-03–07 za IoT 1 ili US 1, Z5.1–4 za IoT 2 ili US 2, odnosno U9.1–3 za US 2. Uvodna vježba LED i vrijeme i varijanta Zbirka → Pretvornici razina → levelInput imaju proširen radni list. Dvosati su dio satnice izvorne teme. Za treći razred odaberi i programsku izvedbu. Svaka dodjela ima svoj rad i vlastiti Word zapisnik. Za Arduino s izmijenjenim izvorom potreban je školski prevoditelj.
+
+Na školskoj stranici u odjeljku Školski pilot preuzmi CSV za 19 dvosata. Pri prvom izvođenju svakog dvosata zabilježi minute utrošene na predviđanje, primjer, samostalni pokus, provjeru i predaju. Zapiši gdje je učeniku zatrebala pomoć. Planirano trajanje iznosi 90 minuta.
+
 ## Labos 0.18.0-beta.4 · Z5.3 u putanjama IoT 2 i US 2
 
 Za dvosat o valjanosti mjerenja vlage nastavnik u katalogu odabire Z5.3 i dodjeljuje ga razredu. Učenik na čvoru šalje uzorke, u pregledniku čita spremljeno mjerenje te uz svaki zahtjev zapisuje predviđanje. Dnevnik, tumačenje i pisani zaključak mogu se spremiti kao školska revizija i predati s Word zapisnikom. Nastavnik u zaključanoj predaji vidi četiri kriterija vrijedna 2, 3, 3 i 2 boda. Postojeće dodjele Z5 otvaraju izvornu vježbu.

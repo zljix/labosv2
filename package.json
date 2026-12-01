@@ -1,11 +1,11 @@
 {
   "name": "esp32-micropython-lab",
-  "version": "0.18.0-beta.4",
+  "version": "0.18.0-beta.7",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "node scripts/sync-release.mjs && node --import tsx scripts/build-school-coverage.ts && node --import tsx scripts/build-urs-exports.ts && node --import tsx scripts/build-plc-pilot.ts && tsc --noEmit && vite build",
+    "build": "node scripts/sync-release.mjs && node --import tsx scripts/build-school-coverage.ts && node --import tsx scripts/build-urs-exports.ts && node --import tsx scripts/build-plc-pilot.ts && node --import tsx scripts/build-worksheets.ts && tsc --noEmit && vite build",
     "test": "node --import tsx --test verification/project.test.ts verification/circuit.test.ts verification/plc-panel.test.ts",
     "test:plc": "node --import tsx --test verification/plc-panel.test.ts verification/plc-pilot.test.ts",
     "test:plc-school": "node scripts/build-school-grader.mjs && node --import tsx --test verification/plc-school.test.ts",
@@ -133,7 +133,7 @@
     "prototype:avr:integration-test": "node --import tsx --test verification/offline-avr.test.ts",
     "prototype:avr:prepare-release": "node prototypes/avr-offline/prepare-release.mjs",
     "test:station": "node --import tsx --test verification/station-course.test.ts",
-    "test:putanje4": "node --import tsx --test verification/humidity.test.ts verification/grade4.test.ts verification/putanje-28c.test.ts verification/iot-us-collections.test.mjs"
+    "test:putanje4": "node --import tsx --test verification/year-paths.test.ts verification/dvosati.test.ts verification/humidity.test.ts verification/grade4.test.ts verification/putanje-28c.test.ts verification/iot-us-collections.test.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.8.1",
@@ -167,8 +167,8 @@
     "whatwg-url": "14.2.0"
   },
   "labosRelease": {
-    "stage": "28D",
-    "title": "Dvosat Z5.3 · provjera valjanosti vlage",
+    "stage": "28G",
+    "title": "Radni listovi za Uvod, Zbirku, URS i PLC",
     "acceptance": "technical-preview"
   }
 }

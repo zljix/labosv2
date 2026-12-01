@@ -97,6 +97,6 @@ export function teachingLesson(l:UrsLesson,variantId:string,version?:2):UrsLesso
  const g=variantGuides[l.id+'/'+variantId];
  if(!g)throw Error('Nedostaju upute za varijantu '+l.id+'/'+variantId);
  return {...l,goal:g.goal,change:g.change,expected:g.expected,concepts:g.concepts??l.concepts,fault:g.fault??l.fault,
-  questions:[g.question,g.question2??'Koju si jednu pogrešku izazvao u ovoj varijanti, što si opazio i kojim ponovljenim pokusom dokazuješ oporavak?'],
+  questions:[l.id==='levels'&&variantId==='levelInput'?'Zapiši četiri opažene naponske razine: strana A i B kad je tipkalo otpušteno te strana A i B kad je pritisnuto. Dodaj smjer DIR i logički ishod.':g.question,g.question2??'Koju si jednu pogrešku izazvao u ovoj varijanti, što si opazio i kojim ponovljenim pokusom dokazuješ oporavak?'],
   criteria:[g.goal+' Učenik to potkrepljuje vlastitim opažanjem i obrazloženjem.','Zapis sadrži predviđanje, zadane ulaze, opažene izlaze i jedinice gdje postoje, usporedbu te dokaz oporavka. Funkcionalni bodovi školskog pokušaja vode se zasebno.']};
 }

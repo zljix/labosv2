@@ -1,3 +1,6 @@
+import {thirdLesson} from '../putanje/plan';
+import {type NativeId} from '../dvosati/native';
+import {lessons as dvosati} from '../dvosati/guide';
 import {studentLibraryFiles} from './studentLibrary';
 import {stationVersion,stationProfile} from '../network/stationLab';
 import {mqttVersion,mqttProfile} from '../network/mqttLab';
@@ -17,7 +20,7 @@ import {practices,type ExerciseId,type Practice} from './collectionPlans';
 import type {Edition} from './IotUsPilot';
 import type {Track} from './IotUsCatalog';
 
-export interface PracticeKey {track:Track;exercise:ExerciseId;edition:Edition}
+export interface PracticeKey {yearId?:string;yearTrack?:Track;pilotId?:NativeId;track:Track;exercise:ExerciseId;edition:Edition}
 export function readPractice(project:Project):PracticeKey|undefined{
   try{
     const k=JSON.parse(project.files['zbirka.json']);
@@ -109,5 +112,8 @@ export async function createPractice(k:PracticeKey, options:{withBuild?:boolean;
     await validateArtifact(project,compiled);
     project.files[S3_BUILD_FILE]=JSON.stringify(compiled);
   }
+  if(k.pilotId)project.title=k.pilotId+' · '+dvosati[k.pilotId].title+' · '+k.edition;
+  const yearly=k.yearId&&thirdLesson(k.yearTrack??k.track,k.yearId);
+  if(yearly)project.title=yearly.id+' · '+k.exercise+' · '+k.edition;
   return project;
 }

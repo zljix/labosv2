@@ -1,3 +1,4 @@
+import {worksheetFor} from '../radni-listovi/catalog';
 import {identityText,STUDENT_NAME_LIMIT,CLASS_NAME_LIMIT} from '../project/identity';
 import { basicExamples, exampleCircuit, pwmProgram } from '../circuit/examples';
 import { peripheralCircuit, regulatorProgram } from '../circuit/peripheralExamples';
@@ -24,7 +25,7 @@ const i2cConnections: [string,string][] = [
 ];
 export const lessons: Lesson[] = [
   {
-    id:'led-time', number:1, title:'LED i vrijeme', minutes:'35–45 min',
+    id:'led-time', number:1, title:'LED i vrijeme', minutes:'90 min',
     goal:'Sastaviti zatvoren strujni krug i programirati period treptanja od jedne sekunde.',
     before:'Dovoljno je prepoznati Python petlju i uvlačenje. Prvo pročitaj pojmove, zatim pogledaj spojeve i kôd.',
     concepts:[
@@ -40,12 +41,12 @@ export const lessons: Lesson[] = [
       'U main.py promijeni trajanje na 250 ms uključeno i 750 ms isključeno. Ponovno pokreni i promatraj nekoliko ciklusa.',
       'Pokreni Provjeri rad. Nakon ispravaka ponovi provjeru, zapiši opažanje i pripremi predaju.',
     ],
-    questions:['Objasni zašto su u krugu potrebni otpornik i povratni spoj prema masi.','Koliki su period i frekvencija treptanja za 250 ms / 750 ms? Navedi što si opažao.','Što se dogodilo kada si prekinuo jedan vodič i ponovno pokrenuo program? Nakon pokusa vrati ispravan spoj.'],
+    questions:['Objasni zašto su u krugu potrebni otpornik i povratni spoj prema masi.','Koliki su period i frekvencija treptanja za 250 ms / 750 ms? Zapiši tri izmjerena perioda, njihovu srednju vrijednost i smjer odstupanja od predviđanja.','Što se dogodilo kada si prekinuo jedan vodič i ponovno pokrenuo program? Nakon pokusa vrati ispravan spoj.'],
     criteria:['LED se naizmjence uključuje i isključuje kroz najmanje tri ciklusa.','Uključenje približno 250 ms, isključenje približno 750 ms; provjera dopušta kašnjenje preglednika.'],
     tips:['LED je stalno ugašena: provjeri A/K, nedostajući vodič i prepojku mase na breadboardu.','Promjena sleep_ms utječe tek na novo pokretanje. Provjera pokreće zasebnu kopiju programa.'],
   },
   {
-    id:'button', number:2, title:'Tipkalo kao ulaz', minutes:'35–45 min',
+    id:'button', number:2, title:'Tipkalo kao ulaz', minutes:'90 min',
     goal:'Uključiti LED samo dok je tipkalo pritisnuto i objasniti aktivno nisku logiku.',
     before:'Nastavlja se GPIO izlaz iz prve vježbe. U ovoj vježbi dodajemo ulaz; pripremljeni sklop već ima sve vodiče.',
     concepts:[
@@ -60,7 +61,7 @@ export const lessons: Lesson[] = [
     tips:['Ako LED radi obrnuto, provjeri uspoređuješ li ulaz s 0 ili s 1.','Povezivanje A1 i A2 na signal/masu stvorilo bi trajnu vezu; pritiskom se spajaju strane A i B.'],
   },
   {
-    id:'adc-pwm', number:3, title:'Potenciometar i PWM', minutes:'40–50 min',
+    id:'adc-pwm', number:3, title:'Potenciometar i PWM', minutes:'90 min',
     goal:'Pretvoriti analogno očitanje u radni omjer i postupno regulirati svjetlinu LED-ice.',
     before:'Poznaješ GPIO i petlju. Sada ulaz nije samo 0/1, nego broj koji predstavlja napon.',
     concepts:[
@@ -76,7 +77,7 @@ export const lessons: Lesson[] = [
     tips:['Klizač je izvod 2; ne spajaj ga na 5 V.','Za duty_u16 koristi raspon 0–65535. duty() ima drugi raspon, 0–1023.'],
   },
   {
-    id:'aht-oled', number:4, title:'AHT10 i OLED', minutes:'45–60 min',
+    id:'aht-oled', number:4, title:'AHT10 i OLED', minutes:'90 min',
     goal:'Očitati temperaturu i relativnu vlagu te ih stalno osvježavati na OLED-u.',
     before:'Senzor i zaslon nisu obični GPIO ulazi/izlazi: razmjenjuju nizove bajtova preko sabirnice.',
     concepts:[
@@ -91,7 +92,7 @@ export const lessons: Lesson[] = [
     tips:['NACK / ENODEV: provjeri SDA/SCL, napajanje, zajedničku masu i adresu.','Vrijednosti koje su samo u konzoli nisu dokaz da je OLED osvježen. Ne preskoči show().'],
   },
   {
-    id:'regulator', number:5, title:'Regulator sa servom', minutes:'50–60 min',
+    id:'regulator', number:5, title:'Regulator sa servom', minutes:'90 min',
     goal:'Povezati mjerenje, prikaz i aktuator te zadržati stanje između dva praga.',
     before:'Koristi se senzor i zaslon iz četvrte vježbe. Servo prima PWM signal, a upravljačka odluka ovisi i o prethodnom stanju.',
     concepts:[
@@ -196,7 +197,7 @@ while True:
   }
 }
 export function lessonMarkdown(l:Lesson){
-  return `# Vježba ${l.number}: ${l.title}\n\n${l.goal}\n\n## Prije početka\n\n${l.before}\n\n## Novi pojmovi\n\n${l.concepts.map(c=>`**${c.term}.** ${c.explanation}`).join('\n\n')}\n\n## Referentne veze\n\n| Veza | Objašnjenje |\n|---|---|\n${l.connections.map(c=>`| ${c[0]} | ${c[1]} |`).join('\n')}\n\n## Vođeni primjer\n\n\`\`\`python\n${l.guided}\n\`\`\`\n\n## Samostalni rad\n\n${l.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\n## Provjera ponašanja\n\n${l.criteria.map(s=>'- '+s).join('\n')}\n\n## Pitanja i dokazi\n\n${l.questions.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nProvjera izvršava stvarni MicroPython u zasebnoj sesiji. Ne provjerava nazive varijabli. Lokalni zapis nije ovjerena ocjena niti dokaz autorstva; nastavnik treba pregledati sklop/kôd/odgovore i ponoviti provjeru.\n`;
+  return `# UV${l.number} · ${l.title} · 90 min\n\nDokaz za predaju: ${worksheetFor('intro/'+l.id)?.proof}\n\n${l.goal}\n\n## Prije početka\n\n${l.before}\n\n## Novi pojmovi\n\n${l.concepts.map(c=>`**${c.term}.** ${c.explanation}`).join('\n\n')}\n\n## Referentne veze\n\n| Veza | Objašnjenje |\n|---|---|\n${l.connections.map(c=>`| ${c[0]} | ${c[1]} |`).join('\n')}\n\n## Vođeni primjer\n\n\`\`\`python\n${l.guided}\n\`\`\`\n\n## Samostalni rad\n\n${l.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\n## Provjera ponašanja\n\n${l.criteria.map(s=>'- '+s).join('\n')}\n\n## Pitanja i dokazi\n\n${l.questions.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nProvjera izvršava stvarni MicroPython u zasebnoj sesiji. Ne provjerava nazive varijabli. Lokalni zapis nije ovjerena ocjena niti dokaz autorstva; nastavnik treba pregledati sklop/kôd/odgovore i ponoviti provjeru.\n`;
 }
 export function createLessonProject(id:string,drivers:Record<string,string>={},solution=false):Project {
   const l=getLesson(id);if(!l)throw Error('Nepoznata vježba.');

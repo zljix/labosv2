@@ -1,3 +1,5 @@
+import {thirdYear,parts} from '../putanje/plan';
+import {forTrack,parent} from '../dvosati/native';
 import {stationVersion,type StationId} from '../network/stationLab';
 import {stationDetails} from '../network/stationCourse';
 import {mqttVersion,type MqttId} from '../network/mqttLab';
@@ -39,6 +41,10 @@ export function sequence(track: Track) {
 }
 
 export function IotUsCatalog({track, busy, open, simulate, initialEdition, initialExercise}: {simulate:(key:PracticeKey)=>void;initialEdition?:Edition;track: Track; busy: boolean; initialExercise?:ExerciseId; open: (track: Track, exercise:RunnableId) => void}) {
+  const year=thirdYear(track),[choice,setChoice]=useState('C1-01');
+  const current=year.find(l=>l.id===choice)??year[0];
+  const pilotId=forTrack(track).find(id=>id===current.id);
+
   const order = sequence(track);
   const available: ExerciseId[] = ['P0',...order];
   const key = 'labos.zbirka.v14.' + track;
@@ -54,6 +60,8 @@ export function IotUsCatalog({track, busy, open, simulate, initialEdition, initi
   const pilot=id==='P0'||id==='V1.4'||id==='V2.1'||id==='V3.1';
   return <section className="urs-catalog" aria-label={tracks[track]}>
     <h3>{tracks[track]} · 3. razred</h3>
+    <div className="urs-filters"><label>Dvosat · 90 min<select value={current.id} onChange={e=>setChoice(e.target.value)}>{year.map(l=><option key={l.id} value={l.id}>{l[track]}. {l.id} · {l.title}</option>)}</select></label><button disabled={busy} onClick={()=>simulate(pilotId?{track,exercise:parent[pilotId],edition,pilotId}:{...parts(track,current)[0],yearTrack:track,yearId:current.id,edition})}>Otvori dvosat · {edition}</button></div>
+    <p>{current.task}</p>
     <div className="urs-filters"><label>Programska izvedba <select value={edition} onChange={event => {setEdition(event.target.value as Edition);remember('edition',event.target.value)}}>
       <option>MicroPython</option><option value="Arduino">Arduino/C++</option>
     </select></label>

@@ -13,7 +13,7 @@ test('23G full URS matrix has exactly one status and explicit criteria per real 
   assert.deepEqual(matrix.summary,{themes:18,variants:67,combinations:268,supported:268,unsupported:0,introductory:5});
   const expected=ursLessons.flatMap(l=>l.variants.flatMap(v=>(Object.keys(ursTargets) as UrsTarget[]).filter(t=>variantAvailable(v,t)).map(t=>l.id+'/'+v.id+'/'+t)));
   assert.deepEqual(matrix.rows.map(r=>r.id),expected);assert.equal(new Set(expected).size,268);
-  assert.equal(new Set(matrix.rows.map(r=>r.code)).size,18);
+  assert.equal(new Set(matrix.rows.map(r=>r.code)).size,67);
   assert.equal(new Set(matrix.rows.map(r=>r.family)).size,5);
   for(const row of matrix.rows){
     assert(row.preparationCriteria.length);assert(row.expected);assert(row.fault);assert(row.grading.reason);assert(row.grading.requirement);
@@ -24,7 +24,7 @@ test('23G full URS matrix has exactly one status and explicit criteria per real 
     }else{assert.equal(row.grading.maxPoints,null);assert.equal(row.grading.profileId,null);assert.deepEqual(row.grading.criteria,[]);}
     if(row.target==='s3-cpp'&&row.grading.status==='supported')assert.match(row.grading.profileId!,/^24[BCDEFGHIJKLMNP]-/);
   }
-  assert.deepEqual(matrix.introductory.map(r=>r.code),['V1','V2','V3','V4','V5']);
+  assert.deepEqual(matrix.introductory.map(r=>r.code),['UV1','UV2','UV3','UV4','UV5']);
   assert(matrix.introductory.every(r=>r.status==='supported'&&r.maxPoints===10));
   assert.deepEqual(matrix.introductorySummary,{total:5,supported:5,unsupported:0});
   assert.equal(gradingSupport('unknown/unknown','micropython').status,'unsupported');
@@ -33,7 +33,7 @@ test('23G generated JSON, CSV and private catalogue agree with the authoritative
   const version=JSON.parse(readFileSync('package.json','utf8')).version,matrix=gradingCoverage(version);
   assert.deepEqual(JSON.parse(readFileSync('public/school-grading-support.json','utf8')),matrix);
   const csv=gradingCoverageCSV(matrix);assert.equal(readFileSync('public/school-grading-support.csv','utf8'),csv);
-  assert.equal(csv.split('\r\n').filter(Boolean).length,446);
+  assert.equal(csv.split('\r\n').filter(Boolean).length,530);
   const catalog=JSON.parse(readFileSync('.build/school-catalog/catalog.json','utf8'));
   for(const entry of catalog.entries)for(const target of entry.targets){
     const row=[...matrix.introductory,...matrix.rows,...matrix.collections].find(r=>r.taskKey===entry.key&&r.target===(target==='plc-choice'?'plc-lad':target));
@@ -51,11 +51,11 @@ test('23G real support page filters by target, family, status and text; injected
     const doc=dom.window.document,matrix=gradingCoverage('test');mountGradingCoverage(matrix,doc);
     const change=(id:string,value:string,event='change')=>{const el=doc.querySelector(id) as HTMLInputElement;el.value=value;el.dispatchEvent(new dom.window.Event(event,{bubbles:true}));};
     const count=()=>doc.querySelectorAll('#rows > details').length;
-    assert.equal(count(),185);assert.match(doc.querySelector('#summary')!.textContent!,/445/);
-    change('#support','supported');assert.equal(count(),185);
-    change('#target','s3-cpp');assert.equal(count(),116);assert.match(doc.querySelector('#result')!.textContent!,/Izvedbe: 116 od 445/);
-    change('#support','unsupported');assert.equal(count(),0);
-    change('#target','postaja4');change('#support','supported');assert.equal(count(),37);
+    assert.equal(count(),226);assert.match(doc.querySelector('#summary')!.textContent!,/484/);
+    change('#support','supported');assert.equal(count(),209);
+    change('#target','s3-cpp');assert.equal(count(),131);assert.match(doc.querySelector('#result')!.textContent!,/Izvedbe: 131 od 529/);
+    change('#support','unsupported');assert.equal(count(),5);
+    change('#target','postaja4');change('#support','supported');assert.equal(count(),46);
     change('#target','micropython');change('#support','supported');change('#query','LM35','input');assert.equal(count(),2);
     assert.match(doc.querySelector('#rows')!.textContent!,/24B-lm35@1/);
     change('#query','','input');change('#family','radio');assert.equal(count(),1);

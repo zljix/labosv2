@@ -1,3 +1,5 @@
+import {isStation} from '../../src/dvosati/guide';
+import {readStation,stationAssess} from '../../src/dvosati/station';
 import { readTrials, assessHumidity } from '../../src/grade4/humidity';
 import { readExperiments } from '../../src/grade4/experiments';
 import { checkScenarioPair, checkSteps } from './grade4-scenarios';
@@ -21,6 +23,10 @@ async function assess() {
     w.unit !== unit
   )
     return { status: 'program_error', message: 'Predana postaja ne odgovara putanji i vježbi.' };
+  if(isStation(unit)){
+    try{return {status:'evaluated',observations:stationAssess(unit,readStation(w.station,unit))};}
+    catch{return {status:'program_error',message:'Nevaljan dnevnik pokusa.'};}
+  }
   if (unit === 'Z5.3') {
     try {
       return {status:'evaluated',observations:assessHumidity(readTrials(w.trials), w.interpretation)};

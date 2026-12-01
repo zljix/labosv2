@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+import { strFromU8, unzipSync } from 'fflate';
+const require = createRequire(import.meta.url);
+const { chromium, expect } = require('../prototypes/avr-offline/ci/node_modules/playwright/test');
+test(
+  'Pupil finds an optional worksheet, edits the real project, exports observations and reopens offline',
+  { timeout: 100000 },
+  async (t) => {
+    const server = spawn(process.execPath, ['start-local.mjs'], {
+      env: { ...process.env, LAB_LOCAL_PORT: '0' },
+    });
+    t.after(() => server.kill());
+    const [address] = await once(server.stdout, 'data'),
+      root = /http:\/\/127\.0\.0\.1:\d+\//.exec(String(address))[0];
+    const browser = await chromium.launch({
+      executablePath: process.env.LAB_BROWSER_EXECUTABLE || undefined,
+    });
+    t.after(() => browser.close());
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true });
+    const page = await ctx.newPage(),
+      errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    async function open(key) {
+      await page.goto(root);
+      await page
+        .getByRole('button', { name: /^Zbirka/ })
+        .first()
+        .click();
+      await page.getByLabel('Pretraži projekte').fill(key);
+      await page.getByRole('button', { name: 'Otvori projekt', exact: true }).click();
+    }
+    await open('OP-17');
+    const notes = page.getByLabel('Moj zapis pokusa i zaključak');
+    await notes.fill('Piksel na (12, 12) promijenio se nakon pomaka.');
+    const action = page.getByRole('button', { name: 'Preuzmi radni list OP-17 za Word' });
+    const download = page.waitForEvent('download');
+    await action.click();
+    const file = await download;
+    const xml = strFromU8(unzipSync(await readFile(await file.path()))['word/document.xml']);
+    assert(xml.includes('Piksel na (12, 12)'));
+    assert(xml.includes('framebuf'));
+    assert(xml.includes('75–90 min'));
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await ctx.setOffline(true);
+    await open('OP-17');
+    await expect(notes).toHaveValue(/nakon pomaka/);
+    await open('UV2');
+    await expect(page.getByRole('button', { name: 'Preuzmi radni list UV2 za Word' })).toBeVisible();
+    assert.deepEqual(errors, []);
+  },
+);

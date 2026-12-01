@@ -13,12 +13,12 @@ test('collection assignment, locked Word, incomplete hand-in, rework and exact t
   const preview=await ok(teacher.client.call('preview-students',{classId:group.id,csv}));
   await ok(teacher.client.call('import-students',{classId:group.id,csv,previewToken:preview.previewToken,linkExisting:true}));
   const outsider=await f.make('collection.other');
-  for(const [key,target,folder,edition] of [['iot/V1.4','micropython','V1_4','MicroPython'],['us/V3.1','s3-cpp','V3_1','Arduino']]){
+  for(const [key,target,folder,edition] of [['iot/V1.4','micropython','V1_4','MicroPython'],['us/V3.1','s3-cpp','V3_1','Arduino'],['izborni/OP-17','micropython','OP-17','MicroPython']]){
     const task=(await ok(teacher.client.call('publish-task',{taskKey:key,criteria:[{description:'Objašnjeni fizički dokazi',maxPoints:5}]}),201)).task;
     const a=(await ok(teacher.client.call('create-assignment',{classId:group.id,taskVersionId:task.id,target}),201)).assignment;
     const attempt=await ok(student.client.call('begin-attempt',{assignmentId:a.id}));
     assert.equal(attempt.assignment.task.taskKey,key);
-    const original=readFileSync('public/zbirke/'+folder+'/LV_'+folder+'_'+edition+'_v14.docx');
+    const original=key.startsWith('izborni/')?Buffer.from(unzipSync(readFileSync('public/pokusi/Radni_listovi_90_min.zip'))['Izborni/OP-17.docx']):readFileSync('public/zbirke/'+folder+'/LV_'+folder+'_'+edition+'_v14.docx');
     const parts=unzipSync(original);parts['word/document.xml']=strToU8(strFromU8(parts['word/document.xml']).replace('</w:body>','<w:p><w:r><w:t>Moje opažanje na postaji.</w:t></w:r></w:p></w:body>'));
     const word=Buffer.from(zipSync(parts)),file={name:'Moja vježba.docx',base64:word.toString('base64')};
     const base={attemptId:attempt.attempt.id,expectedRevision:1,requestKey:randomUUID()};

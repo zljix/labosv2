@@ -1,3 +1,4 @@
+import {assessNative} from '../../src/grading/pilotNative';
 import {stationVersion,stationBuildPaths} from '../../src/network/stationLab';
 import {mqttVersion} from '../../src/network/mqttLab';
 import {courseBuildPaths} from '../../src/network/coursePrograms';
@@ -20,7 +21,7 @@ interface Options {
   opt?: string;
   timeoutMs?: number;
 }
-export async function gradeCollection(key: string, project: Project, seed: string, options: Options, version: number) {
+export async function gradeCollection(key: string, project: Project, seed: string, options: Options, version: number, pilotKey?:string) {
   const { root } = options,
     [set, id] = key.split('/');
   const cache = new Map<string, any>();
@@ -95,6 +96,7 @@ export async function gradeCollection(key: string, project: Project, seed: strin
     )) as CheckResult;
   }
   try {
+    if(pilotKey)return await assessNative(pilotKey,project,check,parseInt(seed.slice(0,8),16),version);
     return await assessCollection(key, project, check, version, parseInt(seed.slice(0,8),16));
   } catch (e) {
     const limit = ['EXECUTION_LIMIT', 'OUTPUT_LIMIT', 'MEMORY_LIMIT'].includes((e as any).code);

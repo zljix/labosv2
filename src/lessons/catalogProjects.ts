@@ -1,3 +1,4 @@
+import {worksheetFor} from '../radni-listovi/catalog';
 import {courses,pathNames,type PathId} from '../grade4/catalog';
 import {examples as coreExamples} from '../../public/examples.mjs';
 import {NANO, UNO} from '../boards/profiles';
@@ -142,7 +143,7 @@ function normalize(value:string) {
   return value.toLocaleLowerCase('hr').normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d');
 }
 const searchText = new Map(projects.map(p => [p.key,normalize([
-  p.key, p.title, p.description, groupLabels[p.group], p.keywords ?? '',
+  worksheetFor(p.key)?.code ?? '', worksheetFor(p.key)?.title ?? '', p.key, p.title, p.description, groupLabels[p.group], p.keywords ?? '',
   ...p.targets.map(t => targetLabels[t]),
 ].join(' '))]));
 export function findProjects(query:string, group:ProjectGroup|'all', target:CatalogTarget|'all') {

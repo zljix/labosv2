@@ -1,3 +1,14 @@
+import {independentProject} from '../putanje/webExample';
+import {strToU8} from 'fflate';
+import {FourthPlan} from '../putanje/FourthPlan';
+import {PhysicalWork} from '../putanje/PhysicalWork';
+import {Submission} from '../putanje/Submission';
+import {keepStart} from '../putanje/archive';
+import {fourthLesson,fourthYear,fourthUrl} from '../putanje/plan';
+import {pathUnit} from './catalog';
+import {compileProgram} from './web-check';
+import { isStation } from '../dvosati/guide';
+import { StationPanel } from '../dvosati/StationPanel';
 import HumidityLab from './HumidityLab';
 import ContinueProject from './ContinueProject';
 import { capture, webReplayHint } from './experiments';
@@ -55,7 +66,7 @@ function Catalog({ path }: { path: PathId }) {
                   <a href={pathUrl(path, u.id)} key={u.id}>
                     <b>{u.id}</b>
                     <span>{u.title}</span>
-                    <small>{u.id === 'Z5.3' ? '90 min · dio Z5' : u.sim + ' nast. h'}</small>
+                    <small>{u.id.includes('.') ? '90 min · dio '+u.id.split('.')[0] : u.sim + ' nast. h'}</small>
                   </a>
                 ))}
             </div>
@@ -112,7 +123,8 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
     alive.current = true;
     let current = true;
     readDraft(path, unit.id, scope)
-      .then((row) => {
+      .then(async(row) => {
+        if(!context&&fourthLesson(path,unit.id))await keepStart([scope,path,unit.id].join('/'),unit.id+'.json',strToU8(jsonDraft(fresh(path,unit.id))));
         if (!current) return;
         if (context && (row.revision === 0 || context.state?.locked)) row.draft = context.initial;
         latest.current = row.draft;
@@ -245,6 +257,17 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
     }
   };
   if (!d) return <p role="status">Učitavanje spremljenog rada…</p>;
+  const lesson=fourthLesson(path,unit.id),physical=lesson?.kind==='postaja',special=d.unit==='Z5.3'||isStation(d.unit);
+  const engine=lesson&&!special&&!physical?{...d,unit:lesson.first}:d;
+  const schedule=lesson?fourthYear(path):[],position=schedule.findIndex(l=>l.id===unit.id);
+  const archiveScope=[scope,path,unit.id].join('/');
+  async function adopt(start:Draft){
+    if(lesson&&!context){
+      start.origin=crypto.randomUUID();
+      await keepStart(archiveScope,start.origin+'.json',strToU8(jsonDraft(start)));
+    }
+    change(start);
+  }
   const previous = previousProjectUnit(path, unit.id);
   const base = path + '-' + unit.id,
     order = assignableUnits(path),
@@ -262,7 +285,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         <h1>{unit.title}</h1>
         <p>{unit.concept}</p>
         <small>
-          Ishodi {unit.outcomes} · {unit.id === 'Z5.3' ? '90 min · u fondu teme Z5' : 'godišnji sati ' + unit.hours[path] + ' · ' + unit.sim + ' nastavnih sati u simulatoru'}
+          Ishodi {unit.outcomes} · {lesson ? lesson[path]+'. dvosat · 90 min · '+[...new Set([lesson.first,lesson.second])].join(' / ') : 'godišnji sati ' + unit.hours[path] + ' · ' + unit.sim + ' nastavnih sati u simulatoru'}
         </small>
       </header>
       {context && <p>{context.label}</p>}
@@ -273,23 +296,29 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           <strong>Dokaz rada</strong> {unit.proof}
         </p>
       </section>
-      {unit.id === 'Z5' && <p><a href={pathUrl(path,'Z5.3')}>Otvori dvosat Z5.3 · Ispitivanje vlage (90 min)</a></p>}
+      {(!lesson?fourthYear(path).filter(child=>child.first===unit.id||child.second===unit.id):[]).map(child=><p key={child.id}><a href={fourthUrl(path,child)}>Otvori dvosat {child.id} · {child.title} (90 min)</a></p>)}
       {previous && (!context || schoolState) && !readOnly && <ContinueProject draft={d} previous={previous}
         userId={schoolState?.userId} run={run} busy={busy} replace={async (next) => {
           if (blocked.current) throw Error('Najprije izvezi rad ili učitaj zadnju spremljenu reviziju.');
           const hasSavedWork = revision.current > 0 || (context && jsonDraft(context.initial) !== jsonDraft(fresh(path, unit.id)));
           if (hasSavedWork && !window.confirm('Zamijeniti kod, bazu i dosadašnje pokuse ove vježbe? Tvoj zaključak ostaje spremljen.')) return;
-          change(next);
+          await adopt(next);
           await flush();
           if (!blocked.current) {
             setProjectLoad(n => n + 1);
             setMessage('Projekt iz ' + previous + ' spreman je za rad u ' + unit.id + '.');
           }
         }}/>}
-      {d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
-        <WebLab key={reload + '/' + projectLoad} draft={d} change={change} busy={busy || readOnly} run={run} />
+      {lesson&&!physical&&!special&&lesson.first.startsWith('I')&&<section className="g4-panel"><h2>Samostalan ulaz u projekt</h2><p>Primjer sadrži uređaje P1 i P2 te dva temperaturna mjerenja koja možeš odmah dohvatiti. Za nastavak vlastitog projekta koristi prijenos iz prethodne vježbe.</p>
+      <button disabled={busy||readOnly} onClick={()=>run(async()=>{
+       if(revision.current>0&&!window.confirm('Zamijeniti radni projekt početnim primjerom? Prije zamjene možeš izvesti JSON.'))return;
+       const next=await independentProject(unit.id,compileProgram);
+       await adopt({...next,note:d.note,experiments:undefined});setProjectLoad(n=>n+1);
+      })}>Učitaj početni primjer s dva mjerenja</button></section>}
+      {physical?<PhysicalWork d={d} change={change} busy={busy||readOnly} run={run}/>:isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
+        <WebLab editClient={unit.id==='I12.3'} key={reload + '/' + projectLoad} draft={engine} change={change} busy={busy || readOnly} run={run} />
       ) : (
-        <ScenarioLab key={reload} draft={d} change={change} busy={busy || readOnly} run={run} />
+        <ScenarioLab key={reload} draft={engine} change={change} busy={busy || readOnly} run={run} />
       )}
       {busy && <p role="status">Izvođenje pokusa…</p>}
       {message && (
@@ -298,7 +327,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         </p>
       )}
       <Checks d={d} />
-      {d.unit !== 'Z5.3' && <section className="g4-panel">
+      {!special&&!physical && <section className="g4-panel">
         <h2>Pokusi A i B</h2>
         <p>
           {unit.id === 'U9'
@@ -306,7 +335,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
             : unit.id === 'U6'
               ? 'Zabilježi isti niz zahtjeva prije i poslije promjene pravila.'
               : unit.id.startsWith('I')
-                ? webReplayHint(unit.id)
+                ? webReplayHint(engine.unit)
                 : 'Pokreni korak ili niz i zabilježi pokus A. Promijeni ulaz ili program, ponovi pokus i zabilježi B.'}
         </p>
         <div className="g4-actions">
@@ -331,13 +360,13 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           {d.experiments?.B ? 'zabilježen' : 'prazan'}
         </p>
         <details>
-          <summary>Kriteriji za 10 bodova u novoj školskoj dodjeli</summary>
+          <summary>{lesson?'Kriteriji izvorne teme '+engine.unit:'Kriteriji za 10 bodova u novoj školskoj dodjeli'}</summary>
           <p>
             Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 trebaju različiti pokusi A i B s konačnim
             programom u B. Posljednja 2 boda ovise o izmjerenoj razlici.
           </p>
           <ul>
-            {criteriaFor(unit.id).map((c) => (
+            {criteriaFor(engine.unit).map((c) => (
               <li key={c.id}>
                 {c.description} <strong>({c.maxPoints} b.)</strong>
               </li>
@@ -390,7 +419,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
               void run(async () => {
                 if (f.size > 8000000) throw Error('Prevelika datoteka.');
                 const imported = importDraft(await f.text(), path, unit.id);
-                change(imported);
+                await adopt({...imported,attachments:imported.attachments,bytes:imported.bytes,experiments:imported.experiments});
                 await flush();
                 if (!blocked.current) setReload((n) => n + 1);
               });
@@ -409,6 +438,13 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           </button>
         )}
       </section>
+      {lesson&&!context&&<section className="g4-panel"><Submission scope={archiveScope} title={unit.title} id={unit.id} disabled={busy} collect={async()=>{
+        await flush();if(blocked.current)throw Error('Spremanje radne inačice nije uspjelo. Izvezi JSON.');
+        const current=latest.current!,name=unit.id+'.json';
+        const files:Record<string,Uint8Array>={[name]:strToU8(jsonDraft(current)),'Zapisnik.docx':report(current,unit)};
+        for(const f of current.attachments??[])files['prilozi/'+f.name]=Uint8Array.from(atob(f.data),c=>c.charCodeAt(0));
+        return {files,expected:[name],starts:current.origin?{[name]:current.origin+'.json'}:undefined};
+      }}/></section>}
       {schoolState && (
         <SchoolControls
           draft={d}
@@ -425,7 +461,9 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         />
       )}
       <nav className="g4-nav">
-        {idx > 0 && (
+        {lesson&&position>0&&<a href={fourthUrl(path,schedule[position-1])}>← {schedule[position-1].id} · {schedule[position-1].title}</a>}
+        {lesson&&position<schedule.length-1&&<a href={fourthUrl(path,schedule[position+1])}>{schedule[position+1].id} · {schedule[position+1].title} →</a>}
+        {!lesson&&idx > 0 && (
           <a href={pathUrl(path, order[idx - 1].id)}>
             ← {order[idx - 1].id} · {order[idx - 1].title}
           </a>
@@ -433,7 +471,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         {path === 'us2' && unit.id === 'U3' ? (
           <a href="?plc=PLC01&povratak=us2">PLC01 · Panel i ciklus →</a>
         ) : (
-          idx < order.length - 1 && (
+          !lesson&&idx < order.length - 1 && (
             <a href={pathUrl(path, order[idx + 1].id)}>
               {order[idx + 1].id} · {order[idx + 1].title} →
             </a>
@@ -455,7 +493,7 @@ export default function Grade4Workspace() {
         <a href="?izbornik=putanje">Nastavne putanje</a>
       </main>
     );
-  const unit = assignableUnits(path).find((u) => u.id === id);
+  const unit = id ? pathUnit(path,id) : undefined;
   return (
     <main className="g4">
       {unit ? (
@@ -490,7 +528,7 @@ export default function Grade4Workspace() {
                 : '15 vježbi i PLC panel · 84 nastavna sata u simulatoru'}
             </small>
           </header>
-          <Catalog path={path} />
+          <FourthPlan path={path}/><details><summary>Izvorne teme i izborni PLC pokusi</summary><Catalog path={path} /></details>
         </>
       )}
     </main>

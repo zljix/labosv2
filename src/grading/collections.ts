@@ -1,3 +1,4 @@
+import {nativeId,parent} from '../dvosati/native';
 import {studentCriteria, studentInstructions, studentResults} from './studentLibrary';
 import {benchGroup, benchResults, benchGoals} from './benchEvidence';
 import {partialLab, rubricVersion, ursRubrics, type PartialLab} from './ursRubrics';
@@ -30,6 +31,8 @@ export function currentCollectionVersion(key: string) {
 export function projectCollectionVersion(key: string, p: Project, profileId?: string) {
   const current=currentCollectionVersion(key);
   if (key && profileId) {
+    const pilot=nativeId(p);
+    if(pilot&&profileId==='28E-'+key.split('/')[0]+'-'+pilot+'@1'&&key.endsWith('/'+parent[pilot]))return current;
     const prefix='26C-'+key.replace('/','-')+'@';
     for(let v=1;v<=current;v++) if(profileId===prefix+v)return v;
     return 0;
@@ -60,6 +63,8 @@ export interface Trial {
   libraryB?: boolean;
   ledProbe?: boolean;
   functionProbe?: boolean;
+  pilotTest?:'healthy'|'fault';
+  pilotPulse?:number;
   studentRun?: 'A'|'B'|'provjera';
   version?: number;
 }

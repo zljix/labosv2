@@ -4,7 +4,7 @@ namespace Labos;
 
 function collectionAssignment(array $assignment): bool
 {
-    return in_array($assignment['task']['definition']['set'] ?? null, ['iot','us','urs-lv','plc-r4','iot2','us2'], true);
+    return in_array($assignment['task']['definition']['set'] ?? null, ['iot','us','urs-lv','izborni','plc-r4','iot2','us2'], true);
 }
 
 function submittedWord(array $body, array $assignment): ?array

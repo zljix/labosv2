@@ -1,6 +1,10 @@
+import {fourthYear,fourthLesson} from '../putanje/plan';
+import {readAttachments,type Attachment} from '../putanje/physical';
+import {isStation} from '../dvosati/guide';
+import {emptyStation, readStation, type StationWork} from '../dvosati/station';
 import { readExperiments, type Experiments } from './experiments';
 import { readTrials, type Trial } from './humidity';
-import { assignableUnits, courses, type PathId } from './catalog';
+import { pathUnit, courses, type PathId } from './catalog';
 import { initialApi, modelSource, ormSource } from './web-source';
 import { defaults, scenarios, type Inputs, type Frame } from './scenarios';
 
@@ -15,6 +19,8 @@ export interface RequestData {
   putanja: string;
   tekst: string;
 }
+export const defaultClientLabels = { object: 'Zapis', list: 'Popis', empty: 'Popis', error: 'Odgovor' };
+export type ClientLabels = typeof defaultClientLabels;
 export interface WebResponse {
   status: number;
   tijelo?: any;
@@ -44,23 +50,31 @@ export interface Draft {
   baseline: Frame[];
   experiments?: Experiments;
   evidence: string[];
+  origin?: string;
+  clientLabels?: ClientLabels;
+  attachments?: Attachment[];
+  station?: StationWork;
   trials?: Trial[];
   interpretation?: string;
   checks: Check[];
   note: string;
 }
 export function fresh(path: PathId, id: string): Draft {
-  if (!assignableUnits(path).some((u) => u.id === id)) throw Error('Vježba ne pripada odabranoj putanji.');
-  const s = scenarios[id];
+  if (!pathUnit(path,id)) throw Error('Vježba ne pripada odabranoj putanji.');
+  const lesson=fourthLesson(path,id);
+  const engine=lesson?.kind==='simulator'&&!isStation(id)&&id!=='Z5.3'?lesson.first:id;
+  const s = scenarios[engine],web=engine.startsWith('I');
+
   return {
     format: 1,
     path,
     unit: id,
     ...(id === 'Z5.3' ? {trials: [], interpretation: ''} : {}),
+    ...(isStation(id) ? {station: emptyStation()} : {}),
     source: s?.source ?? '',
-    model: s || id === 'Z5.3' ? '' : modelSource,
-    api: s || id === 'Z5.3' ? '' : initialApi(id),
-    orm: s || id === 'Z5.3' ? '' : ormSource,
+    model: web ? modelSource : '',
+    api: web ? initialApi(['I7.4','I8.3','I8.4','I11.3','I13.3'].includes(id) ? '' : engine) : '',
+    orm: web ? ormSource : '',
     request: {
       metoda: 'POST',
       putanja: '/mjerenja',
@@ -77,6 +91,11 @@ export function fresh(path: PathId, id: string): Draft {
 }
 export function previousProjectUnit(path: PathId, unit: string) {
   if (path !== 'iot2') return undefined;
+  const row=fourthLesson(path,unit);
+  if(row?.kind==='simulator'&&row.first.startsWith('I')){
+    const prior=fourthYear(path).filter(l=>l.kind==='simulator'&&l.first.startsWith('I')&&l.iot2<row.iot2);
+    return prior.at(-1)?.id;
+  }
   const web = courses.iot2.filter(u => u.id.startsWith('I'));
   const index = web.findIndex(u => u.id === unit);
   return index > 0 ? web[index - 1].id : undefined;
@@ -85,6 +104,7 @@ export function transferProject(target: Draft, source: Draft): Draft {
   if (source.path !== 'iot2' || previousProjectUnit(target.path, target.unit) !== source.unit)
     throw Error('Odaberi projekt iz prethodne IoT vježbe.');
   return { ...fresh(target.path, target.unit), note: target.note,
+    ...(source.clientLabels ? {clientLabels:{...source.clientLabels}} : {}),
     model: source.model, api: source.api, orm: source.orm, bytes: source.bytes?.slice(), experiments: undefined };
 }
 
@@ -104,6 +124,16 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
     if (typeof v[name] !== 'string' || v[name].length > 150000) throw Error('Oštećen izvor ili bilješka.');
     empty[name] = v[name];
   }
+  if (v.clientLabels !== undefined && id.startsWith('I')) {
+    if (!v.clientLabels || !Object.keys(defaultClientLabels).every(k =>
+        typeof v.clientLabels[k] === 'string' && v.clientLabels[k].length <= 100))
+      throw Error('Neispravan prikaz odgovora u klijentu.');
+    empty.clientLabels = { ...defaultClientLabels };
+    for (const k of Object.keys(defaultClientLabels) as (keyof ClientLabels)[]) empty.clientLabels[k] = v.clientLabels[k];
+  }
+  if(typeof v.origin==='string' && /^[a-f0-9-]{36}$/.test(v.origin))empty.origin=v.origin;
+  if(fourthLesson(path,id)?.kind==='postaja'&&v.attachments!==undefined)empty.attachments=readAttachments(v.attachments);
+  if(isStation(id))empty.station=readStation(v.station,id);
   if (id === 'Z5.3') {
     empty.trials = readTrials(v.trials);
     if (!['','retained','replaced','removed'].includes(v.interpretation)) throw Error('Nevaljan zaključak pokusa.');

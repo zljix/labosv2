@@ -1,3 +1,4 @@
+import {nativeId} from '../dvosati/native';
 import { useEffect, useRef, useState } from 'react';
 import type { Project } from '../project/model';
 import { localAssessment } from './local';
@@ -44,7 +45,7 @@ export function CollectionCheck({
     }
   }
   if (!version) return <p role="status">Ova dodjela koristi drugu inačicu rubrike. Za probnu provjeru otvori dodjelu u odgovarajućem školskom izdanju.</p>;
-  const groups = report ? collectionScores(taskKey, report.criteria, version) : [];
+  const groups = report && !nativeId(project) ? collectionScores(taskKey, report.criteria, version) : [];
   const next = groups.find(g => g.points < g.maxPoints);
   return (
     <section className="lesson-check collection-check">
@@ -73,7 +74,7 @@ export function CollectionCheck({
                 Array.isArray(thresholds) && thresholds.length === 4 ? thresholds : defaultScale
               )}
             </h4>
-            <CollectionScoreLine groups={groups}/>
+            {groups.length>0&&<CollectionScoreLine groups={groups}/>}
             {next && <button onClick={() => go(next.step)}>{next.action}</button>}
             <details><summary>Otvori sve kriterije</summary><ul>
               {report.criteria.map((c) => (

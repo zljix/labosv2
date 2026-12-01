@@ -1,3 +1,6 @@
+import {worksheetWord} from '../src/radni-listovi/word';
+import {createStandalone,projects} from '../src/lessons/catalogProjects';
+import {worksheetFor,starterCodes,starterFile,stages} from '../src/radni-listovi/catalog';
 import {assignableUnits,pathNames} from '../src/grade4/catalog';
 import {fresh} from '../src/grade4/drafts';
 import {documentOf} from '../src/grade4/school';
@@ -69,6 +72,28 @@ try {
       entries.push({...entry,gradingSupport:support});
     }
   }
+  for(const entry of projects){
+    const code=starterCodes[entry.key];
+    const route=entry.route;
+    if(!code?.startsWith('OP-') || (route.kind!=='example' && route.kind!=='core')) continue;
+    const sheet=worksheetFor(entry.key)!;
+    const key='izborni/'+code,templates:Record<string,string>={};
+    const wordHash=(source?:string)=>createHash('sha256').update(worksheetWord(sheet,[],source)).digest('hex');
+    const wordHashes:Record<string,string>={blank:wordHash()};
+    const targets=entry.targets.filter((t):t is UrsTarget=>Object.hasOwn(ursTargets,t));
+    for(const target of targets){
+      const p=await createStandalone(route.kind,route.id,target,target);
+      p.files[starterFile]=entry.key;
+      wordHashes[target]=wordHash(p.title);
+      const filename=code+'-'+target+'.json';
+      writeFileSync(resolve(directory,filename),JSON.stringify(stable(p,key+'/'+target)));
+      templates[target]=filename;
+    }
+    entries.push({set:'izborni',key,lessonId:code,variantId:entry.key,code,title:sheet.title,
+      variantTitle:entry.title,minutes:90,goal:sheet.goal,before:sheet.example,change:sheet.proof,
+      fault:sheet.probe!,expected:sheet.proof,concepts:stages(sheet),questions:[sheet.proof],
+      criteria:[sheet.proof],targets,templates,wordHashes,gradingSupport:Object.fromEntries(targets.map(t=>[t,gradingSupport(key,t)]))});
+  }
   for (const path of ['iot2','us2'] as const) {
     for (const u of assignableUnits(path)) {
       const key=path+'/'+u.id, filename=path+'-'+u.id+'.json';
@@ -76,7 +101,7 @@ try {
       entries.push({set:path,key,lessonId:u.id,variantId:u.id,code:u.id,title:pathNames[path]+' · 4. razred',
         variantTitle:u.title,goal:u.task,minutes:u.sim*45,before:u.concept,concepts:[[u.group,u.concept]],
         change:u.task,fault:'Ispitaj granični slučaj i zabilježi opaženi rezultat.',expected:u.proof,
-        questions:[u.proof],criteria:u.id==='Z5.3'?gradingSupport(key,'postaja4').criteria.map(c=>c.description):['Funkcionalna učenička izmjena.','Ponovljiv pokus i granični slučaj.','Obrazloženje i dokaz iz vježbe.'],
+        questions:[u.proof],criteria:u.id.includes('.')?gradingSupport(key,'postaja4').criteria.map(c=>c.description):['Funkcionalna učenička izmjena.','Ponovljiv pokus i granični slučaj.','Obrazloženje i dokaz iz vježbe.'],
         targets:['postaja4'],templates:{postaja4:filename},wordHashes:[],gradingSupport:{postaja4:gradingSupport(key,'postaja4')}});
     }
   }
@@ -96,9 +121,19 @@ try {
       gradingSupport:Object.fromEntries(targets.map(t=>[t,gradingSupport(key,t)]))});
   }
 }finally{globalThis.fetch=originalFetch;}
+for(const e of entries){
+  const key=e.set==='urs'?'guided/'+e.key:e.set==='urs-lv'?'lab/'+e.lessonId:e.key;
+  const sheet=worksheetFor(key);
+  if(sheet){
+    e.code=sheet.code;
+    Object.assign(e,{minutes:90});
+    e.expected=sheet.proof;
+    e.before='Radni list '+sheet.code+' · 90 min. '+e.before;
+  }
+}
 writeFileSync(resolve(directory,'catalog.json'),JSON.stringify({format:'labosv2-school-catalog',version:1,
   sourceVersion:JSON.parse(readFileSync('package.json','utf8')).version,
   gradingSummary:gradingCoverage(JSON.parse(readFileSync('package.json','utf8')).version).summary,
   introductorySummary:gradingCoverage(JSON.parse(readFileSync('package.json','utf8')).version).introductorySummary,
   targets:{postaja4:'Simulirana postaja · 4. razred',...Object.fromEntries(Object.entries(ursTargets).map(([key,t])=>[key,t.label])),'plc-lad':'PLC · LAD','plc-fbd':'PLC · FBD','plc-choice':'LAD ili FBD po izboru učenika'},entries},null,2)+'\n');
-console.log('Školski katalog: 67 URS varijanti, 5 uvodnih, 24 IoT, 25 US, 17 URS laboratorijskih, 10 PLC vježbi, 20 tema IoT 2 i 15 tema US 2, s dvosatom Z5.3 u objema putanjama.');
+console.log('Školski katalog: 67 URS varijanti, 5 uvodnih, 34 IoT 1, 30 US 1, 17 URS laboratorijskih, 10 PLC vježbi, 20 tema IoT 2 i 15 tema US 2, s dvosatima za teme Z5 i U9.');

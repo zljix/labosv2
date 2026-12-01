@@ -1,3 +1,7 @@
+.year-list {padding-inline-start: 2.5rem;}
+.year-list li {padding: .28rem .4rem;}
+.year-list li::marker {font-weight: 650;}
+.year-list small {white-space: nowrap;}
 .g4 {
   --g4-ink: #172e3b;
   --g4-line: #cbd9dc;
@@ -271,7 +275,11 @@ body:has(.g4) {
   place-items: center;
 }
 @media (max-width: 540px) {
-  .g4 {
+  .year-list {padding-inline-start: 2.5rem;}
+.year-list li {padding: .28rem .4rem;}
+.year-list li::marker {font-weight: 650;}
+.year-list small {white-space: nowrap;}
+.g4 {
     padding: 12px;
   }
   .g4-panel,

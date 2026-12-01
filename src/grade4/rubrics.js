@@ -1,3 +1,4 @@
+import {stationCriteria} from '../dvosati/stationRules.js';
 // The descriptions below are frozen into each published school assignment.
 const checks = {
   Z1: [
@@ -146,7 +147,9 @@ const checks = {
     'Nakon otvaranja baze vremenski filtar i uređaj vraćaju upravo traženi uzorak.',
   ],
 };
+/** @returns {{id:string,description:string,maxPoints:number}[]} */
 export function criteriaFor(unit) {
+  if(Object.hasOwn(stationCriteria,unit))return stationCriteria[unit].map((description,i)=>({id:['postupak','usporedba','provjera','odgovor'][i],description,maxPoints:[2,3,3,2][i]}));
   if (unit === 'Z5.3') return [
     {id:'pocetak',maxPoints:2,description:'Za početnih 65 % predviđaš status i broj spremljenih uzoraka.'},
     {id:'granice',maxPoints:3,description:'Za 0 % i 100 % predviđaš prihvat i novi broj zapisa.'},
@@ -166,6 +169,10 @@ export function criteriaFor(unit) {
   }));
 }
 export function schoolProfile(path, unit, title) {
+  if(Object.hasOwn(stationCriteria,unit))return {
+    id:'28E-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'28E.1',title:unit+' · '+title,
+    targets:['postaja4'],instructions:'Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.',
+    criteria:criteriaFor(unit),contract:{version:1,station:'postaja4',path,unit,suite:'28E.1',scenario:{maxOperations:80},limits:{projectBytes:2097152,outputBytes:65536,runMs:35000}}};
   if (unit === 'Z5.3') return {
     id:'28D-'+path+'-'+unit+'@1', taskKey:path+'/'+unit, kind:'grade4-station', checkerVersion:'28D.1',
     title:unit+' · '+title, targets:['postaja4'],

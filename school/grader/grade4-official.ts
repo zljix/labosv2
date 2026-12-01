@@ -1,3 +1,4 @@
+import {isStation} from '../../src/dvosati/guide';
 import { resolve } from 'node:path';
 import { runSandbox, sandboxCommand } from './sandbox.mjs';
 interface Rule {
@@ -26,6 +27,7 @@ export async function gradeStation(
         version: doc.version,
         target: doc.target,
         work: { format, path: doc.work?.path, unit: doc.work?.unit, source, model, api, orm, experiments,
+          ...(isStation(unit)?{station:doc.work.station}:{}),
           ...(unit === 'Z5.3' ? {trials: doc.work.trials, interpretation: doc.work.interpretation} : {}) },
       },
     };
@@ -64,7 +66,7 @@ export async function gradeStation(
       ...(result.message ? { message: result.message } : {}),
       provenance: {
         method: 'isolated-source-replay',
-        station: unit === 'Z5.3' ? 'Simulirana REST usluga za vlagu' : unit.startsWith('I') ? 'TypeORM / SQLite' : 'simulator ulaza i izlaza',
+        station: isStation(unit)?unit.startsWith('Z')?'REST postaja':'Regulacija rasvjete':unit === 'Z5.3' ? 'Simulirana REST usluga za vlagu' : unit.startsWith('I') ? 'TypeORM / SQLite' : 'simulator ulaza i izlaza',
       },
     };
   } catch (e) {

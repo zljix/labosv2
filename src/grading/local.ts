@@ -1,3 +1,5 @@
+import {nativeId} from '../dvosati/native';
+import {assessNative} from './pilotNative';
 import {stationVersion,stationBuildPaths} from '../network/stationLab';
 import {mqttVersion} from '../network/mqttLab';
 import {courseBuildPaths} from '../network/coursePrograms';
@@ -71,7 +73,7 @@ async function localTrial(
         }
       }
     }
-    if (!artifact && (t.ledProbe || t.libraryB === false || t.functionProbe || t.studentRun)) {
+    if (!artifact && (t.ledProbe || t.libraryB === false || t.functionProbe || t.studentRun || t.pilotTest)) {
       signal.throwIfAborted();
       const avr=t.project.runtimeProfile.id==='arduino-avr';
       const bound=original.files['school-attempt.json'];
@@ -127,7 +129,9 @@ async function localTrial(
     worker.postMessage({ trial: t, artifact, seed });
   });
 }
-export function localAssessment(key: string, p: Project, signal: AbortSignal, version: number, compiler?: Pick<ArduinoCompiler, 'compile' | 'cancel' | 'mode' | 'connection'>) {
+export async function localAssessment(key: string, p: Project, signal: AbortSignal, version: number, compiler?: Pick<ArduinoCompiler, 'compile' | 'cancel' | 'mode' | 'connection'>) {
   const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  const pilot=nativeId(p);
+  if(pilot){const report=await assessNative(key.split('/')[0]+'/'+pilot,p,t=>localTrial(t,p,seed,signal,compiler),seed,version);if(!report.criteria)throw Error(report.message);return {...report,criteria:report.criteria,maxPoints:10};}
   return assessCollection(key, p, (t) => localTrial(t, p, seed, signal, compiler), version);
 }

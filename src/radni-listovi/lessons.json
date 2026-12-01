@@ -825,10 +825,11 @@
   "core/i2c": {
     "code": "OP-16",
     "title": "Što probni I2C uređaj vraća?",
-    "goal": "Probni uređaj na adresi prihvaća niz bajtova. Čitanjem se ispituje njegovo trenutačno stanje.",
-    "example": "U primjeru pronađi adresu i prvi poslani niz, zatim usporedi poslano i pročitano.",
-    "probe": "Isključi pa vrati napajanje simulirane postaje. Ponovi isti slijed te odredi što se sačuvalo.",
-    "proof": "Pošalji dva različita niza bajtova probnom uređaju, provjeri povrat i ponovi nakon vraćanja napajanja u simulatoru. Predaj oba traga i opis oporavka."
+    "goal": "I2C prenosi podatke vodom SDA, a takt vodom SCL. Adresa 0x38 odabire probni uređaj. Bajtovi su zadani heksadekadski: zapis 0x10 znači 16. Predvidi hoće li se zadnja poruka moći pročitati nakon prekida.",
+    "example": "Pokreni početni program. Pronađi SDA na GPIO8 i SCL na GPIO9. Poziv scan() traži adrese. writeto šalje bajtove, a readfrom vraća zatraženi broj bajtova. Pronađi početnu poruku u tragu prijenosa.",
+    "probe": "Tijekom prekida pokušaj čitati 3 bajta. Stavi čitanje u try, a u except OSError ispiši što se dogodilo kako bi program nastavio rad. Pozovi scan() dvaput: prvi obilazak bilježi odsutan uređaj i vraća napajanje, drugi provjerava povrat adrese. Prije novog upisa pročitaj 3 bajta i završi program.",
+    "proof": "Predaj Word s tragom prijenosa. Usporedi bajtove A i B, pokaži redak odbijenog čitanja, odsutnost i povrat adrese. Objasni što je u ovom modelu ostalo spremljeno nakon prekida u istom izvođenju.",
+    "change": "U jednom programu najprije pozovi scan(). Pošalji A kao bytes([0x10, 0x20]) na 0x38 pa pročitaj 2 bajta. Zatim pošalji B kao bytes([0x33, 0x44, 0x55]) i pročitaj 3 bajta. Usporedi upis i povrat svake poruke. Nakon čitanja B postaja automatski prekida napajanje probnog uređaja."
   },
   "core/frame": {
     "code": "OP-17",

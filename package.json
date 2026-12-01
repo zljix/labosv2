@@ -1,6 +1,6 @@
 {
   "name": "esp32-micropython-lab",
-  "version": "0.18.0-beta.8",
+  "version": "0.18.0-beta.9",
   "private": true,
   "type": "module",
   "scripts": {
@@ -74,7 +74,7 @@
     "test:school-grading-ui": "node --import tsx --test verification/school-grading-ui.test.tsx",
     "test:school-submissions": "node --import tsx --test verification/school-submissions.test.mjs",
     "test:school-finish-ui": "node --import tsx --test verification/school-finish-ui.test.tsx",
-    "test:collection-grading": "node --import tsx --test verification/collection-grading.test.ts verification/dvosati-grading.test.ts verification/urs-points.test.ts verification/collection-scores.test.tsx verification/http-network.test.ts verification/school-network-evidence.test.tsx verification/frame-worksheet.test.ts",
+    "test:collection-grading": "node --import tsx --test verification/collection-grading.test.ts verification/dvosati-grading.test.ts verification/urs-points.test.ts verification/collection-scores.test.tsx verification/http-network.test.ts verification/school-network-evidence.test.tsx verification/frame-worksheet.test.ts verification/echo-worksheet.test.ts",
     "test:school-coverage": "node --import tsx --test verification/school-coverage.test.ts",
     "test:school-grading-expanded": "node --import tsx --test verification/school-grading-expanded.test.ts",
     "test:school-reports": "node --import tsx --test verification/school-reports.test.ts verification/school-reports-ui.test.tsx",
@@ -167,8 +167,8 @@
     "whatwg-url": "14.2.0"
   },
   "labosRelease": {
-    "stage": "28H",
-    "title": "OP-17 · provjera dviju slika iz MicroPythona",
+    "stage": "28I",
+    "title": "OP-16 · I2C prijenos i oporavak probnog uređaja",
     "acceptance": "technical-preview"
   }
 }

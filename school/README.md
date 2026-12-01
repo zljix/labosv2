@@ -1,5 +1,9 @@
 # Školska predaja i automatsko ocjenjivanje
 
+## Labos 0.18.0-beta.9 · I2C prijenos i oporavak (28I)
+
+U Zbirci otvori OP-16. U jednom izvođenju ispitaj dvije poruke i prekid napajanja probnog I2C uređaja. U uputama se prikazuju očitane transakcije. Word zapisnik uključuje isti trag i učenički zaključak. U novoj školskoj dodjeli poslužitelj izvodi predani MicroPython program. Otkrivanje adrese nosi 1 bod, poruke A i B po 3, a provjera prekida i oporavka 3 boda. Ovaj simulirani uređaj tijekom prekida zadržava zadnju poruku.
+
 ## Labos 0.18.0-beta.8 · Memorijski crtež OP-17 (28H)
 
 U Zbirci otvori OP-17 i u MicroPythonu nacrtaj dvije slike zadane radnim listom. Nakon završetka programa otvori upute i usporedi prikaze. Upiši zaključak i preuzmi Word dok su prikazi otvoreni. U novoj školskoj dodjeli OP-17 poslužitelj izvodi predani program i provjerava referentne točke (2 boda), početni pravokutnik (4 boda) i njegov pomak preko ruba (4 boda). Nastavnik zasebno pregledava pisano obrazloženje.

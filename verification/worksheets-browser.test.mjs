@@ -64,6 +64,22 @@ test(
     await ctx.setOffline(true);
     await open('OP-17');
     await expect(notes).toHaveValue(/nakon pomaka/);
+    await open('OP-16');
+    await page.getByRole('button', {name:'Uredi program pokusa'}).click();
+    await editor.click();
+    await editor.press('ControlOrMeta+a');
+    await page.keyboard.insertText(await readFile('verification/fixtures/echo-worksheet.py', 'utf8'));
+    await page.getByRole('button', {name:'Pokreni', exact:true}).click();
+    await page.getByRole('button', {name:'Upute',exact:true}).filter({visible:true}).first().click();
+    await expect(page.getByText('Samoprovjera: 10/10 bodova.')).toBeVisible();
+    await expect(page.getByRole('row', {name:'prekid Čitanje s 0x38 Odbijeno'})).toBeVisible();
+    await notes.fill('Poslije povrata napajanja pročitao sam istu poruku.');
+    const traceDownload = page.waitForEvent('download');
+    await page.getByRole('button',{name:'Preuzmi radni list OP-16 za Word'}).click();
+    const trace = unzipSync(await readFile(await (await traceDownload).path()));
+    const text = strFromU8(trace['word/document.xml']);
+    for (const line of ['početak · Upis na 0x38 · 10 20','prekid · Čitanje s 0x38 · Odbijeno',
+      'oporavak · Čitanje s 0x38 · 33 44 55','Poslije povrata napajanja pročitao sam istu poruku.']) assert(text.includes(line),line);
     await open('UV2');
     await expect(page.getByRole('button', { name: 'Preuzmi radni list UV2 za Word' })).toBeVisible();
     assert.deepEqual(errors, []);

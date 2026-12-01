@@ -70,7 +70,7 @@ test('School assignments share worksheet codes and all 45 optional starters have
         const p = JSON.parse(readFileSync('.build/school-catalog/' + file, 'utf8'));
         assert(p.files[p.entryFile].trim());
         assert.equal(p.files[starterFile], key);
-        assert.equal(e.gradingSupport[target].status, e.code === 'OP-17' ? 'supported' : 'unsupported');
+        assert.equal(e.gradingSupport[target].status, ['OP-16','OP-17'].includes(e.code) ? 'supported' : 'unsupported');
       }
   }
 });

@@ -1,6 +1,8 @@
 import { loadMicroPython } from './runtime/micropython.mjs';
 import { createHost, observeFramePair } from './host.mjs';
 
+import { observeEchoBus } from './i2c-worksheet.mjs';
+
 let active = false;
 let host;
 let session = 0;
@@ -27,8 +29,10 @@ self.onmessage = async ({ data }) => {
   if (data.type !== 'run' || active) return;
   active = true;
   session = data.session;
+  let echo;
   try {
     host = createHost(send, data.config);
+    if (data.config?.echoWorksheet) echo = observeEchoBus(host);
     const frames = data.config?.frameWorksheet ? observeFramePair(host) : undefined;
     const mp = await loadMicroPython({
       heapsize: 4 * 1024 * 1024,
@@ -55,9 +59,11 @@ self.onmessage = async ({ data }) => {
     await mp.runPython("exec(compile(open('/main.py').read(), 'main.py', 'exec'))");
     host.flush();
     flushConsole();
+    if (echo) send({type:'echoWorksheet', result:echo()});
     if (frames) send({ type: 'worksheetFrames', frames });
     send({ type: 'done' });
   } catch (error) {
+    if (echo) send({type:'echoWorksheet', result:echo(false)});
     host?.flush();
     flushConsole();
     send({ type: 'error', message: String(error?.message ?? error).slice(0, 8192) });

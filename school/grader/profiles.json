@@ -19183,6 +19183,50 @@
           "wallMsPerTrial": 22000
         }
       }
+    },
+    {
+      "id": "28I-OP-16@1",
+      "taskKey": "izborni/OP-16",
+      "kind": "i2c-echo",
+      "checkerVersion": "28I.1",
+      "title": "OP-16 · Što probni I2C uređaj vraća?",
+      "targets": [
+        "micropython"
+      ],
+      "instructions": "Pronađi 0x38, provjeri povrat dviju poruka i pokaži oporavak probnog uređaja prema radnom listu.",
+      "criteria": [
+        {
+          "id": "adresa",
+          "description": "Pronađi 0x38 na napajanoj sabirnici prije slanja poruka.",
+          "maxPoints": 1
+        },
+        {
+          "id": "poruka-a",
+          "description": "Upiši i pročitaj oba bajta poruke A (10 20).",
+          "maxPoints": 3
+        },
+        {
+          "id": "poruka-b",
+          "description": "Nakon A upiši i pročitaj sva tri bajta poruke B (33 44 55).",
+          "maxPoints": 3
+        },
+        {
+          "id": "oporavak",
+          "description": "Ispitaj neuspjelo čitanje, odsutnost i povrat adrese te pročitaj zadržanu poruku B prije novog upisa.",
+          "maxPoints": 3
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "source": "i2c-echo",
+          "address": 56
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 18,
+          "wallMsPerTrial": 22000
+        }
+      }
     }
   ]
 }

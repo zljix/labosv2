@@ -56,30 +56,35 @@ test('collection assignment, locked Word, incomplete hand-in, rework and exact t
     assert.equal(originalAttempt.submission.word,null);
   }
 
-  const task = (await ok(teacher.client.call('publish-task', {taskKey:'izborni/OP-17'}), 201)).task;
-  assert.equal(task.rubric.profileId, '28H-OP-17@1');
-  const assignment = (await ok(teacher.client.call('create-assignment', {
-    classId:group.id, taskVersionId:task.id, target:'micropython'
-  }), 201)).assignment;
-  const started = await ok(student.client.call('begin-attempt', {assignmentId:assignment.id}));
-  const attemptId = started.attempt.id, project = started.snapshot.project;
-  project.files[project.entryFile] = readFileSync('verification/fixtures/frame-worksheet.py', 'utf8');
-  const saved = (await ok(student.client.call('save-work', {attemptId, project,
-    expectedRevision:started.snapshot.revision, requestKey:randomUUID()}))).saved;
-  await ok(student.client.call('finish-attempt', {attemptId, expectedRevision:saved.revision,
-    needsEvidence:true, requestKey:randomUUID()}));
-  for (let i=0; i<10; i++) {
-    const run = spawnSync(process.execPath, [join(f.pkg,'tools/grade-once.mjs')], {
-      cwd:f.pkg, env:{...f.env, LAB_SCHOOL_CONFIG:f.configPath}, encoding:'utf8'
-    });
-    assert.equal(run.status, 0, run.stderr);
-    const result = JSON.parse(run.stdout);
-    if (result.status==='idle') break;
-    assert.equal(result.status, 'evaluated', run.stdout);
+  for (const [code,profile,fixture,points] of [
+    ['OP-17','28H-OP-17@1','frame',[2,4,4]],
+    ['OP-16','28I-OP-16@1','echo',[1,3,3,3]],
+  ]) {
+    const task = (await ok(teacher.client.call('publish-task', {taskKey:'izborni/'+code}), 201)).task;
+    assert.equal(task.rubric.profileId, profile);
+    const assignment = (await ok(teacher.client.call('create-assignment', {
+      classId:group.id, taskVersionId:task.id, target:'micropython'
+    }), 201)).assignment;
+    const started = await ok(student.client.call('begin-attempt', {assignmentId:assignment.id}));
+    const attemptId = started.attempt.id, project = started.snapshot.project;
+    project.files[project.entryFile] = readFileSync('verification/fixtures/'+fixture+'-worksheet.py', 'utf8');
+    const saved = (await ok(student.client.call('save-work', {attemptId, project,
+      expectedRevision:started.snapshot.revision, requestKey:randomUUID()}))).saved;
+    await ok(student.client.call('finish-attempt', {attemptId, expectedRevision:saved.revision,
+      needsEvidence:true, requestKey:randomUUID()}));
+    for (let i=0; i<10; i++) {
+      const run = spawnSync(process.execPath, [join(f.pkg,'tools/grade-once.mjs')], {
+        cwd:f.pkg, env:{...f.env, LAB_SCHOOL_CONFIG:f.configPath}, encoding:'utf8'
+      });
+      assert.equal(run.status, 0, run.stderr);
+      const result = JSON.parse(run.stdout);
+      if (result.status==='idle') break;
+      assert.equal(result.status, 'evaluated', run.stdout);
+    }
+    const teacherView = await ok(teacher.client.call('attempt&id='+attemptId));
+    const pupilView = (await ok(student.client.call('grading&id='+attemptId+'&revision='+saved.revision))).grading;
+    assert.equal(teacherView.submission.grading.points, 10);
+    assert.equal(pupilView.points, 10);
+    assert.deepEqual(pupilView.report.criteria.map(c=>c.points), points);
   }
-  const teacherView = await ok(teacher.client.call('attempt&id='+attemptId));
-  const pupilView = (await ok(student.client.call('grading&id='+attemptId+'&revision='+saved.revision))).grading;
-  assert.equal(teacherView.submission.grading.points, 10);
-  assert.equal(pupilView.points, 10);
-  assert.deepEqual(pupilView.report.criteria.map(c=>c.points), [2,4,4]);
 });

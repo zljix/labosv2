@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
 import {createUrsProject,type UrsTarget} from '../src/lessons/ursCatalog';
 import type {Project} from '../src/project/model';
 import registry from '../school/grader/profiles.json';
@@ -38,5 +39,5 @@ export function solution(p:Project,profile:any,alternate=false){
   }
   return p;
 }
-export const compilerOptions=()=>({root:process.cwd(),compile:true,cli:process.env.LAB_ARDUINO_CLI,data:process.env.LAB_ARDUINO_DATA,
+export const compilerOptions=()=>({root:process.cwd(),compile:true,cli:process.env.LAB_ARDUINO_CLI,data:process.env.LAB_ARDUINO_DATA??resolve('avr-env/data'),
   s3Toolchain:process.env.LAB_S3_TOOLCHAIN,clang:process.env.LAB_WASM_CXX,opt:process.env.LAB_WASM_OPT});

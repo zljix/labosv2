@@ -22,6 +22,7 @@ export function useRuntime() {
     [consoleText, setConsole] = useState(""),
     [led, setLed] = useState(false),
     [button, setButton] = useState(false),
+    [worksheetFrames,setWorksheetFrames] = useState<number[][]>(),
     [frame, setFrame] = useState<number[]>([]),
     [simulation, setSimulation] = useState<SimulationFrame>(),
     [liveInputs, setLiveInputs] = useState<Record<string, LiveInput>>({}),
@@ -47,7 +48,7 @@ export function useRuntime() {
     if (reset) { pressed.current = false; setButton(false); }
     setHttp(undefined);setMqtt(undefined);setStation(undefined);setHttpBusy(false);
     runSource.current=undefined;runInputs.current={};
-    setState("loading");setConsole("");setLed(false);setFrame([]);setSimulation(undefined);setLiveInputs({});setRunRevision(p.revision);setRunProjectId(p.id);
+    setState("loading");setConsole("");setLed(false);setFrame([]);setWorksheetFrames(undefined);setSimulation(undefined);setLiveInputs({});setRunRevision(p.revision);setRunProjectId(p.id);
     try {
       const prototype=offlineArtifact!==undefined;
       if(prototype&&!OFFLINE_AVR)throw Error('Offline prototip nije uključen u ovoj izgradnji.');
@@ -66,6 +67,7 @@ export function useRuntime() {
         if(event.type==='ready')setState('running');
         if(event.type==='console')append(event.text);
         if(event.type==='pins')setLed(!!event.pins[4]);
+        if(event.type==='worksheetFrames')setWorksheetFrames(event.frames);
         if(event.type==='frame')setFrame(event.bytes);
         if(event.type==='simulation'){rtcMemory.current.observe(event);sdMemory.current.observe(event);setSimulation(event);}
         if(event.type==='done')setState('done');
@@ -125,5 +127,5 @@ export function useRuntime() {
     session.current.input({component,...values});
   }
   useEffect(() => () => {++launch.current;void session.current?.stop();},[]);
-  return {state,stopBoard,http,mqtt,station,httpBusy,network:(action:Action|MqttAction|StationAction)=>{if(session.current instanceof HttpSession){if(action.kind==='next')setHttpBusy(true);session.current.input({http:action});}},runSource:runSource.current,runInputs:runInputs.current,busy:state === "loading" || state === "running",consoleText,led,button,frame,simulation,liveInputs,runProjectId,runRevision,run,stop,toggleButton,input,sendSerial:(serial:string)=>session.current?.input({serial}),clear:()=>setConsole("")};
+  return {state,worksheetFrames,stopBoard,http,mqtt,station,httpBusy,network:(action:Action|MqttAction|StationAction)=>{if(session.current instanceof HttpSession){if(action.kind==='next')setHttpBusy(true);session.current.input({http:action});}},runSource:runSource.current,runInputs:runInputs.current,busy:state === "loading" || state === "running",consoleText,led,button,frame,simulation,liveInputs,runProjectId,runRevision,run,stop,toggleButton,input,sendSerial:(serial:string)=>session.current?.input({serial}),clear:()=>setConsole("")};
 }

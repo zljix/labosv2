@@ -833,9 +833,10 @@
   "core/frame": {
     "code": "OP-17",
     "title": "Od memorijskog koordinatnog sustava do slike",
-    "goal": "Međuspremnik slike drži vrijednosti piksela u memoriji. Koordinate određuju gdje se crta.",
-    "example": "Označi ishodište i dvije referentne točke, nacrtaj mali oblik i provjeri zapis piksela.",
-    "probe": "Pomakni oblik tako da dio prijeđe granicu. Usporedi dva prikaza i označi preostale vidljive koordinate.",
-    "proof": "U memorijski crtež dodaj referentne piksele i oblik. Predaj koordinate i dvije slike koje dokazuju učinak pomaka ili izrezivanja."
+    "goal": "Piksel je jedna točka slike. Na zaslonu od 128 × 64 ishodište (0, 0) je gore lijevo. Koordinata x raste udesno, a y prema dolje. Predvidi što će ostati vidljivo kad pomakneš pravokutnik preko desnog ruba.",
+    "example": "Pokreni početni primjer. Pronađi razliku između crtanja u memoriji i slanja slike naredbom _lab.show(memorija). U kopiji programa ukloni početni okvir i tekst. Na ugašenoj pozadini označi piksele (2, 2) i (5, 2).",
+    "probe": "Prije izvođenja izračunaj prvi i posljednji vidljivi stupac te broj vidljivih piksela pravokutnika za A i B. Pokreni program i usporedi obje slike s predviđanjem. Ispitaj još jedan pomak po izboru, zatim za predaju vrati pomak od 5 piksela.",
+    "proof": "Predaj program i Word s obje slike. Uz svaku navedi raspon vidljivih stupaca i broj piksela pravokutnika. Objasni zašto referentne točke ostaju na mjestu.",
+    "change": "Za sliku A nacrtaj pun pravokutnik širine 6 i visine 4 od točke (120, 20). Pošalji sliku. Za sliku B očisti memoriju, vrati obje referentne točke i pomakni isti pravokutnik 5 piksela udesno. Ponovno pošalji sliku i završi program. Upotrijebi fill_rect(x, y, širina, visina, 1) ili petlju s pixel(x, y, 1)."
   }
 }

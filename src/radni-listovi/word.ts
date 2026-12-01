@@ -51,7 +51,7 @@ function measurements() {
     '</w:tbl>'
   );
 }
-export function worksheetWord(row: Worksheet, answers: string[] = [], source?: string) {
+export function worksheetWord(row: Worksheet, answers: string[] = [], source?: string, images: {label:string; bytes:Uint8Array}[] = []) {
   const blocks = [
     para(row.code + ' · ' + row.title, true),
     para('Radni list · 90 min' + (source ? ' · ' + source : '')),
@@ -70,5 +70,21 @@ export function worksheetWord(row: Worksheet, answers: string[] = [], source?: s
     para(''),
   );
   for (const a of answers) blocks.push(...a.split('\n').map((line) => para(line)));
-  return wordDocument(blocks.join(''));
+  images.forEach(({label}, i) => {
+    const id = i + 1;
+    blocks.push(para(label, true), `<w:p><w:r><w:drawing>
+      <wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+        <wp:extent cx="4389120" cy="2194560"/><wp:docPr id="${id}" name="Slika ${id}"/>
+        <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+              <pic:nvPicPr><pic:cNvPr id="${id}" name="Crtež ${id}"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="img${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="4389120" cy="2194560"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline></w:drawing></w:r></w:p>`);
+  });
+  return wordDocument(blocks.join(''), images.map(i => i.bytes));
 }

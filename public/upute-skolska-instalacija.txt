@@ -1,5 +1,9 @@
 # Školska predaja i automatsko ocjenjivanje
 
+## Labos 0.18.0-beta.8 · Memorijski crtež OP-17 (28H)
+
+U Zbirci otvori OP-17 i u MicroPythonu nacrtaj dvije slike zadane radnim listom. Nakon završetka programa otvori upute i usporedi prikaze. Upiši zaključak i preuzmi Word dok su prikazi otvoreni. U novoj školskoj dodjeli OP-17 poslužitelj izvodi predani program i provjerava referentne točke (2 boda), početni pravokutnik (4 boda) i njegov pomak preko ruba (4 boda). Nastavnik zasebno pregledava pisano obrazloženje.
+
 ## Labos 0.18.0-beta.7 · Radni listovi za dvosate (28G)
 
 U Uvodu, Zbirci, URS-u i PLC-u ista oznaka označava isti dvosat. U Zbirci pretraži oznaku ili komponentu pa odaberi pločicu i jezik. Svaki od 87 početnih projekata otvara pripadni radni list uz vlastiti kod i sklop. Oznake OP-01 do OP-17 predstavljaju izborne pokuse. Nastavnik ih može zadati razredu, otvoriti spremljenu reviziju te pregledati program i opažanja. Automatske bodovne rubrike za njih pripadaju sljedećoj etapi. U URS-u jedan dvosat obuhvaća P1, P2 i P3, a LV15B je dodatna izvedba. PLC01–PLC10 zadržavaju unutarnje dijelove te LAD i FBD. Šest redovnih PLC pokusa iz US-a 2 otvara isti PLC projekt.

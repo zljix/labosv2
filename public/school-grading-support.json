@@ -1,11 +1,11 @@
 {
   "format": "labosv2-grading-coverage",
   "version": 1,
-  "sourceVersion": "0.18.0-beta.7",
+  "sourceVersion": "0.18.0-beta.8",
   "totals": {
     "exercises": 226,
     "combinations": 529,
-    "supported": 484
+    "supported": 485
   },
   "collections": [
     {
@@ -12153,19 +12153,35 @@
       "id": "izborni/OP-17/micropython",
       "targetTitle": "S3 · MicroPython",
       "preparationCriteria": [
-        "U memorijski crtež dodaj referentne piksele i oblik. Predaj koordinate i dvije slike koje dokazuju učinak pomaka ili izrezivanja."
+        "Predaj program i Word s obje slike. Uz svaku navedi raspon vidljivih stupaca i broj piksela pravokutnika. Objasni zašto referentne točke ostaju na mjestu."
       ],
       "grading": {
-        "status": "unsupported",
-        "profileId": null,
-        "checkerVersion": null,
-        "title": null,
-        "instructions": null,
-        "criteria": [],
-        "maxPoints": null,
-        "reason": "Nastavnik pregledava program, trag i Word s učeničkim opažanjima.",
-        "requirement": "Simulator i pripremni kriteriji ostaju dostupni. Službeni bodovi nisu dodijeljeni.",
-        "evidence": null
+        "status": "supported",
+        "profileId": "28H-OP-17@1",
+        "checkerVersion": "28H.1",
+        "title": "OP-17 · Memorijski crtež",
+        "instructions": "Predaj MicroPython program koji završava nakon što pošalje slike A i B. Na obje zadrži iste referentne točke. Početnu sliku i pomak nacrtaj prema radnom listu.",
+        "criteria": [
+          {
+            "id": "reference",
+            "description": "Obje slike imaju upaljene referentne piksele (2, 2) i (5, 2).",
+            "maxPoints": 2
+          },
+          {
+            "id": "prije",
+            "description": "Na prvoj je slici pun pravokutnik 6 × 4 od (120, 20), na praznoj pozadini.",
+            "maxPoints": 4
+          },
+          {
+            "id": "poslije",
+            "description": "Na drugoj je slici pravokutnik pomaknut za 5 piksela udesno. Stari položaj je obrisan i ostaju tri vidljiva stupca.",
+            "maxPoints": 4
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač s izoliranim izvođenjem izvora.",
+        "evidence": "verification/frame-worksheet.test.ts"
       }
     },
     {

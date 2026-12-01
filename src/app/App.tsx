@@ -1071,6 +1071,8 @@ export default function App() {
             {p.radio && <button onClick={()=>openDialog('radio')}>Otvori radijsku postaju</button>}
           </div>}
           {worksheet && <WorksheetPanel sheet={worksheet} source={p.title}
+            frames={worksheet.code==='OP-17' && runtime.runSource?.id===p.id && runtime.runSource.entryFile===p.entryFile &&
+              [runtime.runSource.files,p.files].every(files=>Object.keys(files).every(name=>name==='radni-list-biljeske.txt'||p.files[name]===runtime.runSource?.files[name])) ? runtime.worksheetFrames:undefined}
             notes={p.files['radni-list-biljeske.txt']} save={assignment && (!standaloneKey || readSchoolBinding(p)?.status==='locked')?undefined:text=>ws.change('Dnevnik radnog lista',doc=>{if(doc.id===p.id)doc.files['radni-list-biljeske.txt']=text;})}
             answers={ursWork?[ursWork.prediction??'',...Object.values(ursWork.observations),...ursWork.answers].filter(Boolean):introWork?introWork.answers.filter(Boolean):
               lab?Object.entries(p.files).filter(([name])=>/^P[123]-/.test(name)).flatMap(([name,value])=>[name,...value.split('\n')]):[]}/>

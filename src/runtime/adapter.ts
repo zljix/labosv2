@@ -19,5 +19,5 @@ export function prepareRun(input:Project):RunSnapshot {
 }
 export function startMicroPython(snapshot:RunSnapshot,options:{factory:()=>Worker;machine:string;input:Record<string,unknown>;onEvent:(event:any)=>void}):RuntimeHandle {
   if(snapshot.project.runtimeProfile.id!=='micropython-wasm')throw Error('Izvršni adapter ne odgovara projektu.');
-  return new Session(options.factory,options.machine,snapshot.source,{...options.input,...(snapshot.circuit?{circuit:snapshot.circuit}:{})},options.onEvent,snapshot.files);
+  return new Session(options.factory,options.machine,snapshot.source,{...options.input,frameWorksheet:snapshot.project.files['radni-list-izvor.txt']==='core/frame'||snapshot.project.settings.example==='frame',...(snapshot.circuit?{circuit:snapshot.circuit}:{})},options.onEvent,snapshot.files);
 }

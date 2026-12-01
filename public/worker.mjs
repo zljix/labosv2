@@ -1,5 +1,5 @@
 import { loadMicroPython } from './runtime/micropython.mjs';
-import { createHost } from './host.mjs';
+import { createHost, observeFramePair } from './host.mjs';
 
 let active = false;
 let host;
@@ -29,6 +29,7 @@ self.onmessage = async ({ data }) => {
   session = data.session;
   try {
     host = createHost(send, data.config);
+    const frames = data.config?.frameWorksheet ? observeFramePair(host) : undefined;
     const mp = await loadMicroPython({
       heapsize: 4 * 1024 * 1024,
       pystack: 16384,
@@ -54,6 +55,7 @@ self.onmessage = async ({ data }) => {
     await mp.runPython("exec(compile(open('/main.py').read(), 'main.py', 'exec'))");
     host.flush();
     flushConsole();
+    if (frames) send({ type: 'worksheetFrames', frames });
     send({ type: 'done' });
   } catch (error) {
     host?.flush();

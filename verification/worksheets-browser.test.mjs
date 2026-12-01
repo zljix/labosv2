@@ -35,13 +35,27 @@ test(
       await page.getByRole('button', { name: 'Otvori projekt', exact: true }).click();
     }
     await open('OP-17');
+    await page.getByRole('button', {name:'Uredi program pokusa'}).click();
+    const editor = page.locator('.cm-content:visible');
+    await editor.click();
+    await editor.press('ControlOrMeta+a');
+    await page.keyboard.insertText(await readFile('verification/fixtures/frame-worksheet.py', 'utf8'));
+    await page.getByRole('button', {name:'Pokreni', exact:true}).click();
+    await page.getByRole('button', {name:'Upute',exact:true}).filter({visible:true}).first().click();
+    await expect(page.getByText('Samoprovjera: 10/10 bodova.')).toBeVisible();
     const notes = page.getByLabel('Moj zapis pokusa i zaključak');
     await notes.fill('Piksel na (12, 12) promijenio se nakon pomaka.');
     const action = page.getByRole('button', { name: 'Preuzmi radni list OP-17 za Word' });
     const download = page.waitForEvent('download');
     await action.click();
     const file = await download;
-    const xml = strFromU8(unzipSync(await readFile(await file.path()))['word/document.xml']);
+    const entries = unzipSync(await readFile(await file.path()));
+    const xml = strFromU8(entries['word/document.xml']);
+    for (const id of [1,2]) {
+      assert.deepEqual([...entries['word/media/slika-'+id+'.png'].slice(0,8)], [137,80,78,71,13,10,26,10]);
+      assert(xml.includes('r:embed="img'+id+'"'));
+    }
+    assert.notDeepEqual(entries['word/media/slika-1.png'], entries['word/media/slika-2.png']);
     assert(xml.includes('Piksel na (12, 12)'));
     assert(xml.includes('framebuf'));
     assert(xml.includes('75–90 min'));

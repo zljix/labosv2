@@ -19142,6 +19142,47 @@
           "wallMsPerTrial": 65000
         }
       }
+    },
+    {
+      "id": "28H-OP-17@1",
+      "taskKey": "izborni/OP-17",
+      "kind": "frame-worksheet",
+      "checkerVersion": "28H.1",
+      "title": "OP-17 · Memorijski crtež",
+      "targets": [
+        "micropython"
+      ],
+      "instructions": "Predaj MicroPython program koji završava nakon što pošalje slike A i B. Na obje zadrži iste referentne točke. Početnu sliku i pomak nacrtaj prema radnom listu.",
+      "criteria": [
+        {
+          "id": "reference",
+          "description": "Obje slike imaju upaljene referentne piksele (2, 2) i (5, 2).",
+          "maxPoints": 2
+        },
+        {
+          "id": "prije",
+          "description": "Na prvoj je slici pun pravokutnik 6 × 4 od (120, 20), na praznoj pozadini.",
+          "maxPoints": 4
+        },
+        {
+          "id": "poslije",
+          "description": "Na drugoj je slici pravokutnik pomaknut za 5 piksela udesno. Stari položaj je obrisan i ostaju tri vidljiva stupca.",
+          "maxPoints": 4
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "scenario": {
+          "source": "framebuf",
+          "width": 128,
+          "height": 64,
+          "frames": 2
+        },
+        "limits": {
+          "cpuSecondsPerTrial": 18,
+          "wallMsPerTrial": 22000
+        }
+      }
     }
   ]
 }

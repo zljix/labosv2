@@ -244,3 +244,20 @@ test(
     assert.equal(total, 38);
   },
 );
+
+test('C4-05 second C++ sketch reacts to a change in the linked student function', {timeout:120000,skip:!process.env.LAB_S3_TOOLCHAIN_ROOT},async()=>{
+  const profile=registry.profiles.find(p=>p.id==='29B-iot-C4-05@2')!;
+  const p:Project=JSON.parse(await readFile('.build/school-catalog/iot-C4-05-s3-cpp.json','utf8'));
+  finishLibrary(p);
+  p.files['dvosat-rad.json']=JSON.stringify({answer:'OPEN'});
+  for(const [i,mode] of (['A','B'] as const).entries()){
+    p.files[p.entryFile]=libraryMain(false,mode);p.files[trialFile(i)]=trialSnapshot(p);
+  }
+  const score=()=>gradeJob(jobFor(p,profile),{root:process.cwd(),compile:true,s3Toolchain:process.env.LAB_S3_TOOLCHAIN_ROOT});
+  assert.equal((await score()).points,10);
+  p.files['postaja_sim.h']=p.files['postaja_sim.h'].replace('uint32_t(us) *','uint32_t(us>1400 ? 1700 : 1200) *');
+  for(const [i,mode] of (['A','B'] as const).entries()){
+    p.files[p.entryFile]=libraryMain(false,mode);p.files[trialFile(i)]=trialSnapshot(p);
+  }
+  assert.equal((await score()).points,7);
+});

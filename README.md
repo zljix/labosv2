@@ -1,6 +1,18 @@
-# Labos 0.18.0-beta.16 · Izborni pokusi
+# Labos 0.19.0-beta.5 · Trajanje dvosata u učionici
 
-Školsko izdanje 28P (0.18.0-beta.16) uključuje svih 17 izbornih pokusa, učeničke radne listove za 90 minuta i provjeru izvedbe. Upute za pokretanje i školsko bodovanje nalaze se u [školskom priručniku](school/README.md).
+Na školskoj stranici otvori **Izmjeri trajanje dvosata**. U obrascu nastavnik može zabilježiti četiri faze rada, mjesto na kojem je učeniku zatrebala pomoć i rezultat ponovljenog mjerenja nakon dorade upute. [Postupak za nastavnike](school/README.md)
+
+## Labos 0.19.0-beta.4 · Fizičke školske postaje
+
+Etapa 29D dodaje školske dodjele za 27 dvosata na postaji iz Interneta stvari 2 i 36 iz Ugradbenih sustava 2. Uz mjernu tablicu učenik predaje izračun, obrazloženje i dokaze iz konkretne vježbe. Postupak pregleda i dopune nalazi se u [školskom priručniku](school/README.md).
+
+## Labos 0.19.0-beta.3 · Školske dodjele četvrtog razreda
+
+Etapa 29C povezuje 57 simuliranih dvosata Interneta stvari 2 te 36 simuliranih i šest PLC dvosata Ugradbenih sustava 2 sa školskim dodjelama. Učenik na drugom računalu može nastaviti iz prethodne zaključane IoT predaje ili otvoriti primjer s dvama mjerenjima. Postupak je opisan u [školskom priručniku](school/README.md).
+
+## Labos 0.19.0-beta.2 · Školske dodjele trećeg razreda
+
+Školsko izdanje 29B (0.19.0-beta.2) obuhvaća svih 38 dvosata Interneta stvari 1 i svih 38 dvosata Ugradbenih sustava 1. Upute za pokretanje i školsko bodovanje nalaze se u [školskom priručniku](school/README.md).
 
 ## Labos 0.18.0-beta.3 · Mjerenja i nastavak učeničkih projekata
 

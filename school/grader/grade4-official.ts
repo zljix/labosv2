@@ -22,6 +22,7 @@ export async function gradeStation(
       path,
       unit,
       seed: job.seed,
+      ...(unit==='I6.1'?{previousBytes:job.previousBytes ?? doc.work?.importedStart}:{}),
       document: {
         format: doc.format,
         version: doc.version,

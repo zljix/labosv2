@@ -72,7 +72,7 @@ test('Six new stations replay their measurements, reject empty or malformed work
   assert.throws(() => readStation({ ops: [light(2, 100)], answer: '' }, 'Z5.1'));
 });
 test('Every 90-minute pilot opens under the correct edition and frozen school rubric', () => {
-  assert.equal(Object.keys(lessons).length + 1, 19);
+  assert.equal(Object.keys(lessons).length + 1, 20);
   for (const track of ['iot', 'us'])
     for (const id of forTrack(track))
       for (const target of ['micropython', 's3-cpp']) {

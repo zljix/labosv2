@@ -1,3 +1,7 @@
+import {annualContext} from '../putanje/yearProject';
+import {YearPanel} from '../putanje/YearPanel';
+import { FirstEvidence } from '../dvosati/FirstLessonPanel';
+import { nativeId } from '../dvosati/native';
 import { responseFile } from '../grading/snapshot';
 import { projectCollectionVersion } from '../grading/collections';
 import { StationEvidence, type ExerciseId } from '../lessons/CollectionMaterials';
@@ -8,6 +12,8 @@ import type { SchoolWorkState } from './schoolSync';
 export function AssignedStationEvidence({work}: {work: SchoolWorkState}) {
   const task = work.assignment.task, d = task.definition;
   if ((d.set !== 'iot' && d.set !== 'us') || !Object.hasOwn(titles, d.lessonId)) return null;
+  if (annualContext(work.snapshot.project))return <YearPanel p={work.snapshot.project}/>;
+  if (nativeId(work.snapshot.project) === 'C1-01') return <section><h5>Dokazi C1-01 · revizija {work.snapshot.revision}</h5><FirstEvidence project={work.snapshot.project}/></section>;
   const plan = networkSubmission(work);
   if (plan === 'unsupported' || (!plan && !projectCollectionVersion(d.set + '/' + d.lessonId, work.snapshot.project, task.rubric?.profileId)))
     return <p>Za inačicu rubrike ove dodjele učenički predložak nije dostupan.</p>;
@@ -16,7 +22,7 @@ export function AssignedStationEvidence({work}: {work: SchoolWorkState}) {
 }
 
 export function SchoolNetworkEvidence({work, plan = networkSubmission(work)}: {work: SchoolWorkState; plan?: NetworkSubmission | 'unsupported'}) {
-  if (!plan) return null;
+  if (!plan || annualContext(work.snapshot.project)) return null;
   if (plan === 'unsupported') return <p>Sadržaj ove inačice pokusa možeš pregledati u izvornim datotekama projekta.</p>;
   const {project, revision} = work.snapshot;
   const records = readEvidenceRows(project, plan.slots, work.assignment.task.definition.lessonId);

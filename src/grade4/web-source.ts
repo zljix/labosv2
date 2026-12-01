@@ -107,3 +107,10 @@ export function initialApi(id: string) {
   if (id === 'I11') return apiSource.replace('tijelo: izlaz(zapis) } :', 'tijelo: zapis } :');
   return apiSource;
 }
+
+export const locationModel = modelSource
+  .replace('naziv!: string;', 'naziv!: string;\n  lokacija!: string;')
+  .replace(
+    'naziv: { type: String }',
+    'naziv: { type: String }, lokacija: { type: String, default: "škola" }',
+  );

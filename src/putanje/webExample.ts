@@ -1,15 +1,9 @@
 import { fresh, type Draft, type RequestData } from '../grade4/drafts';
-import { modelSource } from '../grade4/web-source';
+import { locationModel } from '../grade4/web-source';
 import type { WebResult } from '../grade4/web-check';
 type Run = (d: Draft, mode: 'request', req: RequestData) => Promise<WebResult>;
 
 // Later parts start after the previous part's change, including the pending migration in I4.2.
-const locationModel = modelSource
-  .replace('naziv!: string;', 'naziv!: string;\n  lokacija!: string;')
-  .replace(
-    'naziv: { type: String }',
-    'naziv: { type: String }, lokacija: { type: String, default: "škola" }',
-  );
 const humidityPost = `  if (zahtjev.putanja === "/vlaga" && zahtjev.metoda === "POST") {
     let p;
     try { p = JSON.parse(zahtjev.tekst); } catch { return {status:400}; }

@@ -22,7 +22,7 @@ export function Guide({ id }: { id: PilotId }) {
       </ol>
       <p>
         <small>
-          Izvorni sati: {l.hours.join(' + ')}. R označuje praktični rad, a P pojedinačnu provjeru.
+          Izvorni sati: {l.hours.join(' + ')}. V označuje vođeni uvod, R označuje praktični rad, a P pojedinačnu provjeru.
         </small>
       </p>
     </section>

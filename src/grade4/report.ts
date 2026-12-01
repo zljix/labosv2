@@ -1,3 +1,4 @@
+import {benchSpec} from '../putanje/stationWorksheet';
 import {fourthLesson} from '../putanje/plan';
 import {isStation} from '../dvosati/guide';
 import {lightRun, restTrace, stationAssess} from '../dvosati/station';
@@ -18,13 +19,14 @@ export function report(d: Draft, u: Unit) {
     u.task,
     'Dokaz rada',
     u.proof,
+    ...(d.previousSubmission ? ['Nastavak iz školske predaje broj ' + d.previousSubmission] : []),
     'Zaključak učenika',
     d.note || '—',
     'Lokalna samoprovjera',
     ...d.checks.map(
       (v) => (v.pass ? '✓ ' : '✗ ') + v.label + ' | očekivano ' + v.expected + ' | opaženo ' + v.actual,
     ),
-    ...(physical?['Prilozi praktičnog rada',...(d.attachments??[]).map(f=>f.name)]:isStation(u.id) && d.station ? [
+    ...(physical?[benchSpec(d.unit)!.point+' ('+benchSpec(d.unit)!.unit+')',benchSpec(d.unit)!.first+' / '+benchSpec(d.unit)!.second,...(d.bench?.rows??[]).map(r=>r.label+' · '+r.first+' / '+r.second+(r.observation?' · '+r.observation:'')),benchSpec(d.unit)!.calculation+' · '+(d.bench?.result||'—'),'Prilozi praktičnog rada',...(d.attachments??[]).map(f=>(f.role??'Prilog')+' · '+f.name)]:isStation(u.id) && d.station ? [
       'Dnevnik izvedenih pokusa',
       ...restTrace(d.station.ops).map(r=>JSON.stringify(r.o)+' → HTTP '+r.status+' · '+r.id+' · broj zapisa '+r.count+(r.sample?' · '+JSON.stringify(r.sample):'')),
       ...d.station.ops.flatMap(o=>{if(o.kind!=='light')return [];const r=lightRun(o);return [

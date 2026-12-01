@@ -4,6 +4,7 @@ const time = value => value ? new Intl.DateTimeFormat('hr-HR', {dateStyle:'mediu
 const targetNames = {postaja4:'Simulirana postaja · 4. razred',micropython:'ESP32-S3 · MicroPython', 's3-cpp':'ESP32-S3 · Arduino C++', uno:'Arduino Uno R3 · C++', nano:'Arduino Nano classic · C++',
   'plc-lad':'PLC panel · LAD','plc-fbd':'PLC panel · FBD','plc-choice':'PLC panel · učenik bira LAD ili FBD'};
 function targetLabel(definition, target) {
+  if(definition?.bench)return 'Fizička školska postaja';
   return definition?.set === 'urs-lv' && definition.lessonId === 'LV16' ? 'PLC · Structured Text u simulatoru Labosa' : targetNames[target];
 }
 const actionNames = {create:'Novi učenički račun', link:'Poveži postojeći račun', member:'Već je član razreda'};
@@ -15,9 +16,13 @@ function options(select, items, placeholder, selected) {
 }
 function describe(container, definition, rubric) {
   container.replaceChildren(node('h3', definition.code+' · '+definition.variantTitle),node('p',definition.goal));
-  for (const [title,text] of [['Prije početka',definition.before],['Promjena programa ili ulaza',definition.change],['Kvar i oporavak',definition.fault],['Očekivano opažanje',definition.expected],['Dodatna uputa nastavnika',definition.teacherNotes]]) {
+  const sections=definition.bench
+    ? [['Oprema',definition.bench.equipment],['Dokaz rada',definition.expected],['Dodatna uputa nastavnika',definition.teacherNotes]]
+    : [['Prije početka',definition.before],['Promjena programa ili ulaza',definition.change],['Kvar i oporavak',definition.fault],['Očekivano opažanje',definition.expected],['Dodatna uputa nastavnika',definition.teacherNotes]];
+  for (const [title,text] of sections) {
     if (text) container.append(node('h4',title),node('p',text));
   }
+  if(definition.bench){const b=definition.bench;container.append(node('h4','Mjerenje i predaja'),node('p',b.point+' ('+b.unit+'). '+b.rows+' ili više označenih parova. '+b.calculation+'.'),node('p',b.files.length?'Potrebni prilozi: '+b.files.join(', '):'Predaj mjernu tablicu i obrazloženje.'));}
   const terms=node('dl'); for (const [term,text] of definition.concepts) terms.append(node('dt',term),node('dd',text));
   const details=node('details');details.append(node('summary','Pojmovi i pitanja'),terms);
   const questions=node('ol');for (const question of definition.questions) questions.append(node('li',question));details.append(questions);container.append(details);
@@ -47,7 +52,7 @@ export function createSchoolPortal({request,getUser,run,message,reloadUsers}) {
       const support=node('ul');
       for(const target of item.targets){
         const g=item.gradingSupport?.[target];
-        support.append(node('li',targetLabel(item,target)+' · '+(g?.status==='supported'?'Automatska provjera dostupna: '+g.title+' (najviše '+g.maxPoints+' bodova). '+g.requirement:'Službeno bodovanje nije podržano. '+(g?.reason??''))));
+        support.append(node('li',targetLabel(item,target)+' · '+(item.bench?'Mjerna tablica i izračun do 4 boda, praktična izvedba i obrazloženje do 6 bodova.':g?.status==='supported'?'Automatska provjera dostupna: '+g.title+' (najviše '+g.maxPoints+' bodova). '+g.requirement:'Službeno bodovanje nije podržano. '+(g?.reason??''))));
       }
       $('#task-preview').append(node('h4','Podrška bodovanja po cilju'),support);
     }

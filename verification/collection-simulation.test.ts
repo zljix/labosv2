@@ -35,7 +35,7 @@ for(const entry of catalog.filter((e:any)=>['iot','us'].includes(e.set))){
     const rig=practices[entry.lessonId as ExerciseId].rig;
     const circuit=compileCircuit(p.circuit);
     test(entry.key+' '+edition+' opens the matching validated project',async()=>{
-      assert.equal(k.track,entry.set);assert.equal(k.exercise,entry.lessonId);
+      assert.equal(k.track,entry.key==='us/US1-20'?'iot':entry.set);assert.equal(k.exercise,entry.lessonId);
       assert.equal(k.edition,edition==='micropython'?'MicroPython':'Arduino');
       assert.deepEqual(checkCircuit(p.circuit).diagnostics.map(d=>d.code),rig==='console'?['empty']:[]);
       if(edition==='s3-cpp')await validateArtifact(p,JSON.parse(p.files['s3-build.json']));

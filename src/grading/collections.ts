@@ -32,7 +32,8 @@ export function projectCollectionVersion(key: string, p: Project, profileId?: st
   const current=currentCollectionVersion(key);
   if (key && profileId) {
     const pilot=nativeId(p);
-    if(pilot&&profileId==='28E-'+key.split('/')[0]+'-'+pilot+'@1'&&key.endsWith('/'+parent[pilot]))return current;
+    if(pilot==='C4-05'&&profileId==='29B-'+key.split('/')[0]+'-C4-05@2'&&key.endsWith('/'+parent[pilot]))return current;
+    if(pilot&&profileId===(pilot==='C1-01'?'29A-':'28E-')+key.split('/')[0]+'-'+pilot+'@1'&&key.endsWith('/'+parent[pilot]))return current;
     const prefix='26C-'+key.replace('/','-')+'@';
     for(let v=1;v<=current;v++) if(profileId===prefix+v)return v;
     return 0;
@@ -65,6 +66,8 @@ export interface Trial {
   functionProbe?: boolean;
   pilotTest?:'healthy'|'fault';
   pilotPulse?:number;
+  yearProbe?:'correction'|'warming'|'cooling';
+  firstEvidence?: string;
   studentRun?: 'A'|'B'|'provjera';
   version?: number;
 }

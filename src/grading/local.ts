@@ -1,3 +1,7 @@
+import {readSchoolAssignment} from '../platform/SchoolAssignment';
+import {assessYearTopic} from '../putanje/yearTrials';
+import {assessYear} from '../putanje/yearGrading';
+import {annualContext} from '../putanje/yearProject';
 import {nativeId} from '../dvosati/native';
 import {assessNative} from './pilotNative';
 import {stationVersion,stationBuildPaths} from '../network/stationLab';
@@ -73,7 +77,7 @@ async function localTrial(
         }
       }
     }
-    if (!artifact && (t.ledProbe || t.libraryB === false || t.functionProbe || t.studentRun || t.pilotTest)) {
+    if (!artifact && (t.yearProbe || t.ledProbe || t.libraryB === false || t.functionProbe || t.studentRun || t.firstEvidence || t.pilotTest)) {
       signal.throwIfAborted();
       const avr=t.project.runtimeProfile.id==='arduino-avr';
       const bound=original.files['school-attempt.json'];
@@ -131,7 +135,12 @@ async function localTrial(
 }
 export async function localAssessment(key: string, p: Project, signal: AbortSignal, version: number, compiler?: Pick<ArduinoCompiler, 'compile' | 'cancel' | 'mode' | 'connection'>) {
   const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  const year=annualContext(p);
+  if(year)return assessYear(year.key,p,(parent,part,v)=>{
+    const original=p.files['school-attempt.json']?{...part,files:{...part.files,'school-attempt.json':p.files['school-attempt.json']}}:part;
+    return assessYearTopic(year.lesson.id,parent,part,t=>localTrial(t,original,seed,signal,compiler),v,seed);
+  });
   const pilot=nativeId(p);
-  if(pilot){const report=await assessNative(key.split('/')[0]+'/'+pilot,p,t=>localTrial(t,p,seed,signal,compiler),seed,version);if(!report.criteria)throw Error(report.message);return {...report,criteria:report.criteria,maxPoints:10};}
+  if(pilot){const report=await assessNative(key.split('/')[0]+'/'+pilot,p,t=>localTrial(t,p,seed,signal,compiler),seed,version,!readSchoolAssignment(p)?.task?.rubric?.profileId?.startsWith('28E-'));if(!report.criteria)throw Error(report.message);return {...report,criteria:report.criteria,maxPoints:10};}
   return assessCollection(key, p, (t) => localTrial(t, p, seed, signal, compiler), version);
 }

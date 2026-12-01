@@ -1,3 +1,4 @@
+import {assessYearTopic} from '../../src/putanje/yearTrials';
 import {assessNative} from '../../src/grading/pilotNative';
 import {stationVersion,stationBuildPaths} from '../../src/network/stationLab';
 import {mqttVersion} from '../../src/network/mqttLab';
@@ -21,7 +22,7 @@ interface Options {
   opt?: string;
   timeoutMs?: number;
 }
-export async function gradeCollection(key: string, project: Project, seed: string, options: Options, version: number, pilotKey?:string) {
+export async function gradeCollection(key: string, project: Project, seed: string, options: Options, version: number, pilotKey?:string,annualId?:string,dependencyCheck=false) {
   const { root } = options,
     [set, id] = key.split('/');
   const cache = new Map<string, any>();
@@ -96,7 +97,8 @@ export async function gradeCollection(key: string, project: Project, seed: strin
     )) as CheckResult;
   }
   try {
-    if(pilotKey)return await assessNative(pilotKey,project,check,parseInt(seed.slice(0,8),16),version);
+    if(annualId)return await assessYearTopic(annualId,key,project,check,version,parseInt(seed.slice(0,8),16));
+    if(pilotKey)return await assessNative(pilotKey,project,check,parseInt(seed.slice(0,8),16),version,dependencyCheck);
     return await assessCollection(key, project, check, version, parseInt(seed.slice(0,8),16));
   } catch (e) {
     const limit = ['EXECUTION_LIMIT', 'OUTPUT_LIMIT', 'MEMORY_LIMIT'].includes((e as any).code);

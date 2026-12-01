@@ -1,3 +1,4 @@
+import {emptyBench,readBench,type BenchWork} from '../putanje/stationWorksheet';
 import {fourthYear,fourthLesson} from '../putanje/plan';
 import {readAttachments,type Attachment} from '../putanje/physical';
 import {isStation} from '../dvosati/guide';
@@ -51,8 +52,11 @@ export interface Draft {
   experiments?: Experiments;
   evidence: string[];
   origin?: string;
+  previousSubmission?: number;
+  importedStart?: string;
   clientLabels?: ClientLabels;
   attachments?: Attachment[];
+  bench?: BenchWork;
   station?: StationWork;
   trials?: Trial[];
   interpretation?: string;
@@ -69,6 +73,7 @@ export function fresh(path: PathId, id: string): Draft {
     format: 1,
     path,
     unit: id,
+    ...(lesson?.kind==='postaja'?{bench:emptyBench()}:{}),
     ...(id === 'Z5.3' ? {trials: [], interpretation: ''} : {}),
     ...(isStation(id) ? {station: emptyStation()} : {}),
     source: s?.source ?? '',
@@ -105,7 +110,7 @@ export function transferProject(target: Draft, source: Draft): Draft {
     throw Error('Odaberi projekt iz prethodne IoT vježbe.');
   return { ...fresh(target.path, target.unit), note: target.note,
     ...(source.clientLabels ? {clientLabels:{...source.clientLabels}} : {}),
-    model: source.model, api: source.api, orm: source.orm, bytes: source.bytes?.slice(), experiments: undefined };
+    previousSubmission: undefined, model: source.model, api: source.api, orm: source.orm, bytes: source.bytes?.slice(), experiments: undefined };
 }
 
 export function jsonDraft(d: Draft) {
@@ -131,7 +136,14 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
     empty.clientLabels = { ...defaultClientLabels };
     for (const k of Object.keys(defaultClientLabels) as (keyof ClientLabels)[]) empty.clientLabels[k] = v.clientLabels[k];
   }
+  if(id==='I6.1' && typeof v.importedStart==='string'){
+    const db=atob(v.importedStart);
+    if(db.length>1048576 || !db.startsWith('SQLite format 3\0'))throw Error('Nevaljana početna baza pokusa.');
+    empty.importedStart=v.importedStart;
+  }
+  if(Number.isSafeInteger(v.previousSubmission) && v.previousSubmission>0)empty.previousSubmission=v.previousSubmission;
   if(typeof v.origin==='string' && /^[a-f0-9-]{36}$/.test(v.origin))empty.origin=v.origin;
+  if(fourthLesson(path,id)?.kind==='postaja')empty.bench=readBench(v.bench,id);
   if(fourthLesson(path,id)?.kind==='postaja'&&v.attachments!==undefined)empty.attachments=readAttachments(v.attachments);
   if(isStation(id))empty.station=readStation(v.station,id);
   if (id === 'Z5.3') {

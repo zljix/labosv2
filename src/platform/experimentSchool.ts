@@ -96,7 +96,7 @@ export function experimentSchool<Project extends object>(options: {
       baseline,
       report: work.snapshot.grading,
       rubric: work.assignment.task.rubric,
-      notes: work.assignment.task.definition.teacherNotes ?? '',
+      notes: [work.assignment.task.definition.teacherNotes,work.reopening?.reason && 'Za dopunu: '+work.reopening.reason].filter(Boolean).join(' · '),
       word: work.submission?.word?.name,
       submissionId: work.submission?.id,
     };

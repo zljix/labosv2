@@ -1,3 +1,4 @@
+import {annualContext} from '../putanje/yearProject';
 import { projectCollectionVersion } from '../grading/collections';
 import { savedTrial, trialFile } from '../grading/snapshot';
 import type { SchoolWorkState } from '../platform/schoolSync';
@@ -20,6 +21,7 @@ export const seriesSlots = {
 export type SeriesExercise = keyof typeof seriesSlots;
 
 export function networkSubmission(work: SchoolWorkState): NetworkSubmission | 'unsupported' | undefined {
+  if(annualContext(work.snapshot.project))return;
   const task = work.assignment.task;
   const definition = task.definition;
   const key = definition.set + '/' + definition.lessonId;

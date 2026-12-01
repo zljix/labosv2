@@ -63,3 +63,24 @@ test('generated page exposes record recovery and all offline assets without inli
  assert(page.includes('src="/pilot-form.mjs"'));assert(page.includes('data-app-version="'+config.appVersion+'"'));assert(!page.includes('Object.fromEntries(new FormData(form))'));
  const guide=readFileSync('public/guide.html','utf8');assert(guide.includes('ukupno '+JSON.parse(readFileSync('public/urs-catalog-summary.json','utf8')).total+' kombinacija'));assert(!guide.includes('a 33 na S3'));assert(guide.includes('id="guide-version">'+config.appVersion+'<'));
 });
+
+test('all seven classroom samples require four observed phases and retain separate outcomes and repeats',async()=>{
+ const {pilotSamples,measuredSample}=await import('../public/pilot-record.mjs');
+ const samples={...config,lessons:pilotSamples.map(s=>s.key)};
+ assert.equal(new Set(samples.lessons).size,7);
+ for(const sample of pilotSamples){
+   const data={...completed(),lesson:sample.key,target:sample.targets[0],reading:'12,5',execution:'37.5',independent:'40',handover:'0'};
+   const record=createPilotRecord(data,samples,stamp);
+   assert.equal(record.version,4);
+   assert.deepEqual(measuredSample(record.observations),{minutes:90,round:'initial'});
+   const withMore={...record,observations:{...record.observations,minutes:'2',handover:'0.1'}};
+   assert.equal(measuredSample(importPilotRecord(JSON.stringify(withMore),samples.lessons).observations).minutes,90.1);
+   for(const change of [{reading:''},{reading:'1.25'},{round:'repeat'},{outcome:'assisted',assistance:'Pomoć'},{target:'invalid'}]){
+     assert.throws(()=>createPilotRecord({...data,...change},samples,stamp));
+   }
+   for(const change of [{recordKind:'device'},{outcome:'unconfirmed'},{outcome:'blocked',issues:'Prekinuto.',helpStep:'Zadatak 2.'}]){
+     assert.equal(measuredSample(createPilotRecord({...data,...change},samples,stamp).observations),null);
+   }
+   assert.equal(measuredSample(createPilotRecord({...data,round:'repeat',revisionNote:'Dodali smo primjer.'},samples,stamp).observations).round,'repeat');
+ }
+});

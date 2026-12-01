@@ -1,3 +1,4 @@
+import { expectedTemperature, modelEvidence } from '../dvosati/firstLesson';
 import {partialLab, rubricVersion} from './ursRubrics';
 import {hardwareConditions} from './ursMeasurements';
 import {sensorConditions} from './ursSensors';
@@ -24,6 +25,37 @@ export async function runTrial(
 ): Promise<CheckResult> {
   const [track, id] = trial.key.split('/'),
     lab = track === 'urs-lv';
+  if(trial.yearProbe){
+    if(trial.yearProbe==='correction'){
+      const [stage]=await replay(trial.project,artifact,[step(900)],resources);
+      const values=stage.lines.map(l=>/^KOR\s+(-?\d+(?:\.\d+)?)$/.exec(l.text.trim())).filter(m=>m).map(m=>Number(m![1]));
+      const offset=trial.index?-1.5:0.75;
+      const passed=values.length===3&&[-5,0,18+seed%9].every((t,i)=>Math.abs(values[i]-t-offset)<0.001);
+      return {passed,explanation:'Izlazi funkcije korekcija: '+values.join(', ')+' °C.'};
+    }
+    const temperatures=trial.yearProbe==='warming'?[25,28]:[28,25];
+    const sensor=trial.project.circuit.components.find(c=>c.kind==='ds18b20');
+    if(!sensor)return {passed:false,explanation:'Nedostaje DS18B20.'};
+    const stages=await replay(trial.project,artifact,temperatures.map(t=>step(5000,{component:sensor.id,temperature:t})),resources);
+    const passed=stages.every((s,i)=>{
+      const t=temperatures[i],hot=t===28,last=s.readings.at(-1);
+      return !!last && Object.values(s.frame?.oneWireDevices??{}).some(d=>d.readings?.some(r=>r.valid&&r.temperature===t))&&
+        (last.led>0.35)===hot&&Math.abs((last.pulse??0)-(hot?2000:1000))<15;
+    });
+    return {passed,explanation:'Ponovljeni temperaturni slijed '+temperatures.join(' → ')+' °C.'};
+  }
+  if (trial.firstEvidence) {
+    const sensor = trial.project.circuit.components.find(c => c.kind === 'ds18b20');
+    const t = expectedTemperature(trial.index);
+    const [stage] = await replay(trial.project, artifact,
+      [step(4800, ...(trial.index && sensor ? [{ component: sensor.id, temperature: t }] : []))], resources);
+    const rows = stage.lines.map(l => l.text.trim()).filter(Boolean);
+    const passed = trial.index === 0
+      ? rows.length >= 2 && rows.every(l => l === trial.firstEvidence) && trial.firstEvidence !== 'Pozdrav iz Labosa'
+      : Object.values(stage.frame?.oneWireDevices ?? {}).some(d => d.powered && d.readings?.some(r => r.valid && r.temperature === t)) &&
+        modelEvidence(trial.index, rows, stage.frame) === trial.firstEvidence;
+    return { passed, explanation: passed ? trial.firstEvidence : 'Spremljeni dokaz ne odgovara ponovljenom pokusu.' };
+  }
   if(trial.pilotTest){
     const [stage]=await replay(trial.project,artifact,[step(1000)],resources);
     const lines=stage.lines.map(l=>l.text.trim());

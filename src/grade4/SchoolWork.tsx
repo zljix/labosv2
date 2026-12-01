@@ -141,16 +141,16 @@ export function SchoolControls({
             <>
               <button onClick={() => transmit(false)}>Spremi školsku reviziju</button>
               <label>
-                Popunjeni Word zapisnik
+                {draft.bench?'Dodatni Word zapisnik (po želji)':'Popunjeni Word zapisnik'}
                 <input type="file" accept=".docx" onChange={(e) => setFile(e.target.files?.[0])} />
               </label>
-              <label>
+              {!draft.bench&&<label>
                 <input type="checkbox" checked={without} onChange={(e) => setWithout(e.target.checked)} />
                 Word ću dopuniti nakon dogovora s nastavnikom.
-              </label>
+              </label>}
             </>
           )}
-          <button disabled={!state.pending && !file && !without} onClick={() => transmit(true)}>
+          <button disabled={!state.pending && !draft.bench && !file && !without} onClick={() => transmit(true)}>
             {state.pending ? 'Ponovi slanje zahtjeva' : 'Predaj i zaključaj reviziju'}
           </button>
         </fieldset>

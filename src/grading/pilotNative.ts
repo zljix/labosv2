@@ -1,3 +1,4 @@
+import { evidenceFile, expectedTemperature, temperatureOf, firstCriteria } from '../dvosati/firstLesson';
 import { assessCollection, collectionProfile, type Trial, type CheckResult } from './collections';
 import { correct, forTrack, nativeId, nativeProfile, parent, readSheet } from '../dvosati/native';
 import { libraryFile, libraryMode } from '../lessons/studentLibrary';
@@ -103,7 +104,7 @@ async function libraryDelta(key: string, p: Project, run: Run) {
   }
   return flags;
 }
-export async function assessNative(pilotKey: string, p: Project, run: Run, seed: number, version: number) {
+export async function assessNative(pilotKey: string, p: Project, run: Run, seed: number, version: number,dependencyCheck=false) {
   const [track] = pilotKey.split('/'),
     id = nativeId(p);
   if (
@@ -114,12 +115,31 @@ export async function assessNative(pilotKey: string, p: Project, run: Run, seed:
   )
     return { status: 'program_error', points: 0, message: 'Predaja pripada drugom dvosatu.' };
   const key = track + '/' + parent[id],
-    profile = nativeProfile(track, id, collectionProfile(key, version));
+    profile = nativeProfile(track, id, collectionProfile(key, version),dependencyCheck);
   const flags: Record<string, boolean> = { primjena: correct(id, readSheet(p)) };
-  if (id === 'C4-07') Object.assign(flags, await libraryDelta(key, p, run));
+  if (id === 'C1-01') {
+    for (const [index, criterion] of firstCriteria.entries()) {
+      let snapshot;
+      try { snapshot = savedTrial(p, index); } catch { continue; }
+      const evidence = p.files[evidenceFile(index)];
+      if (!snapshot || !evidence || evidence.length > 160) continue;
+      if (index && temperatureOf(snapshot.project, snapshot.inputs) !== expectedTemperature(index)) continue;
+      flags[criterion.id] = (await run({ key, index, version, ...snapshot, firstEvidence: evidence, label: '' })).passed;
+    }
+  } else if (id === 'C4-07') Object.assign(flags, await libraryDelta(key, p, run));
   else {
     const report = await assessCollection(key, p, run, version, seed);
     for (const row of report.criteria) flags[row.id] = row.passed;
+    if(id==='C4-05'&&dependencyCheck&&flags.AB){
+      const client=savedTrial(p,1)!.project, name=libraryFile(client), pulse=1750+seed%121;
+      const code=client.files[name];
+      // Only the verifier's copy changes. The learner's second main program stays intact.
+      const probe=client.language==='micropython'?code+
+        '\n_original_pulse = select_pulse\ndef select_pulse(target,config):\n    value = _original_pulse(target,config)\n    return '+pulse+' if target is True and value is not None else value\n':
+        code.replace(/\bbool\s+selectPulse\s*\(/,'bool yearOriginalPulse(')+
+        '\nbool selectPulse(Target t,const Config& c,int& out){ bool ok=yearOriginalPulse(t,c,out); if(ok && t==Target::Open) out='+pulse+'; return ok; }\n';
+      flags.AB=(await run({key,index:1,version,project:{...client,files:{...client.files,[name]:probe}},inputs:{},label:'',studentRun:'B',pilotPulse:pulse})).passed;
+    }
     if (id === 'C4-03') flags.izracun = /^123([.,]0+)?$/.test(p.files['dvosat-granica.txt']?.trim() ?? '');
     if (id === 'C4-04')
       for (const [field, fault] of [

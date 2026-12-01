@@ -10,6 +10,8 @@ const legacyInputProfiles=['24O-v2-button@1','24B-button-led@1','23E-button-led@
 export function gradingLabel(g:any):string{
   if(!g)return 'Još nema potvrđenog rezultata';
   const mark=g.grade==null?'':' · službena ocjena '+g.grade;
+  if(g.teacherReview?.stationScores)return g.teacherReview.points+' / 10 bodova · automatska provjera i nastavnik'+mark;
+  if(g.stationReviewPending&&g.automaticPoints!=null)return 'Automatski potvrđeno '+g.automaticPoints+' / 4 · 6 bodova čeka nastavnički pregled';
   if(g.teacherReview?.action==='correct')return `${g.teacherReview.points} / ${g.teacherReview.maxPoints} bodova · nastavnička korekcija`+mark;
   if(g.points!==null&&g.points!==undefined)return `${g.points} / ${g.maxPoints} potvrđenih bodova${g.status==='program_error'?' · pogreška programa':''}`+mark;
   return labels[g.status]??'Rezultat nije dostupan.';
@@ -21,6 +23,14 @@ export function GradingReport({grading}:{grading:any}){
   const published = typeof profileId === 'string' && /^26C-(iot|us|urs-lv)-([A-Z0-9.]+)@([1-9]\d*)$/.exec(profileId);
   const groups = published && typeof report?.points === 'number' && Array.isArray(report.criteria)
     ? collectionScores(published[1] + '/' + published[2], report.criteria, Number(published[3])) : [];
+  if(grading?.profileId?.startsWith('29D-')&&report?.criteria)return <div className="school-grade-result">
+    <strong>{gradingLabel(grading)}</strong>
+    <ul>{report.criteria.map((c:any)=>{
+      const manual=c.id==='izvedba'||c.id==='tumacenje';
+      const pts=manual?review?.stationScores?.[c.id]:c.points;
+      return <li key={c.id}>{manual?'Nastavnik':'Automatski'} · {pts==null?'čeka pregled':pts+' / '+c.maxPoints} · {c.description}
+        {(!manual||pts==null)&&<p>{c.explanation}</p>}</li>;
+    })}</ul>{review&&<p>{review.author.displayName} · {review.reason}</p>}</div>;
   return <div className="school-grade-result"><strong>{gradingLabel(grading)}</strong>
     <p className="lesson-small">{grading?.gradeScale?'Pragovi ove dodjele: '+grading.gradeScale.map((t:number,i:number)=>(i+2)+' od '+t+' %').join(' · '):'Bodovi se odnose na kriterije objavljene uz ovu inačicu vježbe.'}</p>
     {legacyInputProfiles.includes(grading?.profileId??report?.profileId)&&<p role="note">Ova ranija rubrika tipkala ili regulatora ima poznato ograničenje: unaprijed pripremljen vremenski izlaz može proći bez ovisnosti o upravljačkom ulazu. Izvorni rezultat ostaje sačuvan. Nastavnik može zabilježiti dodatni pregled ili obrazloženu korekciju; za novu dodjelu dostupna je odgovarajuća 24P rubrika.</p>}

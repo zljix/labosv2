@@ -1,4 +1,4 @@
-import { apiSource, modelSource, ormSource } from '../../src/grade4/web-source';
+import { apiSource, locationModel, modelSource, ormSource } from '../../src/grade4/web-source';
 import type { RequestData } from '../../src/grade4/drafts';
 import type { Experiments } from '../../src/grade4/experiments';
 import { webRealm, StudentError } from './grade4-realm.mjs';
@@ -18,9 +18,9 @@ const datum = (uredaj: string, vrijednost: number, vrijeme: number, jedinica = '
   jedinica,
 });
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-function station(read: ReturnType<typeof webRealm>) {
+function station(read: ReturnType<typeof webRealm>, initialBytes?: string) {
   const run = webRealm();
-  let bytes: string | undefined;
+  let bytes: string | undefined = initialBytes;
   return (program: Program, mode: string, req?: RequestData) => {
     const executed = run('execute', { ...program, mode, request: req, bytes });
     bytes = executed.bytes;
@@ -38,12 +38,12 @@ function station(read: ReturnType<typeof webRealm>) {
   };
 }
 type Station = ReturnType<typeof station>;
-function seed(run: Station, n: number, both: boolean) {
-  const post = (p: ReturnType<typeof datum>) => run(reference, 'request', request('POST', '/mjerenja', p));
+function seed(run: Station, n: number, both: boolean, model = modelSource) {
+  const post = (p: ReturnType<typeof datum>) => run({...reference,model}, 'request', request('POST', '/mjerenja', p));
   const first = post(datum('P1', 14 + n / 4, 1200 + n));
   return both ? post(datum('P2', 29 + n / 4, 2700 + n)) : first;
 }
-function ormCheck(id: string, w: Program, n: number, read: ReturnType<typeof webRealm>): Observation[] {
+function ormCheck(id: string, w: Program, n: number, read: ReturnType<typeof webRealm>, annual: boolean): Observation[] {
   const run = station(read);
   if (id === 'I4') {
     const original = seed(run, n, false),
@@ -75,7 +75,7 @@ function ormCheck(id: string, w: Program, n: number, read: ReturnType<typeof web
     ];
   }
   if (id === 'I5') {
-    const original = seed(run, n, true);
+    const original = seed(run, n, true, annual?w.model:modelSource);
     run(w, 'orm');
     const final = run(w, 'inspect');
     const changed = final.rows.filter(
@@ -399,12 +399,13 @@ function webPair(
   pair: Experiments,
   n: number,
   read: ReturnType<typeof webRealm>,
+  annual: boolean,
 ): Observation {
   const { A: a, B: b } = pair;
   const ordinal = Number(id.slice(1));
   function replay(e: Extract<NonNullable<Experiments['A']>, { kind: 'web' }>) {
     const run = station(read);
-    if (ordinal === 4 || ordinal === 5 || ordinal > 5) seed(run, n, ordinal !== 4);
+    if (ordinal === 4 || ordinal === 5 || ordinal > 5) seed(run, n, ordinal !== 4, annual && ordinal!==4 ? e.model : modelSource);
     const action = run(e, ordinal === 4 ? 'migrate' : ordinal <= 5 ? 'orm' : 'request', e.request);
     const view = {
       rows: action.rows,
@@ -468,8 +469,49 @@ function webPair(
     varied,
   };
 }
-export function checkWeb(id: string, w: Program, pair: Experiments, n: number): Observation[] {
+export function checkWeb(id: string, w: Program, pair: Experiments, n: number, annual=false): Observation[] {
   const read = webRealm();
-  const tests = Number(id.slice(1)) <= 5 ? ormCheck(id, w, n, read) : httpCheck(id, w, n, read);
-  return [...tests, webPair(id, w, pair, n, read)];
+  const tests = Number(id.slice(1)) <= 5 ? ormCheck(id, w, n, read, annual) : httpCheck(id, w, n, read);
+  return [...tests, webPair(id, w, pair, n, read, annual)];
+}
+
+export function checkContinuation(w: Program, pair: Experiments, previousBytes?: string): Observation[] {
+  const { A, B } = pair;
+  const verdict = (first=false, post=false, retained=false, fetched=false) => [
+    observation(first,first?'Dohvaćen je postojeći redak prema njegovu ID-u.':'Za A pošalji GET za ID iz početne baze.'),
+    observation(post,post?'Novi broj spremljen je uz status 201.':'Za B pošalji broj metodom POST i zabilježi završni program.'),
+    observation(retained,retained?'Raniji retci i ponovni dohvat su očuvani.':'Usporedi raniji zapis nakon novog upisa.'),
+    observation(fetched,fetched?'Novi ID vodi do istog mjerenja.':'Provjeri sadržaj novog zapisa ponovnim GET-om.'),
+  ];
+  if(A?.kind!=='web' || A.request.metoda!=='GET' || !/^\/mjerenja\/[1-9]\d*$/.test(A.request.putanja) || previousBytes==='')return verdict();
+  const read=webRealm(),run=station(read,previousBytes);
+  let table;
+  if(previousBytes===undefined){
+    const starter={...reference,model:locationModel};
+    run(starter,'request',request('POST','/mjerenja',datum('P1',22,1000)));
+    table=run(starter,'request',request('POST','/mjerenja',datum('P2',27,2000))).tables.mjerenja;
+  } else table=read('inspect',previousBytes).mjerenja;
+  const rows:Row[]=table?.rows??[],id=Number(A.request.putanja.split('/').pop()),old=rows.find(r=>r.id===id);
+  const fk=table?.foreignKeys.find((k:Row)=>k.table==='uredaji')?.from;
+  const valueColumn=table?.columns.find((c:Row)=>String(c.type).toLowerCase()==='real')?.name;
+  if(!old||!fk||!valueColumn)return verdict();
+  const dtoMatches=(body:Row|undefined,row:Row)=>body!==undefined && body!==null && body.id===row.id && body.uredaj===row[fk] &&
+    body.vrijednost===row[valueColumn] && body.jedinica===row.jedinica && body.vrijeme===row.vrijeme;
+  const a=run(A,'request',A.request);
+  const first=a.status===200 && dtoMatches(a.body,old) && same(rows,a.rows);
+  if(!first || B?.kind!=='web' || B.api!==w.api || B.orm!==w.orm || B.model!==w.model ||
+     B.request.metoda!=='POST' || B.request.putanja!=='/mjerenja')return verdict(first);
+  let input;
+  try {input=JSON.parse(B.request.tekst);}catch{return verdict(first);}
+  if(!input || !Number.isFinite(input.vrijednost))return verdict(first);
+  const b=run(B,'request',B.request);
+  const row=b.rows.find(r=>r.id===b.body?.id && !rows.some(old=>old.id===r.id));
+  const post=Boolean(b.status===201 && b.rows.length===rows.length+1 && row && dtoMatches(b.body,row) &&
+    row[valueColumn]===input.vrijednost && row[fk]===input.uredaj && row.jedinica===input.jedinica && row.vrijeme===input.vrijeme);
+  if(!post || !row)return verdict(first);
+  const before=run(B,'request',A.request);
+  const after=run(B,'request',request('GET','/mjerenja/'+row.id));
+  const stable=rows.every(r=>same(r,after.rows.find(saved=>saved.id===r.id))) && same(after.rows,b.rows);
+  return verdict(first,post,stable&&before.status===200&&dtoMatches(before.body,old),
+    after.status===200&&dtoMatches(after.body,row)&&same(after.rows,b.rows));
 }

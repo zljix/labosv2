@@ -1,3 +1,7 @@
+import {thirdYear,kindName} from '../src/putanje/plan';
+import {recipes} from '../src/putanje/yearRecipes';
+import {yearProfile} from '../src/putanje/yearGrading';
+import {createYearStarter} from '../src/putanje/yearStarter';
 import {forTrack,parent} from '../src/dvosati/native';
 import {lessons as pilots,steps} from '../src/dvosati/guide';
 import {studentInstructions} from '../src/grading/studentLibrary';
@@ -64,7 +68,19 @@ export async function* schoolCollections() {
       const project=await createPractice({track,edition,exercise:parent[id],pilotId:id});
       yield {starter:{filename,project,key:key+'/'+target}};
     }
-    yield {entry:{set:track,key,lessonId:parent[id],variantId:track,code:id,title:l.title,variantTitle:tracks[track],guideVersion:'28E',minutes:90,wordHashes:{},goal:l.task,before:steps[id][0],change:steps[id][2],fault:steps[id][3],expected:l.proof,concepts:[],questions:[l.proof],criteria:[...steps[id].slice(1)],targets:Object.keys(templates),templates}};
+    yield {entry:{set:track,key,lessonId:parent[id],variantId:track,code:id,title:l.title,variantTitle:tracks[track],guideVersion:id==='C1-01'?'29A':'28E',minutes:90,wordHashes:{},goal:l.task,before:steps[id][0],change:steps[id][2],fault:steps[id][3],expected:l.proof,concepts:[],questions:[l.proof],criteria:[...steps[id].slice(1)],targets:Object.keys(templates),templates}};
+  }
+  for(const track of ['iot','us'] as const)for(const l of thirdYear(track).filter(l=>Object.hasOwn(recipes,l.id))){
+    const key=track+'/'+l.id,profile=yearProfile(key),templates:Record<string,string>={};
+    for(const edition of ['MicroPython','Arduino'] as const){
+      const target=edition==='Arduino'?'s3-cpp':'micropython',filename=track+'-'+l.id+'-'+target+'.json';
+      templates[target]=filename;
+      yield {starter:{filename,key:key+'/'+target,project:await createYearStarter(track,l,edition)}};
+    }
+    yield {entry:{set:track,key,lessonId:profile.contract.refs[0].key.split('/')[1],variantId:track,code:l.id,title:l.title,
+      variantTitle:tracks[track],guideVersion:'29B',minutes:90,wordHashes:{},goal:l.task,before:'1. sat · '+kindName(l.firstKind),
+      change:'2. sat · '+kindName(l.secondKind),fault:'',expected:l.proof,concepts:[],questions:[profile.contract.question],
+      criteria:profile.criteria.map(c=>c.description),targets:Object.keys(templates),templates}};
   }
   yield* schoolUrsLabs();
 }

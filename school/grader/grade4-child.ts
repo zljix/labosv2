@@ -3,15 +3,16 @@ import {readStation,stationAssess} from '../../src/dvosati/station';
 import { readTrials, assessHumidity } from '../../src/grade4/humidity';
 import { readExperiments } from '../../src/grade4/experiments';
 import { checkScenarioPair, checkSteps } from './grade4-scenarios';
-import { checkWeb } from './grade4-web';
+import {annualFocus} from '../../src/grade4/rubrics.js';
+import { checkWeb, checkContinuation } from './grade4-web';
 import { LimitError, StudentError } from './grade4-realm.mjs';
 
 let body = '';
 for await (const chunk of process.stdin) {
   body += chunk;
-  if (body.length > 2100000) throw Error('Prevelika snimka učeničkih izvora.');
+  if (body.length > 3600000) throw Error('Prevelika snimka učeničkih izvora.');
 }
-const { unit, path, seed, document } = JSON.parse(body);
+const { unit, path, seed, document, previousBytes } = JSON.parse(body);
 const w = document?.work;
 async function assess() {
   if (
@@ -49,10 +50,20 @@ async function assess() {
   }
   const n = 1 + (parseInt(seed.slice(0, 8), 16) % 19);
   try {
+    if(unit==='I6.1')return {status:'evaluated',observations:checkContinuation(w,pair,previousBytes)};
+    const focus=annualFocus(unit),topic=focus===undefined?unit:unit.split('.')[0];
     const observations = web
-      ? checkWeb(unit, w, pair, n)
-      : [...checkSteps(unit, w.source, n), checkScenarioPair(unit, w.source, pair)];
+      ? checkWeb(topic, w, pair, n, focus!==undefined)
+      : [...checkSteps(topic, w.source, n), checkScenarioPair(topic, w.source, pair)];
     const evidence = observations[3];
+    if(focus!==undefined){
+      const recorded=Boolean(evidence.ran), varied=Boolean(evidence.varied);
+      return {status:'evaluated',observations:[
+        {pass:recorded,explanation:recorded?'Pokus je ponovljen.':'Zabilježi pokus A ili B.'},
+        recorded?observations[focus]:{pass:false,explanation:'Za provjeru ishoda najprije izvedi i zabilježi pokus.'},
+        {pass:varied,explanation:varied?'Izvedena su dva različita pokusa.':'Zabilježi dva različita pokusa, uz završni program u B.'},
+        evidence]};
+    }
     for (const i of [0, 1, 2]) {
       if (i === 0 ? evidence.ran : evidence.varied) continue;
       observations[i] = {

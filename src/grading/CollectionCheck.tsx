@@ -1,3 +1,4 @@
+import {annualContext} from '../putanje/yearProject';
 import {nativeId} from '../dvosati/native';
 import { useEffect, useRef, useState } from 'react';
 import type { Project } from '../project/model';
@@ -45,7 +46,7 @@ export function CollectionCheck({
     }
   }
   if (!version) return <p role="status">Ova dodjela koristi drugu inačicu rubrike. Za probnu provjeru otvori dodjelu u odgovarajućem školskom izdanju.</p>;
-  const groups = report && !nativeId(project) ? collectionScores(taskKey, report.criteria, version) : [];
+  const groups = report && !nativeId(project) && !annualContext(project) ? collectionScores(taskKey, report.criteria, version) : [];
   const next = groups.find(g => g.points < g.maxPoints);
   return (
     <section className="lesson-check collection-check">

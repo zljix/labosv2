@@ -1,3 +1,7 @@
+import {switchYearPart,yearPart,noteFiles,answerFile} from '../src/putanje/yearProject.ts';
+import { switchPart, evidenceFile, firstEvidence, firstReportLines } from '../src/dvosati/firstLesson.ts';
+import { trialFile, trialSnapshot } from '../src/grading/snapshot.ts';
+import { wordLines } from '../src/grade4/report.ts';
 import { practicalWork } from './bench-28c-fixture.ts';
 import { scenarios, sequenceInputs } from '../src/grade4/scenarios.ts';
 import { spawnSync } from 'node:child_process';
@@ -51,6 +55,27 @@ test(
       }
       assert.fail('Red provjera nije ispražnjen.');
     }
+    if(process.env.LAB_TEST_PRIOR_SCHOOL_ZIP){
+      const {cpSync}=await import('node:fs');
+      const install=spawnSync('unzip',['-oq',process.env.LAB_TEST_PRIOR_SCHOOL_ZIP,'-d',f.pkg],{encoding:'utf8'});
+      assert.equal(install.status,0,install.stderr);
+      const oldTask=(await ok(teacher.client.call('publish-task',{taskKey:'us/C4-05'}),201)).task;
+      assert.equal(oldTask.rubric.profileId,'28E-us-C4-05@1');
+      const oldAssignment=(await ok(teacher.client.call('create-assignment',{taskVersionId:oldTask.id,classId:c.id,target:'micropython'}),201)).assignment;
+      const old=await ok(student.client.call('begin-attempt',{assignmentId:oldAssignment.id}));
+      old.snapshot.project.files['dvosat-rad.json']=JSON.stringify({answer:'OPEN'});
+      const revision=(await ok(student.client.call('save-work',{attemptId:old.attempt.id,expectedRevision:old.snapshot.revision,requestKey:randomUUID(),project:old.snapshot.project}))).saved.revision;
+      await ok(student.client.call('finish-attempt',{attemptId:old.attempt.id,expectedRevision:revision,requestKey:randomUUID(),needsEvidence:true}));
+      drain();
+      const before=await ok(teacher.client.call('attempt&id='+old.attempt.id));
+      assert.equal(before.snapshot.grading.points,2);
+      cpSync('.build/school-package',f.pkg,{recursive:true});
+      const after=await ok(teacher.client.call('attempt&id='+old.attempt.id));
+      assert.deepEqual(after.snapshot,before.snapshot);
+      assert.deepEqual(after.submission,before.submission);
+      const changed=(await ok(teacher.client.call('publish-task',{taskKey:'us/C4-05'}),201)).task;
+      assert.equal(changed.rubric.profileId,'29B-us-C4-05@2');
+    }
     const manual = (
       await ok(teacher.client.call('publish-task', { taskKey: 'iot2/I14', gradingProfile: null }), 201)
     ).task;
@@ -69,6 +94,7 @@ test(
     const attempts = [];
     for (const [path, id] of [
       ['iot2', 'Z5.3'],
+      ['us2', 'Z5.3'],
       ['iot2', 'I14'],
       ['iot2', 'Z1'],
       ['us2', 'Z1'],
@@ -141,7 +167,7 @@ test(
         await ok(student.client.call('grading&id=' + work.attempt.id + '&revision=' + saved.revision))
       ).grading;
       assert.equal(studentScore.status, 'evaluated');
-      assert.equal(studentScore.points, path === 'iot2' ? 10 : 0);
+      assert.equal(studentScore.points, path === 'iot2' || id === 'Z5.3' ? 10 : 0);
       assert.equal(seen.submission.grading.points, studentScore.points);
       assert.equal(seen.snapshot.grading.profileId, task.rubric.profileId);
       assert.deepEqual(
@@ -152,6 +178,70 @@ test(
       assert.equal(seen.submission.word.name, word.name);
       attempts.push(work.attempt.id);
     }
+    for (const track of ['iot','us']) {
+      const key = track + '/C1-01';
+      const task = (await ok(teacher.client.call('publish-task', {taskKey:key}),201)).task;
+      assert.equal(task.rubric.profileId,'29A-'+track+'-C1-01@1');
+      const assignment = (await ok(teacher.client.call('create-assignment',{
+        taskVersionId:task.id,classId:c.id,target:'micropython'
+      }),201)).assignment;
+      const attempt = await ok(student.client.call('begin-attempt',{assignmentId:assignment.id}));
+      const attemptId = attempt.attempt.id;
+      const message = 'Moja plocica ' + track;
+      const project = attempt.snapshot.project;
+      project.files[project.entryFile] = project.files[project.entryFile].replace('Pozdrav iz Labosa',message);
+      project.files[trialFile(0)] = trialSnapshot(project);
+      project.files[evidenceFile(0)] = message;
+      const save = async (project,revision) => (await ok(student.client.call('save-work',{
+        attemptId,project,expectedRevision:revision,requestKey:randomUUID()
+      }))).saved.revision;
+      const firstRevision = await save(project,attempt.snapshot.revision);
+      drain();
+      assert.equal((await ok(student.client.call('grading&id='+attemptId+'&revision='+firstRevision))).grading.points,4);
+      const resumed = await ok(student.client.call('begin-attempt',{assignmentId:assignment.id}));
+      const final = resumed.snapshot.project;
+      assert.equal(firstEvidence(final,0),message);
+      assert.equal(firstEvidence(final,2),'Nedostaje dokaz');
+      Object.assign(final.files,switchPart(final));
+      const sensor = final.circuit.components.find(c=>c.kind==='ds18b20');
+      for(const [i,t,trace] of [[1,25,'25 °C · CLOSE · LED isključena · servo 1 ms'],[2,28,'28 °C · OPEN · LED uključena · servo 2 ms']]){
+        final.files[trialFile(i)] = trialSnapshot(final,{[sensor.id]:{temperature:t}});
+        final.files[evidenceFile(i)] = trace;
+      }
+      const revision = await save(final,resumed.snapshot.revision);
+      const bytes = Buffer.from(wordLines(firstReportLines(final)));
+      await ok(student.client.call('finish-attempt',{attemptId,expectedRevision:revision,requestKey:randomUUID(),
+        word:{name:'C1-01.docx',base64:bytes.toString('base64')}}));
+      drain();
+      const seen = await ok(teacher.client.call('attempt&id='+attemptId));
+      assert.equal(seen.attempt.status,'locked');
+      assert.deepEqual(firstReportLines(seen.snapshot.project),firstReportLines(final));
+      assert.deepEqual(seen.snapshot.grading.report.criteria.map(c=>c.points),[4,3,3]);
+      assert.deepEqual((await teacher.client.download('submission-word&id='+attemptId+'&revision='+revision)).bytes,bytes);
+    }
+    const annualTask=(await ok(teacher.client.call('publish-task',{taskKey:'iot/C1-02'}),201)).task;
+    const annualAssignment=(await ok(teacher.client.call('create-assignment',{taskVersionId:annualTask.id,classId:c.id,target:'micropython'}),201)).assignment;
+    const annual=await ok(student.client.call('begin-attempt',{assignmentId:annualAssignment.id}));
+    let project=annual.snapshot.project;
+    const saveYear=async(doc,revision)=>await student.client.call('save-work',{attemptId:annual.attempt.id,expectedRevision:revision,project:doc,requestKey:randomUUID()});
+    const invalid=structuredClone(project);invalid.files['zbirka.json']='{}';
+    assert.equal((await saveYear(invalid,1)).status,422);
+    practicalWork('iot/V1.2',project);project.files[noteFiles[0]]='Napon izmjeren prema GND.';
+    const saved=(await ok(saveYear(project,1))).saved;
+    drain();
+    assert.equal((await ok(student.client.call('grading&id='+annual.attempt.id+'&revision='+saved.revision))).grading.points,4);
+    const resumed=await ok(student.client.call('begin-attempt',{assignmentId:annualAssignment.id}));
+    project=switchYearPart(resumed.snapshot.project,1);
+    practicalWork('iot/V1.3',project);project.files[answerFile]='1,4';project.files[noteFiles[1]]='LED svijetli u zatvorenom krugu.';
+    const rev=(await ok(saveYear(project,saved.revision))).saved.revision;
+    await ok(student.client.call('finish-attempt',{attemptId:annual.attempt.id,expectedRevision:rev,requestKey:randomUUID(),
+      word:{name:'C1-02.docx',base64:Buffer.from(wordLines(noteFiles.map(f=>project.files[f]))).toString('base64')}}));
+    drain();
+    const seenYear=await ok(teacher.client.call('attempt&id='+annual.attempt.id));
+    assert.equal(seenYear.attempt.status,'locked');
+    assert.equal(seenYear.snapshot.grading.points,10);
+    assert.deepEqual(yearPart(seenYear.snapshot.project,0).files,yearPart(project,0).files);
+    assert.equal((await ok(student.client.call('grading&id='+annual.attempt.id+'&revision='+saved.revision))).grading.points,4);
     const benchTask=(await ok(teacher.client.call('publish-task',{taskKey:'iot/V1.5'}),201)).task;
     assert.equal(benchTask.rubric.profileId,'26C-iot-V1.5@2');
     const benchAssignment=(await ok(teacher.client.call('create-assignment',{
@@ -234,6 +324,6 @@ test(
         'Razmak prihvaćenih bridova je 350 ms.',
       );
     }
-    assert.equal(new Set(attempts).size, 4);
+    assert.equal(new Set(attempts).size, 5);
   },
 );

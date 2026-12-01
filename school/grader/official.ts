@@ -1,3 +1,6 @@
+import {benchChecks,readBench} from '../../src/putanje/stationWorksheet';
+import {readAttachments} from '../../src/putanje/physical';
+import {assessYear} from '../../src/putanje/yearGrading';
 import {gradeStation} from './grade4-official';
 import {gradeCollection} from './collection-official';
 import {optionalTrial} from '../../src/radni-listovi/pokusi';
@@ -40,7 +43,7 @@ export async function gradeJob(job:any,options:{root:string;compile?:boolean;cli
   // console transcript, score or binary from a browser chooses this report.
   const checker=createHash('sha256');
   try{
-    for(const file of ['official.mjs','official-child.mjs',...(['28H.1','28I.1','28J.1'].includes(job.checkerVersion)?['worksheet-child.mjs']:[]),'radio-child.mjs',...(['28B.1','28D.1','28E.1'].includes(job.checkerVersion)?['grade4-child.mjs']:[]),...(['28E.2','28C.1','26M.1','26C.1','26D.1','26H.1','26G.1','26F.1', '26E.1'].includes(job.checkerVersion)?['collection-child.mjs']:[])])checker.update(await readFile(resolve(root,'.build/school-grader',file)));
+    for(const file of ['official.mjs','official-child.mjs',...(['28H.1','28I.1','28J.1'].includes(job.checkerVersion)?['worksheet-child.mjs']:[]),'radio-child.mjs',...(['28B.1','28D.1','28E.1','29C.1'].includes(job.checkerVersion)?['grade4-child.mjs']:[]),...(['29B.1','29B.2','28E.2','28C.1','26M.1','26C.1','26D.1','26H.1','26G.1','26F.1', '26E.1'].includes(job.checkerVersion)?['collection-child.mjs']:[])])checker.update(await readFile(resolve(root,'.build/school-grader',file)));
     for(const file of ['machine.py','runtime/micropython.mjs','runtime/micropython.wasm','avr-examples.json','s3-examples.json','s3-core-lock.mjs','radio-examples.json'])checker.update(await readFile(resolve(root,'public',file)));
     for(const file of ['scripts/avr-compile.mjs','scripts/s3-compile.mjs','school/grader/compile-child.mjs','school/grader/s3-compile-child.mjs','vendor/arduino/lock.json'])checker.update(await readFile(resolve(root,file)));
   }catch{return {...base,checkerHash:digest('unavailable-checker:'+registry.checkerVersion),status:'technical_error',message:'Provjeravač nije potpuno instaliran. Bodovi nisu dodijeljeni.'};}
@@ -54,6 +57,23 @@ export async function gradeJob(job:any,options:{root:string;compile?:boolean;cli
     return {...base,status:'unsupported',message:'Provjeravač ne podržava ovu inačicu zadatka, cilja ili snimke.'};
   const failProgram=(message:string)=>({...base,status:'program_error',points:0,maxPoints:10,message,
     criteria:profile.criteria.map(c=>({...c,points:0,passed:false,explanation:message}))});
+  if(profile.kind==='physical-bench'){
+    try{
+      const doc=JSON.parse(job.projectJson),w=doc.work,contract=profile.contract;
+      if(doc.format!=='labos-putanje4'||doc.version!==1||doc.target!=='postaja4'||w?.format!==1||
+          !contract||w.path!==contract.path||w.unit!==contract.unit)return failProgram('Zapisnik ne odgovara dodijeljenoj postaji.');
+      const check=benchChecks(w.unit,readBench(w.bench,w.unit),readAttachments(w.attachments??[]),w.note);
+      const criteria=profile.criteria.map((c,i)=>{
+        const passed=i===0?check.complete:i===1?check.calculated:false;
+        const explanation=i===0?(passed?'Mjerna tablica ima tražene vrijednosti i oznake.':'Dopuni oznake i mjerne parove u traženoj jedinici.'):
+          i===1?(passed?'Rezultat odgovara predanoj tablici.':'Provjeri izračun prema predanim mjernim parovima.'):
+          i===2&&check.missing.length?'Treba priložiti: '+check.missing.join(', '):i===3&&!check.notePresent?'Nedostaje učenikovo obrazloženje.':'Čeka nastavnički pregled.';
+        return {...c,source:i<2?'automatic':'teacher',passed,points:passed?c.maxPoints:0,explanation};
+      });
+      return {...base,status:'evaluated',criteria,points:criteria.reduce((n,c)=>n+c.points,0),maxPoints:10,
+        stationEvidence:{missing:check.missing,notePresent:check.notePresent}};
+    }catch{return failProgram('Provjeri mjernu tablicu i priloge postaje.');}
+  }
   if(profile.kind==='grade4-station') return {...base,...await gradeStation(job,profile,root,options.timeoutMs),durationMs:Math.round(performance.now()-started)};
   if(profile.kind==='plc-panel'){
     try {
@@ -85,7 +105,12 @@ export async function gradeJob(job:any,options:{root:string;compile?:boolean;cli
       return {...base,status:limit?'execution_limit':'technical_error',points:null,message:limit?'Izvođenje je doseglo dopušteno ograničenje.':'Izolirana provjera pokusa nije dovršena.'};
     }
   }
-  if(profile.kind==='pilot-native')return {...base,...await gradeCollection(profile.contract!.parent!,project,job.seed,options,profile.contract!.version!,profile.taskKey),durationMs:Math.round(performance.now()-started)};
+  if(profile.kind==='annual-third'){
+    try {
+      return {...base,...await assessYear(profile.taskKey,project,(key,part,v)=>gradeCollection(key,part,job.seed,options,v,undefined,profile.taskKey.split('/')[1])),durationMs:Math.round(performance.now()-started)};
+    } catch(e) {return {...base,status:'technical_error',points:null,message:(e as Error).message};}
+  }
+  if(profile.kind==='pilot-native')return {...base,...await gradeCollection(profile.contract!.parent!,project,job.seed,options,profile.contract!.version!,profile.taskKey,undefined,profile.checkerVersion==='29B.2'),durationMs:Math.round(performance.now()-started)};
   if(profile.kind==='collection')return {...base,...await gradeCollection(profile.taskKey,project,job.seed,options,profile.contract?.version ?? 1),durationMs:Math.round(performance.now()-started)};
   try{
     const config=compileCircuit(project.circuit as any,target==='uno'||target==='nano'?'avr':'micropython');

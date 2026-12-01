@@ -1,3 +1,6 @@
+import {annualContext,noteFiles} from '../putanje/yearProject';
+import { nativeId } from '../dvosati/native';
+import { evidenceLabels, firstEvidence } from '../dvosati/firstLesson';
 import {SchoolNetworkEvidence} from './SchoolNetworkEvidence';
 import {networkSubmission} from '../network/submissionEvidence';
 import {labSaved} from '../lessons/CaptureButtons';
@@ -12,6 +15,9 @@ import {GradingReport} from './SchoolGrading';
 
 function evidenceSummary(work:SchoolWorkState) {
   const definition=work.assignment.task.definition, project=work.snapshot.project;
+  const year=annualContext(project);
+  if(year)return year.lesson.id+' · '+noteFiles.map((f,i)=>(i+1)+'. sat: '+(project.files[f]?.trim()?'upisan zapisnik':'nedostaje zapisnik')).join(' · ');
+  if(nativeId(project)==='C1-01') return evidenceLabels.map((l,i)=>l+' · '+firstEvidence(project,i)).join(' / ');
   if(definition.set==='urs-lv' && labIds.includes(definition.lessonId as LabId)) {
     return [1,2,3].map(n=>'P'+n+' '+(labSaved(definition.lessonId as LabId,project,n)?'spremljen':'nedostaje')).join(' · ');
   }

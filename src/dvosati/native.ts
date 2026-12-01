@@ -1,7 +1,9 @@
+import { firstCriteria } from './firstLesson';
 import { lessons } from './guide';
 import type { Project } from '../project/model';
 
 export const parent = {
+  'C1-01': 'V1.1',
   'IO1-11': 'V2.1',
   'IO1-12': 'V2.1',
   'IO1-13': 'V2.2',
@@ -16,7 +18,7 @@ export const parent = {
 export type NativeId = keyof typeof parent;
 export const nativeIds = Object.keys(parent) as NativeId[];
 export const forTrack = (track: string) =>
-  nativeIds.filter((k) => track === 'iot' || (track === 'us' && k.startsWith('C4')));
+  nativeIds.filter((k) => track === 'iot' || (track === 'us' && (k.startsWith('C4') || k === 'C1-01')));
 export function nativeId(p: Project): NativeId | undefined {
   try {
     const k = JSON.parse(p.files['zbirka.json']);
@@ -25,6 +27,7 @@ export function nativeId(p: Project): NativeId | undefined {
   } catch {}
 }
 const recipe: Record<NativeId, [string, string, string]> = {
+  'C1-01': ['poruka', 'hladno', 'toplo'],
   'IO1-11': ['pocetni.1', 'pocetni.2', 'pocetni.3'],
   'IO1-12': ['izmjena.1', 'izmjena.2', 'izmjena.3'],
   'IO1-13': ['pocetni.2', 'izmjena.1', 'izmjena.3'],
@@ -46,6 +49,7 @@ const special: Record<string, string> = {
   'promjena-b': 'Ista promjena potvrđena je na izlazu klijenta B.',
 };
 export const prompt: Record<NativeId, string> = {
+  'C1-01': 'Kako si po LED-u i servu prepoznao odluku modela?',
   'IO1-11': 'Koliko iznosi manje apsolutno odstupanje u tvojem referentnom paru (°C)?',
   'IO1-12': 'OPEN ima ID 11, CLOSE ID 12. Koji ID treba imati potvrda druge naredbe?',
   'IO1-13':
@@ -121,6 +125,7 @@ export function correct(id: NativeId, s: Sheet) {
     return (['M1', 'M2', 'M3'].filter((k) => !seen.has(k)).join(' ') || '0') === answer.replace(/\s+/g, ' ');
   }
   if (id === 'C4-05') return answer === 'OPEN';
+  if (id === 'C1-01') return false;
   const expected = {
     'IO1-11': Math.min(Math.abs(s.sensorA - s.reference), Math.abs(s.sensorB - s.reference)),
     'IO1-12': 12,
@@ -136,9 +141,10 @@ export function nativeProfile(
   track: string,
   id: NativeId,
   base: { criteria: { id: string; description: string }[]; contract: { version: number } },
+  dependencyCheck=false,
 ) {
   const keys = [...recipe[id], 'primjena'];
-  const criteria = keys.map((k, i) => ({
+  const criteria = id === 'C1-01' ? firstCriteria : keys.map((k, i) => ({
     id: k,
     description:
       k === 'primjena' ? prompt[id] : (special[k] ?? base.criteria.find((c) => c.id === k)!.description),
@@ -148,11 +154,13 @@ export function nativeProfile(
     criteria[2].description =
       'Pri pomaku +2 °C odredi najveće dopušteno sirovo očitanje za gornju granicu 125 °C.';
   }
+  const strict=id==='C4-05'&&dependencyCheck;
+  if(strict)criteria[2].description='Program B poziva istu učeničku biblioteku. U probnoj kopiji promjena funkcije mijenja izmjereni impuls otvorenog položaja.';
   return {
-    id: '28E-' + track + '-' + id + '@1',
+    id: strict?'29B-'+track+'-C4-05@2':(id === 'C1-01' ? '29A-' : '28E-') + track + '-' + id + '@1',
     taskKey: track + '/' + id,
     kind: 'pilot-native',
-    checkerVersion: '28E.2',
+    checkerVersion: strict?'29B.2':'28E.2',
     title: id + ' · ' + lessons[id].title,
     targets: ['micropython', 's3-cpp'],
     instructions: lessons[id].task,
@@ -160,7 +168,7 @@ export function nativeProfile(
     contract: {
       version: base.contract.version,
       parent: track + '/' + parent[id],
-      scenario: { source: 'pilot-replay' },
+      scenario: { source: strict?'second-client-dependency':'pilot-replay' },
       limits: { cpuSecondsPerTrial: 58, outputBytes: 1048576, wallMsPerTrial: 65000 },
     },
   };

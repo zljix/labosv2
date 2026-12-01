@@ -3,7 +3,7 @@ export type PilotId = keyof typeof lessons;
 export const isPilot = (id: string): id is PilotId => Object.hasOwn(lessons, id);
 export const isStation = (id: string): id is Extract<PilotId, `Z5.${string}` | `U9.${string}`> =>
   isPilot(id) && /^(Z5|U9)\./.test(id);
-export const isThird = (id: string): id is PilotId => isPilot(id) && /^(IO1|C4)-/.test(id);
+export const isThird = (id: string): id is PilotId => isPilot(id) && /^(IO1|C1|C4)-/.test(id);
 export { lessons };
 export const phases = [
   '0–10 min · Predviđanje',
@@ -14,6 +14,12 @@ export const phases = [
 ];
 // The middle three instructions are specific to the apparatus and the evidence expected.
 export const steps: Record<PilotId, [string, string, string, string]> = {
+  'C1-01': [
+    'Serijski izlaz prikazuje poruke pločice. Temperaturni senzor mjeri ulaz, a LED i servo pokazuju odluku programa.',
+    'Pokreni P0 i pročitaj početni ispis. Predvidi što će se promijeniti kad u programu urediš tekst poruke.',
+    'Upiši vlastitu poruku, ponovno pokreni program i zabilježi ispis. Na kraju prvog sata spremi školsku reviziju. Nakon nastavka otvori drugi dio.',
+    'Pokreni model. Na senzoru zadaj prvo 25 °C pa 28 °C. Pri svakom očitanju usporedi odluku u ispisu s LED-om i servom te zabilježi dokaz.',
+  ],
   'IO1-11': [
     'Referenca je poznata vrijednost. Odstupanje je očitanje umanjeno za referencu. ID uzorka označuje jedno mjerenje.',
     'Na mjernoj postaji izračunaj odstupanje obaju senzora od iste reference. Zatim u HTTP simulatoru pokreni čvor i očitaj ID prvog uzorka.',

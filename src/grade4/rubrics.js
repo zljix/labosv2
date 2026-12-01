@@ -147,6 +147,17 @@ const checks = {
     'Nakon otvaranja baze vremenski filtar i uređaj vraćaju upravo traženi uzorak.',
   ],
 };
+// The index for each consecutive dvosat selects one of its parent topic’s three checks.
+const focusByPart = {
+  Z1: [0, 2], Z2: [0, 2, 2], Z3: [0, 2], Z4: [0, 1], Z6: [0, 1, 2, 2],
+  U1: [1, 2], U2: [0, 1], U3: [0, 2], U4: [0], U5: [0, 2], U6: [0, 1, 0], U7: [0], U8: [1, 0, 2],
+  I1: [1, 2], I2: [0, 1, 2], I3: [0, 1, 2, 2], I4: [0, 2], I5: [0, 1, 2], I6: [0, 1],
+  I7: [0, 1, 2, 2], I8: [1, 0, 2, 1], I9: [1, 2, 0], I10: [0, 1], I11: [1, 2, 0], I12: [0, 1, 2], I13: [2, 0, 1], I14: [0, 2],
+};
+export function annualFocus(unit) {
+  const [topic, part] = unit.split('.');
+  return focusByPart[topic]?.[Number(part)-1];
+}
 /** @returns {{id:string,description:string,maxPoints:number}[]} */
 export function criteriaFor(unit) {
   if(Object.hasOwn(stationCriteria,unit))return stationCriteria[unit].map((description,i)=>({id:['postupak','usporedba','provjera','odgovor'][i],description,maxPoints:[2,3,3,2][i]}));
@@ -155,6 +166,19 @@ export function criteriaFor(unit) {
     {id:'granice',maxPoints:3,description:'Za 0 % i 100 % predviđaš prihvat i novi broj zapisa.'},
     {id:'odbijanje',maxPoints:3,description:'Za 101 % i negativnu vlagu predviđaš odbijanje i očuvan broj zapisa.'},
     {id:'dohvat',maxPoints:2,description:'Nakon odbijanja ponovno čitaš raniji uzorak, predviđaš ishod i ispravno tumačiš očuvanje podataka.'},
+  ];
+  if(unit==='I6.1')return [
+    {id:'dohvat',maxPoints:3,description:'Pokus A dohvaća postojeće mjerenje prema ID-u i vraća podatke iz početne baze.'},
+    {id:'upis',maxPoints:3,description:'Pokus B šalje novi broj. API odgovara statusom 201 i sprema upravo jedan novi redak.'},
+    {id:'ocuvanje',maxPoints:2,description:'Nakon POST-a svi raniji retci ostaju sačuvani i raniji se ID ponovno može dohvatiti.'},
+    {id:'provjera',maxPoints:2,description:'Ponovni GET novog ID-a vraća spremljenu vrijednost, uređaj, jedinicu i vrijeme.'},
+  ];
+  const focus=annualFocus(unit);
+  if(focus!==undefined)return [
+    {id:'pokus',maxPoints:2,description:'Spremljen je barem jedan pokus koji poslužitelj može izvesti.'},
+    {id:'ishod',maxPoints:4,description:checks[unit.split('.')[0]][focus]},
+    {id:'ponavljanje',maxPoints:2,description:'Oba se pokusa izvode, ulazi ili program se razlikuju, a B odgovara predanom izvoru.'},
+    {id:'usporedba',maxPoints:2,description:'Usporedba ponovljenih pokusa potvrđuje razliku u ishodu.'},
   ];
   const pair =
     unit === 'U9'
@@ -169,6 +193,11 @@ export function criteriaFor(unit) {
   }));
 }
 export function schoolProfile(path, unit, title) {
+  if(annualFocus(unit)!==undefined)return {
+    id:'29C-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'29C.1',
+    title:unit+' · '+title,targets:['postaja4'],instructions:'Izvedi zadatak dvosata i zabilježi pokuse A i B. Nastavnik zasebno pregledava zapisnik.',
+    criteria:criteriaFor(unit),contract:{version:1,station:'postaja4',path,unit,suite:'29C.1',
+      scenario:{topic:unit.split('.')[0],focus:annualFocus(unit)},limits:{projectBytes:2097152,outputBytes:65536,runMs:35000}}};
   if(Object.hasOwn(stationCriteria,unit))return {
     id:'28E-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'28E.1',title:unit+' · '+title,
     targets:['postaja4'],instructions:'Izvedi pokuse i odgovori na samostalnu provjeru. Poslužitelj ponavlja zapise iz tvoje predaje.',

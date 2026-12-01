@@ -1,5 +1,43 @@
 # Školska predaja i automatsko ocjenjivanje
 
+## Etapa 29E · Mjerenje u učionici
+
+Na školskoj stranici otvori **Izmjeri trajanje dvosata** (pilot.html). U uzorak ulaze C1-01, V2.1, V4.2, I6.1, URS LV03, PLC01 i fizička postaja Š-Z1.1. Za svaki pokušaj odaberi dvosat i vrstu **Stvarni učenički pilot**. Upiši šifru učenika bez imena te stvarni uređaj i preglednik.
+
+Mjeri minute čitanja upute, vođenog izvođenja, samostalnog rada i predaje. Zaustavi mjerenje tijekom odmora. Prijelaz u novu fazu ujedno završava prethodnu. Ako faza nije započela, upiši 0. Kada je učeniku trebala pomoć, navedi korak i što mu je pomoglo. Ako je rad prekinut, zabilježi prepreku i odaberi taj ishod.
+
+Preuzmi pojedinačni JSON zapis. U odjeljku za pregled odaberi sve datoteke koje želiš usporediti. Za dvosat dulji od 90 minuta pronađi korak na kojem se trošilo vrijeme, doradi uputu i izvedi novo mjerenje. U novom zapisu odaberi ponovljeno mjerenje i opiši promjenu. Sačuvaj oba zapisa. Učenička mjerenja počinju prvim stvarnim izvođenjem u razredu.
+
+## Etapa 29D · Praktični rad na školskoj postaji
+
+U školskom katalogu odaberi putanju i oznaku koja počinje sa Š-. Svaka od 63 dodjele prikazuje opremu, mjernu točku, jedinicu i dokaz rada. Učenik unosi očekivane i opažene vrijednosti, računa rezultat i objašnjava opažanja. Priloge dodaje izravno u postaju (do 3 MiB ukupno). Word je dodatna mogućnost.
+
+U Š-Z1.1 dodirni tri označena mjesta na zaslonu. Prepiši sirove koordinate X i Y s digitalizatora. Od najvećeg X oduzmi najmanji X. Priloži shemu i fotografiju kao dva označena dokaza. U Š-U9.2 ponovi isti niz podražaja u simulaciji i na stvarnom releju prije i nakon promjene praga. Za svaki uvjet prebroji preklapanja u oba traga i izračunaj najveće apsolutno odstupanje.
+
+Poslužitelj provjerava mjernu tablicu (2 boda) i izračun (2 boda). Za zaključanu reviziju nastavnik u pregledu otvara priloge, zatim u povratnim informacijama odabire „Potvrdi kriterije praktičnog rada”. Dodjeljuje do 4 boda za izvedbu i dokaze te do 2 boda za obrazloženje. Konačna ocjena čeka taj pregled. Za dopunu odaberi zaključanu predaju i upiši što treba popraviti. Učenik u novom pokušaju dobiva prethodni rad i razlog dopune. Pri pregledu nove predaje otvori „Usporedi s izvornom zaključanom predajom”. Izvještaj sadrži konačni zbroj i podrijetlo bodova.
+
+## Etapa 29C · Školske dodjele četvrtog razreda
+
+Odaberi godišnji dvosat po oznaci. IoT 2 obuhvaća 57 simuliranih dvosata. US 2 obuhvaća 36 simuliranih dvosata i šest redovnih PLC vježbi (01, 02, 03, 04, 05 i 10). Na zajedničkim Z vježbama svaka putanja ima vlastitu predaju. Pokusi i bodovi vode se zasebno.
+
+Za nastavak I5.3 u I6.1 učenik najprije zaključava I5.3 s pripremljenom bazom. U I6.1 otvara „Nastavi projekt iz I5.3” i odabire „Preuzmi moju školsku predaju iz I5.3”. Prijava na drugom računalu daje pristup istoj predaji. Za samostalan početak učenik odabire „Učitaj početni primjer s dva mjerenja”. Preuzimanje otvara kopiju modela, programa API-ja, pokusa ORM-a i baze.
+
+U tablici treba pronaći raniji ID i poslati GET /mjerenja/ID. Taj se zahtjev bilježi kao A. Zatim treba poslati novi broj metodom POST na /mjerenja, zabilježiti B i dohvatiti oba zapisa. Provjeravač ponavlja zahtjeve na kopiji baze iz odabrane školske predaje ili na početnom primjeru. Nastavnik u prethodnoj predaji i dalje može otvoriti zaključanu reviziju i ocjenu.
+
+## Etapa 29B · Sve školske dodjele trećeg razreda
+
+U godišnjem pregledu odaberi putanju i oznaku termina. Svaka putanja ima 38 dodjela po 90 minuta. Nastavnik objavljuje zadatak za odabranu pločicu ESP32-S3 i jezik. Učenik na prvom satu sprema pokus, upisuje opažanja i provjerava spremanje u odjeljku Moj rad. Na drugom satu ponovno otvara istu dodjelu. Tipka „Otvori dio” vraća pripadni sklop i izvorni program. US1-20 sadrži HTTP, MQTT i demonstraciju prototipa.
+
+Rubrika novog dvosata vrednuje funkcionalne dokaze s ukupno osam bodova te primjenu na brojčanom primjeru s dva boda. Učenik može preuzeti Word sa zapisnikom obaju sati i priložiti ga pri zaključavanju. U pregledu predaje nastavnik vidi zapise, pojedinačne kriterije i predane programe. Stvarno mjerenje, obrazloženje izbora i samostalnost demonstracije provjerava nastavnik.
+
+U izvještaju „Bodovi po temama trećeg razreda” cijela izvorna tema nosi ukupno 10 bodova. Konačni rezultat dvosata pridonosi svakoj pripadnoj temi razmjerno broju njezinih sati. Prikaz razlikuje vrednovane sate i puni fond. Ako je isti termin dodijeljen više puta, izvoz uzima posljednju zaključanu predaju u odabranom opsegu.
+
+## Etapa 29A · Prvi dvosat trećeg razreda
+
+Na školskoj stranici preuzmi pregled svih 238 termina. U stupcu „Školska predaja” vidi se ima li termin zasebnu dodjelu ili odgovarajuću izvornu temu. Za prvi dvosat objavi C1-01 u Internetu stvari 1 ili Ugradbenim sustavima 1 i odaberi MicroPython ili Arduino/C++ na ESP32-S3. Za izmijenjeni C++ izvor uključi školski prevoditelj.
+
+Učenik na prvom satu uređuje poruku, ponovno pokreće pločicu i sprema ispis u školsku reviziju. Na drugom satu nastavlja istu dodjelu, otvara V1.1 te redom zadaje 25 °C i 28 °C. Sprema svaki dokaz, preuzima Word i zaključava predaju. Nastavnik u snimci odabrane revizije vidi istu poruku, dvije temperature, odluke i stanja izlaza. Rubrika daje 4 boda za poruku i po 3 za svaki pokus s temperaturom.
+
 ## Labos 0.18.0-beta.16 · Završetak izbornih pokusa (28P)
 
 Svih 17 izbornih dvosata ima rubriku od 10 bodova. Za OP-01 do OP-09 u uputama odaberi „Pokreni mjerni slijed”. Simulator izvodi spremljeni program uz zadane pobude. Usporedi rezultate po fazama, upiši zaključak i preuzmi Word. Školski provjeravač zasebno izvodi predanu inačicu. U mjerenjima s promjenjivom pobudom očitaj vrijednost iz svojeg zapisa.

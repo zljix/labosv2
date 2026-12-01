@@ -4,7 +4,8 @@ namespace Labos;
 
 function reviewValue(array $r): array
 {
-    return ['id'=>(int)$r['id'], 'attemptId'=>(int)$r['attempt_id'], 'revision'=>(int)$r['revision'], 'action'=>$r['action'],
+    $breakdown=json_decode($r['original_grading']??'{}',true)['stationScores']??null;
+    return ($breakdown===null?[]:['stationScores'=>$breakdown])+['id'=>(int)$r['id'], 'attemptId'=>(int)$r['attempt_id'], 'revision'=>(int)$r['revision'], 'action'=>$r['action'],
         'points'=>$r['points'] === null ? null : (float)$r['points'], 'maxPoints'=>$r['max_points'] === null ? null : (int)$r['max_points'],
         'reason'=>$r['reason'], 'author'=>['id'=>(int)$r['author_id'], 'displayName'=>$r['author_name']], 'createdAt'=>utcTime($r['created_at'])];
 }
@@ -18,6 +19,7 @@ function teacherReview(\PDO $pdo, int $id, int $revision): ?array
 function attachTeacherReview(array $grading, ?array $review): array
 {
     if ($review) $grading['teacherReview'] = $review;
+    if(isset($grading['stationReviewPending']) && isset($review['stationScores']))$grading['stationReviewPending']=false;
     if (isset($grading['gradeScale'])) {
         $corrected = ($review['action'] ?? '') === 'correct';
         $grading['grade'] = gradeFromPoints($corrected ? $review['points'] : $grading['points'],
@@ -52,24 +54,43 @@ function addWorkReview(\PDO $pdo, array $actor, array $body): array
     if (!in_array($action,['comment','correct','restore'],true) || !is_string($key) || !preg_match('/^[A-Za-z0-9-]{16,80}$/D',$key)
         || !is_int($body['expectedReviewId']??null) || $body['expectedReviewId']<0) fail(422,'review','Pošalji vrstu zapisa, stanje pregleda i jedinstvenu oznaku.');
     $points = $body['points']??null;
-    if ($action==='correct' && ((!is_int($points)&&!is_float($points)) || !is_finite((float)$points) || $points<0 || abs($points*100-round($points*100))>0.000001)) fail(422,'points','Bodovi moraju biti nenegativan broj s najviše dvije decimale.');
+    $station=($body['stationScores']??null);
+    if ($station!==null && (!$station instanceof \stdClass || count((array)$station)!==2 || !is_int($station->izvedba??null) ||
+        $station->izvedba<0 || $station->izvedba>4 || !is_int($station->tumacenje??null) || $station->tumacenje<0 || $station->tumacenje>2 ||
+        $action!=='correct' || $points!==null))fail(422,'station_scores','Unesi bodove za izvedbu (0–4) i obrazloženje (0–2).');
+    if ($action==='correct' && $station===null && ((!is_int($points)&&!is_float($points)) || !is_finite((float)$points) || $points<0 || abs($points*100-round($points*100))>0.000001)) fail(422,'points','Bodovi moraju biti nenegativan broj s najviše dvije decimale.');
     if ($action!=='correct' && $points!==null) fail(422,'points','Komentar i povrat automatskih bodova nemaju nove bodove.');
-    return transaction($pdo,function() use($pdo,$actor,$w,$body,$revision,$action,$key,$reason,$points) {
+    return transaction($pdo,function() use($pdo,$actor,$w,$body,$revision,$action,$key,$reason,$points,$station) {
         $actor=lockActor($pdo,$actor); requireStaff($actor); schoolClass($pdo,$actor,$w['class_id'],true,true);
         query($pdo,'SELECT id FROM school_attempts WHERE id=? FOR UPDATE',[$w['id']])->fetch();
         if (!query($pdo,'SELECT 1 FROM work_snapshots WHERE attempt_id=? AND revision=?',[$w['id'],$revision])->fetchColumn()) fail(404,'revision_missing','Ta snimka ne postoji.');
+        $rubric=gradingContext($pdo,(int)$w['id'])['rubric'];
+        $physical=($rubric['checkerVersion']??'')==='29D.1';
+        if(($station!==null && !$physical)||($physical && $action==='correct' && $station===null))fail(422,'station_scores','Koristi kriterije objavljene rubrike.');
         $same=query($pdo,'SELECT * FROM work_reviews WHERE author_id=? AND request_key=?',[$actor['id'],$key])->fetch();
         if ($same) {
-            if ((int)$same['attempt_id']!==(int)$w['id'] || (int)$same['revision']!==$revision || $same['action']!==$action || $same['reason']!==$reason || ($points===null ? $same['points']!==null : (float)$same['points']!==(float)$points)) fail(409,'request_reused','Oznaka već pripada drugom zapisu.');
+            $priorScores=json_decode($same['original_grading'],true)['stationScores']??null;
+            if ((int)$same['attempt_id']!==(int)$w['id'] || (int)$same['revision']!==$revision || $same['action']!==$action || $same['reason']!==$reason ||
+                ($station!==null ? ($priorScores===null || $priorScores['izvedba']!==$station->izvedba || $priorScores['tumacenje']!==$station->tumacenje) :
+                 ($priorScores!==null || ($points===null ? $same['points']!==null : (float)$same['points']!==(float)$points))))
+                fail(409,'request_reused','Oznaka već pripada drugom zapisu.');
             return workFeedback($pdo,$actor,$w['id'],$revision);
         }
         $last=(int)query($pdo,'SELECT COALESCE(MAX(id),0) FROM work_reviews WHERE attempt_id=? AND revision=?',[$w['id'],$revision])->fetchColumn();
         if ($last!==$body['expectedReviewId']) fail(409,'review_conflict','Drugi je nastavnik dopunio pregled. Osvježi povijest prije spremanja.');
-        $rubric=gradingContext($pdo,(int)$w['id'])['rubric'];
         // A correction never invents a maximum for an unscored task.
         $max=$rubric['maxPoints']??null;
         if ($action==='correct' && (!is_int($max) || $points>$max)) fail(422,'points','Korekcija mora biti unutar objavljenog bodovnog maksimuma.');
         $original=snapshotGrading($pdo,(int)$w['id'],$revision); unset($original['teacherReview']);
+        if($station!==null){
+            $evidence=$original['report']['stationEvidence']??null;
+            if($w['status']!=='locked'||(int)$w['current_revision']!==$revision||!is_array($evidence)||$original['status']!=='evaluated')
+                fail(409,'station_pending','Zaključi predaju i pričekaj provjeru podataka te revizije.');
+            if(($station->izvedba>0 && $evidence['missing'])||($station->tumacenje>0 && !$evidence['notePresent']))
+                fail(422,'station_evidence','Za bodove izvedbe potrebni su traženi prilozi, a za tumačenje učenikovo obrazloženje.');
+            $original['stationScores']=(array)$station;
+            $points=$original['automaticPoints']+$station->izvedba+$station->tumacenje;
+        }
         query($pdo,'INSERT INTO work_reviews (attempt_id,revision,action,points,max_points,reason,original_grading,previous_review_id,author_id,request_key) VALUES (?,?,?,?,?,?,?,?,?,?)',
             [$w['id'],$revision,$action,$points,$max,$reason,json_encode($original,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),$last?:null,$actor['id'],$key]);
         audit($pdo,(int)$actor['id'],(int)$w['student_id'],'work.reviewed',['reviewId'=>(int)$pdo->lastInsertId(),'attemptId'=>(int)$w['id'],'revision'=>$revision,'action'=>$action,'points'=>$points,'reason'=>$reason]);
@@ -120,10 +141,10 @@ function achievementReport(\PDO $pdo,array $actor,array $filter): array
         $points=($correction['action']??'')==='correct' ? $correction['points'] : $g['points'];
         $max=($correction['action']??'')==='correct' ? $correction['maxPoints'] : ($g['maxPoints']??null);
         $rows[]=['student'=>['id'=>$uid,'username'=>$pair['username'],'displayName'=>$pair['display_name']],
-            'assignment'=>['id'=>$aid,'code'=>$a['task']['definition']['code'],'title'=>$a['task']['definition']['variantTitle'],'version'=>$a['task']['version'],'target'=>$a['target']],
+            'assignment'=>['id'=>$aid,'set'=>$a['task']['definition']['set'] ?? null,'code'=>$a['task']['definition']['code'],'title'=>$a['task']['definition']['variantTitle'],'version'=>$a['task']['version'],'target'=>$a['target']],
             'status'=>!$w?'not_started':($w['status']==='in_progress' && (int)$w['attempt_number']>1?'reopened':$w['status']),
             'currentAttempt'=>$w?workSummary($w):null,'submission'=>$s?submissionValue($s,$g):null,
-            'assessment'=>['grade'=>$g['grade']??null,'points'=>$points,'maxPoints'=>$max,'source'=>($correction['action']??'')==='correct'?'teacher':($points===null?'pending':'automatic'),'grading'=>$g],
+            'assessment'=>['grade'=>$g['grade']??null,'points'=>$points,'maxPoints'=>$max,'source'=>($correction['action']??'')==='correct'?(isset($correction['stationScores'])?'mixed':'teacher'):($points===null?'pending':'automatic'),'grading'=>$g],
             'selection'=>$selection?['id'=>(int)$selection['id'],'submissionId'=>$sid?(int)$sid:null,'reason'=>$selection['reason'],'author'=>$selection['author_name'],'selectedAt'=>utcTime($selection['selected_at'])]:null];
     }
     return ['class'=>$c,'rows'=>$rows,'hasMore'=>$more,'next'=>$more?['afterAssignment'=>(int)end($pairs)['assignment_id'],'afterStudent'=>(int)end($pairs)['student_id']]:null,'serverTime'=>gmdate('Y-m-d\TH:i:s\Z')];

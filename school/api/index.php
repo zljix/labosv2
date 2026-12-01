@@ -29,6 +29,7 @@ try {
         'create-invite' => 'POST', 'revoke-invites' => 'POST', 'register' => 'POST', 'join-class' => 'POST', 'review-join' => 'POST', 'my-requests' => 'GET',
         'catalog' => 'GET', 'task-versions' => 'GET', 'publish-task' => 'POST', 'assignments' => 'GET', 'assignment' => 'GET', 'create-assignment' => 'POST', 'assignment-availability' => 'POST', 'begin-attempt' => 'POST', 'save-work' => 'POST', 'attempt' => 'GET', 'attempt-revisions' => 'GET', 'class-work' => 'GET'];
     $routes['compiler-capabilities']='GET'; $routes['compile']='POST'; $routes['compile-status']='GET'; $routes['cancel-compile']='POST';
+    $routes['previous-project'] = 'GET';
     $routes['finish-attempt'] = 'POST';
     $routes['submission-word'] = 'GET';
     $routes['reopen-attempt'] = 'POST';
@@ -48,6 +49,7 @@ try {
         Labos\csrf($config);
         if (strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0])) !== 'application/json') Labos\fail(415, 'content_type', 'Pošalji JSON zahtjev.');
         $limit = in_array($action, ['preview-students', 'import-students'], true) ? 65536 : (in_array($action, ['save-work','compile'], true) ? 3200000 : ($action === 'publish-task' ? 24576 : ($action === 'review-work' ? 16384 : 8192)));
+        if ($action === 'save-work') $limit=5300000;
         if ($action === 'finish-attempt') $limit=16800000;
         if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > $limit) Labos\fail(413, 'body_size', 'Zahtjev je prevelik.');
         $raw = file_get_contents('php://input', false, null, 0, $limit + 1);
@@ -106,6 +108,7 @@ try {
     if ($action === 'assignment') respond(200, ['assignment' => Labos\readAssignment($pdo, $actor, $_GET['id'] ?? null, true), 'user' => Labos\publicUser($actor)]);
     if ($action === 'create-assignment') respond(201, ['assignment' => Labos\createAssignment($pdo, $actor, $body)]);
     if ($action === 'assignment-availability') { Labos\setAssignmentAvailability($pdo, $actor, $body); respond(200, ['message' => 'Dostupnost vježbe je spremljena.']); }
+    if ($action === 'previous-project') respond(200, Labos\previousProject($pdo,$actor,$_GET['id'] ?? null));
     if ($action === 'begin-attempt') respond(200, Labos\beginAttempt($pdo, $actor, $body));
     if ($action === 'save-work') respond(200, ['saved' => Labos\saveAttempt($pdo, $actor, $body)]);
     if ($action === 'finish-attempt') respond(200, Labos\finishAttempt($pdo, $actor, $body));

@@ -20,7 +20,7 @@ import {practices,type ExerciseId,type Practice} from './collectionPlans';
 import type {Edition} from './IotUsPilot';
 import type {Track} from './IotUsCatalog';
 
-export interface PracticeKey {yearId?:string;yearTrack?:Track;pilotId?:NativeId;track:Track;exercise:ExerciseId;edition:Edition}
+export interface PracticeKey {annualId?:string;yearId?:string;yearTrack?:Track;pilotId?:NativeId;track:Track;exercise:ExerciseId;edition:Edition}
 export function readPractice(project:Project):PracticeKey|undefined{
   try{
     const k=JSON.parse(project.files['zbirka.json']);
@@ -111,6 +111,15 @@ export async function createPractice(k:PracticeKey, options:{withBuild?:boolean;
     const compiled=JSON.parse(await source(student ? 'biblioteka/pocetni-a.json' : folder+'/pocetni'+suffix+'.json'));
     await validateArtifact(project,compiled);
     project.files[S3_BUILD_FILE]=JSON.stringify(compiled);
+  }
+  if(k.pilotId==='C1-01'){
+    project.files['c1-model.txt']=project.files[project.entryFile];
+    project.files[project.entryFile]=await source('console/main.'+ext);
+    if (!mp && options.withBuild !== false) {
+      const boot = JSON.parse(await source('model/c1-poruka.json'));
+      await validateArtifact(project,boot);
+      project.files[S3_BUILD_FILE] = JSON.stringify(boot);
+    }
   }
   if(k.pilotId)project.title=k.pilotId+' · '+dvosati[k.pilotId].title+' · '+k.edition;
   const yearly=k.yearId&&thirdLesson(k.yearTrack??k.track,k.yearId);

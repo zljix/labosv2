@@ -1,4 +1,4 @@
-import {fourthLesson} from '../putanje/plan';
+import {fourthLesson, fourthYear, type FourthLesson} from '../putanje/plan';
 import { lessons, isStation } from '../dvosati/guide';
 import { course as plcCourse } from '../plc/course';
 
@@ -378,23 +378,33 @@ export const humidityUnit: Unit = {
   task: 'Predvidi odgovor i broj zapisa, pošalji uzorke te ponovno dohvati ranije prihvaćeni uzorak.',
   proof: 'Dnevnik zahtjeva s predviđanjima, odgovorima, brojem zapisa i zaključkom o ranijem uzorku.',
 };
-export const assignableUnits = (path: PathId) => courses[path].flatMap(u => {
+export const topicUnits = (path: PathId) => courses[path].flatMap(u => {
   const children: Unit[] = Object.keys(lessons).filter(isStation).filter(id=>id.startsWith(u.id+'.')).map(id=>({
     ...u,id,title:lessons[id].title,task:lessons[id].task,proof:lessons[id].proof,sim:2,work:2
   }));
   if(u.id==='Z5')children.push(humidityUnit);
   return [u,...children.sort((a,b)=>a.id.localeCompare(b.id))];
 });
-export function pathUnit(path:PathId,id:string){
- const existing=assignableUnits(path).find(l=>l.id===id);
- if(existing)return existing;
- const l=fourthLesson(path,id);
- if(!l||l.kind==='plc')return undefined;
+function annualUnit(path:PathId,l:FourthLesson):Unit {
+ const id=l.id;
  const topic=byId.get(l.first),other=byId.get(l.second);
  return {id,title:l.title,group:l.kind==='postaja'?'Školska postaja':topic!.group,
-   outcomes:[...new Set([topic?.outcomes,other?.outcomes].filter(Boolean))].join(' · ')||'PLC panel R4',
+   outcomes:l.outcomes || [...new Set([topic?.outcomes,other?.outcomes].filter(Boolean))].join(' · ')||'PLC panel R4',
    sim:l.kind==='postaja'?0:2,work:2,hours:{[path]:String(l[path])},concept:topic?.concept??'Pokus na školskom PLC panelu prema radnom nalogu.',
    task:l.task,proof:l.proof} satisfies Unit;
+}
+const schoolUnits = (path:PathId) => {
+  const topics = topicUnits(path);
+  const known = new Set(topics.map(u=>u.id));
+  return [...topics, ...fourthYear(path).filter(l=>l.kind!=='plc'&&!known.has(l.id)).map(l=>annualUnit(path,l))];
+};
+const catalog = {iot2: schoolUnits('iot2'), us2: schoolUnits('us2')};
+export const assignableUnits = (path:PathId) => catalog[path];
+export function pathUnit(path:PathId,id:string) {
+  const existing=catalog[path].find(u=>u.id===id);
+  if(existing)return existing;
+  const lesson=fourthLesson(path,id);
+  if(lesson?.kind==='postaja')return annualUnit(path,lesson);
 }
 export const plcRequired = ['PLC01', 'PLC02', 'PLC03', 'PLC04', 'PLC05', 'PLC10'];
 export const plcLessons = plcCourse;

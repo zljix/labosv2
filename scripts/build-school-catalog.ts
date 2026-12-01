@@ -1,8 +1,10 @@
+import {benchSpec,stationKey} from '../src/putanje/stationWorksheet';
+import {yearCoverageCsv} from './year-school-coverage';
 import {worksheetWord} from '../src/radni-listovi/word';
 import {createStandalone,projects} from '../src/lessons/catalogProjects';
 import {worksheetFor,starterCodes,starterFile,stages} from '../src/radni-listovi/catalog';
 import {assignableUnits,pathNames} from '../src/grade4/catalog';
-import {fresh} from '../src/grade4/drafts';
+import {fresh,previousProjectUnit} from '../src/grade4/drafts';
 import {documentOf} from '../src/grade4/school';
 import {schoolCollections} from './collection-school-starters';
 import {planFor} from '../src/plc/lessonPlan';
@@ -96,11 +98,11 @@ try {
   }
   for (const path of ['iot2','us2'] as const) {
     for (const u of assignableUnits(path)) {
-      const key=path+'/'+u.id, filename=path+'-'+u.id+'.json';
+      const key=stationKey(path,u.id), spec=benchSpec(u.id),filename=key.replace('/','-')+'.json';
       writeFileSync(resolve(directory,filename),JSON.stringify(documentOf(fresh(path,u.id),'starter-'+path+'-'+u.id)));
       entries.push({set:path,key,lessonId:u.id,variantId:u.id,code:u.id,title:pathNames[path]+' · 4. razred',
-        variantTitle:u.title,goal:u.task,minutes:u.sim*45,before:u.concept,concepts:[[u.group,u.concept]],
-        change:u.task,fault:'Ispitaj granični slučaj i zabilježi opaženi rezultat.',expected:u.proof,
+        previousUnit:previousProjectUnit(path,u.id),variantTitle:u.title,goal:u.task,minutes:spec?90:u.sim*45,before:spec?spec.equipment+' · '+spec.point+' ('+spec.unit+')':u.concept,concepts:[[u.group,u.concept]],
+        change:u.task,...(spec?{bench:spec}:{}),fault:'Ispitaj granični slučaj i zabilježi opaženi rezultat.',expected:u.proof,
         questions:[u.proof],criteria:u.id.includes('.')?gradingSupport(key,'postaja4').criteria.map(c=>c.description):['Funkcionalna učenička izmjena.','Ponovljiv pokus i granični slučaj.','Obrazloženje i dokaz iz vježbe.'],
         targets:['postaja4'],templates:{postaja4:filename},wordHashes:[],gradingSupport:{postaja4:gradingSupport(key,'postaja4')}});
     }
@@ -136,4 +138,5 @@ writeFileSync(resolve(directory,'catalog.json'),JSON.stringify({format:'labosv2-
   gradingSummary:gradingCoverage(JSON.parse(readFileSync('package.json','utf8')).version).summary,
   introductorySummary:gradingCoverage(JSON.parse(readFileSync('package.json','utf8')).version).introductorySummary,
   targets:{postaja4:'Simulirana postaja · 4. razred',...Object.fromEntries(Object.entries(ursTargets).map(([key,t])=>[key,t.label])),'plc-lad':'PLC · LAD','plc-fbd':'PLC · FBD','plc-choice':'LAD ili FBD po izboru učenika'},entries},null,2)+'\n');
-console.log('Školski katalog: 67 URS varijanti, 5 uvodnih, 34 IoT 1, 30 US 1, 17 URS laboratorijskih, 10 PLC vježbi, 20 tema IoT 2 i 15 tema US 2, s dvosatima za teme Z5 i U9.');
+writeFileSync('public/Pokrivenost_godisnjih_dvosata.csv',yearCoverageCsv(entries));
+console.log('Školski katalog · '+entries.length+' dodjela.');

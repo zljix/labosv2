@@ -60,7 +60,9 @@ export function IotUsCatalog({track, busy, open, simulate, initialEdition, initi
   const pilot=id==='P0'||id==='V1.4'||id==='V2.1'||id==='V3.1';
   return <section className="urs-catalog" aria-label={tracks[track]}>
     <h3>{tracks[track]} · 3. razred</h3>
-    <div className="urs-filters"><label>Dvosat · 90 min<select value={current.id} onChange={e=>setChoice(e.target.value)}>{year.map(l=><option key={l.id} value={l.id}>{l[track]}. {l.id} · {l.title}</option>)}</select></label><button disabled={busy} onClick={()=>simulate(pilotId?{track,exercise:parent[pilotId],edition,pilotId}:{...parts(track,current)[0],yearTrack:track,yearId:current.id,edition})}>Otvori dvosat · {edition}</button></div>
+    <div className="urs-filters"><label>Dvosat · 90 min<select value={current.id} onChange={e=>setChoice(e.target.value)}>{year.map(l=><option key={l.id} value={l.id}>{l[track]}. {l.id} · {l.title}</option>)}</select></label><button disabled={busy} onClick={()=>simulate(pilotId && pilotId !== 'C1-01'?{track,exercise:parent[pilotId],edition,pilotId}:{...parts(track,current)[0],yearTrack:track,yearId:current.id,edition})}>Otvori dvosat · {edition}</button>
+      {!pilotId && <button disabled={busy} onClick={()=>simulate({track,exercise:parts(track,current)[0].exercise,edition,annualId:current.id})}>Otvori dvosat sa školskom rubrikom</button>}
+      {pilotId==='C1-01' && <button disabled={busy} onClick={()=>simulate({track,exercise:parent[pilotId],edition,pilotId})}>Otvori C1-01 sa zajedničkim zapisnikom</button>}</div>
     <p>{current.task}</p>
     <div className="urs-filters"><label>Programska izvedba <select value={edition} onChange={event => {setEdition(event.target.value as Edition);remember('edition',event.target.value)}}>
       <option>MicroPython</option><option value="Arduino">Arduino/C++</option>

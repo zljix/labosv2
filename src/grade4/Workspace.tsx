@@ -17,7 +17,7 @@ import { SchoolOpening, SchoolControls, type SchoolContext } from './SchoolWork'
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { useOffline } from '../platform/offline';
 import { download } from '../project/archive';
-import { assignableUnits, courses, pathNames, pathUrl, plcLessons, plcRequired, type PathId, type Unit } from './catalog';
+import { topicUnits, courses, pathNames, pathUrl, plcLessons, plcRequired, type PathId, type Unit } from './catalog';
 import { previousProjectUnit, fresh, importDraft, jsonDraft, readDraft, writeDraft, type Draft } from './drafts';
 import { report } from './report';
 import ScenarioLab from './ScenarioLab';
@@ -60,7 +60,7 @@ function Catalog({ path }: { path: PathId }) {
           <section className="g4-group">
             <h2>{group}</h2>
             <div className="g4-list">
-              {assignableUnits(path)
+              {topicUnits(path)
                 .filter((u) => u.group === group)
                 .map((u) => (
                   <a href={pathUrl(path, u.id)} key={u.id}>
@@ -270,7 +270,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
   }
   const previous = previousProjectUnit(path, unit.id);
   const base = path + '-' + unit.id,
-    order = assignableUnits(path),
+    order = topicUnits(path),
     idx = order.findIndex((u) => u.id === unit.id);
   return (
     <article onClickCapture={navigate}>
@@ -298,7 +298,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
       </section>
       {(!lesson?fourthYear(path).filter(child=>child.first===unit.id||child.second===unit.id):[]).map(child=><p key={child.id}><a href={fourthUrl(path,child)}>Otvori dvosat {child.id} · {child.title} (90 min)</a></p>)}
       {previous && (!context || schoolState) && !readOnly && <ContinueProject draft={d} previous={previous}
-        userId={schoolState?.userId} run={run} busy={busy} replace={async (next) => {
+        attemptId={schoolState?.attemptId} userId={schoolState?.userId} run={run} busy={busy} replace={async (next) => {
           if (blocked.current) throw Error('Najprije izvezi rad ili učitaj zadnju spremljenu reviziju.');
           const hasSavedWork = revision.current > 0 || (context && jsonDraft(context.initial) !== jsonDraft(fresh(path, unit.id)));
           if (hasSavedWork && !window.confirm('Zamijeniti kod, bazu i dosadašnje pokuse ove vježbe? Tvoj zaključak ostaje spremljen.')) return;
@@ -313,7 +313,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
       <button disabled={busy||readOnly} onClick={()=>run(async()=>{
        if(revision.current>0&&!window.confirm('Zamijeniti radni projekt početnim primjerom? Prije zamjene možeš izvesti JSON.'))return;
        const next=await independentProject(unit.id,compileProgram);
-       await adopt({...next,note:d.note,experiments:undefined});setProjectLoad(n=>n+1);
+       await adopt({...next,note:d.note,experiments:undefined,previousSubmission:undefined,importedStart:undefined});setProjectLoad(n=>n+1);
       })}>Učitaj početni primjer s dva mjerenja</button></section>}
       {physical?<PhysicalWork d={d} change={change} busy={busy||readOnly} run={run}/>:isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
         <WebLab editClient={unit.id==='I12.3'} key={reload + '/' + projectLoad} draft={engine} change={change} busy={busy || readOnly} run={run} />
@@ -330,7 +330,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
       {!special&&!physical && <section className="g4-panel">
         <h2>Pokusi A i B</h2>
         <p>
-          {unit.id === 'U9'
+          {unit.id === 'I6.1' ? 'Učitaj početni primjer ili svoju školsku predaju. U tablici pronađi ID ranijeg mjerenja. Pošalji GET /mjerenja/ID i zabilježi ga kao A. Pošalji novi broj zahtjevom POST /mjerenja i zabilježi ga kao B. Ponovno dohvati oba ID-a i usporedi podatke.' : unit.id === 'U9'
             ? 'Zabilježi isti niz osvjetljenja prije i poslije promjene histereze.'
             : unit.id === 'U6'
               ? 'Zabilježi isti niz zahtjeva prije i poslije promjene pravila.'
@@ -345,6 +345,11 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
               disabled={busy || readOnly}
               onClick={() =>
                 run(async () => {
+                  if(d.unit==='I6.1') {
+                    const sent=d.logs.at(-1)?.request,request=d.request;
+                    if(!sent || sent.metoda!==request.metoda || sent.putanja!==request.putanja || sent.tekst!==request.tekst)
+                      throw Error('Prvo pošalji prikazani zahtjev u HTTP klijentu, zatim zabilježi pokus.');
+                  }
                   change({ experiments: { ...d.experiments, [slot]: capture(d) },
                     ...(d.unit === 'U9' && slot === 'A' ? { baseline: structuredClone(d.frames) } : {}) });
                 })
@@ -360,13 +365,9 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           {d.experiments?.B ? 'zabilježen' : 'prazan'}
         </p>
         <details>
-          <summary>{lesson?'Kriteriji izvorne teme '+engine.unit:'Kriteriji za 10 bodova u novoj školskoj dodjeli'}</summary>
-          <p>
-            Jedan ponovljiv pokus otvara prva 3 boda. Za sljedećih 5 trebaju različiti pokusi A i B s konačnim
-            programom u B. Posljednja 2 boda ovise o izmjerenoj razlici.
-          </p>
+          <summary>Kriteriji za 10 bodova u školskoj dodjeli</summary>
           <ul>
-            {criteriaFor(engine.unit).map((c) => (
+            {criteriaFor(unit.id).map((c) => (
               <li key={c.id}>
                 {c.description} <strong>({c.maxPoints} b.)</strong>
               </li>

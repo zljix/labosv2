@@ -1,0 +1,74 @@
+{
+  "format": "esp32-lab-s3-build",
+  "version": 1,
+  "boardId": "espressif.esp32-s3-devkitc-1.v1.1.n16r8",
+  "boardProfile": "0.0.1",
+  "fqbn": "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi",
+  "toolchain": {
+    "compiler": "clang@19.1.7",
+    "optimizer": "binaryen@120",
+    "core": "esp32-lab-s3-functional@1.1.0",
+    "coreDigest": "dfe172712b8bee532340afd51b552753cf291ffeae04da9d3ba5884745ac3020",
+    "flags": [
+      "--target=wasm32-unknown-unknown",
+      "-O1",
+      "-DARDUINO=10819",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-threadsafe-statics",
+      "-fno-c++-static-destructors",
+      "-nostdlib",
+      "-nostdinc++",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-parameter"
+    ],
+    "dialect": "c++17/c11; explicit-prototypes",
+    "memoryBytes": 2097152,
+    "asyncifyStackBytes": 131072,
+    "libraries": [
+      {
+        "name": "DallasTemperature",
+        "version": "4.0.6",
+        "digest": "bcdf73e9dbd7dda3ad3e91c2340b335cbf6ccea6c1cab53f10c7fea675d75323"
+      },
+      {
+        "name": "OneWire",
+        "version": "2.3.8",
+        "digest": "d53be1dcf8b7e07f5b0d3120509ee5808d241bfd8cd2edcb4d22c70fa61611d0"
+      }
+    ]
+  },
+  "inputHash": "aa14b429ac924ce264f242c47198ad9715c9977e9c327d007b4d7ad5d2b812b2",
+  "wasmHash": "6ba40407b8747ff50e50c4da6878c1101b75f426de05793f052972c9c082e892",
+  "wasm": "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",
+  "wasmBytes": 3021,
+  "memoryBytes": 2097152,
+  "compiledAt": "2026-12-01T22:02:56.063Z",
+  "diagnostics": "In file included from paket-prevoditelja/vendor/arduino/DallasTemperature/DallasTemperature.cpp:1:\npaket-prevoditelja/vendor/arduino/DallasTemperature/DallasTemperature.h:144:26: warning: 'const' qualifier on function type 'AlarmHandler' (aka 'void (const unsigned char *)') has no effect [-Wignored-qualifiers]\n  144 |     void setAlarmHandler(const AlarmHandler*);\n      |                          ^~~~~\npaket-prevoditelja/vendor/arduino/DallasTemperature/DallasTemperature.cpp:606:41: warning: 'const' qualifier on function type 'AlarmHandler' (aka 'void (const unsigned char *)') has no effect [-Wignored-qualifiers]\n  606 | void DallasTemperature::setAlarmHandler(const AlarmHandler* handler) {\n      |                                         ^~~~~\n2 warnings generated.\nIn file included from paket-prevoditelja/vendor/arduino/OneWire/OneWire.cpp:149:\npaket-prevoditelja/vendor/arduino/OneWire/util/OneWire_direct_gpio.h:515:2: warning: \"OneWire. Fallback mode. Using API calls for pinMode,digitalRead and digitalWrite. Operation of this library is not guaranteed on this architecture.\" [-W#warnings]\n  515 | #warning \"OneWire. Fallback mode. Using API calls for pinMode,digitalRead and digitalWrite. Operation of this library is not guaranteed on this architecture.\"\n      |  ^\n1 warning generated.\n",
+  "messages": [
+    {
+      "file": "paket-prevoditelja/vendor/arduino/DallasTemperature/DallasTemperature.h",
+      "line": 144,
+      "column": 26,
+      "severity": "warning",
+      "message": "'const' qualifier on function type 'AlarmHandler' (aka 'void (const unsigned char *)') has no effect [-Wignored-qualifiers]"
+    },
+    {
+      "file": "paket-prevoditelja/vendor/arduino/DallasTemperature/DallasTemperature.cpp",
+      "line": 606,
+      "column": 41,
+      "severity": "warning",
+      "message": "'const' qualifier on function type 'AlarmHandler' (aka 'void (const unsigned char *)') has no effect [-Wignored-qualifiers]"
+    },
+    {
+      "file": "paket-prevoditelja/vendor/arduino/OneWire/util/OneWire_direct_gpio.h",
+      "line": 515,
+      "column": 2,
+      "severity": "warning",
+      "message": "\"OneWire. Fallback mode. Using API calls for pinMode,digitalRead and digitalWrite. Operation of this library is not guaranteed on this architecture.\" [-W#warnings]"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {BenchSummary} from '../putanje/PhysicalWork';
 import {isGrade4,parseDocument,schoolDraft} from '../grade4/school';
 import {pathUrl} from '../grade4/catalog';
 import {AssignedStationEvidence, SchoolNetworkEvidence} from './SchoolNetworkEvidence';
@@ -118,6 +119,7 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
         {detail.reopening&&<p>Dorada predaje #{detail.reopening.submissionId}: {detail.reopening.reason} · {schoolTime(detail.reopening.openedAt)}</p>}
         <button onClick={closeDetail}>Zatvori snimku</button>
         <WordReceipt work={detail}/>
+        {definition?.bench&&detail.reopening&&<CompareBench key={detail.attempt.id} id={detail.reopening.previousAttemptId}/>}
         {!isGrade4(detail.assignment.task.definition.set)&&detail.assignment.task.definition.set!=='plc-r4'&&<><SchoolNetworkEvidence work={detail}/>
         <AssignedStationEvidence work={detail}/></>}
         {definition?.set==='urs-lv'&&Object.hasOwn(labSheets,definition.lessonId)&&<LabStationEvidence id={definition.lessonId as LabId}/>}
@@ -125,7 +127,7 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
         <label>Sačuvane revizije (posljednjih 100)<select value={detail.snapshot.revision} disabled={busy} onChange={e=>void inspect(detail.attempt.id,Number(e.target.value))}>{revisions.map(r=><option key={r.revision} value={r.revision}>r{r.revision} · {schoolTime(r.savedAt)}</option>)}</select></label>
         <details><summary>Objavljene upute i kriteriji ove dodjele</summary><p>{detail.assignment.task.definition.goal}</p><p>{detail.assignment.task.definition.teacherNotes}</p><ul>{detail.assignment.task.rubric.criteria.map((c:any)=><li key={c.id}>{c.description}{c.maxPoints===null?'':' · najviše '+c.maxPoints+' bodova'}</li>)}</ul></details>
         <GradingReport grading={detail.snapshot.grading}/>
-        <SchoolFeedback key={detail.attempt.id+':'+detail.snapshot.revision} attemptId={detail.attempt.id} revision={detail.snapshot.revision} staff archived={detail.assignment.archived} changed={()=>{void inspect(detail.attempt.id,detail.snapshot.revision);}}/>
+        <SchoolFeedback key={detail.attempt.id+':'+detail.snapshot.revision} attemptId={detail.attempt.id} revision={detail.snapshot.revision} staff station={detail.assignment.task.rubric?.checkerVersion==='29D.1'} archived={detail.assignment.archived} changed={()=>{void inspect(detail.attempt.id,detail.snapshot.revision);}}/>
         {isGrade4(detail.assignment.task.definition.set)?<Grade4Snapshot value={detail.snapshot.project}/>:detail.assignment.task.definition.set==='plc-r4'?<PanelSnapshot value={detail.snapshot.project}/>:<SchoolSnapshot project={parseProject(detail.snapshot.project)} label="Posljednja odabrana snimka"/>}
         {detail.submission&&!detail.assignment.archived&&<div className="school-reopen"><label>Razlog dopuštanja dorade<textarea value={reason} maxLength={1000} onInput={e=>setReason(e.currentTarget.value)}/></label>
           <button disabled={busy||!reason.trim()||!!reopenMessage} onClick={()=>void reopen()}>Dopusti doradu kao novi pokušaj</button>{reopenMessage&&<p role="status">{reopenMessage}</p>}</div>}
@@ -148,9 +150,28 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
   </section>;
 }
 
+function CompareBench({id}:{id:number}){
+  const [work,setWork]=useState<any>(),[error,setError]=useState('');
+  async function load(){
+    try{const api=new SchoolApi();await api.session();
+      const prior=await api.request('attempt&id='+id);
+      setWork(prior);setError('');
+    }catch(e){setWork(undefined);setError((e as Error).message);}
+  }
+  return <details><summary>Usporedi s izvornom zaključanom predajom</summary>
+    {work?<><h4>Prije dopune · pokušaj {work.attempt.number}, revizija {work.snapshot.revision}</h4>
+      <BenchSummary d={schoolDraft(parseDocument(work.snapshot.project))}/><GradingReport grading={work.snapshot.grading}/></>:
+      <button onClick={()=>void load()}>Učitaj prethodnu predaju</button>}{error&&<p role="alert">{error}</p>}</details>;
+}
 function Grade4Snapshot({value}:{value:unknown}){
   const d=schoolDraft(parseDocument(value));
+  if(d.bench)return <BenchSummary d={d}/>;
   return <section><h4>{d.unit} · učenički pokus</h4><p>{d.note||'Učenik još nije upisao zaključak.'}</p>
+    {d.previousSubmission && <p>Nastavak iz školske predaje broj {d.previousSubmission}.</p>}
+    {d.unit==='I6.1' && <ul>{(['A','B'] as const).map(slot=>{
+      const e=d.experiments?.[slot];
+      return <li key={slot}>Pokus {slot} · {e?.kind==='web'?e.request.metoda+' '+e.request.putanja:'nije zabilježen'}</li>;
+    })}</ul>}
     <p>{d.logs.length} HTTP zapisa · {d.frames.length} koraka simulacije · {d.bytes?.byteLength??0} bajtova baze.</p>
     <details><summary>Izvor učeničkog programa</summary><pre>{[d.source,d.model,d.api,d.orm].filter(Boolean).join('\n\n')}</pre></details></section>;
 }

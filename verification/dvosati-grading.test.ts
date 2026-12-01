@@ -120,3 +120,22 @@ test('Official grader reconstructs a station trace from operations and ignores f
   d.station.ops = [];
   assert.equal((await grade()).points, 0);
 });
+
+test('C4-05 requires the second client to react to the submitted library and preserves its former report',async()=>{
+  const p=starter('us','C4-05'),profile=registry.profiles.find(r=>r.taskKey==='us/C4-05')!;
+  referenceLibrary(p);capture(p);p.files['dvosat-rad.json']=JSON.stringify({answer:'OPEN'});
+  const old=structuredClone(p);
+  assert.equal((await gradeJob(jobFor(old,profile),{root:process.cwd()})).points,10);
+  const revised=registry.profiles.find(r=>r.id==='29B-us-C4-05@2')!;
+  assert.equal((await gradeJob(jobFor(old,revised),{root:process.cwd()})).points,10);
+  const decoupled=structuredClone(old);
+  decoupled.files['postaja_sim.py']=decoupled.files['postaja_sim.py'].replace('impuls = select_pulse(otvoren, self.config)','impuls = 1700 if otvoren else 1200');
+  capture(decoupled);
+  assert.equal((await gradeJob(jobFor(decoupled,profile),{root:process.cwd()})).points,10);
+  assert.equal((await gradeJob(jobFor(decoupled,revised),{root:process.cwd()})).points,7);
+  const f=libraryFile(p);
+  p.files[f]=p.files[f].replace('return b if target_open else a','return a');capture(p);
+  const changed=await gradeJob(jobFor(p,profile),{root:process.cwd()});
+  assert.equal(changed.criteria.find((r:any)=>r.id==='AB').points,0);
+  assert.equal((await gradeJob(jobFor(old,profile),{root:process.cwd()})).points,10);
+});

@@ -1,3 +1,5 @@
+import { FirstLessonPanel, type FirstControls } from './FirstLessonPanel';
+import { firstReportLines } from './firstLesson';
 import { Submission } from '../putanje/Submission';
 import { Guide } from './LessonGuide';
 import { lessons } from './guide';
@@ -10,9 +12,10 @@ import { libraryFile } from '../lessons/studentLibrary';
 export function NativeSheet({
   project: p,
   save,
-  archive,
+  archive, first,
 }: {
   project: Project;
+  first?: FirstControls;
   archive?: {
     scope: string;
     collect: (doc: Uint8Array) => Promise<{ expected: string[]; files: Record<string, Uint8Array> }>;
@@ -58,10 +61,11 @@ export function NativeSheet({
       l.proof,
       ...Object.entries(labels).flatMap(([k, v]) => [v, s[k as keyof typeof labels] || '—']),
       ...timeline,
+      ...(id === 'C1-01' ? firstReportLines(p) : []),
       prompt[id],
       s.answer,
       ...['dvosat-granica.txt', 'dvosat-test.txt', libraryFile(p), p.entryFile]
-        .filter((n) => p.files[n])
+        .filter((n) => id !== 'C1-01' && p.files[n])
         .flatMap((n) => [n, ...p.files[n].split('\n')]),
     ]);
   return (
@@ -70,7 +74,7 @@ export function NativeSheet({
         {id} · {l.title}
       </h2>
       <Guide id={id} />
-      <p>Za izvedbu koristi kontrole postaje {parent[id]} ispod radnog lista. Spremi pokus na toj postaji.</p>
+      {id === 'C1-01' && first ? <FirstLessonPanel project={p} controls={first} save={save}/> : <p>Za izvedbu koristi kontrole postaje {parent[id]} ispod radnog lista. Spremi pokus na toj postaji.</p>}
       {id === 'IO1-11' && (
         <fieldset>
           <legend>Referentni par senzora</legend>

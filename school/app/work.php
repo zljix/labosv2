@@ -30,6 +30,35 @@ function accessibleAttempt(\PDO $pdo, array $actor, mixed $value): array
     return $row;
 }
 
+// A submission is immutable even when a teacher opens a new attempt.
+function previousProjectSnapshot(\PDO $pdo, int $attemptId, ?int $submissionId = null): ?array
+{
+    $sql = "SELECT s.id,s.revision,x.project FROM school_attempts current_work
+        JOIN class_assignments current_assignment ON current_assignment.id=current_work.assignment_id
+        JOIN task_versions target ON target.id=current_assignment.task_version_id
+        JOIN school_tasks current_task ON current_task.id=target.task_id
+        JOIN school_tasks prior_task ON prior_task.task_key=CONCAT('iot2/',JSON_UNQUOTE(JSON_EXTRACT(target.definition,'$.previousUnit')))
+        JOIN task_versions prior_version ON prior_version.task_id=prior_task.id
+        JOIN class_assignments prior_assignment ON prior_assignment.task_version_id=prior_version.id AND prior_assignment.class_id=current_assignment.class_id
+        JOIN school_attempts prior_work ON prior_work.assignment_id=prior_assignment.id AND prior_work.student_id=current_work.student_id
+        JOIN school_submissions s ON s.attempt_id=prior_work.id
+        JOIN work_snapshots x ON x.attempt_id=s.attempt_id AND x.revision=s.revision
+        WHERE current_work.id=? AND current_task.task_key LIKE 'iot2/I%' AND prior_work.status='locked'";
+    $params=[$attemptId];
+    if($submissionId!==null){$sql.=' AND s.id=?';$params[]=$submissionId;}
+    $row=query($pdo,$sql.' ORDER BY s.submitted_at DESC,s.id DESC LIMIT 1',$params)->fetch();
+    return $row ?: null;
+}
+
+function previousProject(\PDO $pdo, array $actor, mixed $attemptId): array
+{
+    if($actor['role']!=='student')fail(403,'student_required','Prijavi se kao učenik kojem pripada dodjela.');
+    $attempt=accessibleAttempt($pdo,$actor,$attemptId);
+    $row=previousProjectSnapshot($pdo,(int)$attempt['id']);
+    if(!$row)fail(404,'previous_project','Za prethodni dvosat još nema tvoje zaključane predaje u ovom razredu. Možeš učitati početni primjer.');
+    return ['submissionId'=>(int)$row['id'],'revision'=>(int)$row['revision'],'work'=>json_decode($row['project'],false,64,JSON_THROW_ON_ERROR)->work];
+}
+
 function readAttempt(\PDO $pdo, array $actor, mixed $value, mixed $revision = null): array
 {
     $row = accessibleAttempt($pdo, $actor, $value);
@@ -151,6 +180,28 @@ function validateWorkProject(mixed $p, \stdClass $initial, int $depth = 0, int &
         $w = $p->work;
         if (($w->format ?? null) !== 1 || ($w->path ?? '') !== $initial->work->path || ($w->unit ?? '') !== $initial->work->unit)
             fail(422,'project_target','Snimka mora pripadati dodijeljenoj putanji i vježbi.');
+        if (str_starts_with($w->unit,'Š-')) {
+            $bench=$w->bench??null;
+            if(!$bench instanceof \stdClass || !is_array($bench->rows??null) || !array_is_list($bench->rows) ||
+                count($bench->rows)>24 || !is_string($bench->result??null) || strlen($bench->result)>160)
+                fail(422,'bench_table','Provjeri zapis mjerne tablice.');
+            foreach($bench->rows as $r)foreach(['label'=>480,'first'=>160,'second'=>160] as $k=>$max)
+                if(!is_string($r->$k??null)||strlen($r->$k)>$max)fail(422,'bench_row','Provjeri oznake i vrijednosti mjernih parova.');
+            foreach($bench->rows as $r)if(isset($r->observation)&&(!is_string($r->observation)||strlen($r->observation)>1600))
+                fail(422,'bench_row','Opažanje može imati do 400 znakova.');
+            $files=$w->attachments??[]; $names=[]; $total=0;
+            if(!is_array($files)||!array_is_list($files)||count($files)>12)fail(422,'bench_files','Dozvoljeno je najviše 12 priloga.');
+            foreach($files as $f){
+                $name=$f->name??null;$data=$f->data??null;$role=$f->role??'';
+                if(!is_string($name)||trim($name)===''||!preg_match('/^.{1,150}$/usD',$name)||in_array($name,['.','..'],true)||
+                    preg_match('~[\\\\/\x00-\x1f]~',$name)||isset($names[$name])||!is_string($role)||!preg_match('/^.{0,100}$/usD',$role)||
+                    !is_string($data)||strlen($data)>4194304)fail(422,'bench_file','Provjeri naziv, vrstu i sadržaj priloga.');
+                $decoded=base64_decode($data,true);
+                if($decoded===false||$decoded===''||base64_encode($decoded)!==$data)fail(422,'bench_file','Prilog je prazan ili neispravan.');
+                $total+=strlen($decoded);$names[$name]=true;
+            }
+            if($total>3145728)fail(413,'bench_files','Prilozi zajedno mogu zauzeti do 3 MiB.');
+        }
         foreach (['source','model','api','orm','note'] as $name)
             if (!is_string($w->$name ?? null) || strlen($w->$name) > 600000) fail(422,'project_files','Provjeri izvor i zaključak.');
         foreach (['frames'=>200,'baseline'=>200,'logs'=>100,'checks'=>0] as $name=>$limit)
@@ -208,9 +259,12 @@ function validateWorkProject(mixed $p, \stdClass $initial, int $depth = 0, int &
                 foreach ($fields as $field) if (!is_string($e->$field??null) || strlen($e->$field)>600000) fail(422,'project_experiment','Provjeri izvor spremljenog pokusa.');
             }
         }
-        if (isset($w->bytes)) {
-            if (!is_string($w->bytes) || strlen($w->bytes)>1398104) fail(422,'project_database','Baza je prevelika.');
-            $db=base64_decode($w->bytes,true);
+        foreach (['bytes','importedStart'] as $field) {
+            if(!isset($w->$field))continue;
+            if($field==='importedStart' && ($w->unit!=='I6.1' || isset($w->previousSubmission)))
+                fail(422,'project_database','Odaberi jedan početni izvor projekta.');
+            if (!is_string($w->$field) || strlen($w->$field)>1398104) fail(422,'project_database','Baza je prevelika.');
+            $db=base64_decode($w->$field,true);
             if ($db===false || !str_starts_with($db, "SQLite format 3\0") || strlen($db)>1048576) fail(422,'project_database','Nevaljana baza SQLite.');
         }
         return;
@@ -256,6 +310,18 @@ function validateWorkProject(mixed $p, \stdClass $initial, int $depth = 0, int &
     } elseif (isset($p->radio) || isset($initial->radio)) fail(422, 'project_radio', 'Sačuvaj oba čvora dodijeljene vježbe.');
 }
 
+function matchesCollectionPart(mixed $value, array $identities): bool
+{
+    if (in_array($value, $identities, true)) return true;
+    if (!is_string($value)) return false;
+    $part = json_decode($value);
+    if (!($part instanceof \stdClass) || ($part->track ?? null) !== 'iot' || ($part->exercise ?? null) !== 'V2.3'
+        || !in_array($part->networkMode ?? null, ['http', 'mqtt'], true)) return false;
+    unset($part->networkMode);
+    foreach ($identities as $identity) if (canonicalJson($part) === canonicalJson(json_decode($identity))) return true;
+    return false;
+}
+
 function saveAttempt(\PDO $pdo, array $actor, array $body): array
 {
     $prior = accessibleAttempt($pdo, $actor, $body['attemptId'] ?? null);
@@ -265,13 +331,29 @@ function saveAttempt(\PDO $pdo, array $actor, array $body): array
     $p = $body['project'] ?? null;
     $initial = json_decode(query($pdo, 'SELECT project FROM work_snapshots WHERE attempt_id=? AND revision=1', [$prior['id']])->fetchColumn(), false, 64, JSON_THROW_ON_ERROR);
     validateWorkProject($p, $initial);
+    if (($p->format ?? '')==='labos-putanje4' && isset($p->work->previousSubmission)) {
+        $id=$p->work->previousSubmission;
+        if(!is_int($id)||$id<1||!previousProjectSnapshot($pdo,(int)$prior['id'],$id))
+            fail(422,'previous_project','Prethodna predaja mora pripadati tvojoj vježbi i razredu.');
+    }
     if (isset($initial->files->{'zbirka.json'})) {
-        foreach (['zbirka.json','school-assignment.json'] as $field)
+        $manifest = $initial->files->{'godisnji-plan.json'} ?? null;
+        $fixed = ['school-assignment.json'];
+        if ($manifest !== null) {
+            $fixed[] = 'godisnji-plan.json';
+            $identities = json_decode($manifest, true, 16, JSON_THROW_ON_ERROR)['identities'];
+        } else {
+            $identities = [$initial->files->{'zbirka.json'}];
+        }
+        if (!matchesCollectionPart($p->files->{'zbirka.json'} ?? null, $identities))
+            fail(422,'collection_identity','Odabrani dio ne pripada dodijeljenom dvosatu.');
+        foreach ($fixed as $field)
             if (($p->files->{$field} ?? null) !== $initial->files->{$field}) fail(422,'collection_identity','Spremi sadržaj unutar dodijeljene zbirke i izvedbe.');
     }
     if (isset($p->files)) unset($p->files->{'school-attempt.json'});
     $document = canonicalJson($p); $hash = hash('sha256', $document);
-    if (strlen($document) > 3145728) fail(413, 'project_size', 'Snimka projekta prelazi 3 MiB.');
+    $limit=($initial->format??'')==='labos-putanje4' && str_starts_with($initial->work->unit,'Š-') ? 5242880 : 3145728;
+    if (strlen($document) > $limit) fail(413, 'project_size', 'Snimka projekta prelazi dopuštenu veličinu.');
     return transaction($pdo, function () use ($pdo, $actor, $prior, $expected, $key, $document, $hash) {
         $actor = lockActor($pdo, $actor); schoolClass($pdo, $actor, $prior['class_id'], false, true);
         $row = query($pdo, 'SELECT * FROM school_attempts WHERE id=? FOR UPDATE', [$prior['id']])->fetch();

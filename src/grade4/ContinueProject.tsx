@@ -1,10 +1,12 @@
+import { SchoolApi } from '../platform/schoolSync';
 import { useEffect, useState } from 'react';
-import { importDraft, previousDraftScopes, readDraft, transferProject, type Draft } from './drafts';
+import { jsonDraft, importDraft, previousDraftScopes, readDraft, transferProject, type Draft } from './drafts';
 
 export default function ContinueProject({
   draft,
   previous,
   userId,
+  attemptId,
   busy,
   replace,
   run,
@@ -12,6 +14,7 @@ export default function ContinueProject({
   draft: Draft;
   previous: string;
   userId?: number;
+  attemptId?: number;
   busy: boolean;
   replace: (draft: Draft) => Promise<void>;
   run: (task: () => Promise<void>) => void;
@@ -20,6 +23,7 @@ export default function ContinueProject({
     [scope, setScope] = useState('');
   useEffect(() => {
     let live = true;
+    setChoices([]); setScope('');
     void previousDraftScopes(previous, userId)
       .then((found) => {
         if (live) {
@@ -35,7 +39,12 @@ export default function ContinueProject({
     };
   }, [previous, userId]);
   async function apply(source: Draft) {
-    await replace(transferProject(draft, source));
+    const next=transferProject(draft,source);
+    if(attemptId && next.unit==='I6.1') {
+      if(!source.bytes?.length)throw Error('Za ovaj dvosat odaberi projekt sa spremljenim mjerenjima ili učitaj početni primjer.');
+      next.importedStart=JSON.parse(jsonDraft(source)).bytes;
+    }
+    await replace(next);
   }
   return (
     <details className="g4-panel">
@@ -46,6 +55,14 @@ export default function ContinueProject({
       </p>
       <fieldset disabled={busy}>
         <legend>Izvor projekta</legend>
+        {attemptId && userId && <button onClick={()=>run(async()=>{
+          const api=new SchoolApi();
+          await api.session(userId);
+          const snapshot=await api.request('previous-project&id='+attemptId);
+          const source=importDraft(JSON.stringify(snapshot.work),'iot2',previous);
+          if(draft.unit==='I6.1' && !source.bytes?.length)throw Error('Predaja I5.3 nema spremljenu bazu. Učitaj početni primjer ili odaberi drugi spremljeni projekt.');
+          await replace({...transferProject(draft,source),previousSubmission:snapshot.submissionId,importedStart:undefined});
+        })}>Preuzmi moju školsku predaju iz {previous}</button>}
         {choices.length > 1 && (
           <label>
             Prethodni pokušaj

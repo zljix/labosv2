@@ -44,6 +44,11 @@ function jobSummary(?array $job, array $context, int $revision): array
         if ($job['report'] !== null) $value['report'] = json_decode($job['report'], true, 32, JSON_THROW_ON_ERROR);
         if (in_array($job['status'], ['evaluated', 'program_error'], true)) $value['points'] = $value['report']['points'];
     }
+    if (($rubric['checkerVersion']??'')==='29D.1') {
+        $value['automaticPoints']=$value['points'];
+        $value['points']=null;
+        $value['stationReviewPending']=true;
+    }
     if (isset($context['scale'])) $value['gradeScale'] = $context['scale'];
     return $value;
 }
@@ -134,7 +139,7 @@ function claimGrading(\PDO $pdo): ?array
                 $job = $pdo->query("SELECT * FROM grading_jobs WHERE status='queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED")->fetch();
                 if (!$job) return null;
                 $lease = bin2hex(random_bytes(32));
-                $leaseSeconds = match ($job['checker_version']) { '28E.2', '28C.1', '26M.1', '26H.1', '26G.1', '26F.1', '26E.1', '26D.1' => 720, '26C.1' => 540, '24M.1' => 300, default => 180 };
+                $leaseSeconds = match ($job['checker_version']) { '29B.1' => 2160, '29B.2', '28E.2', '28C.1', '26M.1', '26H.1', '26G.1', '26F.1', '26E.1', '26D.1' => 720, '26C.1' => 540, '24M.1' => 300, default => 180 };
                 query($pdo, "UPDATE grading_jobs SET status='running',lease_hash=?,lease_until=TIMESTAMPADD(SECOND,?,CURRENT_TIMESTAMP(6)),deliveries=deliveries+1 WHERE id=?", [hash('sha256', $lease),$leaseSeconds,$job['id']]);
                 $snapshot = query($pdo, 'SELECT project FROM work_snapshots WHERE attempt_id=? AND revision=?', [$job['attempt_id'],$job['revision']])->fetchColumn();
                 // MySQL's JSON serializer may reorder keys and add whitespace. Rebuild
@@ -145,6 +150,13 @@ function claimGrading(\PDO $pdo): ?array
                 $value = ['format'=>'labosv2-grading-job','version'=>1,'jobId'=>(int)$job['id'],'attemptId'=>(int)$job['attempt_id'],'revision'=>(int)$job['revision'],
                     'lease'=>$lease,'checkerVersion'=>$job['checker_version'],'profileId'=>$job['profile_id'],'rubricHash'=>$job['rubric_hash'],
                     'snapshotHash'=>$job['snapshot_hash'],'seed'=>$job['stimulus_seed'],'projectJson'=>$snapshot,'rubric'=>$context['rubric'],'target'=>$context['target']];
+                if ($job['profile_id']==='29C-iot2-I6.1@1') {
+                    $previous=json_decode($snapshot)->work->previousSubmission ?? null;
+                    if($previous!==null){
+                        $source=previousProjectSnapshot($pdo,(int)$job['attempt_id'],(int)$previous);
+                        $value['previousBytes']=$source ? (json_decode($source['project'])->work->bytes ?? '') : '';
+                    }
+                }
                 if ($leaseSeconds !== 180) $value['leaseSeconds'] = $leaseSeconds;
                 if (isset($context['rubric']['contract'])) {
                     $value['version']=2;

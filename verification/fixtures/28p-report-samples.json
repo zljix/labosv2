@@ -1,0 +1,493 @@
+[
+  {
+    "profileId": "28L-OP-13@1",
+    "status": "evaluated",
+    "points": 4,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "mjerenje-a",
+        "description": "Na 0x38 očitaj 24 °C i 50 % relativne vlage.",
+        "maxPoints": 2,
+        "passed": true,
+        "points": 2,
+        "explanation": "Zahtjev je potvrđen neovisnim izvođenjem."
+      },
+      {
+        "id": "mjerenje-b",
+        "description": "Pri istoj temperaturi očitaj novu vrijednost od 70 % relativne vlage.",
+        "maxPoints": 2,
+        "passed": true,
+        "points": 2,
+        "explanation": "Zahtjev je potvrđen neovisnim izvođenjem."
+      },
+      {
+        "id": "kriva-adresa",
+        "description": "Nakon mjerenja B provjeri praznu adresu 0x39 i na NACK odgovori serijskim ispisom 0x39: NACK.",
+        "maxPoints": 3,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      },
+      {
+        "id": "povrat",
+        "description": "Nakon NACK-a pokreni novu pretvorbu na 0x38 i ponovno očitaj uvjete B.",
+        "maxPoints": 3,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      }
+    ],
+    "samples": [
+      {
+        "a": {
+          "triggerMs": 51.3986875,
+          "timeMs": 134.0801875,
+          "temperature": 23.999977111816406,
+          "humidity": 50,
+          "bytes": [
+            8,
+            128,
+            0,
+            5,
+            235,
+            133
+          ]
+        }
+      },
+      {
+        "a": {
+          "triggerMs": 51.3986875,
+          "timeMs": 134.0801875,
+          "temperature": 23.999977111816406,
+          "humidity": 50,
+          "bytes": [
+            8,
+            128,
+            0,
+            5,
+            235,
+            133
+          ]
+        },
+        "b": {
+          "triggerMs": 4059.36975,
+          "timeMs": 4142.0521875,
+          "temperature": 23.999977111816406,
+          "humidity": 69.99998092651367,
+          "bytes": [
+            8,
+            179,
+            51,
+            53,
+            235,
+            133
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "profileId": "28N-OP-11@1",
+    "status": "evaluated",
+    "points": 4,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "pocetno",
+        "description": "Prije prvog upisa pročitaj cijeli ciljni i susjedni blok.",
+        "maxPoints": 2,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno."
+      },
+      {
+        "id": "zapis",
+        "description": "Upiši i ponovno pročitaj svih 512 bajtova uzorka u ciljnom bloku.",
+        "maxPoints": 4,
+        "passed": true,
+        "points": 4,
+        "explanation": "Potvrđeno izvođenjem."
+      },
+      {
+        "id": "ponovni-rad",
+        "description": "U novoj sesiji pročitaj sačuvani uzorak i jednaki susjedni blok bez upisa.",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno."
+      }
+    ],
+    "samples": [
+      {
+        "beforeData": false,
+        "beforeControl": false,
+        "written": true,
+        "verified": true,
+        "restored": false,
+        "controlRead": false,
+        "unexpectedWrite": false,
+        "rows": [
+          "16.8 ms · upis · blok 16383 · 512 B · početak 13 1a 21 28 2f 36 3d 44",
+          "22.0 ms · čitanje · blok 16383 · 512 B · početak 13 1a 21 28 2f 36 3d 44"
+        ]
+      },
+      {
+        "beforeData": false,
+        "beforeControl": false,
+        "written": true,
+        "verified": false,
+        "restored": false,
+        "controlRead": false,
+        "unexpectedWrite": true,
+        "rows": [
+          "16.8 ms · upis · blok 16383 · 512 B · početak 13 1a 21 28 2f 36 3d 44",
+          "22.0 ms · čitanje · blok 16383 · 512 B · početak 13 1a 21 28 2f 36 3d 44"
+        ]
+      }
+    ]
+  },
+  {
+    "profileId": "28O-OP-10@1",
+    "status": "evaluated",
+    "points": 0,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "postavljanje",
+        "description": "Za oba pokusa postavi 28. veljače u 23:59:58 i očitaj isti datum prije ponoći.",
+        "maxPoints": 2,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      },
+      {
+        "id": "2023",
+        "description": "Pročitaj prijelaz s 28. veljače na 1. ožujka 2023.",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      },
+      {
+        "id": "2024",
+        "description": "Pročitaj prijelaz s 28. na 29. veljače 2024.",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      }
+    ],
+    "samples": [
+      {
+        "setup": [],
+        "before": [],
+        "crossed": [],
+        "rows": []
+      }
+    ]
+  },
+  {
+    "profileId": "28H-OP-17@1",
+    "status": "evaluated",
+    "points": 0,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "reference",
+        "description": "Obje slike imaju upaljene referentne piksele (2, 2) i (5, 2).",
+        "maxPoints": 2,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno. Obje slike imaju upaljene referentne piksele (2, 2) i (5, 2)."
+      },
+      {
+        "id": "prije",
+        "description": "Na prvoj je slici pun pravokutnik 6 × 4 od (120, 20), na praznoj pozadini.",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno. Na prvoj je slici pun pravokutnik 6 × 4 od (120, 20), na praznoj pozadini."
+      },
+      {
+        "id": "poslije",
+        "description": "Na drugoj je slici pravokutnik pomaknut za 5 piksela udesno. Stari položaj je obrisan i ostaju tri vidljiva stupca.",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno. Na drugoj je slici pravokutnik pomaknut za 5 piksela udesno. Stari položaj je obrisan i ostaju tri vidljiva stupca."
+      }
+    ]
+  },
+  {
+    "profileId": "28I-OP-16@1",
+    "status": "evaluated",
+    "points": 1,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "adresa",
+        "description": "Pronađi 0x38 na napajanoj sabirnici prije slanja poruka.",
+        "maxPoints": 1,
+        "passed": true,
+        "points": 1,
+        "explanation": "Potvrđeno. Pronađi 0x38 na napajanoj sabirnici prije slanja poruka."
+      },
+      {
+        "id": "poruka-a",
+        "description": "Upiši i pročitaj oba bajta poruke A (10 20).",
+        "maxPoints": 3,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno. Upiši i pročitaj oba bajta poruke A (10 20)."
+      },
+      {
+        "id": "poruka-b",
+        "description": "Nakon A upiši i pročitaj sva tri bajta poruke B (33 44 55).",
+        "maxPoints": 3,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno. Nakon A upiši i pročitaj sva tri bajta poruke B (33 44 55)."
+      },
+      {
+        "id": "oporavak",
+        "description": "Ispitaj neuspjelo čitanje, odsutnost i povrat adrese te pročitaj zadržanu poruku B prije novog upisa.",
+        "maxPoints": 3,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno. Ispitaj neuspjelo čitanje, odsutnost i povrat adrese te pročitaj zadržanu poruku B prije novog upisa."
+      }
+    ]
+  },
+  {
+    "profileId": "28M-OP-12@1",
+    "status": "evaluated",
+    "points": 0,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "kutovi",
+        "description": "Četiri kutna piksela označuju granice 128 × 64.",
+        "maxPoints": 2,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      },
+      {
+        "id": "preklapanje",
+        "description": "Slika A prikazuje LAB i BUS na istoj osnovnoj crti.",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      },
+      {
+        "id": "ispravak",
+        "description": "Nakon slike A, LAB ostaje na mjestu, a BUS je u zasebnom retku.",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      }
+    ],
+    "samples": [
+      {
+        "rows": [
+          "Četiri kutne oznake još nisu potvrđene."
+        ]
+      }
+    ]
+  },
+  {
+    "profileId": "28J-OP-15@1",
+    "status": "evaluated",
+    "points": 0,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "ispis",
+        "description": "Program A završava nakon tri retka RADIM.",
+        "maxPoints": 2,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno. Program A završava nakon tri retka RADIM."
+      },
+      {
+        "id": "razmak",
+        "description": "Između uzastopnih ispisa u A protekne po 200 ms programskog čekanja.",
+        "maxPoints": 3,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno. Između uzastopnih ispisa u A protekne po 200 ms programskog čekanja."
+      },
+      {
+        "id": "prekid",
+        "description": "Objasni kako simulator zaustavlja zadanu beskonačnu petlju.",
+        "maxPoints": 2,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno. Objasni kako simulator zaustavlja zadanu beskonačnu petlju."
+      },
+      {
+        "id": "restart",
+        "description": "Program C u novom interpreteru ispisuje samo NOVI POKUS i završava.",
+        "maxPoints": 3,
+        "passed": false,
+        "points": 0,
+        "explanation": "Još nije potvrđeno. Program C u novom interpreteru ispisuje samo NOVI POKUS i završava."
+      }
+    ]
+  },
+  {
+    "profileId": "28K-OP-14@1",
+    "status": "evaluated",
+    "points": 2,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "sabirnica",
+        "description": "Zaslon 0x3C potvrđuje upis naredbe i upis podataka.",
+        "maxPoints": 2,
+        "passed": true,
+        "points": 2,
+        "explanation": "Zahtjev je potvrđen neovisnim izvođenjem."
+      },
+      {
+        "id": "slika-a",
+        "description": "U okviru se stabilno prikazuje traka širine 8 piksela.",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      },
+      {
+        "id": "slika-b",
+        "description": "Nakon slike A u istom se okviru stabilno prikazuje traka širine 16 piksela.",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      }
+    ],
+    "samples": [
+      {
+        "command": {
+          "timeMs": 301.757,
+          "bus": 1,
+          "address": 60,
+          "operation": "W",
+          "length": 2,
+          "bytes": [
+            0,
+            174
+          ],
+          "result": "ACK"
+        },
+        "data": {
+          "timeMs": 340.806125,
+          "bus": 1,
+          "address": 60,
+          "operation": "W",
+          "length": 25,
+          "bytes": [
+            64,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "result": "ACK"
+        }
+      }
+    ]
+  },
+  {
+    "profileId": "28P-OP-01@1",
+    "status": "evaluated",
+    "points": 0,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "k1",
+        "description": "Puni plavi zaslon",
+        "maxPoints": 2,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      },
+      {
+        "id": "k2",
+        "description": "Mali zeleni prozor",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      },
+      {
+        "id": "k3",
+        "description": "Prošireni crveni prozor",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Zahtjev nije potvrđen u svim pripadnim scenarijima."
+      }
+    ],
+    "samples": [
+      {
+        "passed": false,
+        "detail": "Nema potvrđenog cijelog prikaza."
+      }
+    ]
+  },
+  {
+    "profileId": "28E-iot-IO1-11@1",
+    "status": "evaluated",
+    "points": 0,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "pocetni.1",
+        "description": "Uspoređen je prvi valjani uzorak uređaja i preglednika.",
+        "maxPoints": 2,
+        "passed": false,
+        "points": 0,
+        "explanation": "Uspoređen je prvi valjani uzorak uređaja i preglednika."
+      },
+      {
+        "id": "pocetni.2",
+        "description": "Uspoređen je drugi različiti uzorak istog pokretanja.",
+        "maxPoints": 3,
+        "passed": false,
+        "points": 0,
+        "explanation": "Uspoređen je drugi različiti uzorak istog pokretanja."
+      },
+      {
+        "id": "pocetni.3",
+        "description": "Uspoređen je treći različiti uzorak istog pokretanja.",
+        "maxPoints": 3,
+        "passed": false,
+        "points": 0,
+        "explanation": "Uspoređen je treći različiti uzorak istog pokretanja."
+      },
+      {
+        "id": "primjena",
+        "description": "Koliko iznosi manje apsolutno odstupanje u tvojem referentnom paru (°C)?",
+        "maxPoints": 2,
+        "passed": false,
+        "points": 0,
+        "explanation": "Koliko iznosi manje apsolutno odstupanje u tvojem referentnom paru (°C)?"
+      }
+    ]
+  }
+]

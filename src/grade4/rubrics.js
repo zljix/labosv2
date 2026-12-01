@@ -147,6 +147,12 @@ const checks = {
   ],
 };
 export function criteriaFor(unit) {
+  if (unit === 'Z5.3') return [
+    {id:'pocetak',maxPoints:2,description:'Za početnih 65 % predviđaš status i broj spremljenih uzoraka.'},
+    {id:'granice',maxPoints:3,description:'Za 0 % i 100 % predviđaš prihvat i novi broj zapisa.'},
+    {id:'odbijanje',maxPoints:3,description:'Za 101 % i negativnu vlagu predviđaš odbijanje i očuvan broj zapisa.'},
+    {id:'dohvat',maxPoints:2,description:'Nakon odbijanja ponovno čitaš raniji uzorak, predviđaš ishod i ispravno tumačiš očuvanje podataka.'},
+  ];
   const pair =
     unit === 'U9'
       ? 'Pokus B smanjuje stvarni broj preklapanja u odnosu na A uz iste podražaje i očuvane krajnje izlaze.'
@@ -160,6 +166,14 @@ export function criteriaFor(unit) {
   }));
 }
 export function schoolProfile(path, unit, title) {
+  if (unit === 'Z5.3') return {
+    id:'28D-'+path+'-'+unit+'@1', taskKey:path+'/'+unit, kind:'grade4-station', checkerVersion:'28D.1',
+    title:unit+' · '+title, targets:['postaja4'],
+    instructions:'Za svaki zahtjev predvidi status i broj zapisa. Poslužitelj ponavlja zahtjeve i uspoređuje predviđanja s ishodima. U zaključku navedi dva retka dnevnika za nastavnički pregled.',
+    criteria:criteriaFor(unit),
+    contract:{version:1,station:'postaja4',path,unit,suite:'28D.1',scenario:{maxRequests:100},
+      limits:{projectBytes:2097152,outputBytes:65536,runMs:35000}},
+  };
   return {
     id: '28B-' + path + '-' + unit + '@1',
     taskKey: path + '/' + unit,

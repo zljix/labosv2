@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { schoolFixture } from './school-http-fixture.mjs';
 import { fresh } from '../src/grade4/drafts.ts';
-import { byId } from '../src/grade4/catalog.ts';
+import { byId, humidityUnit } from '../src/grade4/catalog.ts';
 import { documentOf } from '../src/grade4/school.ts';
 import { report } from '../src/grade4/report.ts';
 
@@ -68,12 +68,13 @@ test(
     assert.equal(earlier.snapshot.grading.status, 'not_enabled');
     const attempts = [];
     for (const [path, id] of [
+      ['iot2', 'Z5.3'],
       ['iot2', 'I14'],
       ['iot2', 'Z1'],
       ['us2', 'Z1'],
     ]) {
       const task = (await ok(teacher.client.call('publish-task', { taskKey: path + '/' + id }), 201)).task;
-      assert.equal(task.rubric.profileId, '28B-' + path + '-' + id + '@1');
+      assert.equal(task.rubric.profileId, (id === 'Z5.3' ? '28D-' : '28B-') + path + '-' + id + '@1');
       assert.equal(task.rubric.maxPoints, 10);
       const a = (
         await ok(
@@ -88,6 +89,13 @@ test(
       const work = await ok(student.client.call('begin-attempt', { assignmentId: a.id }));
       const d = fresh(path, id);
       d.note = 'Trag ' + path + ' ' + id;
+      if (id === 'Z5.3') {
+        d.trials = [[65,201,1],[0,201,2],[100,201,3],[101,400,3],[-1,400,3]].map(([value,predictedStatus,predictedCount]) =>
+          ({method:'POST',value,predictedStatus,predictedCount}));
+        d.trials.push({method:'GET',value:2,predictedStatus:200,predictedCount:3});
+        d.interpretation = 'retained';
+        d.note = 'Redci 2 i 6 prikazuju isti uzorak od 0 %.';
+      }
       if (id === 'I14') {
         d.experiments = { A: capture(d) };
         d.request = { metoda: 'GET', putanja: '/mjerenja/1', tekst: '' };
@@ -110,9 +118,13 @@ test(
       await ok(student.client.call('save-work', mixed), 422);
       const saved = (await ok(student.client.call('save-work', payload))).saved;
       assert.equal((await ok(student.client.call('save-work', payload))).saved.revision, saved.revision);
+      if (id === 'Z5.3') {
+        const resumed = await ok(student.client.call('begin-attempt',{assignmentId:a.id}));
+        assert.deepEqual(resumed.snapshot.project.work.trials, d.trials);
+      }
       const word = {
         name: id + '-zapisnik.docx',
-        base64: Buffer.from(report(d, byId.get(id))).toString('base64'),
+        base64: Buffer.from(report(d, id === 'Z5.3' ? humidityUnit : byId.get(id))).toString('base64'),
       };
       const finished = await ok(
         student.client.call('finish-attempt', {
@@ -134,7 +146,7 @@ test(
       assert.equal(seen.snapshot.grading.profileId, task.rubric.profileId);
       assert.deepEqual(
         studentScore.report.criteria.map((c) => c.maxPoints),
-        [3, 3, 2, 2],
+        id === 'Z5.3' ? [2,3,3,2] : [3, 3, 2, 2],
       );
       assert.equal(seen.snapshot.project.work.note, d.note);
       assert.equal(seen.submission.word.name, word.name);
@@ -222,6 +234,6 @@ test(
         'Razmak prihvaćenih bridova je 350 ms.',
       );
     }
-    assert.equal(new Set(attempts).size, 3);
+    assert.equal(new Set(attempts).size, 4);
   },
 );

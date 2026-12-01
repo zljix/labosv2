@@ -1,4 +1,4 @@
-import {courses,pathNames} from '../src/grade4/catalog';
+import {assignableUnits,pathNames} from '../src/grade4/catalog';
 import {fresh} from '../src/grade4/drafts';
 import {documentOf} from '../src/grade4/school';
 import {schoolCollections} from './collection-school-starters';
@@ -70,13 +70,13 @@ try {
     }
   }
   for (const path of ['iot2','us2'] as const) {
-    for (const u of courses[path]) {
+    for (const u of assignableUnits(path)) {
       const key=path+'/'+u.id, filename=path+'-'+u.id+'.json';
       writeFileSync(resolve(directory,filename),JSON.stringify(documentOf(fresh(path,u.id),'starter-'+path+'-'+u.id)));
       entries.push({set:path,key,lessonId:u.id,variantId:u.id,code:u.id,title:pathNames[path]+' · 4. razred',
         variantTitle:u.title,goal:u.task,minutes:u.sim*45,before:u.concept,concepts:[[u.group,u.concept]],
         change:u.task,fault:'Ispitaj granični slučaj i zabilježi opaženi rezultat.',expected:u.proof,
-        questions:[u.proof],criteria:['Funkcionalna učenička izmjena.','Ponovljiv pokus i granični slučaj.','Obrazloženje i dokaz iz vježbe.'],
+        questions:[u.proof],criteria:u.id==='Z5.3'?gradingSupport(key,'postaja4').criteria.map(c=>c.description):['Funkcionalna učenička izmjena.','Ponovljiv pokus i granični slučaj.','Obrazloženje i dokaz iz vježbe.'],
         targets:['postaja4'],templates:{postaja4:filename},wordHashes:[],gradingSupport:{postaja4:gradingSupport(key,'postaja4')}});
     }
   }
@@ -101,4 +101,4 @@ writeFileSync(resolve(directory,'catalog.json'),JSON.stringify({format:'labosv2-
   gradingSummary:gradingCoverage(JSON.parse(readFileSync('package.json','utf8')).version).summary,
   introductorySummary:gradingCoverage(JSON.parse(readFileSync('package.json','utf8')).version).introductorySummary,
   targets:{postaja4:'Simulirana postaja · 4. razred',...Object.fromEntries(Object.entries(ursTargets).map(([key,t])=>[key,t.label])),'plc-lad':'PLC · LAD','plc-fbd':'PLC · FBD','plc-choice':'LAD ili FBD po izboru učenika'},entries},null,2)+'\n');
-console.log('Školski katalog: 67 URS varijanti, 5 uvodnih, 24 IoT, 25 US, 17 URS laboratorijskih, 10 PLC vježbi, 20 vježbi IoT 2 i 15 vježbi US 2.');
+console.log('Školski katalog: 67 URS varijanti, 5 uvodnih, 24 IoT, 25 US, 17 URS laboratorijskih, 10 PLC vježbi, 20 tema IoT 2 i 15 tema US 2, s dvosatom Z5.3 u objema putanjama.');

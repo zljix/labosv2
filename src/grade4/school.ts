@@ -1,5 +1,5 @@
 import { experimentSchool, type ExperimentState } from '../platform/experimentSchool';
-import { courses, type PathId } from './catalog';
+import { assignableUnits, type PathId } from './catalog';
 import { jsonDraft, importDraft, type Draft } from './drafts';
 
 export interface SchoolDocument {
@@ -19,7 +19,7 @@ export function schoolDraft(doc: SchoolDocument) {
   if (
     (path !== 'iot2' && path !== 'us2') ||
     typeof unit !== 'string' ||
-    !courses[path].some((u) => u.id === unit)
+    !assignableUnits(path).some((u) => u.id === unit)
   )
     throw Error('Nepoznata putanja ili vježba školske snimke.');
   return importDraft(JSON.stringify(doc.work), path, unit);

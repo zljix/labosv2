@@ -368,6 +368,15 @@ export const courses: Record<PathId, Unit[]> = {
   iot2: [...common, ...webUnits],
   us2: [...embedded.slice(0, 3), ...common, ...embedded.slice(3)],
 };
+// A dvosat is part of its parent topic's hours. Keep it out of course-hour totals.
+export const humidityUnit: Unit = {
+  ...byId.get('Z5')!, id: 'Z5.3', title: 'Što se događa s neprihvatljivom vlagom?',
+  sim: 2, work: 2,
+  concept: 'Relativnu vlagu izražavamo u postocima. Mjerenje pratimo od čvora do zapisa na poslužitelju.',
+  task: 'Predvidi odgovor i broj zapisa, pošalji uzorke te ponovno dohvati ranije prihvaćeni uzorak.',
+  proof: 'Dnevnik zahtjeva s predviđanjima, odgovorima, brojem zapisa i zaključkom o ranijem uzorku.',
+};
+export const assignableUnits = (path: PathId) => courses[path].flatMap(u => u.id === 'Z5' ? [u, humidityUnit] : [u]);
 export const plcRequired = ['PLC01', 'PLC02', 'PLC03', 'PLC04', 'PLC05', 'PLC10'];
 export const plcLessons = plcCourse;
 export function pathUrl(path: PathId, id?: string) {

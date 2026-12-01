@@ -29,8 +29,8 @@ test('every frozen school starter opens as a new local project with its precise 
     ++count;
   }
   assert.equal(catalog.entries.filter((e:any)=>e.set==='plc-r4').length,10);
-  assert.equal(catalog.entries.filter((e:any)=>e.set==='iot2').length,20);
-  assert.equal(catalog.entries.filter((e:any)=>e.set==='us2').length,15);
+  assert.equal(catalog.entries.filter((e:any)=>e.set==='iot2').length,21);
+  assert.equal(catalog.entries.filter((e:any)=>e.set==='us2').length,16);
   const labs=catalog.entries.filter((e:{set:string})=>e.set==='urs-lv');
   assert.deepEqual(labs.map((e:{lessonId:string})=>e.lessonId),labIds);
   assert(labs.every((e:{variantTitle:string})=>e.variantTitle==='URS · P1–P3'));

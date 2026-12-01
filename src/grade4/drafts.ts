@@ -1,5 +1,6 @@
 import { readExperiments, type Experiments } from './experiments';
-import { byId, courses, type PathId } from './catalog';
+import { readTrials, type Trial } from './humidity';
+import { assignableUnits, courses, type PathId } from './catalog';
 import { initialApi, modelSource, ormSource } from './web-source';
 import { defaults, scenarios, type Inputs, type Frame } from './scenarios';
 
@@ -43,20 +44,23 @@ export interface Draft {
   baseline: Frame[];
   experiments?: Experiments;
   evidence: string[];
+  trials?: Trial[];
+  interpretation?: string;
   checks: Check[];
   note: string;
 }
 export function fresh(path: PathId, id: string): Draft {
-  if (!courses[path].some((u) => u.id === id)) throw Error('Vježba ne pripada odabranoj putanji.');
+  if (!assignableUnits(path).some((u) => u.id === id)) throw Error('Vježba ne pripada odabranoj putanji.');
   const s = scenarios[id];
   return {
     format: 1,
     path,
     unit: id,
+    ...(id === 'Z5.3' ? {trials: [], interpretation: ''} : {}),
     source: s?.source ?? '',
-    model: s ? '' : modelSource,
-    api: s ? '' : initialApi(id),
-    orm: s ? '' : ormSource,
+    model: s || id === 'Z5.3' ? '' : modelSource,
+    api: s || id === 'Z5.3' ? '' : initialApi(id),
+    orm: s || id === 'Z5.3' ? '' : ormSource,
     request: {
       metoda: 'POST',
       putanja: '/mjerenja',
@@ -94,11 +98,16 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
   const decoded = JSON.parse(text),
     v = decoded?.format === 'labos-putanje4' && decoded.version === 1 ? decoded.work : decoded,
     empty = fresh(path, id);
-  if (v.format !== 1 || v.path !== path || v.unit !== id || !byId.has(id))
+  if (v.format !== 1 || v.path !== path || v.unit !== id)
     throw Error('Odaberi izvoz upravo ove vježbe i putanje.');
   for (const name of ['model', 'api', 'orm', 'source', 'note'] as const) {
     if (typeof v[name] !== 'string' || v[name].length > 150000) throw Error('Oštećen izvor ili bilješka.');
     empty[name] = v[name];
+  }
+  if (id === 'Z5.3') {
+    empty.trials = readTrials(v.trials);
+    if (!['','retained','replaced','removed'].includes(v.interpretation)) throw Error('Nevaljan zaključak pokusa.');
+    empty.interpretation = v.interpretation;
   }
   if (v.bytes) {
     const binary = atob(v.bytes);

@@ -104,7 +104,7 @@ test('23D actual PHP/MySQL attempts, revisions, permissions and concurrency',{ti
         savedBySet[entry.set]=(savedBySet[entry.set]??0)+1;
       }
     }
-    assert.deepEqual(savedBySet,{introductory:5,urs:268,iot:48,us:50,'urs-lv':17,'plc-r4':30,iot2:20,us2:15});
+    assert.deepEqual(savedBySet,{introductory:5,urs:268,iot:48,us:50,'urs-lv':17,'plc-r4':30,iot2:21,us2:16});
   });
   await t.test('repeated migration preserves all snapshots and published versions',async()=>{
     const before=f.sql('SELECT COUNT(*) AS n FROM work_snapshots')[0].n;const r=f.command('migrate');assert.equal(r.status,0,r.stderr);

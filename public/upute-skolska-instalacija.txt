@@ -1,5 +1,9 @@
 # Školska predaja i automatsko ocjenjivanje
 
+## Labos 0.18.0-beta.4 · Z5.3 u putanjama IoT 2 i US 2
+
+Za dvosat o valjanosti mjerenja vlage nastavnik u katalogu odabire Z5.3 i dodjeljuje ga razredu. Učenik na čvoru šalje uzorke, u pregledniku čita spremljeno mjerenje te uz svaki zahtjev zapisuje predviđanje. Dnevnik, tumačenje i pisani zaključak mogu se spremiti kao školska revizija i predati s Word zapisnikom. Nastavnik u zaključanoj predaji vidi četiri kriterija vrijedna 2, 3, 3 i 2 boda. Postojeće dodjele Z5 otvaraju izvornu vježbu.
+
 ## Labos 0.18.0-beta.3 · Mjerna postaja, učenička biblioteka i rasvjeta
 
 Za nove dodjele V1.2, V1.3, V1.5, V1.7 i V1.8 na obje putanje te V3.1–V3.5 na putanji US nastavnik vidi pet kriterija. Početni program vrijedi 2 boda, početno mjerenje ili odabir dijela 1, izmjena programa 3, ponovljeno mjerenje ili popravak 2 i tumačenje 2. U V4.2 i V4.3 na obje putanje S1, S2 i S3 nose 3, 2 i 3 boda. Posljednja 2 boda traže da učenik izvede programe A i B s istom dovršenom bibliotekom. Za izmijenjene Arduino programe koristi školski prevoditelj ESP32-S3. Stare dodjele povezane su s izvornim predloškom i rubrikom.

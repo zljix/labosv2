@@ -158,6 +158,19 @@ function validateWorkProject(mixed $p, \stdClass $initial, int $depth = 0, int &
         if (!($w->inputs ?? null) instanceof \stdClass || !($w->request ?? null) instanceof \stdClass ||
             !in_array($w->request->metoda ?? '', ['GET','POST','PUT','DELETE'], true) || !is_string($w->request->putanja ?? null) || !is_string($w->request->tekst ?? null))
             fail(422,'project_request','Provjeri ulaze i zahtjev.');
+        if ($w->unit === 'Z5.3') {
+            if (!is_array($w->trials ?? null) || !array_is_list($w->trials) || count($w->trials) > 100 ||
+                !in_array($w->interpretation ?? null, ['', 'retained', 'replaced', 'removed'], true))
+                fail(422,'project_trace','Provjeri dnevnik i tumačenje pokusa.');
+            foreach ($w->trials as $trial) {
+                if (!$trial instanceof \stdClass || !in_array($trial->method ?? null, ['POST','GET'],true) ||
+                    (!is_int($trial->value ?? null) && !is_float($trial->value ?? null)) || !is_finite($trial->value) ||
+                    ($trial->method === 'GET' && (!is_int($trial->value) || $trial->value < 1 || $trial->value > 9007199254740991)) ||
+                    !in_array($trial->predictedStatus ?? null, [200,201,400,404],true) ||
+                    !is_int($trial->predictedCount ?? null) || $trial->predictedCount < 0 || $trial->predictedCount > 100)
+                    fail(422,'project_trace','Provjeri zahtjev i predviđanje u dnevniku.');
+            }
+        }
         if (isset($w->experiments)) {
             if (!$w->experiments instanceof \stdClass) fail(422,'project_experiment','Neispravan par pokusa.');
             foreach ($w->experiments as $slot=>$e) {

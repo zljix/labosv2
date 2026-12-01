@@ -1,3 +1,4 @@
+import { readTrials, assessHumidity } from '../../src/grade4/humidity';
 import { readExperiments } from '../../src/grade4/experiments';
 import { checkScenarioPair, checkSteps } from './grade4-scenarios';
 import { checkWeb } from './grade4-web';
@@ -20,6 +21,13 @@ async function assess() {
     w.unit !== unit
   )
     return { status: 'program_error', message: 'Predana postaja ne odgovara putanji i vježbi.' };
+  if (unit === 'Z5.3') {
+    try {
+      return {status:'evaluated',observations:assessHumidity(readTrials(w.trials), w.interpretation)};
+    } catch {
+      return {status:'program_error',message:'Dnevnik zahtjeva nije valjan.'};
+    }
+  }
   const web = unit.startsWith('I');
   if (
     !(web ? ['model', 'api', 'orm'] : ['source']).every(

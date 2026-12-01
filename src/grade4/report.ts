@@ -1,3 +1,5 @@
+import { replayTrials, assessHumidity } from './humidity';
+import { criteriaFor } from './rubrics.js';
 import { lightTiming, lightResponse, sameLightStimuli } from './lightTiming';
 import { zipSync, strToU8 } from 'fflate';
 import { pathNames, type Unit } from './catalog';
@@ -18,7 +20,15 @@ export function report(d: Draft, u: Unit) {
     ...d.checks.map(
       (v) => (v.pass ? '✓ ' : '✗ ') + v.label + ' | očekivano ' + v.expected + ' | opaženo ' + v.actual,
     ),
-    ...(['A', 'B'] as const).flatMap((slot) => {
+    ...(u.id === 'Z5.3' ? [
+      '90 min · dnevnik zahtjeva',
+      ...replayTrials(d.trials ?? []).map((r,i) => (i+1) + '. ' + r.method + ' ' + r.value +
+        (r.method === 'POST' ? ' %' : ' (ID)') + ' · predviđanje ' + r.predictedStatus + ' / ' + r.predictedCount +
+        ' · HTTP ' + r.status + ' · broj zapisa ' + r.before + ' → ' + r.count +
+        (r.id === undefined ? '' : ' · ID ' + r.id + ', vlaga ' + r.humidity + ' %')),
+      ...assessHumidity(d.trials ?? [],d.interpretation).map((r,i) => criteriaFor(u.id)[i].description + ' · ' +
+        (r.pass ? criteriaFor(u.id)[i].maxPoints : 0) + ' b. · ' + r.explanation),
+    ] : (['A', 'B'] as const).flatMap((slot) => {
       const e = d.experiments?.[slot];
       if (!e) return ['Pokus ' + slot + ' · nije zabilježen'];
       return [
@@ -30,8 +40,8 @@ export function report(d: Draft, u: Unit) {
               ...[e.model, e.api, e.orm].flatMap((source) => source.split('\n')),
             ]),
       ];
-    }),
-    'Trag sadašnjeg pokusa',
+    })),
+    ...(d.unit === 'Z5.3' ? [] : ['Trag sadašnjeg pokusa',
     ...d.frames.map((f) => JSON.stringify(f.input) + ' → ' + JSON.stringify(f.output)),
     'Trag za usporedbu',
     ...d.baseline.map((f) => JSON.stringify(f.input) + ' → ' + JSON.stringify(f.output)),
@@ -60,6 +70,7 @@ export function report(d: Draft, u: Unit) {
         ' ' +
         JSON.stringify(l.response.tijelo ?? null),
     ),
+    ]),
     ...[d.source, d.model, d.api, d.orm].filter(Boolean).flatMap((s) => ['Izvor programa', ...s.split('\n')]),
   ];
   if (['U8', 'U9'].includes(u.id)) lines.push('Provjera na školskoj postaji',

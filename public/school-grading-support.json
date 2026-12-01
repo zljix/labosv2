@@ -1,11 +1,11 @@
 {
   "format": "labosv2-grading-coverage",
   "version": 1,
-  "sourceVersion": "0.18.0-beta.3",
+  "sourceVersion": "0.18.0-beta.4",
   "totals": {
-    "exercises": 183,
-    "combinations": 443,
-    "supported": 443
+    "exercises": 185,
+    "combinations": 445,
+    "supported": 445
   },
   "collections": [
     {
@@ -7451,6 +7451,56 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "Z5.3",
+      "variantTitle": "Što se događa s neprihvatljivom vlagom?",
+      "taskKey": "iot2/Z5.3",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z5.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Za početnih 65 % predviđaš status i broj spremljenih uzoraka.",
+        "Za 0 % i 100 % predviđaš prihvat i novi broj zapisa.",
+        "Za 101 % i negativnu vlagu predviđaš odbijanje i očuvan broj zapisa.",
+        "Nakon odbijanja ponovno čitaš raniji uzorak, predviđaš ishod i ispravno tumačiš očuvanje podataka."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28D-iot2-Z5.3@1",
+        "checkerVersion": "28D.1",
+        "title": "Z5.3 · Što se događa s neprihvatljivom vlagom?",
+        "instructions": "Za svaki zahtjev predvidi status i broj zapisa. Poslužitelj ponavlja zahtjeve i uspoređuje predviđanja s ishodima. U zaključku navedi dva retka dnevnika za nastavnički pregled.",
+        "criteria": [
+          {
+            "id": "pocetak",
+            "maxPoints": 2,
+            "description": "Za početnih 65 % predviđaš status i broj spremljenih uzoraka."
+          },
+          {
+            "id": "granice",
+            "maxPoints": 3,
+            "description": "Za 0 % i 100 % predviđaš prihvat i novi broj zapisa."
+          },
+          {
+            "id": "odbijanje",
+            "maxPoints": 3,
+            "description": "Za 101 % i negativnu vlagu predviđaš odbijanje i očuvan broj zapisa."
+          },
+          {
+            "id": "dohvat",
+            "maxPoints": 2,
+            "description": "Nakon odbijanja ponovno čitaš raniji uzorak, predviđaš ishod i ispravno tumačiš očuvanje podataka."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Poslužitelj ponavlja zahtjeve i provjerava predviđanja, pohranu i tumačenje.",
+        "evidence": "verification/humidity.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "Z6",
       "variantTitle": "Vlaga tla i prekid veze",
       "taskKey": "iot2/Z6",
@@ -8596,6 +8646,56 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/grade4-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z5.3",
+      "variantTitle": "Što se događa s neprihvatljivom vlagom?",
+      "taskKey": "us2/Z5.3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z5.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Za početnih 65 % predviđaš status i broj spremljenih uzoraka.",
+        "Za 0 % i 100 % predviđaš prihvat i novi broj zapisa.",
+        "Za 101 % i negativnu vlagu predviđaš odbijanje i očuvan broj zapisa.",
+        "Nakon odbijanja ponovno čitaš raniji uzorak, predviđaš ishod i ispravno tumačiš očuvanje podataka."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "28D-us2-Z5.3@1",
+        "checkerVersion": "28D.1",
+        "title": "Z5.3 · Što se događa s neprihvatljivom vlagom?",
+        "instructions": "Za svaki zahtjev predvidi status i broj zapisa. Poslužitelj ponavlja zahtjeve i uspoređuje predviđanja s ishodima. U zaključku navedi dva retka dnevnika za nastavnički pregled.",
+        "criteria": [
+          {
+            "id": "pocetak",
+            "maxPoints": 2,
+            "description": "Za početnih 65 % predviđaš status i broj spremljenih uzoraka."
+          },
+          {
+            "id": "granice",
+            "maxPoints": 3,
+            "description": "Za 0 % i 100 % predviđaš prihvat i novi broj zapisa."
+          },
+          {
+            "id": "odbijanje",
+            "maxPoints": 3,
+            "description": "Za 101 % i negativnu vlagu predviđaš odbijanje i očuvan broj zapisa."
+          },
+          {
+            "id": "dohvat",
+            "maxPoints": 2,
+            "description": "Nakon odbijanja ponovno čitaš raniji uzorak, predviđaš ishod i ispravno tumačiš očuvanje podataka."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Poslužitelj ponavlja zahtjeve i provjerava predviđanja, pohranu i tumačenje.",
+        "evidence": "verification/humidity.test.ts"
       }
     },
     {

@@ -1,3 +1,4 @@
+import HumidityLab from './HumidityLab';
 import ContinueProject from './ContinueProject';
 import { capture, webReplayHint } from './experiments';
 import { criteriaFor } from './rubrics.js';
@@ -5,7 +6,7 @@ import { SchoolOpening, SchoolControls, type SchoolContext } from './SchoolWork'
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { useOffline } from '../platform/offline';
 import { download } from '../project/archive';
-import { courses, pathNames, pathUrl, plcLessons, plcRequired, type PathId, type Unit } from './catalog';
+import { assignableUnits, courses, pathNames, pathUrl, plcLessons, plcRequired, type PathId, type Unit } from './catalog';
 import { previousProjectUnit, fresh, importDraft, jsonDraft, readDraft, writeDraft, type Draft } from './drafts';
 import { report } from './report';
 import ScenarioLab from './ScenarioLab';
@@ -48,13 +49,13 @@ function Catalog({ path }: { path: PathId }) {
           <section className="g4-group">
             <h2>{group}</h2>
             <div className="g4-list">
-              {courses[path]
+              {assignableUnits(path)
                 .filter((u) => u.group === group)
                 .map((u) => (
                   <a href={pathUrl(path, u.id)} key={u.id}>
                     <b>{u.id}</b>
                     <span>{u.title}</span>
-                    <small>{u.sim} nast. h</small>
+                    <small>{u.id === 'Z5.3' ? '90 min · dio Z5' : u.sim + ' nast. h'}</small>
                   </a>
                 ))}
             </div>
@@ -246,7 +247,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
   if (!d) return <p role="status">Učitavanje spremljenog rada…</p>;
   const previous = previousProjectUnit(path, unit.id);
   const base = path + '-' + unit.id,
-    order = courses[path],
+    order = assignableUnits(path),
     idx = order.findIndex((u) => u.id === unit.id);
   return (
     <article onClickCapture={navigate}>
@@ -261,7 +262,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         <h1>{unit.title}</h1>
         <p>{unit.concept}</p>
         <small>
-          Ishodi {unit.outcomes} · godišnji sati {unit.hours[path]} · {unit.sim} nastavnih sati u simulatoru
+          Ishodi {unit.outcomes} · {unit.id === 'Z5.3' ? '90 min · u fondu teme Z5' : 'godišnji sati ' + unit.hours[path] + ' · ' + unit.sim + ' nastavnih sati u simulatoru'}
         </small>
       </header>
       {context && <p>{context.label}</p>}
@@ -272,6 +273,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           <strong>Dokaz rada</strong> {unit.proof}
         </p>
       </section>
+      {unit.id === 'Z5' && <p><a href={pathUrl(path,'Z5.3')}>Otvori dvosat Z5.3 · Ispitivanje vlage (90 min)</a></p>}
       {previous && (!context || schoolState) && !readOnly && <ContinueProject draft={d} previous={previous}
         userId={schoolState?.userId} run={run} busy={busy} replace={async (next) => {
           if (blocked.current) throw Error('Najprije izvezi rad ili učitaj zadnju spremljenu reviziju.');
@@ -284,7 +286,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
             setMessage('Projekt iz ' + previous + ' spreman je za rad u ' + unit.id + '.');
           }
         }}/>}
-      {d.unit.startsWith('I') ? (
+      {d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
         <WebLab key={reload + '/' + projectLoad} draft={d} change={change} busy={busy || readOnly} run={run} />
       ) : (
         <ScenarioLab key={reload} draft={d} change={change} busy={busy || readOnly} run={run} />
@@ -296,7 +298,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         </p>
       )}
       <Checks d={d} />
-      <section className="g4-panel">
+      {d.unit !== 'Z5.3' && <section className="g4-panel">
         <h2>Pokusi A i B</h2>
         <p>
           {unit.id === 'U9'
@@ -342,7 +344,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
             ))}
           </ul>
         </details>
-      </section>
+      </section>}
       <section className="g4-panel">
         <h2>Zapisnik učenika</h2>
         <label>
@@ -453,7 +455,7 @@ export default function Grade4Workspace() {
         <a href="?izbornik=putanje">Nastavne putanje</a>
       </main>
     );
-  const unit = courses[path].find((u) => u.id === id);
+  const unit = assignableUnits(path).find((u) => u.id === id);
   return (
     <main className="g4">
       {unit ? (

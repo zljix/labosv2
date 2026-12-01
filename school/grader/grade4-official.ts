@@ -25,7 +25,8 @@ export async function gradeStation(
         format: doc.format,
         version: doc.version,
         target: doc.target,
-        work: { format, path: doc.work?.path, unit: doc.work?.unit, source, model, api, orm, experiments },
+        work: { format, path: doc.work?.path, unit: doc.work?.unit, source, model, api, orm, experiments,
+          ...(unit === 'Z5.3' ? {trials: doc.work.trials, interpretation: doc.work.interpretation} : {}) },
       },
     };
     const result: any = await runSandbox(
@@ -63,7 +64,7 @@ export async function gradeStation(
       ...(result.message ? { message: result.message } : {}),
       provenance: {
         method: 'isolated-source-replay',
-        station: unit.startsWith('I') ? 'TypeORM / SQLite' : 'simulator ulaza i izlaza',
+        station: unit === 'Z5.3' ? 'Simulirana REST usluga za vlagu' : unit.startsWith('I') ? 'TypeORM / SQLite' : 'simulator ulaza i izlaza',
       },
     };
   } catch (e) {

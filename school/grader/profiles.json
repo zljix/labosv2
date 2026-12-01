@@ -17924,6 +17924,102 @@
           "Program A upravlja izlazom prema senzoru, program B prema vremenu. Oba pokusa koriste aktualnu inačicu iste učeničke biblioteke."
         ]
       }
+    },
+    {
+      "id": "28D-iot2-Z5.3@1",
+      "taskKey": "iot2/Z5.3",
+      "kind": "grade4-station",
+      "checkerVersion": "28D.1",
+      "title": "Z5.3 · Što se događa s neprihvatljivom vlagom?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Za svaki zahtjev predvidi status i broj zapisa. Poslužitelj ponavlja zahtjeve i uspoređuje predviđanja s ishodima. U zaključku navedi dva retka dnevnika za nastavnički pregled.",
+      "criteria": [
+        {
+          "id": "pocetak",
+          "maxPoints": 2,
+          "description": "Za početnih 65 % predviđaš status i broj spremljenih uzoraka."
+        },
+        {
+          "id": "granice",
+          "maxPoints": 3,
+          "description": "Za 0 % i 100 % predviđaš prihvat i novi broj zapisa."
+        },
+        {
+          "id": "odbijanje",
+          "maxPoints": 3,
+          "description": "Za 101 % i negativnu vlagu predviđaš odbijanje i očuvan broj zapisa."
+        },
+        {
+          "id": "dohvat",
+          "maxPoints": 2,
+          "description": "Nakon odbijanja ponovno čitaš raniji uzorak, predviđaš ishod i ispravno tumačiš očuvanje podataka."
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "iot2",
+        "unit": "Z5.3",
+        "suite": "28D.1",
+        "scenario": {
+          "maxRequests": 100
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "28D-us2-Z5.3@1",
+      "taskKey": "us2/Z5.3",
+      "kind": "grade4-station",
+      "checkerVersion": "28D.1",
+      "title": "Z5.3 · Što se događa s neprihvatljivom vlagom?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Za svaki zahtjev predvidi status i broj zapisa. Poslužitelj ponavlja zahtjeve i uspoređuje predviđanja s ishodima. U zaključku navedi dva retka dnevnika za nastavnički pregled.",
+      "criteria": [
+        {
+          "id": "pocetak",
+          "maxPoints": 2,
+          "description": "Za početnih 65 % predviđaš status i broj spremljenih uzoraka."
+        },
+        {
+          "id": "granice",
+          "maxPoints": 3,
+          "description": "Za 0 % i 100 % predviđaš prihvat i novi broj zapisa."
+        },
+        {
+          "id": "odbijanje",
+          "maxPoints": 3,
+          "description": "Za 101 % i negativnu vlagu predviđaš odbijanje i očuvan broj zapisa."
+        },
+        {
+          "id": "dohvat",
+          "maxPoints": 2,
+          "description": "Nakon odbijanja ponovno čitaš raniji uzorak, predviđaš ishod i ispravno tumačiš očuvanje podataka."
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "Z5.3",
+        "suite": "28D.1",
+        "scenario": {
+          "maxRequests": 100
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
     }
   ]
 }

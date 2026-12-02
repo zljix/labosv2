@@ -3,6 +3,7 @@ import type { Check, Draft, RequestData, TableView, WebResponse } from './drafts
 import { inSandbox } from './sandbox';
 export interface WebResult {
   bytes: Uint8Array;
+  counts?: Record<string,{before:number;after:number}>;
   tables: Record<string, TableView>;
   migration: string[];
   response?: WebResponse;

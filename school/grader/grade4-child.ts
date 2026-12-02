@@ -4,7 +4,7 @@ import { readTrials, assessHumidity } from '../../src/grade4/humidity';
 import { readExperiments } from '../../src/grade4/experiments';
 import { checkScenarioPair, checkSteps, checkTemperatureSamples } from './grade4-scenarios';
 import {annualFocus} from '../../src/grade4/rubrics.js';
-import { checkWeb, checkContinuation } from './grade4-web';
+import { checkWeb, checkContinuation, checkIotOrmPair } from './grade4-web';
 import { LimitError, StudentError } from './grade4-realm.mjs';
 
 let body = '';
@@ -52,10 +52,14 @@ async function assess() {
   try {
     if(unit==='Z2.2' && checkerVersion==='30A.1') return {status:'evaluated',observations:checkTemperatureSamples(w.source,pair,n)};
     if(unit==='I6.1')return {status:'evaluated',observations:checkContinuation(w,pair,previousBytes)};
+    if(web){
+      const recorded=checkIotOrmPair(unit,w,pair,n);
+      if(recorded)return {status:'evaluated',observations:recorded};
+    }
     const focus=annualFocus(unit),topic=focus===undefined?unit:unit.split('.')[0];
     const observations = web
       ? checkWeb(topic, w, pair, n, focus!==undefined)
-      : [...checkSteps(topic, w.source, n), checkScenarioPair(topic, w.source, pair)];
+      : [...checkSteps(topic, w.source, n), checkScenarioPair(topic, w.source, pair, unit)];
     const evidence = observations[3];
     if(focus!==undefined){
       const recorded=Boolean(evidence.ran), varied=Boolean(evidence.varied);

@@ -1,8 +1,10 @@
 # Školska predaja i automatsko ocjenjivanje
 
-## Etapa 29E · Mjerenje u učionici
+## Mjerenje u učionici
 
-Na školskoj stranici otvori **Izmjeri trajanje dvosata** (pilot.html). U uzorak ulaze C1-01, V2.1, V4.2, I6.1, URS LV03, PLC01 i fizička postaja Š-Z1.1. Za svaki pokušaj odaberi dvosat i vrstu **Stvarni učenički pilot**. Upiši šifru učenika bez imena te stvarni uređaj i preglednik.
+Na školskoj stranici otvori **Izmjeri trajanje dvosata** (pilot.html). U uzorak ulaze C1-01, V2.1, V4.2, I6.1, URS LV03, PLC01, fizička postaja Š-Z1.1 i Z2.2 u predmetima IoT 2 i US 2. Za svaki pokušaj odaberi dvosat i vrstu **Stvarni učenički pilot**. Upiši šifru učenika bez imena te stvarni uređaj i preglednik.
+
+Za Z2.2 odaberi poveznicu svojeg predmeta. Planiraj 10 minuta za predviđanje i 20 za vođeni pokus A. Samostalni rad obuhvaća provjeru granica (15 min), pokus B (20 min) i tumačenje (15 min). Odmor dolazi nakon provjere granica. Za provjeru zapisnika i predaju predviđeno je završnih 10 minuta. Usporedi opažene minute s planom po fazama i kad je cijeli rad trajao manje od 90 minuta.
 
 Mjeri minute čitanja upute, vođenog izvođenja, samostalnog rada i predaje. Zaustavi mjerenje tijekom odmora. Prijelaz u novu fazu ujedno završava prethodnu. Ako faza nije započela, upiši 0. Kada je učeniku trebala pomoć, navedi korak i što mu je pomoglo. Ako je rad prekinut, zabilježi prepreku i odaberi taj ishod.
 

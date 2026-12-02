@@ -1,4 +1,11 @@
-import { temperatureSamples, recordedTemperature, temperatureRow, temperaturePlot } from './temperatureSamples';
+import {usLessons,usScenario} from './usPracticum';
+import {isFieldLesson,fieldScenario,replayField,replayLabel} from './fieldLessons';
+import {lessonEvidence} from './lessonEvidence';
+import {isNetworkLesson,networkScenario,networkReplay,networkColumns,networkRow} from './networkLesson';
+import {ResultTable} from './ResultTable';
+import {isVoiceLesson} from './voiceLesson';
+import {VoiceTable} from './VoiceWorksheet';
+import { compareThresholds, isTemperatureGraphLesson, peakDescription, temperatureSamples, recordedTemperature, temperatureRow, temperaturePlot } from './temperatureSamples';
 import { capture } from './experiments';
 import { criteriaFor } from './rubrics.js';
 import { lightTiming, lightResponse, sameLightStimuli } from './lightTiming';
@@ -9,7 +16,7 @@ import type { Draft } from './drafts';
 import {
   defaults,
   evaluateProbes,
-  scenarios,
+  scenarios, temperatureLimits, voiceSynonyms,
   scenarioWorker,
   sequenceInputs,
   type Frame,
@@ -65,11 +72,11 @@ function LightTiming({ frames, label }: { frames: Frame[]; label: string }) {
     </table></div> : <p>Promijeni osvijetljenost, prisutnost ili ručnu naredbu da bi nastao novi zahtjev.</p>}
   </section>;
 }
-function TemperatureTable({frames}: {frames: Frame[]}) {
+function TemperatureTable({frames, showPeak = false}: {frames: Frame[]; showPeak?: boolean}) {
   return <div className="g4-scroll"><table>
     <caption>Odluke za svaki uzorak</caption>
-    <thead><tr>{['Vrijeme (ms)','Očitanje (°C)','Odluka','Razlog'].map(h => <th key={h}>{h}</th>)}</tr></thead>
-    <tbody>{frames.map((f,i) => <tr key={i}>{temperatureRow(f).map((v,j) => <td key={j}>{v}</td>)}</tr>)}</tbody>
+    <thead><tr>{['Vrijeme (ms)','Očitanje (°C)','Odluka',showPeak ? 'Dosadašnji maksimum (°C)' : 'Razlog'].map(h => <th key={h}>{h}</th>)}</tr></thead>
+    <tbody>{frames.map((f,i) => <tr key={i}>{temperatureRow(f,showPeak).map((v,j) => <td key={j}>{v}</td>)}</tr>)}</tbody>
   </table></div>;
 }
 function Series({ frames }: { frames: Frame[] }) {
@@ -132,15 +139,20 @@ const clips = [
   ['nepoznato', 'otvori prozor'],
 ] as const;
 function Voice({ onText, busy }: { onText: (s: string) => void; busy: boolean }) {
+  const currentInput = useRef({onText,busy});
+  useEffect(()=>{currentInput.current={onText,busy};},[onText,busy]);
   const recorder = useRef<any>(null),
     [msg, setMsg] = useState('');
   useEffect(
     () => () => {
-      recorder.current?.abort();
+      const active=recorder.current;
+      recorder.current=null;
+      active?.abort();
     },
     [],
   );
   const mic = () => {
+    if(recorder.current)return;
     const api = (window as any).SpeechRecognition ?? (window as any).webkitSpeechRecognition;
     if (!api) {
       setMsg('Ovaj preglednik nema prepoznavanje govora. Dostupne su tri lokalne snimke.');
@@ -151,9 +163,10 @@ function Voice({ onText, busy }: { onText: (s: string) => void; busy: boolean })
     r.lang = 'hr-HR';
     r.interimResults = false;
     r.onresult = (e: any) => {
+      if(recorder.current!==r || currentInput.current.busy)return;
       const s = String(e.results[0][0].transcript);
       setMsg('Prepoznato: ' + s);
-      onText(s);
+      currentInput.current.onText(s);
     };
     r.onerror = (e: any) =>
       setMsg('Prepoznavanje nije uspjelo (' + e.error + '). Dostupne su lokalne snimke.');
@@ -164,7 +177,8 @@ function Voice({ onText, busy }: { onText: (s: string) => void; busy: boolean })
       r.start();
       setMsg('Izgovori naredbu.');
     } catch {
-      setMsg('Mikrofon trenutačno nije dostupan.');
+      recorder.current=null;
+      setMsg('Mikrofon trenutačno nije dostupan. Upiši prijepis ili odaberi snimku.');
     }
   };
   return (
@@ -196,7 +210,14 @@ function Voice({ onText, busy }: { onText: (s: string) => void; busy: boolean })
 }
 export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) {
   const sampleLesson = d.unit === 'Z2.2';
-  const s = sampleLesson ? temperatureSamples : scenarios[d.unit],
+  const graphLesson = isTemperatureGraphLesson(d.unit);
+  const temperature = sampleLesson || graphLesson;
+  const voice = isVoiceLesson(d.unit);
+  const network=isNetworkLesson(d.unit);
+  const field=isFieldLesson(d.unit)?d.unit:null;
+  const evidence=lessonEvidence(d.unit);
+  const us=usLessons[d.unit];
+  const s = us ? usScenario(d.unit) : field ? fieldScenario(field) : network ? networkScenario(d.unit) : d.unit === 'Z3.2' ? voiceSynonyms : voice ? scenarios.Z3 : sampleLesson ? temperatureSamples : d.unit === 'Z2.3' ? temperatureLimits : scenarios[graphLesson ? 'Z2' : d.unit],
     id = d.unit;
   const execute = (inputs: Inputs[]) =>
     inSandbox<Frame[]>(scenarioWorker, { inputs, source: d.source }, 6500);
@@ -214,6 +235,12 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
       if (d.frames.length >= 200)
         throw Error('Trag ima 200 koraka. Spremi ga za usporedbu i započni novi trag.');
       const next = { ...inputs, ...override };
+      if(network && (typeof next.metri!=='number' || !Number.isFinite(next.metri) || next.metri<0))
+        throw Error('Upiši udaljenost u metrima, nula ili više.');
+      if(field?.startsWith('Z1') && (![next.x,next.y].every(Number.isInteger) || Number(next.x)<0 || Number(next.x)>319 || Number(next.y)<0 || Number(next.y)>239))
+        throw Error('Upiši cijele koordinate unutar zaslona 320 × 240.');
+      if(field?.startsWith('Z6') && (Number(next.prag)<0 || Number(next.prag)>100))
+        throw Error('Upiši prag od 0 do 100 %.');
       const previous = d.frames.at(-1);
       if (previous && Number(next.vrijeme) < Number(previous.input.vrijeme))
         throw Error('Vrijeme sljedećeg koraka treba biti veće ili jednako prethodnom.');
@@ -241,7 +268,7 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
     <>
       <section className="g4-panel">
         <h2 id="g4-pokus" tabIndex={-1}>Simulacija</h2>
-        {id === 'Z1' && (
+        {(id === 'Z1' || field?.startsWith('Z1')) && (
           <div className="g4-touch-wrap">
             <button
               className="g4-touch"
@@ -253,19 +280,22 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
                 step({
                   x: keyboard
                     ? 160
-                    : Math.min(319, Math.max(0, Math.floor(((e.clientX - rect.left) * 320) / rect.width))),
+                    : Math.min(319, Math.max(0, Math.floor(((e.clientX - rect.left - e.currentTarget.clientLeft) * 320) / e.currentTarget.clientWidth))),
                   y: keyboard
                     ? 120
-                    : Math.min(239, Math.max(0, Math.floor(((e.clientY - rect.top) * 240) / rect.height))),
+                    : Math.min(239, Math.max(0, Math.floor(((e.clientY - rect.top - e.currentTarget.clientTop) * 240) / e.currentTarget.clientHeight))),
                 });
               }}
             >
-              <span>Rasvjeta</span>
+               {id!=='Z1.2' && <span>Rasvjeta</span>}
+              {field && d.frames.map((f,i)=><i key={i} className="g4-touch-mark" style={{left:(Number(f.input.x)+0.5)/320*100+'%',top:(Number(f.input.y)+0.5)/240*100+'%'}} data-inside={f.output.zona===true} aria-hidden="true"/>)}
+
             </button>
             <strong>Relej {lamp ? 'uključen' : 'isključen'}</strong>
           </div>
         )}
-        {id === 'Z3' && <Voice busy={busy} onText={(govor) => step({ govor })} />}
+        {field?.startsWith('Z1') && <p>Točka označuje prihvaćen dodir, a križić vanjski. Točne koordinate i stanje releja pročitaj u tablici.</p>}
+        {(id === 'Z3' || voice) && <Voice busy={busy} onText={(govor) => step({ govor })} />}
         <fieldset disabled={busy}>
           <legend>Ulazi modela</legend>
           <div className="g4-fields">
@@ -291,7 +321,7 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
                       step={'step' in c ? c.step : undefined}
                       value={String(inputs[c.key] ?? '')}
                       onChange={(e) =>
-                        set(c.key, sampleLesson && c.key === 'temperatura' && e.target.value === '' ? null : typeof c.initial === 'number' ? Number(e.target.value) : e.target.value)
+                        set(c.key, ((sampleLesson && c.key === 'temperatura') || (network && c.key === 'metri')) && e.target.value === '' ? null : typeof c.initial === 'number' ? Number(e.target.value) : e.target.value)
                       }
                     />
                   )}
@@ -304,31 +334,71 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
               Izvedi korak
             </button>
             <button onClick={() => sequence(false)}>Pokreni zadani niz</button>
-            <button onClick={() => sequence(true)}>Provjeri zadani niz</button>
+            {field && replayLabel[field] && <button disabled={!d.experiments?.A} onClick={()=>run(async()=>{
+              const trial=d.experiments?.A;
+              if(trial?.kind!=='koraci')throw Error('Najprije zabilježi pokus A.');
+              if(field!=='Z1.2' && d.source!==trial.source)throw Error('Za usporedbu vrati program iz A ili s izmijenjenim programom ponovno zabilježi A.');
+              const frames=await execute(replayField(field,trial.inputs,inputs));
+              change({frames,checks:[],inputs:{...inputs,vrijeme:Number(frames.at(-1)?.input.vrijeme)+1000}});
+            })}>{replayLabel[field]}</button>}
+            {us && <button disabled={!d.experiments?.A} onClick={()=>run(async()=>{
+              const a=d.experiments?.A;
+              if(a?.kind!=='koraci')throw Error('Najprije zabilježi pokus A.');
+              const frames=await execute(us.repeat(a.inputs));
+              change({frames,checks:[],inputs:{...inputs,vrijeme:Number(frames.at(-1)?.input.vrijeme)+1000}});
+            })}>Izvedi usporedni pokus iz A</button>}
+            {network && <button disabled={!d.experiments?.A} onClick={()=>run(async()=>{
+              const trial=d.experiments?.A;
+              if(trial?.kind!=='koraci')throw Error('Najprije zabilježi pokus A.');
+              if(d.source!==trial.source)throw Error('Za kontroliranu usporedbu vrati isti program kao u A ili s izmijenjenim programom ponovno zabilježi A.');
+              const frames=await execute(networkReplay(id,trial.inputs,inputs));
+              change({frames,checks:[],inputs:{...inputs,vrijeme:Number(frames.at(-1)?.input.vrijeme)+1000}});
+            })}>{id==='Z4.1'?'Ponovi A na odabranoj udaljenosti':'Ponovi A s odabranim pristupnikom'}</button>}
+            {id === 'Z3.2' && <button disabled={!d.experiments?.A} onClick={() => run(async()=>{
+              const trial=d.experiments?.A;
+              if(trial?.kind!=='koraci')throw Error('Najprije zabilježi pokus A.');
+              const frames=await execute(trial.inputs);
+              change({frames,checks:[],inputs:{...inputs,vrijeme:Number(frames.at(-1)?.input.vrijeme)+1000}});
+            })}>Ponovi naredbe iz A</button>}
+            <button onClick={() => sequence(true)}>{id === 'Z2.3' ? 'Provjeri niz s granicom 60 °C' : 'Provjeri zadani niz'}</button>
           </div>
         </fieldset>
         <div id="g4-rezultat" tabIndex={-1}>
-          {(id === 'Z2' || sampleLesson) && <Series frames={d.frames} />}
+          {(id === 'Z2' || temperature) && <Series frames={d.frames} />}
           {id === 'U9' && <>
             <p>U načinu AUTO usporedi osvijetljenost s osnovnim pragom. Za svaki novi zahtjev izmjeri razliku vremena ulaza i prvog opaženog odgovora releja. Zabilježi pokus A, promijeni histerezu te ponovi isti niz za B.</p>
             <LightTiming frames={d.frames} label="Mjerenje odziva trenutačnog pokusa"/>
             {d.baseline.length > 0 && <><LightTiming frames={d.baseline} label="Mjerenje odziva prethodnog pokusa"/>
               {d.frames.length > 0 && <p>{sameLightStimuli(d.baseline,d.frames) ? 'Oba traga imaju iste vanjske podražaje i vremena.' : 'Za usporedbu ponovi isti niz vanjskih podražaja u istim trenucima.'}</p>}</>}
           </>}
-          {sampleLesson && d.frames.length > 0 ? <TemperatureTable frames={d.frames}/> : <Trace rows={d.frames} />}
+          {graphLesson && d.frames.length > 0 && <p>{peakDescription(d.frames)}</p>}
+          {(field || us) && evidence && d.frames.length ? <ResultTable frames={d.frames} columns={evidence.columns} row={evidence.row} caption="Mjerenje u trenutačnom pokusu"/> :
+           network && d.frames.length > 0 ? <ResultTable frames={d.frames} columns={networkColumns} row={networkRow}
+            caption="Isporuka paketa u trenutačnom pokusu"/> : voice && d.frames.length > 0 ? <>
+            <p className="g4-voice-state" role="status" data-on={lamp === true}>
+              <span aria-hidden="true" />Rasvjeta · {lamp === true ? 'uključena' : lamp === false ? 'isključena' : 'nepoznato stanje'}
+            </p>
+            <VoiceTable frames={d.frames} caption="Obrada naredbi u trenutačnom pokusu"/>
+          </> : temperature && d.frames.length > 0 ? <TemperatureTable frames={d.frames} showPeak={graphLesson}/> : <Trace rows={d.frames} />}
         </div>
-        {sampleLesson && <>
+        {temperature && <>
           <div className="g4-actions">
-            <button disabled={busy || !d.frames.length} onClick={() => change({experiments:{...d.experiments,A:capture(d)},baseline:structuredClone(d.frames)})}>
+            <button disabled={busy || !d.frames.length} onClick={() => change({experiments:{...d.experiments,A:capture(d)},...(sampleLesson ? {baseline:structuredClone(d.frames)} : {temperatureA:structuredClone(d.frames)})})}>
               {d.experiments?.A ? 'Zamijeni pokus A' : 'Zabilježi pokus A'}</button>
-            <button disabled={busy || !d.experiments?.A} onClick={() => run(async () => {
+            {id !== 'Z2.1' && <button disabled={busy || !d.experiments?.A} onClick={() => run(async () => {
               const a = d.experiments?.A;
-              if (a?.kind !== 'koraci' || !a.inputs.some(u => u.temperatura === null))
+              if (a?.kind !== 'koraci') throw Error('Najprije zabilježi pokus A.');
+              if (id === 'Z2.3') {
+                const frames = await execute(a.inputs);
+                change({frames,checks:[],inputs:{...inputs,vrijeme:Number(frames.at(-1)?.input.vrijeme)+1000}});
+                return;
+              }
+              if (!a.inputs.some(u => u.temperatura === null))
                 throw Error('U pokus A najprije zabilježi niz s praznim očitanjem.');
               if (!Number.isFinite(inputs.temperatura)) throw Error('Upiši temperaturu kojom želiš zamijeniti prazno očitanje.');
               const frames = await execute(a.inputs.map(u => ({...u, temperatura: u.temperatura ?? inputs.temperatura})));
               change({frames, checks:[], inputs:{...inputs,vrijeme:Number(frames.at(-1)?.input.vrijeme) + 1000}});
-            })}>Ponovi A sa zamjenom praznog očitanja</button>
+            })}>{sampleLesson ? 'Ponovi A sa zamjenom praznog očitanja' : 'Ponovi ulaze iz A s trenutačnim programom'}</button>}
             <button disabled={busy || !d.frames.length} onClick={() => change({experiments:{...d.experiments,B:capture(d)}, temperatureB:structuredClone(d.frames)})}>
               {d.experiments?.B ? 'Zamijeni pokus B' : 'Zabilježi pokus B'}</button>
           </div>
@@ -337,15 +407,16 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
             if (!d.experiments?.[slot]) return null;
             const rows = recordedTemperature(d, slot);
             return <details key={slot}><summary>Spremljeni pokus {slot} · tablica i graf</summary>
-              {rows.length ? <><TemperatureTable frames={rows}/><Series frames={rows}/></> :
+              {rows.length ? <><TemperatureTable frames={rows} showPeak={graphLesson}/><Series frames={rows}/>{graphLesson && <p>{peakDescription(rows)}</p>}</> :
                 <p>Stariji zapis sadrži ulaze i program. Za novu tablicu i graf ponovno izvedi i zabilježi pokus.</p>}
             </details>;
           })}
-          <details><summary>Kriteriji za 10 bodova</summary><ul>{criteriaFor('Z2.2').map(c =>
+          {id === 'Z2.3' && <p>{compareThresholds(d)}</p>}
+          <details><summary>Kriteriji za 10 bodova</summary><ul>{criteriaFor(id).map(c =>
             <li key={c.id}>{c.description} ({c.maxPoints} b.)</li>)}</ul></details>
         </>}
         <div className="g4-actions">
-          {!sampleLesson && <button
+          {!temperature && <button
             disabled={busy || !d.frames.length}
             onClick={() => change({ baseline: structuredClone(d.frames) })}
           >
@@ -358,7 +429,11 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
             Započni novi trag
           </button>
         </div>
-        {!sampleLesson && d.baseline.length > 0 && (
+        {graphLesson && d.baseline.length > 0 && <details>
+          <summary>Ranije sačuvan trag za usporedbu</summary>
+          <TemperatureTable frames={d.baseline} showPeak/><Series frames={d.baseline}/>
+        </details>}
+        {!temperature && d.baseline.length > 0 && (
           <details>
             <summary>Usporedi s prethodnim tragom</summary>
             <Trace rows={d.baseline} />
@@ -371,6 +446,10 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
           <code>korak(u, s)</code> dobiva ulaze i zapamćeno stanje. Vrati objekt s izlazima koje želiš
           pratiti. Nakon izmjene pokreni isti niz za usporedbu.
         </p>
+         {(network || field?.startsWith('Z6')) && d.source !== s.source && <button disabled={busy} onClick={()=>{
+           if(window.confirm('Zamijeniti radni program početnim programom za '+id+'? Zabilježeni pokusi ostaju spremljeni.'))
+             change({source:s.source,frames:[],checks:[]});
+         }}>Učitaj početni program {id}</button>}
          {sampleLesson && d.source !== temperatureSamples.source && <button disabled={busy} onClick={() => {
           if (window.confirm('Zamijeniti upravljački program početnim programom za Z2.2?')) change({source:temperatureSamples.source,frames:[],checks:[]});
         }}>Učitaj početni program Z2.2</button>}

@@ -64,10 +64,10 @@ test('generated page exposes record recovery and all offline assets without inli
  const guide=readFileSync('public/guide.html','utf8');assert(guide.includes('ukupno '+JSON.parse(readFileSync('public/urs-catalog-summary.json','utf8')).total+' kombinacija'));assert(!guide.includes('a 33 na S3'));assert(guide.includes('id="guide-version">'+config.appVersion+'<'));
 });
 
-test('all seven classroom samples require four observed phases and retain separate outcomes and repeats',async()=>{
+test('all nine classroom samples require four observed phases and retain separate outcomes and repeats',async()=>{
  const {pilotSamples,measuredSample}=await import('../public/pilot-record.mjs');
  const samples={...config,lessons:pilotSamples.map(s=>s.key)};
- assert.equal(new Set(samples.lessons).size,7);
+ assert.equal(new Set(samples.lessons).size,9);
  for(const sample of pilotSamples){
    const data={...completed(),lesson:sample.key,target:sample.targets[0],reading:'12,5',execution:'37.5',independent:'40',handover:'0'};
    const record=createPilotRecord(data,samples,stamp);
@@ -83,4 +83,11 @@ test('all seven classroom samples require four observed phases and retain separa
    }
    assert.equal(measuredSample(createPilotRecord({...data,round:'repeat',revisionNote:'Dodali smo primjer.'},samples,stamp).observations).round,'repeat');
  }
+});
+
+test('temperature plans cover both school hours and distinguish missing, zero and fractional observations',async()=>{
+ const {pilotSamples,phaseDifference}=await import('../public/pilot-record.mjs');
+ assert.deepEqual(pilotSamples.filter(s=>s.plan).map(s=>s.key),['iot2/Z2.2','us2/Z2.2']);
+ for(const {plan} of pilotSamples.filter(s=>s.plan))assert.deepEqual(Object.values(plan).map(s=>s.minutes),[10,20,50,10]);
+ for(const [value,expected] of [['',null],['0',-10],['10',0],['10,1',0.1],['9.9',-0.1],['bad',null]])assert.equal(phaseDifference(value,10),expected);
 });

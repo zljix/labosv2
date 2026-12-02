@@ -30,6 +30,16 @@ export async function executeWeb(job) {
         { id: 'P2', naziv: 'Učionica' },
       ]);
     }
+    const counts = {};
+    async function rowCount(name) {
+      const identifier = '"' + name.replaceAll('"', '""') + '"';
+      const [row] = await db.query('SELECT COUNT(*) AS n FROM ' + identifier);
+      return row.n;
+    }
+    const names = new Set((await db.query("SELECT name FROM sqlite_master WHERE type='table'")).map(t=>t.name));
+    for (const {tableName} of db.entityMetadatas) {
+      counts[tableName] = {before:names.has(tableName) ? await rowCount(tableName) : 0, after:0};
+    }
     const preview = await db.driver.createSchemaBuilder().log();
     const migration = preview.upQueries.map((q) => q.query);
     if (job.mode === 'migrate') await db.synchronize();
@@ -46,6 +56,7 @@ export async function executeWeb(job) {
     const tables = {};
     for (const meta of db.entityMetadatas) {
       const name = meta.tableName.replaceAll('"', '""');
+      counts[meta.tableName].after = await rowCount(meta.tableName);
       tables[meta.tableName] = {
         columns: await db.query('PRAGMA table_info("' + name + '")'),
         foreignKeys: await db.query('PRAGMA foreign_key_list("' + name + '")'),
@@ -55,7 +66,7 @@ export async function executeWeb(job) {
     const bytes = db.driver.export();
     if (bytes.length > 1024 * 1024)
       throw Error('Baza pokusa premašuje 1 MiB. Izvezi trenutni rad prije novog unosa.');
-    return { bytes, tables, migration, response };
+    return { bytes, tables, migration, response, counts };
   } finally {
     await db.destroy();
   }

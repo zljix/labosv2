@@ -1,10 +1,18 @@
 import type { Draft, RequestData, WebResponse } from './drafts';
-import type { Inputs } from './scenarios';
+import type { Frame, Inputs } from './scenarios';
 
+export interface WebObservation { action: 'orm'|'inspect'|'migrate'|'request'; detail:string; run?:number }
+export const observationLabel = {orm:'Pokus ORM-a', inspect:'Pregled baze', migrate:'Primjena migracije', request:'HTTP zahtjev'};
 export type Experiment =
   | { kind: 'koraci'; source: string; inputs: Inputs[] }
-  | { kind: 'web'; model: string; api: string; orm: string; request: RequestData; response?: WebResponse };
+  | { kind: 'web'; model: string; api: string; orm: string; request: RequestData; response?: WebResponse; observation?:WebObservation };
 export type Experiments = Partial<Record<'A' | 'B', Experiment>>;
+export function matchesStepInputs(frames: Frame[], inputs: Frame['input'][]) {
+  return frames.length === inputs.length && frames.every(({input}, i) =>
+    Object.keys(input).length === Object.keys(inputs[i]).length &&
+    Object.entries(input).every(([key, value]) => inputs[i][key] === value));
+}
+
 export function capture(d: Draft, response?: WebResponse): Experiment {
   if (d.unit.startsWith('I'))
     return { kind: 'web', model: d.model, api: d.api, orm: d.orm, request: { ...d.request }, ...(response && {response}) };
@@ -31,9 +39,12 @@ export function readExperiments(raw: unknown, web: boolean): Experiments {
       typeof e.request.tekst === 'string' &&
       e.request.tekst.length <= 16000
     ) {
+      if (e.observation !== undefined && (!e.observation || typeof e.observation.action!=='string' || !Object.hasOwn(observationLabel,e.observation.action) ||
+        typeof e.observation.detail!=='string' || e.observation.detail.length>16000 || (e.observation.run!==undefined && (!Number.isSafeInteger(e.observation.run) || e.observation.run<1)))) throw Error('Neispravan zapis rezultata pokusa.');
       if (e.response !== undefined && (!e.response || !Number.isInteger(e.response.status) ||
         e.response.status < 100 || e.response.status > 599)) throw Error('Neispravan HTTP odgovor pokusa.');
       result[key] = {
+        ...(e.observation && {observation:{action:e.observation.action,detail:e.observation.detail,...(e.observation.run!==undefined && {run:e.observation.run})}}),
         ...(e.response && {response: {status: e.response.status, tijelo: e.response.tijelo}}),
         kind: 'web',
         model: e.model,

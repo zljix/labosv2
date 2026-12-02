@@ -1,3 +1,7 @@
+import {LightComparison} from './LightComparison';
+import {isRestStation} from './restEvidence';
+import {RestGuide} from './RestGuide';
+import {RestHistory} from './RestHistory';
 import { useState } from 'react';
 import { Guide } from './LessonGuide';
 import { isStation } from './guide';
@@ -57,7 +61,8 @@ export function StationPanel({
   return (
     <>
       <div className="g4-panel">
-        <Guide id={d.unit} />
+         {isRestStation(d.unit)?<RestGuide unit={d.unit} prediction={d.prediction??''}
+          onPrediction={prediction=>change({prediction})} disabled={disabled}/>:<><Guide id={d.unit}/><label>Moje predviđanje prije pokusa A<textarea maxLength={2000} disabled={disabled} value={d.prediction??''} onChange={e=>change({prediction:e.target.value})}/></label></>}
       </div>
       {d.unit.startsWith('Z') ? (
         <section className="g4-panel">
@@ -102,50 +107,7 @@ export function StationPanel({
               Dohvati uzorak
             </button>
           </fieldset>
-          {rows.length === 0 && <p id="g4-rezultat" tabIndex={-1}>Pošalji zahtjev za prikaz odgovora i broja zapisa.</p>}
-          {rows.length > 0 && (
-            <div id="g4-rezultat" tabIndex={-1} style={{ overflowX: 'auto' }}>
-              <table>
-                <caption>Zahtjevi i odgovori redom primitka</caption>
-                <thead>
-                  <tr>
-                    {['Zahtjev s čvora ili klijenta', 'Odgovor poslužitelja', 'Zapisi'].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r, i) => (
-                    <tr key={i}>
-                      <td>
-                        {r.o.kind === 'send'
-                          ? 'POST ' + r.id + ' · ' + r.o.temp + ' °C, ' + r.o.rh + ' %, ' + r.o.time + ' ms'
-                          : 'GET /mjerenja/' + r.id}
-                      </td>
-                      <td>
-                        HTTP {r.status} ·{' '}
-                        {r.sample
-                          ? r.id +
-                            ' · ' +
-                            r.sample.node +
-                            ' · ' +
-                            r.sample.time +
-                            ' ms · ' +
-                            r.sample.temp +
-                            ' °C · ' +
-                            r.sample.rh +
-                            ' %'
-                          : r.status === 400
-                            ? 'Izvan raspona'
-                            : 'ID nije pronađen'}
-                      </td>
-                      <td>{r.count}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+          <div id="g4-rezultat" tabIndex={-1}><RestHistory rows={rows}/></div>
         </section>
       ) : (
         <section className="g4-panel">
@@ -205,7 +167,7 @@ export function StationPanel({
             <>
               <h3 id="g4-rezultat" tabIndex={-1}>Vremenski trag posljednjeg pokusa</h3>
               <div style={{ overflowX: 'auto' }}>
-                <table>
+                <table aria-labelledby="g4-rezultat">
                   <thead>
                     <tr>
                       <th>t (ms)</th>
@@ -225,15 +187,7 @@ export function StationPanel({
                 </table>
               </div>
               <h3>Spremljeni pokusi</h3>
-              <ol>
-                {runs.map((r, i) => (
-                  <li key={i}>
-                    Poluširina {r.o.width} lx · razmak {r.o.interval} ms · predviđeno {r.o.predicted},
-                    izmjereno {r.switches} preklapanja · kašnjenje{' '}
-                    {r.delay === null ? 'bez odziva' : r.delay + ' ms'}
-                  </li>
-                ))}
-              </ol>
+              <LightComparison work={w}/>
             </>
           )}
         </section>

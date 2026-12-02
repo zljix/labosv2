@@ -1,9 +1,11 @@
+import {exchange, exchangeSummary} from '../src/dvosati/restEvidence';
 import { light, starter } from './dvosati-fixture';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { strFromU8, unzipSync } from 'fflate';
 import { lessons, isStation } from '../src/dvosati/guide';
 import {
+  restTrace,
   stationAssess,
   emptyStation,
   lightRun,
@@ -98,4 +100,29 @@ test('Every 90-minute pilot opens under the correct edition and frozen school ru
     pollTrace(3).map((r) => r.id),
     ['—', 'M2', 'M3'],
   );
+});
+
+test('REST evidence preserves request direction, both invalid fields, and the original sample on a later GET',()=>{
+  const rows=restTrace([send(300),{...send(200,106),temp:-41},get('P1-2'),get('P1-1')]);
+  const [created,rejected,missing,found]=rows.map(exchange);
+  assert.equal(created.request,'POST /mjerenja');
+  assert.deepEqual(created.body,created.response);
+  assert.equal(rejected.body?.vlaga_posto,106);
+  assert.match(JSON.stringify(rejected.response),/Temperatura.*Vlaga/);
+  assert.equal(missing.body,null);
+  assert.deepEqual(missing.response,{greska:'ID nije pronađen.'});
+  assert.equal(found.request,'GET /mjerenja/P1-1');
+  assert.deepEqual(found.response,created.body);
+  assert.deepEqual(rows.map(exchangeSummary).map(r=>r.slice(3)),[['HTTP 201','1'],['HTTP 400','1'],['HTTP 404','1'],['HTTP 200','1']]);
+  for(const path of ['iot2','us2'] as const)for(const id of ['Z5.1','Z5.2','Z5.4']){
+    const d=fresh(path,id);
+    d.prediction='Odbijeni uzorak neće biti spremljen.';
+    d.station={ops:rows.map(r=>r.o),answer:'1'};
+    const old={...d,prediction:undefined};
+    assert.deepEqual(importDraft(jsonDraft(old),path,id).station,d.station);
+    assert.equal(importDraft(jsonDraft(d),path,id).prediction,d.prediction);
+    const unit=assignableUnits(path).find(u=>u.id===id)!;
+    const xml=strFromU8(unzipSync(report(d,unit))['word/document.xml']);
+    for(const text of ['<w:tbl>',d.prediction,'POST /mjerenja','GET /mjerenja/P1-1','HTTP 404','vlaga_posto','temperatura_C'])assert(xml.includes(text));
+  }
 });

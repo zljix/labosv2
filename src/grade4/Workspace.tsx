@@ -1,3 +1,15 @@
+import {usLessons,planRows} from './usPracticum';
+import {iotPracticum} from './iotPracticum';
+import {isFieldLesson} from './fieldLessons';
+import {FieldWorksheet} from './FieldWorksheet';
+import {lessonEvidence} from './lessonEvidence';
+import {isRestStation} from '../dvosati/restEvidence';
+import {isNetworkLesson} from './networkLesson';
+import {ResultTable} from './ResultTable';
+import {NetworkWorksheet} from './NetworkWorksheet';
+import {isVoiceLesson} from './voiceLesson';
+import {VoiceWorksheet} from './VoiceWorksheet';
+import {isTemperatureGraphLesson} from './temperatureSamples';
 import {independentProject} from '../putanje/webExample';
 import {strToU8} from 'fflate';
 import {FourthPlan} from '../putanje/FourthPlan';
@@ -259,8 +271,13 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
   if (!d) return <p role="status">Učitavanje spremljenog rada…</p>;
   const lesson=fourthLesson(path,unit.id),physical=lesson?.kind==='postaja',special=d.unit==='Z5.3'||isStation(d.unit);
   const rubricVersion = schoolState?.rubric?.checkerVersion ?? context?.rubricVersion;
-  const temperatureLesson = unit.id === 'Z2.2' && rubricVersion !== '29C.1';
-  const engine=lesson&&!temperatureLesson&&!special&&!physical?{...d,unit:lesson.first}:d;
+  const graphLesson = isTemperatureGraphLesson(unit.id);
+  const temperatureLesson = graphLesson || (unit.id === 'Z2.2' && rubricVersion !== '29C.1');
+  const voiceLesson=isVoiceLesson(unit.id);
+  const networkLesson=isNetworkLesson(unit.id);
+  const evidence=lessonEvidence(unit.id);
+  const practicum=path==='iot2'?iotPracticum[unit.id]:undefined;
+  const engine=lesson&&!evidence&&!temperatureLesson&&!special&&!physical?{...d,unit:lesson.first}:d;
   const schedule=lesson?fourthYear(path):[],position=schedule.findIndex(l=>l.id===unit.id);
   const archiveScope=[scope,path,unit.id].join('/');
   async function adopt(start:Draft){
@@ -285,7 +302,9 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           {unit.group} · {unit.id}
         </span>
         <h1>{unit.title}</h1>
-        <p>{temperatureLesson ? 'Vremenska serija povezuje svaki trenutak s očitanjem senzora. U ovom modelu senzor može izmjeriti od −40 do 85 °C, uključujući obje granice.' : unit.concept}</p>
+        <p>{unit.id === 'Z2.1' ? 'Jedan uzorak je par vremena i očitane temperature. Na vodoravnoj osi grafa očitavaš vrijeme u milisekundama, a na okomitoj temperaturu u stupnjevima Celzija. Maksimum je najveća prihvaćena vrijednost.' :
+          unit.id === 'Z2.3' ? 'U Z2.2 razlikovao si izostanak od izmjerene nule. Ovdje svako očitanje ima broj. Program odlučuje ulazi li taj broj u izračun maksimuma. Kad uspoređuješ dva pravila, zadrži iste vrijednosti i vremena.' :
+          temperatureLesson ? 'Vremenska serija povezuje svaki trenutak s očitanjem senzora. U ovom modelu senzor može izmjeriti od −40 do 85 °C, uključujući obje granice.' : unit.concept}</p>
         <small>
           Ishodi {unit.outcomes} · {lesson ? lesson[path]+'. dvosat · 90 min · '+[...new Set([lesson.first,lesson.second])].join(' / ') : 'godišnji sati ' + unit.hours[path] + ' · ' + unit.sim + ' nastavnih sati u simulatoru'}
         </small>
@@ -302,7 +321,64 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
       <section className="g4-panel g4-task">
         <h2 id="g4-zadatak" tabIndex={-1}>Što treba izvesti</h2>
         <p>{unit.task}</p>
-        {temperatureLesson && <>
+        {usLessons[unit.id] && <>
+          <h3>Prvi školski sat · predviđanje i pokus A</h3>
+          <ol><li><b>Predviđanje · 10 min.</b> {usLessons[unit.id].predict}</li>
+          <li><b>Vođeni pokus · 20 min.</b> Pokreni zadani niz i zabilježi pokus A. {usLessons[unit.id].observe}</li>
+          <li><b>Čitanje traga · 15 min.</b> U predviđanju navedi očekivani rezultat, a u zaključku navedi vrijeme i izlaz retka kojim ga možeš provjeriti.</li></ol>
+          <label>Moje predviđanje prije pokusa A<textarea value={d.prediction??''} disabled={readOnly} maxLength={2000} onChange={e=>change({prediction:e.target.value})}/></label>
+          {planRows[unit.id] && <fieldset disabled={readOnly}><legend>Plan provjere</legend>
+            <p>{unit.id==='U4.1'?'Za svaki redak navedi posljedicu, mjeru, kriterij uspjeha i prioritet.':'Za svaki redak zadaj ulaz, očekivani izlaz i dopušteno kašnjenje u ms.'}</p>
+            {planRows[unit.id].map((label,i)=><label key={label}>{label}<textarea maxLength={600} value={d.usPlan?.[i]??''} onChange={e=>{
+              const rows=[...(d.usPlan??['','',''])];rows[i]=e.target.value;change({usPlan:rows});
+            }}/></label>)}</fieldset>}
+          <h3>Drugi školski sat · usporedba i primjena</h3>
+          <ol><li><b>Pokus B · 20 min.</b> {usLessons[unit.id].compare} Odaberi „Izvedi usporedni pokus iz A” pa zabilježi pokus B.</li>
+          <li><b>Samostalna provjera · 15 min.</b> {usLessons[unit.id].independent}</li>
+          <li><b>Zaključak i predaja · 10 min.</b> Usporedi spremljene tablice A i B i upiši zaključak. U Word zapisniku provjeri predviđanje, dokaze i zaključak.</li></ol></>}
+        {practicum && <>
+          <h3>Prvi školski sat · priprema i pokus A</h3>
+          <ol><li><b>Predviđanje · 10 min.</b> {practicum.question}</li>
+          <li><b>Priprema · 10 min.</b> Učitaj vlastiti prethodni projekt ili početni primjer s dva mjerenja. Pregledaj početne retke i njihove oznake.</li>
+          <li><b>Vođeni pokus · 25 min.</b> {practicum.investigate} Za usporedbu sačuvaj oba izvedena rezultata tipkama za pokuse A i B.</li></ol>
+          <label>Moje predviđanje prije pokusa A<textarea disabled={readOnly} maxLength={2000}
+            value={d.prediction??''} onChange={e=>change({prediction:e.target.value})}/></label>
+          <h3>Drugi školski sat · samostalna provjera</h3>
+          <ol><li><b>Samostalni pokus · 25 min.</b> {practicum.independent}</li>
+          <li><b>Tumačenje · 10 min.</b> Usporedi dva zabilježena rezultata s predviđanjem. U zaključku navedi konkretan ID, vrijednost ili status koji potvrđuje tvoj odgovor.</li>
+          <li><b>Zapisnik i predaja · 10 min.</b> Provjeri sadrži li Word zapisnik traženi dokaz. Za nastavak rada spremi i projekt u JSON-u.</li></ol>
+        </>}
+        {isFieldLesson(unit.id) && <FieldWorksheet id={unit.id} prediction={d.prediction??''} onPrediction={prediction=>change({prediction})}
+          sketch={d.sketchRight??250} onSketch={sketchRight=>change({sketchRight})} disabled={readOnly}/>}
+        {networkLesson && <NetworkWorksheet gateway={unit.id==='Z4.2'} prediction={d.prediction ?? ''} readOnly={readOnly}
+          onPrediction={prediction=>change({prediction})}/>}
+        {voiceLesson && <VoiceWorksheet synonym={unit.id==='Z3.2'} prediction={d.prediction ?? ''} readOnly={readOnly}
+          onPrediction={prediction=>change({prediction})}/>}
+        {graphLesson && <>
+          <h3>Prvi školski sat · čitanje niza i pokus A</h3>
+          {unit.id === 'Z2.1' ? <ol>
+            <li><strong>Čitanje grafa · 10 min.</strong> Točka (2000 ms, 21 °C) znači da je senzor nakon dvije sekunde očitao 21 °C. U predviđanje upiši kako će se na grafu razlikovati 29 °C i 120 °C ako model prihvaća od −40 do 85 °C.</li>
+            <li><strong>Pokus A · 20 min.</strong> Pokreni zadani niz od deset očitanja. Poveži tri retka iz tablice s mjestima na grafu. Zabilježi pokus A.</li>
+            <li><strong>Očitanje maksimuma · 15 min.</strong> Nađi najvišu prihvaćenu točku. U zapisnik upiši vrijeme i temperaturu te objasni što znači križić kod 7000 ms.</li>
+          </ol> : <ol>
+            <li><strong>Predviđanje · 10 min.</strong> Program počinje s uključivim granicama −40 i 85 °C. Predvidi koje će od očitanja 60, 61, 82 i 120 °C promijeniti odluku kad gornju granicu spustiš na 60 °C.</li>
+            <li><strong>Pokus A · 20 min.</strong> Pokreni zadani niz s početnim programom. Zabilježi pokus A i u zapisnik prepiši najveće prihvaćeno očitanje i njegovo vrijeme.</li>
+            <li><strong>Čitanje programa · 15 min.</strong> Pronađi redak koji postavlja varijablu valjano. U zapisnik objasni zašto operator &lt;= prihvaća i samu granicu te koji se podatak pamti uz novi maksimum.</li>
+          </ol>}
+          <label>Moje predviđanje prije pokusa A<textarea disabled={readOnly} maxLength={2000}
+            value={d.prediction ?? ''} onChange={e => change({prediction:e.target.value})}/></label>
+          <h3>Drugi školski sat · pokus B i usporedba</h3>
+          {unit.id === 'Z2.1' ? <ol>
+            <li><strong>Novi uzorak · 20 min.</strong> Nakon desetog uzorka upiši 34 °C i vrijeme 11000 ms. Odaberi „Izvedi korak” i zabilježi pokus B. Ako si obrisao radni trag, prvo ponovno pokreni zadani niz.</li>
+            <li><strong>Tumačenje · 15 min.</strong> Otvori spremljene grafove A i B. Usporedi oba maksimuma i njihova vremena. Objasni kako bi se promijenio zaključak kada bi odabrao najveći broj iz svih očitanja.</li>
+            <li><strong>Predaja · 10 min.</strong> Preuzmi Word zapisnik. Provjeri sadrži li predviđanje, oba grafa i tvoj zaključak s jedinicama.</li>
+          </ol> : <ol>
+            <li><strong>Promjena pravila · 20 min.</strong> U upravljačkom programu promijeni samo gornju granicu s 85 na 60. Odaberi „Ponovi ulaze iz A s trenutačnim programom” i zabilježi pokus B.</li>
+            <li><strong>Tumačenje · 15 min.</strong> Usporedi odluke pri 60, 61, 82 i 120 °C. U zapisnik upiši vremena promijenjenih odluka i oba maksimuma s vremenima. Objasni kako se zaključak promijenio iako je senzor poslao isti niz.</li>
+            <li><strong>Provjera i predaja · 10 min.</strong> Odaberi „Provjeri niz s granicom 60 °C”. Preuzmi Word zapisnik i provjeri ima li oba grafa, promijenjene odluke i tvoje objašnjenje.</li>
+          </ol>}
+        </>}
+        {temperatureLesson && !graphLesson && <>
           <h3>Prvi školski sat · čitanje uzoraka</h3>
           <ol>
             <li><strong>Predviđanje · 10 min.</strong> U svakom trenutku senzor može poslati broj ili očitanje može izostati. Prazno polje u simulatoru znači da broj nije stigao. Za prazno polje, 0 °C, 120 °C i 82 °C predvidi odluku i hoće li se na grafu pojaviti točka.</li>
@@ -341,10 +417,10 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
       <button disabled={busy||readOnly} onClick={()=>run(async()=>{
        if(revision.current>0&&!window.confirm('Zamijeniti radni projekt početnim primjerom? Prije zamjene možeš izvesti JSON.'))return;
        const next=await independentProject(unit.id,compileProgram);
-       await adopt({...next,note:d.note,experiments:undefined,previousSubmission:undefined,importedStart:undefined});setProjectLoad(n=>n+1);
+       await adopt({...next,prediction:d.prediction,note:d.note,experiments:undefined,previousSubmission:undefined,importedStart:undefined});setProjectLoad(n=>n+1);
       })}>Učitaj početni primjer s dva mjerenja</button></section>}
       {physical?<PhysicalWork d={d} change={change} busy={busy||readOnly} run={run}/>:isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
-        <WebLab recordHttp={unit.id==='I6.1'} editClient={unit.id==='I12.3'} key={reload + '/' + projectLoad} draft={engine} change={change} busy={busy || readOnly} run={run} />
+        <WebLab practicum={practicum} recordHttp={unit.id==='I6.1'} editClient={unit.id==='I12.3'} key={reload + '/' + projectLoad} draft={engine} change={change} busy={busy || readOnly} run={run} />
       ) : (
         <ScenarioLab key={reload} draft={engine} change={change} busy={busy || readOnly} run={run} />
       )}
@@ -356,10 +432,10 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
       )}
       <Checks d={d} />
       {!temperatureLesson&&!special&&!physical && <section className="g4-panel">
-        {unit.id !== 'I6.1' && <>
+        {!practicum && <>
           <h2>Pokusi A i B</h2>
           <p>
-            {unit.id === 'U9'
+            {evidence ? 'Spremi rezultate trenutačnog traga u A ili B. Otvori spremljene tablice za usporedbu.' : unit.id === 'U9'
               ? 'Zabilježi isti niz osvjetljenja prije i poslije promjene histereze.'
               : unit.id === 'U6'
                 ? 'Zabilježi isti niz zahtjeva prije i poslije promjene pravila.'
@@ -375,6 +451,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
                 onClick={() =>
                   run(async () => {
                     change({ experiments: { ...d.experiments, [slot]: capture(d) },
+                      ...(evidence ? {[evidence.keys[slot==='A'?0:1]]:structuredClone(d.frames)} : {}),
                       ...(d.unit === 'U9' && slot === 'A' ? { baseline: structuredClone(d.frames) } : {}) });
                   })
                 }
@@ -388,6 +465,13 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
             Pokus A · {d.experiments?.A ? 'zabilježen' : 'prazan'} · Pokus B ·{' '}
             {d.experiments?.B ? 'zabilježen' : 'prazan'}
           </p>
+          {evidence && (['A','B'] as const).map(slot=>{
+            if(!d.experiments?.[slot])return null;
+            const frames=evidence.read(d,slot);
+            return <details key={slot}><summary>Spremljeni pokus {slot} · {evidence.label}</summary>
+              {frames.length ? <ResultTable frames={frames} caption={evidence.caption+' u pokusu '+slot} columns={evidence.columns} row={evidence.row}/> :
+                <p>U ovom zapisu sačuvani su ulazi i program. Za novu tablicu ponovi i zabilježi pokus.</p>}</details>;
+          })}
         </>}
         <details>
           <summary>Kriteriji za 10 bodova u školskoj dodjeli</summary>
@@ -403,7 +487,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
       <section className="g4-panel">
         <h2 id="g4-zapisnik" tabIndex={-1}>Zapisnik učenika</h2>
         <label>
-          {temperatureLesson ? 'Opažanja i zaključak' : 'Predviđanje, opažanja i zaključak'}
+          {temperatureLesson || evidence || isRestStation(d.unit) ? 'Opažanja i zaključak' : 'Predviđanje, opažanja i zaključak'}
           <textarea
             disabled={readOnly}
             value={d.note}

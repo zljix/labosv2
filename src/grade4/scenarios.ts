@@ -82,6 +82,16 @@ function korak(u, s) {
     ['Označeno nevaljano očitanje', 6, 'valjano', false],
   ],
 );
+export const temperatureLimits: Scenario = {
+  ...series,
+  samples: [20, 32, 60, 61, 82, 45, 120, 55, 26, 22].map(temperatura => ({temperatura})),
+  probes: [
+    ['Na gornjoj granici 60 °C uzorak se prihvaća', 2, 'valjano', true],
+    ['Prvo očitanje iznad 60 °C se odbacuje', 3, 'valjano', false],
+    ['Najveće prihvaćeno očitanje nakon izmjene', 9, 'maksimum', 60],
+    ['Vrijeme tog maksimuma u ms', 9, 'vrijemeMaksimuma', 3000],
+  ],
+};
 const voice = define(
   [{ key: 'govor', label: 'Prijepis naredbe', initial: 'uključi svjetlo' }],
   [{ govor: 'uključi svjetlo' }, { govor: 'otvori prozor' }, { govor: 'isključi svjetlo' }],
@@ -99,6 +109,19 @@ const voice = define(
     ['Naredba isključuje izlaz', 2, 'relej', false],
   ],
 );
+export const voiceSynonyms: Scenario = {
+  ...voice,
+  samples: ['isključi svjetlo','Upali svjetlo!','otvori prozor','isključi svjetlo','UKLJUČI SVJETLO.'].map(govor=>({govor})),
+  probes: [
+    ['Početna naredba isključuje relej',0,'relej',false],
+    ['Sinonim ima namjeru uključivanja',1,'namjera','uključi'],
+    ['Sinonim uključuje rasvjetu',1,'relej',true],
+    ['Nepoznat prijepis ostaje nepoznat',2,'namjera','nepoznata'],
+    ['Nepoznata naredba čuva uključenu rasvjetu',2,'relej',true],
+    ['Izvorna naredba za isključivanje i dalje radi',3,'relej',false],
+    ['Izvorna naredba za uključivanje i dalje radi',4,'relej',true],
+  ],
+};
 const net = define(
   [
     text('veza', 'Pristupna tehnologija', 'Wi-Fi', ['Wi-Fi', 'BLE', 'NB-IoT']),

@@ -1,4 +1,9 @@
-import {recoverTemperatureB, temperatureSamples} from './temperatureSamples';
+import {planRows,usLessons,usScenario} from './usPracticum';
+import {fieldScenario,isFieldLesson} from './fieldLessons';
+import {isRestStation} from '../dvosati/restEvidence';
+import {isNetworkLesson,networkScenario} from './networkLesson';
+import {isVoiceLesson} from './voiceLesson';
+import {isTemperatureLesson, isTemperatureGraphLesson, recoverTemperatureB, temperatureSamples} from './temperatureSamples';
 import {emptyBench,readBench,type BenchWork} from '../putanje/stationWorksheet';
 import {fourthYear,fourthLesson} from '../putanje/plan';
 import {readAttachments,type Attachment} from '../putanje/physical';
@@ -51,8 +56,17 @@ export interface Draft {
   inputs: Inputs;
   frames: Frame[];
   baseline: Frame[];
+  fieldA?: Frame[];
+  fieldB?: Frame[];
+  sketchRight?: number;
+  networkA?: Frame[];
+  networkB?: Frame[];
+  voiceA?: Frame[];
+  voiceB?: Frame[];
+  temperatureA?: Frame[];
   temperatureB?: Frame[];
   prediction?: string;
+  usPlan?: string[];
   experiments?: Experiments;
   evidence: string[];
   origin?: string;
@@ -71,14 +85,14 @@ export function fresh(path: PathId, id: string): Draft {
   if (!pathUnit(path,id)) throw Error('Vježba ne pripada odabranoj putanji.');
   const lesson=fourthLesson(path,id);
   const engine=lesson?.kind==='simulator'&&!isStation(id)&&id!=='Z5.3'?lesson.first:id;
-  const s = id === 'Z2.2' ? temperatureSamples : scenarios[engine],web=engine.startsWith('I');
+  const s = usLessons[id] ? usScenario(id) : isFieldLesson(id) ? fieldScenario(id) : isNetworkLesson(id) ? networkScenario(id) : id === 'Z2.2' ? temperatureSamples : scenarios[engine],web=engine.startsWith('I');
 
   return {
     format: 1,
     path,
     unit: id,
     ...(lesson?.kind==='postaja'?{bench:emptyBench()}:{}),
-    ...(id === 'Z2.2' ? {temperatureB: [], prediction: ''} : {}),
+    ...(isTemperatureLesson(id) ? {temperatureB: [], prediction: ''} : {}),
     ...(id === 'Z5.3' ? {trials: [], interpretation: ''} : {}),
     ...(isStation(id) ? {station: emptyStation()} : {}),
     source: s?.source ?? '',
@@ -113,7 +127,7 @@ export function previousProjectUnit(path: PathId, unit: string) {
 export function transferProject(target: Draft, source: Draft): Draft {
   if (source.path !== 'iot2' || previousProjectUnit(target.path, target.unit) !== source.unit)
     throw Error('Odaberi projekt iz prethodne IoT vježbe.');
-  return { ...fresh(target.path, target.unit), note: target.note,
+  return { ...fresh(target.path, target.unit), note: target.note, prediction:target.prediction,
     ...(source.clientLabels ? {clientLabels:{...source.clientLabels}} : {}),
     previousSubmission: undefined, model: source.model, api: source.api, orm: source.orm, bytes: source.bytes?.slice(), experiments: undefined };
 }
@@ -173,13 +187,25 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
   if (!v.inputs || typeof v.inputs !== 'object' || Array.isArray(v.inputs))
     throw Error('Oštećen zapis ulaza.');
   for (const k of Object.keys(empty.inputs))
-    if ((id === 'Z2.2' && k === 'temperatura' && v.inputs[k] === null) || typeof v.inputs[k] === typeof empty.inputs[k]) empty.inputs[k] = v.inputs[k];
-  if (id === 'Z2.2' && v.prediction !== undefined) {
+    if ((((id === 'Z2.2' && k === 'temperatura') || (isNetworkLesson(id) && k==='metri')) && v.inputs[k] === null) || typeof v.inputs[k] === typeof empty.inputs[k]) empty.inputs[k] = v.inputs[k];
+  if ((/^I\d+\.\d+$/.test(id) || usLessons[id] || /^U9\.[123]$/.test(id) || isTemperatureLesson(id) || isFieldLesson(id) || isVoiceLesson(id) || isNetworkLesson(id) || isRestStation(id)) && v.prediction !== undefined) {
     if (typeof v.prediction !== 'string' || v.prediction.length > 2000) throw Error('Neispravan zapis predviđanja.');
     empty.prediction = v.prediction;
   }
-  for (const field of ['frames', 'baseline', 'temperatureB'] as const) {
-    if (field === 'temperatureB' && (id !== 'Z2.2' || v[field] === undefined)) continue;
+  if(planRows[id] && v.usPlan!==undefined){
+    if(!Array.isArray(v.usPlan)||v.usPlan.length!==3||!v.usPlan.every((x:unknown)=>typeof x==='string' && x.length<=600))throw Error('Neispravan plan provjere.');
+    empty.usPlan=v.usPlan;
+  }
+  if(id==='Z1.2' && v.sketchRight!==undefined){
+    if(!Number.isInteger(v.sketchRight)||v.sketchRight<70||v.sketchRight>319)throw Error('Nevaljan rub skice.');
+    empty.sketchRight=v.sketchRight;
+  }
+  for (const field of ['frames', 'baseline', 'temperatureA', 'temperatureB', 'voiceA', 'voiceB', 'networkA', 'networkB', 'fieldA', 'fieldB'] as const) {
+    if ((field==='fieldA'||field==='fieldB') && ((!isFieldLesson(id)&&!usLessons[id])||v[field]===undefined)) continue;
+    if ((field === 'networkA' || field === 'networkB') && (!isNetworkLesson(id) || v[field] === undefined)) continue;
+    if ((field === 'voiceA' || field === 'voiceB') && (!isVoiceLesson(id) || v[field] === undefined)) continue;
+    if (field === 'temperatureA' && (!isTemperatureGraphLesson(id) || v[field] === undefined)) continue;
+    if (field === 'temperatureB' && (!isTemperatureLesson(id) || v[field] === undefined)) continue;
     if (
       !Array.isArray(v[field]) ||
       v[field].length > 200 ||

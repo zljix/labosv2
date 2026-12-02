@@ -262,9 +262,9 @@ body:has(.g4) {
 .g4-touch span {
   position: absolute;
   left: 21.875%;
-  width: 56.25%;
+  width: 56.5625%;
   top: 27.08%;
-  height: 41.67%;
+  height: 42.0833%;
   background: #167469;
   border: 1px solid #b5efe5;
   display: grid;
@@ -343,3 +343,18 @@ body:has(.g4) {
   .g4 .year-list a { flex-direction: column; align-items: start; gap: .05rem; }
   .g4 .g4-shortcuts button { font-size: .875rem; }
 }
+
+.g4-voice-state { display:flex; align-items:center; gap:.6rem; font-weight:650; }
+.g4-voice-state span { width:1.15rem; height:1.15rem; border:2px solid currentColor; border-radius:50%; }
+.g4-voice-state[data-on="true"] span { background:#ffc34f; }
+.g4 audio { max-width:100%; }
+
+.rest-exchange { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; }
+.rest-exchange section { min-width:0; border-top:2px solid #7fa8a7; }
+.rest-exchange pre, .rest-exchange + section pre { padding:.65rem; background:#f0f5f5; color:#153837; white-space:pre-wrap; overflow-wrap:anywhere; }
+
+.g4-sketch {display:block;position:relative;width:min(100%,320px);aspect-ratio:4/3;background:#183c4c}
+.g4-sketch i {position:absolute;left:21.875%;top:27.083%;height:42.083%;border:2px dashed #b5efe5;background:#17675e}
+.g4-touch-mark {position:absolute;transform:translate(-50%,-50%);pointer-events:none;color:white;font:700 16px/1 system-ui}
+.g4-touch-mark::before {content:'×'}
+.g4-touch-mark[data-inside="true"]::before {content:'●';color:#ffda74}

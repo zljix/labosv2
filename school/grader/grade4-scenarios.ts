@@ -244,7 +244,7 @@ const signals: Record<string, string[]> = {
   U8: ['relej'],
   U9: ['relej'],
 };
-export function checkScenarioPair(unit: string, source: string, pair: Experiments): Observation {
+export function checkScenarioPair(unit: string, source: string, pair: Experiments, annualUnit?:string): Observation {
   const { A: a, B: b } = pair;
   const replay = (e: Experiment | undefined): Output[] | undefined => {
     if (
@@ -285,6 +285,20 @@ export function checkScenarioPair(unit: string, source: string, pair: Experiment
           .filter((k) => !ignored.includes(k))
           .every((k) => v[k] === b.inputs[i][k]),
       );
+    if(annualUnit==='U1.2' && b.inputs.length===a.inputs.length+1 && a.source===b.source){
+      const index=a.inputs.findIndex(u=>u.adc===4095);
+      const last=b.inputs.at(-1)!;
+      const prefix=a.inputs.every((u,i)=>u.adc===b.inputs[i].adc && u.vrijeme===b.inputs[i].vrijeme);
+      if(index>=0 && Number(last.adc)>4095 && prefix && left[index].PWM===255 && right.at(-1)?.PWM===255 &&
+         right.at(-1)?.napon_V===left[index].napon_V && left[index].napon_V===3.3)
+        return observation(true,'Izvanrasponski kod daje istih 3,3 V i PWM 255 kao gornja granica.');
+    }
+    if(annualUnit==='U3.2' && a.source===b.source && sameInputs(['trajanje'])){
+      const lock=(out:Output[])=>out.findIndex((v,i)=>i>0 && out[i-1].otvoreno===true && v.otvoreno===false);
+      const x=lock(left),y=lock(right);
+      if(x>=0 && y>=0 && a.inputs[x].vrijeme!==b.inputs[y].vrijeme)
+        return observation(true,'Zaključavanje u A i B opaženo je pri '+a.inputs[x].vrijeme+' i '+b.inputs[y].vrijeme+' ms.');
+    }
     if (unit === 'U9') {
       const switches = (r: Output[]) => r.filter((v, i) => v.relej !== (i ? r[i - 1].relej : false)).length;
       const lo = switches(left),
@@ -338,7 +352,10 @@ export function checkScenarioPair(unit: string, source: string, pair: Experiment
         JSON.stringify(r).slice(0, 105),
     );
   })();
-  return { ...result, ran, varied: !sameRecipe };
+  // The soil worksheet also lets learners vary the alarm threshold while replaying the same readings.
+  const changedThreshold = unit === 'Z6' && sameRecipe && result.pass && a.inputs.some((u,i) =>
+    typeof u.prag === 'number' && typeof b.inputs[i].prag === 'number' && u.prag !== b.inputs[i].prag);
+  return { ...result, ran, varied: !sameRecipe || changedThreshold };
 }
 
 // Replay the learner's inputs and code. Recorded graph points are presentation data.

@@ -27,6 +27,10 @@ export async function independentProject(id: string, run: Run) {
     const routes = humidityPost + (topic > 9 || part > 2 ? humidityGet : '');
     next.api = next.api.replace('  const adresa =', routes + '  const adresa =');
   }
+  if(topic>9){
+    next.api = next.api.replace('if (adresa.searchParams.has("uredaj"))',
+      'upit.andWhere("m.jedinica = :jedinica", { jedinica: "°C" });\n    if (adresa.searchParams.has("uredaj"))');
+  }
   for (const [uredaj, vrijednost, vrijeme] of [
     ['P1', 22, 1000],
     ['P2', 27, 2000],

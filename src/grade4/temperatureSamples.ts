@@ -1,5 +1,9 @@
+import {matchesStepInputs} from './experiments';
 import type { Draft } from './drafts';
 import type { Frame, Scenario } from './scenarios';
+
+export const isTemperatureGraphLesson = (id: string) => id === 'Z2.1' || id === 'Z2.3';
+export const isTemperatureLesson = (id: string) => isTemperatureGraphLesson(id) || id === 'Z2.2';
 
 export const temperatureSamples: Scenario = {
   controls: [{key: 'temperatura', label: 'Temperatura · °C (prazno polje za izostalo očitanje)', initial: 22, step: 0.1}],
@@ -23,27 +27,40 @@ function korak(u, s) {
 export function recoverTemperatureB(d: Draft): Draft {
   const b = d.experiments?.B;
   if (d.unit !== 'Z2.2' || d.temperatureB?.length || b?.kind !== 'koraci' || b.source !== d.source ||
-      !matchesTemperatureInputs(d.frames, b.inputs)) return d;
+      !matchesStepInputs(d.frames, b.inputs)) return d;
   return {...d, temperatureB: d.frames};
-}
-
-function matchesTemperatureInputs(frames: Frame[], inputs: Frame['input'][]) {
-  return frames.length === inputs.length && frames.every(({input}, i) =>
-    Object.keys(input).length === Object.keys(inputs[i]).length &&
-    Object.entries(input).every(([key, value]) => inputs[i][key] === value));
 }
 
 export function recordedTemperature(d: Draft, slot: 'A' | 'B') {
   const trial = d.experiments?.[slot];
-  const frames = slot === 'A' ? d.baseline : d.temperatureB ?? [];
-  return trial?.kind === 'koraci' && matchesTemperatureInputs(frames, trial.inputs) ? frames : [];
+  const frames = slot === 'B' ? d.temperatureB ?? [] : d.unit === 'Z2.2' ? d.baseline : d.temperatureA ?? [];
+  return trial?.kind === 'koraci' && matchesStepInputs(frames, trial.inputs) ? frames : [];
 }
 
-export function temperatureRow(f: Frame) {
+export function peakDescription(frames: Frame[]) {
+  const peak = frames.at(-1)?.output;
+  return Number.isFinite(peak?.maksimum) && Number.isFinite(peak?.vrijemeMaksimuma)
+    ? 'Maksimum prema programu: ' + peak!.maksimum + ' °C pri ' + peak!.vrijemeMaksimuma + ' ms.'
+    : 'Program još nije dao maksimum s vremenom.';
+}
+
+export function compareThresholds(d: Draft) {
+  const a = recordedTemperature(d, 'A'), b = recordedTemperature(d, 'B');
+  if (!a.length || !b.length) return '';
+  if (!matchesStepInputs(a, b.map(f => f.input)))
+    return 'Za usporedbu granica ponovi pokus A s istim očitanjima u istim trenucima.';
+  if ([...a,...b].some(f => typeof f.output.valjano !== 'boolean'))
+    return 'Za usporedbu program treba vratiti logičku odluku valjano za svaki uzorak.';
+  const changes = a.flatMap((f,i) => f.output.valjano === b[i].output.valjano ? [] :
+    [f.input.vrijeme+' ms ('+f.input.temperatura+' °C)']);
+  return changes.length ? 'Promijenjena odluka: '+changes.join(', ')+'.' : 'Oba pokusa daju jednake odluke za sva očitanja.';
+}
+
+export function temperatureRow(f: Frame, showPeak = false) {
   const value = f.input.temperatura;
   return [String(f.input.vrijeme), value === null ? 'Nema očitanja' : String(value),
     f.output.valjano === true ? 'Prihvaćen' : f.output.valjano === false ? 'Odbačen' : 'Nema odluke',
-    String(f.output.razlog ?? '—')];
+    showPeak ? String(f.output.maksimum ?? '—') : String(f.output.razlog ?? '—')];
 }
 
 export function temperaturePlot(frames: Frame[]) {

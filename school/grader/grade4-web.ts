@@ -515,3 +515,76 @@ export function checkContinuation(w: Program, pair: Experiments, previousBytes?:
   return verdict(first,post,stable&&before.status===200&&dtoMatches(before.body,old),
     after.status===200&&dtoMatches(after.body,row)&&same(after.rows,b.rows));
 }
+
+// These exercises compare successive operations on an existing class database.
+// Recreate the inputs on the server. An uploaded display, Word file or local SQLite
+// snapshot never determines credit.
+export function checkIotOrmPair(unit:string, w:Program, pair:Experiments, seed:number):Observation[]|undefined {
+  const {A:a,B:b}=pair;
+  if(!['I1.2','I3.2','I3.3','I3.4','I4.2'].includes(unit) ||
+     a?.kind!=='web' || b?.kind!=='web' || !a.observation || !b.observation)return;
+  const validActions=unit==='I4.2'
+    ? a.observation.action==='inspect' && ['migrate','orm','inspect'].includes(b.observation.action)
+    : a.observation.action==='orm' && b.observation.action==='orm';
+  if(!validActions)return;
+  const read=webRealm();
+  const run=station(read);
+  const post=(id:string,v:number,t:number)=>run(reference,'request',request('POST','/mjerenja',datum(id,v,t)));
+  const finalProgram=b.model===w.model && b.api===w.api && b.orm===w.orm;
+  let outcome=false, compared=false, repeated=false;
+  if(unit==='I4.2'){
+    const original=post('P1',21,1000);
+    const plan=run(a,'inspect');
+    const applied=run(b,'migrate');
+    if(b.observation.action==='orm')run(b,'orm');
+    const reopened=run(b,'inspect');
+    const oldLocation=applied.devices.find(d=>d.id===original.devices[0].id)?.lokacija;
+    outcome=typeof oldLocation==='string' && same(original.rows,reopened.rows) &&
+      original.devices.every(d=>reopened.devices.some(r=>r.id===d.id && r.lokacija===oldLocation));
+    repeated=plan.migration.length>0 && applied.tables.uredaji.columns.some((c:Row)=>c.name==='lokacija') && !reopened.migration.length;
+    compared=repeated && reopened.devices.some(d=>!original.devices.some(old=>old.id===d.id) && typeof d.lokacija==='string' && d.lokacija!==oldLocation);
+  }else if(unit==='I1.2'){
+    const first=run(a,'orm'),second=run(b,'orm');
+    const owners=new Set(second.rows.map(r=>r.uredaj_id));
+    outcome=owners.size>=2 && second.rows.every(r=>second.devices.some(d=>d.id===r.uredaj_id));
+    repeated=a.orm!==b.orm && first.rows.length>0;
+    compared=repeated && outcome && second.rows.some(r=>!first.rows.some(old=>old.id===r.id));
+  }else{
+    post('P1',19,1000);post('P2',24,1500);post('P1',20,2000);
+    if(seed%2)post('P2',23+seed/10,1800);
+    const initial=post('P1',21+seed/10,2600);
+    const first=run(a,'orm');
+    const between=run(a,'inspect');
+    const second=run(b,'orm');
+    const unchanged=same(initial.rows,first.rows) && same(first.rows,between.rows) && same(between.rows,second.rows);
+    const ids=(rows:Row[])=>rows.map(r=>r.id).sort((x,y)=>x-y);
+    if(unit==='I3.2'){
+      const owner=(values:unknown)=>{
+        if(!Array.isArray(values)||!values.length || !values.every(v=>Number.isInteger(v?.id)))return '';
+        const name=values[0]?.uredaj?.id;
+        const expected=initial.rows.filter(r=>r.uredaj_id===name);
+        return same(ids(expected),ids(values)) && values.every(r=>r?.uredaj?.id===name)?name:'';
+      };
+      const x=owner(first.body),y=owner(second.body);
+      outcome=Boolean(x && y && x!==y);
+      repeated=a.orm!==b.orm;
+      compared=outcome && unchanged;
+    }else{
+      const matches=(q:any)=>{
+        if(!q || !Array.isArray(q.raspon) || !q.raspon.every((r:any)=>Number.isInteger(r?.id)) ||
+          !Number.isFinite(q.od) || !Number.isFinite(q.do) || q.od>q.do || !['P1','P2'].includes(q.uredaj))return false;
+        const expected=initial.rows.filter(r=>r.uredaj_id===q.uredaj && r.vrijeme>=q.od && r.vrijeme<=q.do);
+        return same(ids(q.raspon),ids(expected)) && same(q.prazan,[]);
+      };
+      outcome=matches(first.body) && matches(second.body) && (first.body.raspon.length>0 || second.body.raspon.length>0);
+      repeated=unit==='I3.4' ? unchanged : a.orm!==b.orm;
+      compared=outcome && unchanged && (unit==='I3.4' ? same(first.body,second.body) : !same(ids(first.body.raspon),ids(second.body.raspon)));
+    }
+  }
+  return [
+    observation(true,'Poslužitelj je ponovno izveo oba pokusa na projektnoj bazi.'),
+    observation(outcome,outcome?'Rezultat odgovara traženim uređajima i zapisima.':'Provjeri veze, ID-ove i povratni objekt iz oba pokusa.'),
+    observation(repeated && finalProgram,repeated && finalProgram?'Oba koraka potvrđena su uz završni izvor.':'Zabilježi propisana dva koraka, s konačnim programom u B.'),
+    observation(compared && finalProgram,compared && finalProgram?'Usporedba ponovljenih rezultata potvrđuje ishod dvosata.':'Usporedi konkretne retke prije i poslije drugog koraka.'),
+  ];
+}

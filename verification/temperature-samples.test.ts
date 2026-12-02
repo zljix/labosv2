@@ -60,3 +60,18 @@ test('uvoz starije predaje čuva B samo kad se radni trag podudara sa spremljeni
   restored.frames = [];
   assert.deepEqual(importDraft(jsonDraft(restored),d.path,d.unit).temperatureB,restored.temperatureB);
 });
+
+test('legacy graph records keep the unlabelled trace separate from A and B',async()=>{
+  const {recordedTemperature}=await import('../src/grade4/temperatureSamples');
+  const {report}=await import('../src/grade4/report');
+  const {pathUnit}=await import('../src/grade4/catalog');
+  const {unzipSync,strFromU8}=await import('fflate');
+  const d=fresh('us2','Z2.3');
+  const input={temperatura:82,vrijeme:1000};
+  d.baseline=d.frames=[{input,output:{valjano:true,temperatura:82,maksimum:82,vrijemeMaksimuma:1000}}];
+  d.experiments={A:{kind:'koraci',source:d.source,inputs:[input]}};
+  const old=importDraft(jsonDraft(d),d.path,d.unit);
+  assert.deepEqual(recordedTemperature(old,'A'),[]);
+  const xml=strFromU8(unzipSync(report(old,pathUnit(d.path,d.unit)!))['word/document.xml']);
+  for(const label of ['Ranije sačuvan trag za usporedbu','Radni trag','Stariji zapis'])assert(xml.includes(label));
+});

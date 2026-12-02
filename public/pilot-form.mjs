@@ -1,4 +1,4 @@
-import {pilotChecks,createPilotRecord,importPilotRecord,pilotSamples,phases,phaseTotal,measuredSample,pilotProblems} from './pilot-record.mjs';
+import {pilotChecks,createPilotRecord,importPilotRecord,pilotSamples,phases,phaseTotal,phaseDifference,measuredSample,pilotProblems} from './pilot-record.mjs';
 const form=document.querySelector('#pilot'),status=document.querySelector('#status');
 const options={lessons:[...form.elements.lesson.options].map(o=>o.value),appVersion:form.dataset.appVersion};
 let dirty=false;
@@ -6,8 +6,25 @@ form.addEventListener('input',()=>{dirty=true;});form.addEventListener('change',
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
 const values=()=>{const data=Object.fromEntries(new FormData(form));for(const key of pilotChecks)data[key]=form.elements[key].checked;return data;};
 const field=name=>form.elements.namedItem(name);
+const number=new Intl.NumberFormat('hr-HR',{maximumFractionDigits:1});
+function signed(n){return (n>0?'+':'')+number.format(n)+' min';}
+const selectedSample=()=>pilotSamples.find(s=>s.key===field('lesson').value);
+function displayPlan(data){
+ const plan=selectedSample()?.plan,section=document.querySelector('#phase-plan');
+ section.hidden=!plan;
+ if(!plan)return;
+ const list=section.querySelector('dl');
+ list.replaceChildren();
+ for(const [key,step] of Object.entries(plan)){
+   const title=document.createElement('dt'),detail=document.createElement('dd');
+   title.textContent=phases[key]+' · plan '+step.minutes+' min';
+   const delta=phaseDifference(data[key],step.minutes);
+   detail.textContent=step.task+' '+(delta===null?'Čeka unos.':'Opaženo '+number.format(Number(data[key].replace(',','.')))+' min. Odstupanje '+signed(delta)+'.');
+   list.append(title,detail);
+ }
+}
 function configure(){
- const sample=pilotSamples.find(s=>s.key===field('lesson').value);
+ const sample=selectedSample();
  const targets=sample?.targets??['micropython','s3-cpp','uno','nano'];
  for(const option of field('target').options)option.disabled=!targets.includes(option.value);
  if(!targets.includes(field('target').value))field('target').value=targets[0];
@@ -16,13 +33,16 @@ function configure(){
  if(sample)displayDuration();
 }
 function displayDuration(){
- const total=phaseTotal(values());
+ const data=values(),total=phaseTotal(data);
+ displayPlan(data);
  field('minutes').value=total??'';
  document.querySelector('#duration-status').textContent=total===null?'Ukupno trajanje čeka sva četiri unosa.':
-   total+' min ukupno. '+(total>90?'Prelazi 90 minuta za '+Number((total-90).toFixed(1))+' min. Zabilježi problematičan korak, doradi uputu i ponovi mjerenje.':'Unutar 90 minuta.');
+   number.format(total)+' min ukupno. '+(total>90?'Prelazi 90 minuta za '+number.format(total-90)+' min. Zabilježi problematičan korak, doradi uputu i ponovi mjerenje.':'Unutar 90 minuta.');
 }
 field('lesson').addEventListener('change',()=>{field('minutes').value='';configure();});
 for(const k of Object.keys(phases))field(k).addEventListener('input',displayDuration);
+const requestedSample=new URLSearchParams(location.search).get('dvosat');
+if(pilotSamples.some(s=>s.key===requestedSample))field('lesson').value=requestedSample;
 configure();
 function save(draft=false){
  try{
@@ -65,10 +85,24 @@ function displaySample(records){
      summary.textContent='Opažanja po pokušaju';details.append(summary);
      for(const r of all){
        const line=document.createElement('p');
-       line.textContent=[r.date,r.participant,r.round==='repeat'?'Ponovljeno':'Prvo',r.outcome==='blocked'?'Prekinuto':'Dovršeno',
+       line.textContent=[r.date,r.participant,r.round==='repeat'?'Ponovljeno':'Prvo',{blocked:'Prekinuto',assisted:'Dovršeno uz pomoć',independent:'Dovršeno samostalno'}[r.outcome],
          Object.entries(phases).map(([k,label])=>label+' '+r[k]+' min').join(' · '),'Ukupno '+r.minutes+' min',
-         r.helpStep,r.assistance,r.issues,r.revisionNote].filter(Boolean).join(' · ');
+         r.helpStep,r.assistance,r.issues,r.revisionNote,r.conclusion].filter(Boolean).join(' · ');
+       if(sample.plan){
+         const delays=Object.entries(sample.plan).flatMap(([key,step])=>{
+           const difference=phaseDifference(r[key],step.minutes);
+           return difference>0?[phases[key]+' '+signed(difference)]:[];
+         });
+         line.textContent+=' · '+(delays.length?'Iznad plana po fazama: '+delays.join(', '):'Sve unesene faze unutar plana.');
+       }
        details.append(line);
+     }
+     if(sample.plan){
+       const counts=document.createElement('p');
+       const independent=all.filter(r=>r.outcome==='independent'&&phaseTotal(r)<=90).length;
+       const assisted=all.filter(r=>r.outcome==='assisted').length;
+       counts.textContent='Samostalno do 90 min: '+independent+'. Dovršeno uz pomoć: '+assisted+'.';
+       tr.cells[0].append(counts);
      }
      tr.cells[0].append(details);
    }

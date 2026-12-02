@@ -1,12 +1,14 @@
-import { useState, useEffect } from 'react';
+import {ormSource} from './web-source';
+import { useState, useEffect, useRef } from 'react';
 import { checkApi, compileProgram, type WebMode, type WebResult } from './web-check';
 import {defaultClientLabels, type ClientLabels, type RequestData} from './drafts';
-import {capture} from './experiments';
+import type {Practicum} from './iotPracticum';
+import {capture,observationLabel,type WebObservation} from './experiments';
 import type { WorkProps } from './ScenarioLab';
 
 const exampleBody = '{"uredaj":"P1","vrijednost":24.5,"jedinica":"°C","vrijeme":1000}';
 
-export default function WebLab({ draft: d, change, run, busy, editClient, recordHttp }: WorkProps & {editClient?: boolean; recordHttp?: boolean}) {
+export default function WebLab({ draft: d, change, run, busy, editClient, recordHttp, practicum }: WorkProps & {practicum?:Practicum; editClient?: boolean; recordHttp?: boolean}) {
   const [view, setView] = useState<WebResult>(),
     [notice, setNotice] = useState(''),
     [file, setFile] = useState<'model' | 'api' | 'orm'>(Number(d.unit.slice(1)) <= 5 ? 'orm' : 'api');
@@ -27,16 +29,25 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
     };
   }, []); // Initial inspection is read-only. Actions below explicitly refresh the preview.
   const last = d.logs.at(-1);
+  const [observed,setObserved] = useState<WebObservation>();
+  const runNumber=useRef(0);
+  const savedRun=(slot:'A'|'B')=>{
+    const trial=d.experiments?.[slot];
+    return trial?.kind==='web' ? trial.observation?.run??0 : 0;
+  };
+  const httpLesson = !!practicum && !practicum.setups.some(s=>s.orm);
+  const recordRequest = recordHttp || httpLesson;
   function invalidateResponse() {
     return last?.currentProgram ? {logs: [...d.logs.slice(0, -1), {...last, currentProgram: false}]} : {};
   }
   const doWork = (mode: WebMode, request: RequestData = d.request) =>
     run(async () => {
+      setObserved(undefined);
       let result: WebResult;
       try {
         result = await compileProgram(d, mode, request);
       } catch (error) {
-        if (recordHttp) {
+        if (recordRequest) {
           change(invalidateResponse());
           setNotice(error instanceof Error ? error.message : 'Slanje nije uspjelo.');
         }
@@ -54,7 +65,7 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
         ? {
             request: mode === 'orm' ? { metoda: 'ORM', putanja: 'pokus.ts', tekst: '' } : request,
             response: result.response,
-            ...(recordHttp && mode === 'request' && {currentProgram: true}),
+            ...(recordRequest && mode === 'request' && {currentProgram: true}),
           }
         : undefined;
       const schema = (r: WebResult) =>
@@ -70,6 +81,16 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
           .join('\n')
           .slice(0, 8000);
       const evidence = [...(d.evidence ?? [])];
+      if(practicum){
+        const counts = Object.entries(result.counts??{}).map(([name,n])=>name+' · '+n.before+' → '+n.after).join(' | ');
+        const detail=['Broj redaka prije i poslije · '+counts,mode==='orm'?'Povratna vrijednost · '+JSON.stringify(result.response?.tijelo??null):'',
+          mode==='migrate' && view?'Prije migracije · '+schema(view):'',
+          mode==='migrate' && view?view.migration.join('\n'):'',
+          result.migration.length?'Predloženi SQL · '+result.migration.join('\n'):'',
+          schema(result)].filter(Boolean).join('\n');
+        runNumber.current=Math.max(runNumber.current,savedRun('A'),savedRun('B'))+1;
+        setObserved({action:mode,detail:detail.slice(0,16000),run:runNumber.current});
+      }
       if (mode === 'migrate' && view)
         evidence.push(
           'Prije migracije\n' + schema(view) + '\nSQL\n' + view.migration.join('\n').slice(0, 8000),
@@ -81,7 +102,7 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
         evidence: evidence.slice(-16),
         checks: [],
         logs: log ? [...d.logs, log].slice(-100) : d.logs,
-        ...(recordHttp && mode === 'migrate' && invalidateResponse()),
+        ...(!log && recordRequest && mode !== 'request' && invalidateResponse()),
       });
     });
   const field = (k: keyof RequestData, v: string) => change({ request: { ...d.request, [k]: v } });
@@ -93,11 +114,46 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
   const labels = d.clientLabels ?? defaultClientLabels;
   const responseKind = !response || response.status >= 400 ? 'error'
     : Array.isArray(response.tijelo) ? (response.tijelo.length ? 'list' : 'empty') : 'object';
-  return (
-    <>
+  const editor = (
       <section className="g4-panel">
-        <h2 id="g4-pokus" tabIndex={-1}>Čvor ESP32 i HTTP klijent</h2>
-        <p>
+        <h2>Program postaje</h2>
+        <label>
+          Datoteka
+          <select aria-label="Datoteka" value={file} onChange={(e) => setFile(e.target.value as typeof file)}>
+            <option value="model">model.ts · klase i mapiranje</option>
+            <option value="api">api.ts · rute i DTO</option>
+            <option value="orm">pokus.ts · rad s objektima</option>
+          </select>
+        </label>
+        <label>
+          Izvor programa
+          <textarea
+            className="g4-code"
+            spellCheck={false}
+            disabled={busy}
+            value={d[file]}
+            onChange={(e) => {setObserved(undefined); change({ [file]: e.target.value, checks: [], ...(recordRequest && invalidateResponse()) });}}
+          />
+        </label>
+        <div className="g4-actions">
+          <button disabled={busy} onClick={() => doWork('orm')}>
+            Pokreni pokus ORM-a
+          </button>
+          <button disabled={busy} onClick={() => doWork('inspect')}>
+            Ponovno otvori bazu i pregledaj migraciju
+          </button>
+          {Boolean(view?.migration.length) && (
+            <button disabled={busy} onClick={() => doWork('migrate')}>
+              Primijeni migraciju
+            </button>
+          )}
+        </div>
+        {view?.migration.length ? <pre>{view.migration.join('\n')}</pre> : null}
+        <p role="status">{notice}</p>
+      </section>
+  );
+  const httpControls = (<>
+<p>
           Postavi mjerenje na čvoru ili u klijentu sastavi vlastiti zahtjev. Poziv obrađuje kod iz datoteke{' '}
           <code>api.ts</code>.
         </p>
@@ -187,6 +243,21 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
             </button>
           </div>
         </fieldset>
+  </>);
+  return (
+    <>
+      <section className="g4-panel">
+        <h2 id="g4-pokus" tabIndex={-1}>{practicum && databaseLesson?'Objekti i SQLite baza':'Čvor ESP32 i HTTP klijent'}</h2>
+        {practicum && <fieldset disabled={busy}><legend>Primjeri za ovaj dvosat</legend>
+          <p>{databaseLesson?'Odaberi primjer za uređivanje u pokus.ts. Pročitaj program pa odaberi „Pokreni pokus ORM-a”.':'Odaberi primjer, provjeri metodu, putanju i tijelo pa odaberi „Pošalji zahtjev”. U putanji za pojedinačni zapis koristi ID iz vlastite baze.'}</p>
+          <div className="g4-actions">{practicum.setups.map(setup=><button key={setup.label} onClick={()=>{
+            if(setup.request){change({request:{...setup.request}});return;}
+            if(setup.orm){
+              if(d.orm!==ormSource && d.orm!==setup.orm && !window.confirm('Umetnuti primjer umjesto trenutačnog programa pokus.ts?'))return;
+              setObserved(undefined);setFile('orm');change({orm:setup.orm,checks:[],...invalidateResponse()});
+            }
+          }}>{setup.label}</button>)}</div></fieldset>}
+        {practicum && databaseLesson ? <><div className="iot-orm-editor">{editor}</div><details><summary>Dodatni HTTP klijent i provjera cijele teme</summary>{httpControls}</details></> : httpControls}
         {editClient && <fieldset disabled={busy}><legend>Prikaz odgovora u klijentu</legend>
           <p>Upiši poruku koju klijent treba prikazati za svaki oblik odgovora. Isprobaj svaku poruku slanjem odgovarajućeg zahtjeva.</p>
           {(Object.entries({object:'Jedan zapis',list:'Niz sa zapisima',empty:'Prazan niz',error:'HTTP pogreška'}) as [keyof ClientLabels,string][]).map(([k,label]) =>
@@ -195,32 +266,44 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
         {!databaseLesson && !response && <p id="g4-rezultat" tabIndex={-1}>Pošalji zahtjev za prikaz odgovora.</p>}
         {response && (
           <div id={databaseLesson ? undefined : "g4-rezultat"} tabIndex={-1} className="g4-response">
-            <strong>Odgovor {response.status}</strong>
+            <strong>{practicum && last?.request.metoda==='ORM'?'Rezultat pokusa ORM-a':'Odgovor '+response.status}</strong>
             {(editClient || d.clientLabels) && <p>{labels[responseKind]}</p>}
             <pre>{JSON.stringify(response.tijelo ?? null, null, 2)}</pre>
           </div>
         )}
-        {recordHttp && <section aria-label="Bilježenje HTTP pokusa">
+        {(recordRequest || practicum) && <section aria-label="Bilježenje pokusa">
           <div className="g4-actions">
-            {(['A', 'B'] as const).map(slot => <button key={slot} disabled={busy || !canRecord}
-              onClick={() => change({experiments: {...d.experiments, [slot]: capture(d, response)}})}>
+            {(['A', 'B'] as const).map(slot => <button key={slot} disabled={busy || !observed || (recordRequest && !canRecord) || savedRun(slot==='A'?'B':'A')===observed.run}
+              onClick={() => {
+                const snapshot=capture(d,recordRequest ? response : undefined);
+                if(snapshot.kind==='web' && observed)snapshot.observation=observed;
+                change({experiments:{...d.experiments,[slot]:snapshot}});
+              }}>
               {d.experiments?.[slot] ? 'Zamijeni pokus ' : 'Zabilježi pokus '}{slot}
             </button>)}
           </div>
           <div role="status">
-            {!canRecord && <p>{last ? 'Za bilježenje pošalji trenutačni zahtjev s trenutačnim programom.' : 'Pošalji zahtjev da možeš zabilježiti njegov odgovor.'}</p>}
+            {observed && (savedRun('A')===observed.run || savedRun('B')===observed.run) && <p>Za drugi zapis ponovno izvedi pokus.</p>}
+            {!recordRequest && !observed && <p>Za bilježenje izvedi pokus ORM-a ili ponovno otvori bazu i pregledaj migraciju.</p>}
+            {recordRequest && (!canRecord || !observed) && <p>{last ? 'Za bilježenje pošalji trenutačni zahtjev s trenutačnim programom.' : 'Pošalji zahtjev da možeš zabilježiti njegov odgovor.'}</p>}
             {(['A', 'B'] as const).map(slot => {
               const saved = d.experiments?.[slot];
               if (saved?.kind !== 'web') return <p key={slot}>Pokus {slot} · prazan</p>;
               const title = 'Pokus ' + slot + ' · ' + saved.request.metoda + ' ' + saved.request.putanja;
+              if(saved.observation && saved.observation.action!=='request')return <details key={slot}><summary>Pokus {slot} · {observationLabel[saved.observation.action]}</summary><pre>{saved.observation.detail}</pre></details>;
               if (!saved.response) return <p key={slot}>{title}</p>;
               return <details key={slot}>
                 <summary>{title} → HTTP {saved.response.status}</summary>
                 <pre>{JSON.stringify(saved.response.tijelo ?? null, null, 2)}</pre>
+                {saved.observation && <pre>{saved.observation.detail}</pre>}
               </details>;
             })}
           </div>
         </section>}
+        {practicum && view?.counts && <table><caption>Broj redaka pri posljednjoj radnji</caption>
+          <thead><tr><th>Tablica</th><th>Prije</th><th>Poslije</th></tr></thead>
+          <tbody>{Object.entries(view.counts).map(([name,n])=><tr key={name}><th scope="row">{name}</th><td>{n.before}</td><td>{n.after}</td></tr>)}</tbody>
+        </table>}
         {d.logs.length > 0 && (
           <details>
             <summary>Dnevnik zahtjeva ({d.logs.length})</summary>
@@ -241,42 +324,7 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
           </details>
         )}
       </section>
-      <section className="g4-panel">
-        <h2>Program postaje</h2>
-        <label>
-          Datoteka
-          <select aria-label="Datoteka" value={file} onChange={(e) => setFile(e.target.value as typeof file)}>
-            <option value="model">model.ts · klase i mapiranje</option>
-            <option value="api">api.ts · rute i DTO</option>
-            <option value="orm">pokus.ts · rad s objektima</option>
-          </select>
-        </label>
-        <label>
-          Izvor programa
-          <textarea
-            className="g4-code"
-            spellCheck={false}
-            disabled={busy}
-            value={d[file]}
-            onChange={(e) => change({ [file]: e.target.value, checks: [], ...(recordHttp && invalidateResponse()) })}
-          />
-        </label>
-        <div className="g4-actions">
-          <button disabled={busy} onClick={() => doWork('orm')}>
-            Pokreni pokus ORM-a
-          </button>
-          <button disabled={busy} onClick={() => doWork('inspect')}>
-            Ponovno otvori bazu i pregledaj migraciju
-          </button>
-          {Boolean(view?.migration.length) && (
-            <button disabled={busy} onClick={() => doWork('migrate')}>
-              Primijeni migraciju
-            </button>
-          )}
-        </div>
-        {view?.migration.length ? <pre>{view.migration.join('\n')}</pre> : null}
-        <p role="status">{notice}</p>
-      </section>
+      {!(practicum && databaseLesson) && editor}
       <section className="g4-panel">
         <h2 id={databaseLesson ? "g4-rezultat" : undefined} tabIndex={-1}>SQLite baza pokusa</h2>
         {!view ? (

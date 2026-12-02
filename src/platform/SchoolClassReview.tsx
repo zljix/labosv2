@@ -1,4 +1,12 @@
-import {recordedTemperature} from '../grade4/temperatureSamples';
+import {LightComparison} from '../dvosati/LightComparison';
+import {planRows} from '../grade4/usPracticum';
+import {observationLabel} from '../grade4/experiments';
+import {lessonEvidence,sketchText} from '../grade4/lessonEvidence';
+import {isRestStation} from '../dvosati/restEvidence';
+import {restTrace} from '../dvosati/station';
+import {RestHistory} from '../dvosati/RestHistory';
+import {ResultTable} from '../grade4/ResultTable';
+import {compareThresholds,isTemperatureLesson,isTemperatureGraphLesson,peakDescription,recordedTemperature} from '../grade4/temperatureSamples';
 import {BenchSummary} from '../putanje/PhysicalWork';
 import {isGrade4,parseDocument,schoolDraft} from '../grade4/school';
 import {pathUrl} from '../grade4/catalog';
@@ -166,21 +174,45 @@ function CompareBench({id}:{id:number}){
 }
 function Grade4Snapshot({value}:{value:unknown}){
   const d=schoolDraft(parseDocument(value));
+  const evidence=lessonEvidence(d.unit);
+  if(/^U9\.[123]$/.test(d.unit) && d.station)return <section><h4>{d.unit} · rasvjeta</h4>
+    <p>Predviđanje · {d.prediction||'—'}</p><LightComparison work={d.station}/><p>Samostalna provjera · {d.station.answer||'—'}</p><p>Zaključak · {d.note||'—'}</p></section>;
   if(d.bench)return <BenchSummary d={d}/>;
+  if(isRestStation(d.unit) && d.station)return <section>
+    <h4>{d.unit} · učenički pokus</h4>
+    <p><strong>Predviđanje prije prvog slanja</strong> · {d.prediction||'—'}</p>
+    <RestHistory key={d.unit+JSON.stringify(d.station.ops)} rows={restTrace(d.station.ops)}/>
+    <p><strong>Samostalna provjera</strong> · {d.station.answer||'—'}</p>
+    <p><strong>Opažanja i zaključak</strong> · {d.note||'—'}</p>
+  </section>;
   return <section><h4>{d.unit} · učenički pokus</h4><p>{d.note||'Učenik još nije upisao zaključak.'}</p>
-    {d.unit === 'Z2.2' && <section>
+    {evidence && <>
+      {d.prediction && <p><strong>Predviđanje prije pokusa</strong> · {d.prediction}</p>}
+      {planRows[d.unit] && d.usPlan && <ul>{planRows[d.unit].map((v,i)=><li key={v}>{v} · {d.usPlan?.[i]||'—'}</li>)}</ul>}
+      {sketchText(d) && <p>{sketchText(d)}</p>}
+      {(['A','B'] as const).map(slot=>{
+        const frames=evidence.read(d,slot);
+        return frames.length ? <ResultTable key={slot} caption={evidence.caption+' u pokusu '+slot} frames={frames} columns={evidence.columns} row={evidence.row}/> : null;
+      })}
+    </>}
+    {isTemperatureLesson(d.unit) && <section>
       {d.prediction && <p><strong>Predviđanje prije pokusa</strong> · {d.prediction}</p>}
       {(['A','B'] as const).map(slot => {
         const frames = recordedTemperature(d, slot);
         if (!frames.length) return null;
         return <p key={slot}>Spremljeni pokus {slot} · broj uzoraka {frames.length} ·
-          {' '}prihvaćeno {frames.filter(f => f.output.valjano === true).length}</p>;
+          {' '}prihvaćeno {frames.filter(f => f.output.valjano === true).length}{isTemperatureGraphLesson(d.unit) && ' · '+peakDescription(frames)}</p>;
       })}
+      {d.unit === 'Z2.3' && <p>{compareThresholds(d)}</p>}
     </section>}
     {d.previousSubmission && <p>Nastavak iz školske predaje broj {d.previousSubmission}.</p>}
-    {d.unit==='I6.1' && <ul>{(['A','B'] as const).map(slot=>{
+    {d.unit.startsWith('I') && d.prediction && <p><strong>Predviđanje prije pokusa A</strong> · {d.prediction}</p>}
+    {d.unit.startsWith('I') && <ul>{(['A','B'] as const).map(slot=>{
       const e=d.experiments?.[slot];
-      return <li key={slot}>Pokus {slot} · {e?.kind==='web'?e.request.metoda+' '+e.request.putanja:'nije zabilježen'}</li>;
+      return <li key={slot}>Pokus {slot} · {e?.kind==='web'?e.observation && e.observation.action!=='request'?observationLabel[e.observation.action]:e.request.metoda+' '+e.request.putanja:'nije zabilježen'}
+        {e?.kind==='web' && (e.response || e.observation) && <details><summary>Otvori rezultat</summary>
+          {e.response && <pre>HTTP {e.response.status} · {JSON.stringify(e.response.tijelo??null)}</pre>}
+          {e.observation && <pre>{e.observation.detail}</pre>}</details>}</li>;
     })}</ul>}
     <p>{d.logs.length} HTTP zapisa · {d.frames.length} koraka simulacije · {d.bytes?.byteLength??0} bajtova baze.</p>
     <details><summary>Izvor učeničkog programa</summary><pre>{[d.source,d.model,d.api,d.orm].filter(Boolean).join('\n\n')}</pre></details></section>;

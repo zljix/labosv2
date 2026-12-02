@@ -219,7 +219,8 @@ test('28E opens independent pilot projects and retains a relay experiment throug
   await expect(p.getByText(/^Ostvareno ·/)).toHaveCount(4);await expect(p.getByText('Spremljeno na uređaju',{exact:true})).toBeVisible();
   await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await ctx.setOffline(true);await p.reload();
-  await expect(p.getByText(/^Ostvareno ·/)).toHaveCount(4);await expect(p.locator('tbody tr')).toHaveCount(14);
+  await expect(p.getByText(/^Ostvareno ·/)).toHaveCount(4);await expect(p.getByRole('table',{name:'Vremenski trag posljednjeg pokusa'}).locator('tbody tr')).toHaveCount(14);
+  await expect(p.getByRole('table',{name:'Usporedba spremljenih nizova rasvjete'}).locator('tbody tr')).toHaveCount(2);
   assert.deepEqual(errors,[]);
 });
 

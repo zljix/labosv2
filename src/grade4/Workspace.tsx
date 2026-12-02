@@ -258,7 +258,9 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
   };
   if (!d) return <p role="status">Učitavanje spremljenog rada…</p>;
   const lesson=fourthLesson(path,unit.id),physical=lesson?.kind==='postaja',special=d.unit==='Z5.3'||isStation(d.unit);
-  const engine=lesson&&!special&&!physical?{...d,unit:lesson.first}:d;
+  const rubricVersion = schoolState?.rubric?.checkerVersion ?? context?.rubricVersion;
+  const temperatureLesson = unit.id === 'Z2.2' && rubricVersion !== '29C.1';
+  const engine=lesson&&!temperatureLesson&&!special&&!physical?{...d,unit:lesson.first}:d;
   const schedule=lesson?fourthYear(path):[],position=schedule.findIndex(l=>l.id===unit.id);
   const archiveScope=[scope,path,unit.id].join('/');
   async function adopt(start:Draft){
@@ -283,7 +285,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           {unit.group} · {unit.id}
         </span>
         <h1>{unit.title}</h1>
-        <p>{unit.concept}</p>
+        <p>{temperatureLesson ? 'Vremenska serija povezuje svaki trenutak s očitanjem senzora. U ovom modelu senzor može izmjeriti od −40 do 85 °C, uključujući obje granice.' : unit.concept}</p>
         <small>
           Ishodi {unit.outcomes} · {lesson ? lesson[path]+'. dvosat · 90 min · '+[...new Set([lesson.first,lesson.second])].join(' / ') : 'godišnji sati ' + unit.hours[path] + ' · ' + unit.sim + ' nastavnih sati u simulatoru'}
         </small>
@@ -292,6 +294,12 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
       <section className="g4-panel g4-task">
         <h2>Što treba izvesti</h2>
         <p>{unit.task}</p>
+        {temperatureLesson && <ol>
+          <li><strong>Predvidi.</strong> U zapisnik upiši što očekuješ za prazno očitanje, 0 °C, 120 °C i 82 °C. Koji će uzorci dati točku na grafu?</li>
+          <li><strong>Izvedi pokus A.</strong> Pokreni zadani niz. Usporedi odluke s predviđanjima i zabilježi A uz njegov graf.</li>
+          <li><strong>Izvedi pokus B.</strong> U polje temperature upiši 0 i ponovi A sa zamjenom praznog očitanja. Zabilježi B.</li>
+          <li><strong>Objasni.</strong> U zapisniku navedi vrijeme promjene i opiši kako iz tablice i grafa možeš razlikovati izmjerenu nulu od prekida.</li>
+        </ol>}
         <p>
           <strong>Dokaz rada</strong> {unit.proof}
         </p>
@@ -327,7 +335,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         </p>
       )}
       <Checks d={d} />
-      {!special&&!physical && <section className="g4-panel">
+      {!temperatureLesson&&!special&&!physical && <section className="g4-panel">
         <h2>Pokusi A i B</h2>
         <p>
           {unit.id === 'I6.1' ? 'Učitaj početni primjer ili svoju školsku predaju. U tablici pronađi ID ranijeg mjerenja. Pošalji GET /mjerenja/ID i zabilježi ga kao A. Pošalji novi broj zahtjevom POST /mjerenja i zabilježi ga kao B. Ponovno dohvati oba ID-a i usporedi podatke.' : unit.id === 'U9'
@@ -367,7 +375,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         <details>
           <summary>Kriteriji za 10 bodova u školskoj dodjeli</summary>
           <ul>
-            {criteriaFor(unit.id).map((c) => (
+            {criteriaFor(unit.id,rubricVersion).map((c) => (
               <li key={c.id}>
                 {c.description} <strong>({c.maxPoints} b.)</strong>
               </li>

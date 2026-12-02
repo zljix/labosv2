@@ -159,7 +159,13 @@ export function annualFocus(unit) {
   return focusByPart[topic]?.[Number(part)-1];
 }
 /** @returns {{id:string,description:string,maxPoints:number}[]} */
-export function criteriaFor(unit) {
+export function criteriaFor(unit, version = '') {
+  if (unit === 'Z2.2' && version !== '29C.1') return [
+    {id:'pokus',maxPoints:2,description:'Zabilježen je ponovljiv niz s izostalim očitanjem, nulom, očitanjem izvan raspona i valjanim ekstremom.'},
+    {id:'ishod',maxPoints:4,description:'Program razlikuje izostanak, valjanu nulu, očitanje izvan raspona i prihvatljiv ekstrem te za svaki slučaj vraća razlog.'},
+    {id:'ponavljanje',maxPoints:2,description:'U pokusu B ponovljen je isti niz u istim trenucima uz zamjenu izostalog očitanja nulom.'},
+    {id:'usporedba',maxPoints:2,description:'Ponovljeni izlazi potvrđuju da se prekid u A pretvara u valjanu točku na 0 °C u B, a ostale odluke ostaju jednake.'},
+  ];
   if(Object.hasOwn(stationCriteria,unit))return stationCriteria[unit].map((description,i)=>({id:['postupak','usporedba','provjera','odgovor'][i],description,maxPoints:[2,3,3,2][i]}));
   if (unit === 'Z5.3') return [
     {id:'pocetak',maxPoints:2,description:'Za početnih 65 % predviđaš status i broj spremljenih uzoraka.'},
@@ -192,11 +198,16 @@ export function criteriaFor(unit) {
     maxPoints: [3, 3, 2, 2][i],
   }));
 }
-export function schoolProfile(path, unit, title) {
+export function schoolProfile(path, unit, title, version = '') {
+  if (unit === 'Z2.2' && version !== '29C.1') return {
+    id:'30A-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'30A.1',
+    title:unit+' · '+title,targets:['postaja4'],instructions:'Predvidi odluke, zabilježi pokus A s prekidom i pokus B s nulom u istom trenutku. Usporedi tablicu i graf.',
+    criteria:criteriaFor(unit),contract:{version:1,station:'postaja4',path,unit,suite:'30A.1',
+      scenario:{minTemperature:-40,maxTemperature:85,missing:null},limits:{projectBytes:2097152,outputBytes:65536,runMs:35000}}};
   if(annualFocus(unit)!==undefined)return {
     id:'29C-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'29C.1',
     title:unit+' · '+title,targets:['postaja4'],instructions:'Izvedi zadatak dvosata i zabilježi pokuse A i B. Nastavnik zasebno pregledava zapisnik.',
-    criteria:criteriaFor(unit),contract:{version:1,station:'postaja4',path,unit,suite:'29C.1',
+    criteria:criteriaFor(unit,version),contract:{version:1,station:'postaja4',path,unit,suite:'29C.1',
       scenario:{topic:unit.split('.')[0],focus:annualFocus(unit)},limits:{projectBytes:2097152,outputBytes:65536,runMs:35000}}};
   if(Object.hasOwn(stationCriteria,unit))return {
     id:'28E-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'28E.1',title:unit+' · '+title,

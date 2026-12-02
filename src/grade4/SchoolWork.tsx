@@ -11,6 +11,7 @@ export interface SchoolContext {
   scope: string;
   state?: SchoolState;
   label: string;
+  rubricVersion?: string;
 }
 export function SchoolOpening({
   path,
@@ -40,11 +41,12 @@ export function SchoolOpening({
       }
       const id = Number(assignment);
       if (!Number.isSafeInteger(id) || id < 1) throw Error('Nevaljana školska dodjela.');
-      const { state, staff, staffKey } = await school.open(id);
+      const { state, staff, staffKey, rubricVersion } = await school.open(id);
       return {
         initial: schoolDraft(state?.baseline ?? staff!),
         scope: state?.key ?? staffKey!,
         state,
+        rubricVersion,
         label: state ? 'Školska dodjela' : 'Nastavnički pregled početne kopije',
       };
     }

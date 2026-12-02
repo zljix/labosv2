@@ -1,3 +1,4 @@
+import {temperatureSamples} from './temperatureSamples';
 import {emptyBench,readBench,type BenchWork} from '../putanje/stationWorksheet';
 import {fourthYear,fourthLesson} from '../putanje/plan';
 import {readAttachments,type Attachment} from '../putanje/physical';
@@ -67,7 +68,7 @@ export function fresh(path: PathId, id: string): Draft {
   if (!pathUnit(path,id)) throw Error('Vježba ne pripada odabranoj putanji.');
   const lesson=fourthLesson(path,id);
   const engine=lesson?.kind==='simulator'&&!isStation(id)&&id!=='Z5.3'?lesson.first:id;
-  const s = scenarios[engine],web=engine.startsWith('I');
+  const s = id === 'Z2.2' ? temperatureSamples : scenarios[engine],web=engine.startsWith('I');
 
   return {
     format: 1,
@@ -168,7 +169,7 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
   if (!v.inputs || typeof v.inputs !== 'object' || Array.isArray(v.inputs))
     throw Error('Oštećen zapis ulaza.');
   for (const k of Object.keys(empty.inputs))
-    if (typeof v.inputs[k] === typeof empty.inputs[k]) empty.inputs[k] = v.inputs[k];
+    if ((id === 'Z2.2' && k === 'temperatura' && v.inputs[k] === null) || typeof v.inputs[k] === typeof empty.inputs[k]) empty.inputs[k] = v.inputs[k];
   for (const field of ['frames', 'baseline'] as const) {
     if (
       !Array.isArray(v[field]) ||

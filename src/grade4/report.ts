@@ -1,3 +1,4 @@
+import {temperaturePlotImage,temperatureRow} from './temperatureSamples';
 import {benchSpec} from '../putanje/stationWorksheet';
 import {fourthLesson} from '../putanje/plan';
 import {isStation} from '../dvosati/guide';
@@ -91,17 +92,43 @@ export function report(d: Draft, u: Unit) {
     'Sklop i korišteni ulaz / izlaz: ____________________',
     'Zadani podražaj, očekivani i izmjereni odziv: ____________________',
     'Opažanje učenika i potvrda nastavnika: ____________________');
+  if (d.unit === 'Z2.2' && (d.frames.length || d.baseline.length)) {
+    const images: Uint8Array[] = [];
+    let body = wordParagraphs([u.id + ' · ' + u.title, u.task, 'Zapisnik učenika', d.note || '—']);
+    for (const [label, rows] of [['Spremljeni trag za usporedbu',d.baseline],['Trenutačni trag',d.frames]] as const) {
+      if (!rows.length) continue;
+      const table = [['Vrijeme (ms)','Očitanje (°C)','Odluka','Razlog'], ...rows.map(temperatureRow)];
+      body += wordParagraphs([label]) + '<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/></w:tblPr>' +
+        '<w:tblGrid>' + '<w:gridCol w:w="2250"/>'.repeat(4) + '</w:tblGrid>' +
+        table.map((r,i) => '<w:tr>' + r.map(cell => '<w:tc><w:tcPr><w:tcW w:w="2250" w:type="dxa"/>' +
+          (i === 0 ? '<w:shd w:fill="E4F0EF"/>' : '') + '</w:tcPr>' + wordParagraphs([cell]) + '</w:tc>').join('') + '</w:tr>').join('') +
+        '</w:tbl>';
+      if (typeof document !== 'undefined') {
+        images.push(temperaturePlotImage(rows));
+        body += wordImage(images.length);
+      }
+    }
+    const records = (['A','B'] as const).flatMap(slot => {
+      const trial = d.experiments?.[slot];
+      return trial?.kind === 'koraci' ? ['Pokus '+slot, JSON.stringify(trial.inputs), ...trial.source.split('\n')] : ['Pokus '+slot+' · nije zabilježen'];
+    });
+    return wordDocument(body + wordParagraphs([...records, 'Lokalna samoprovjera',
+      ...d.checks.map(c => c.label + ' · ' + (c.pass ? 'prolazi' : 'doradi')), 'Predani program', ...d.source.split('\n')]), images);
+  }
   return wordLines(lines);
 }
 export function wordLines(lines:string[]){
-  return wordDocument(lines
+  return wordDocument(wordParagraphs(lines));
+}
+function wordParagraphs(lines:string[]){
+  return lines
           .map(
             (s) =>
               '<w:p><w:r><w:t xml:space="preserve">' +
               esc(s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')) +
               '</w:t></w:r></w:p>',
           )
-          .join(''));
+          .join('');
 }
 export function wordDocument(body:string, images:Uint8Array[] = []){
   const xml = (s: string) => strToU8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + s);
@@ -128,4 +155,20 @@ export function wordDocument(body:string, images:Uint8Array[] = []){
         '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>',
     ),
   }, {mtime:new Date(2000,0,1)});
+}
+
+export function wordImage(id:number) {
+  return `<w:p><w:r><w:drawing>
+      <wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+        <wp:extent cx="4389120" cy="2194560"/><wp:docPr id="${id}" name="Slika ${id}"/>
+        <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+              <pic:nvPicPr><pic:cNvPr id="${id}" name="Crtež ${id}"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="img${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="4389120" cy="2194560"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline></w:drawing></w:r></w:p>`;
 }

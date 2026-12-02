@@ -41,7 +41,7 @@ const define = (controls: Control[], samples: Inputs[], source: string, probes: 
 export function defaults(s: Scenario): Inputs {
   return Object.fromEntries(s.controls.map((c) => [c.key, c.initial]));
 }
-export function sequenceInputs(s: Scenario) {
+export function sequenceInputs(s: Scenario): Inputs[] {
   return s.samples.map((a, i) => ({ ...defaults(s), vrijeme: (i + 1) * 1000, ...a }));
 }
 const touch = define(

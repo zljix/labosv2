@@ -1,7 +1,7 @@
 {
   "format": "labosv2-grading-coverage",
   "version": 1,
-  "sourceVersion": "0.19.0-beta.5",
+  "sourceVersion": "0.19.0-beta.6",
   "totals": {
     "exercises": 432,
     "combinations": 796,
@@ -15589,43 +15589,43 @@
       "id": "iot2/Z2.2/postaja4",
       "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Spremljen je barem jedan pokus koji poslužitelj može izvesti.",
-        "Uz gornju granicu 60 °C označava nevaljana očitanja i točno ih broji.",
-        "Oba se pokusa izvode, ulazi ili program se razlikuju, a B odgovara predanom izvoru.",
-        "Usporedba ponovljenih pokusa potvrđuje razliku u ishodu."
+        "Zabilježen je ponovljiv niz s izostalim očitanjem, nulom, očitanjem izvan raspona i valjanim ekstremom.",
+        "Program razlikuje izostanak, valjanu nulu, očitanje izvan raspona i prihvatljiv ekstrem te za svaki slučaj vraća razlog.",
+        "U pokusu B ponovljen je isti niz u istim trenucima uz zamjenu izostalog očitanja nulom.",
+        "Ponovljeni izlazi potvrđuju da se prekid u A pretvara u valjanu točku na 0 °C u B, a ostale odluke ostaju jednake."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29C-iot2-Z2.2@1",
-        "checkerVersion": "29C.1",
+        "profileId": "30A-iot2-Z2.2@1",
+        "checkerVersion": "30A.1",
         "title": "Z2.2 · Prepoznaj nevaljan ili izgubljen uzorak",
-        "instructions": "Izvedi zadatak dvosata i zabilježi pokuse A i B. Nastavnik zasebno pregledava zapisnik.",
+        "instructions": "Predvidi odluke, zabilježi pokus A s prekidom i pokus B s nulom u istom trenutku. Usporedi tablicu i graf.",
         "criteria": [
           {
             "id": "pokus",
             "maxPoints": 2,
-            "description": "Spremljen je barem jedan pokus koji poslužitelj može izvesti."
+            "description": "Zabilježen je ponovljiv niz s izostalim očitanjem, nulom, očitanjem izvan raspona i valjanim ekstremom."
           },
           {
             "id": "ishod",
             "maxPoints": 4,
-            "description": "Uz gornju granicu 60 °C označava nevaljana očitanja i točno ih broji."
+            "description": "Program razlikuje izostanak, valjanu nulu, očitanje izvan raspona i prihvatljiv ekstrem te za svaki slučaj vraća razlog."
           },
           {
             "id": "ponavljanje",
             "maxPoints": 2,
-            "description": "Oba se pokusa izvode, ulazi ili program se razlikuju, a B odgovara predanom izvoru."
+            "description": "U pokusu B ponovljen je isti niz u istim trenucima uz zamjenu izostalog očitanja nulom."
           },
           {
             "id": "usporedba",
             "maxPoints": 2,
-            "description": "Usporedba ponovljenih pokusa potvrđuje razliku u ishodu."
+            "description": "Ponovljeni izlazi potvrđuju da se prekid u A pretvara u valjanu točku na 0 °C u B, a ostale odluke ostaju jednake."
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
-        "evidence": "verification/year-school-29c.test.ts"
+        "evidence": "verification/temperature-samples.test.ts"
       }
     },
     {
@@ -21489,43 +21489,43 @@
       "id": "us2/Z2.2/postaja4",
       "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Spremljen je barem jedan pokus koji poslužitelj može izvesti.",
-        "Uz gornju granicu 60 °C označava nevaljana očitanja i točno ih broji.",
-        "Oba se pokusa izvode, ulazi ili program se razlikuju, a B odgovara predanom izvoru.",
-        "Usporedba ponovljenih pokusa potvrđuje razliku u ishodu."
+        "Zabilježen je ponovljiv niz s izostalim očitanjem, nulom, očitanjem izvan raspona i valjanim ekstremom.",
+        "Program razlikuje izostanak, valjanu nulu, očitanje izvan raspona i prihvatljiv ekstrem te za svaki slučaj vraća razlog.",
+        "U pokusu B ponovljen je isti niz u istim trenucima uz zamjenu izostalog očitanja nulom.",
+        "Ponovljeni izlazi potvrđuju da se prekid u A pretvara u valjanu točku na 0 °C u B, a ostale odluke ostaju jednake."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29C-us2-Z2.2@1",
-        "checkerVersion": "29C.1",
+        "profileId": "30A-us2-Z2.2@1",
+        "checkerVersion": "30A.1",
         "title": "Z2.2 · Prepoznaj nevaljan ili izgubljen uzorak",
-        "instructions": "Izvedi zadatak dvosata i zabilježi pokuse A i B. Nastavnik zasebno pregledava zapisnik.",
+        "instructions": "Predvidi odluke, zabilježi pokus A s prekidom i pokus B s nulom u istom trenutku. Usporedi tablicu i graf.",
         "criteria": [
           {
             "id": "pokus",
             "maxPoints": 2,
-            "description": "Spremljen je barem jedan pokus koji poslužitelj može izvesti."
+            "description": "Zabilježen je ponovljiv niz s izostalim očitanjem, nulom, očitanjem izvan raspona i valjanim ekstremom."
           },
           {
             "id": "ishod",
             "maxPoints": 4,
-            "description": "Uz gornju granicu 60 °C označava nevaljana očitanja i točno ih broji."
+            "description": "Program razlikuje izostanak, valjanu nulu, očitanje izvan raspona i prihvatljiv ekstrem te za svaki slučaj vraća razlog."
           },
           {
             "id": "ponavljanje",
             "maxPoints": 2,
-            "description": "Oba se pokusa izvode, ulazi ili program se razlikuju, a B odgovara predanom izvoru."
+            "description": "U pokusu B ponovljen je isti niz u istim trenucima uz zamjenu izostalog očitanja nulom."
           },
           {
             "id": "usporedba",
             "maxPoints": 2,
-            "description": "Usporedba ponovljenih pokusa potvrđuje razliku u ishodu."
+            "description": "Ponovljeni izlazi potvrđuju da se prekid u A pretvara u valjanu točku na 0 °C u B, a ostale odluke ostaju jednake."
           }
         ],
         "maxPoints": 10,
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
-        "evidence": "verification/year-school-29c.test.ts"
+        "evidence": "verification/temperature-samples.test.ts"
       }
     },
     {

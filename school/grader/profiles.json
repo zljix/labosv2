@@ -31069,6 +31069,106 @@
           "tumacenje"
         ]
       }
+    },
+    {
+      "id": "30A-iot2-Z2.2@1",
+      "taskKey": "iot2/Z2.2",
+      "kind": "grade4-station",
+      "checkerVersion": "30A.1",
+      "title": "Z2.2 · Prepoznaj nevaljan ili izgubljen uzorak",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi odluke, zabilježi pokus A s prekidom i pokus B s nulom u istom trenutku. Usporedi tablicu i graf.",
+      "criteria": [
+        {
+          "id": "pokus",
+          "maxPoints": 2,
+          "description": "Zabilježen je ponovljiv niz s izostalim očitanjem, nulom, očitanjem izvan raspona i valjanim ekstremom."
+        },
+        {
+          "id": "ishod",
+          "maxPoints": 4,
+          "description": "Program razlikuje izostanak, valjanu nulu, očitanje izvan raspona i prihvatljiv ekstrem te za svaki slučaj vraća razlog."
+        },
+        {
+          "id": "ponavljanje",
+          "maxPoints": 2,
+          "description": "U pokusu B ponovljen je isti niz u istim trenucima uz zamjenu izostalog očitanja nulom."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Ponovljeni izlazi potvrđuju da se prekid u A pretvara u valjanu točku na 0 °C u B, a ostale odluke ostaju jednake."
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "iot2",
+        "unit": "Z2.2",
+        "suite": "30A.1",
+        "scenario": {
+          "minTemperature": -40,
+          "maxTemperature": 85,
+          "missing": null
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "30A-us2-Z2.2@1",
+      "taskKey": "us2/Z2.2",
+      "kind": "grade4-station",
+      "checkerVersion": "30A.1",
+      "title": "Z2.2 · Prepoznaj nevaljan ili izgubljen uzorak",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi odluke, zabilježi pokus A s prekidom i pokus B s nulom u istom trenutku. Usporedi tablicu i graf.",
+      "criteria": [
+        {
+          "id": "pokus",
+          "maxPoints": 2,
+          "description": "Zabilježen je ponovljiv niz s izostalim očitanjem, nulom, očitanjem izvan raspona i valjanim ekstremom."
+        },
+        {
+          "id": "ishod",
+          "maxPoints": 4,
+          "description": "Program razlikuje izostanak, valjanu nulu, očitanje izvan raspona i prihvatljiv ekstrem te za svaki slučaj vraća razlog."
+        },
+        {
+          "id": "ponavljanje",
+          "maxPoints": 2,
+          "description": "U pokusu B ponovljen je isti niz u istim trenucima uz zamjenu izostalog očitanja nulom."
+        },
+        {
+          "id": "usporedba",
+          "maxPoints": 2,
+          "description": "Ponovljeni izlazi potvrđuju da se prekid u A pretvara u valjanu točku na 0 °C u B, a ostale odluke ostaju jednake."
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "Z2.2",
+        "suite": "30A.1",
+        "scenario": {
+          "minTemperature": -40,
+          "maxTemperature": 85,
+          "missing": null
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
     }
   ]
 }

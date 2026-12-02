@@ -109,6 +109,7 @@ export function experimentSchool<Project extends object>(options: {
         const { assignment } = await api.request('assignment&id=' + assignmentId);
         return {
           staff: options.parse(assignment.starter),
+          rubricVersion: assignment.task?.rubric?.checkerVersion,
           staffKey: 'pregled/' + session.user.id + '/' + assignmentId,
         };
       }

@@ -2,7 +2,7 @@ import {isStation} from '../../src/dvosati/guide';
 import {readStation,stationAssess} from '../../src/dvosati/station';
 import { readTrials, assessHumidity } from '../../src/grade4/humidity';
 import { readExperiments } from '../../src/grade4/experiments';
-import { checkScenarioPair, checkSteps } from './grade4-scenarios';
+import { checkScenarioPair, checkSteps, checkTemperatureSamples } from './grade4-scenarios';
 import {annualFocus} from '../../src/grade4/rubrics.js';
 import { checkWeb, checkContinuation } from './grade4-web';
 import { LimitError, StudentError } from './grade4-realm.mjs';
@@ -12,7 +12,7 @@ for await (const chunk of process.stdin) {
   body += chunk;
   if (body.length > 3600000) throw Error('Prevelika snimka učeničkih izvora.');
 }
-const { unit, path, seed, document, previousBytes } = JSON.parse(body);
+const { unit, path, seed, checkerVersion, document, previousBytes } = JSON.parse(body);
 const w = document?.work;
 async function assess() {
   if (
@@ -50,6 +50,7 @@ async function assess() {
   }
   const n = 1 + (parseInt(seed.slice(0, 8), 16) % 19);
   try {
+    if(unit==='Z2.2' && checkerVersion==='30A.1') return {status:'evaluated',observations:checkTemperatureSamples(w.source,pair,n)};
     if(unit==='I6.1')return {status:'evaluated',observations:checkContinuation(w,pair,previousBytes)};
     const focus=annualFocus(unit),topic=focus===undefined?unit:unit.split('.')[0];
     const observations = web

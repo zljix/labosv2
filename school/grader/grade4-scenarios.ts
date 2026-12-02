@@ -340,3 +340,34 @@ export function checkScenarioPair(unit: string, source: string, pair: Experiment
   })();
   return { ...result, ran, varied: !sameRecipe };
 }
+
+// Replay the learner's inputs and code. Recorded graph points are presentation data.
+export function checkTemperatureSamples(source: string, pair: Experiments, seed: number): Observation[] {
+  const validInputs = (e?: Experiment) => e?.kind === 'koraci' && e.inputs.every((u, i) =>
+    Number.isFinite(u.vrijeme) && (!i || Number(u.vrijeme) > Number(e.inputs[i - 1].vrijeme)) &&
+    (u.temperatura === null || Number.isFinite(u.temperatura)));
+  const a = pair.A?.kind === 'koraci' && validInputs(pair.A) ? pair.A : undefined;
+  const b = pair.B?.kind === 'koraci' && validInputs(pair.B) ? pair.B : undefined;
+  const left = a ? runSteps(a.source, a.inputs) : [];
+  const values = a?.inputs.map(u => u.temperatura) ?? [];
+  const recorded = values.includes(null) && values.includes(0)
+    && values.some(t => typeof t === 'number' && (t < -40 || t > 85))
+    && values.some(t => typeof t === 'number' && ((t >= 80 && t <= 85) || (t >= -40 && t <= -35)));
+  function correct(t: Inputs[string], output: Output) {
+    const accepted = typeof t === 'number' && t >= -40 && t <= 85;
+    const reason = t === null ? 'nema očitanja' : accepted ? 'u rasponu' : 'izvan raspona';
+    return output.temperatura === t && output.valjano === accepted && output.razlog === reason;
+  }
+  const trial = [null, 0, -40, 85, 61 + seed, -40 - seed, 85 + seed];
+  const checked = recorded ? runSteps(source, trial.map((temperatura,i) => ({temperatura, vrijeme: 1000 * (i+1)}))) : [];
+  const matched = Boolean(recorded && a && b && b.source === source && a.inputs.length === b.inputs.length &&
+    a.inputs.every((u,i) => u.vrijeme === b.inputs[i].vrijeme && (u.temperatura ?? 0) === b.inputs[i].temperatura));
+  const right = matched && b ? runSteps(b.source, b.inputs) : [];
+  const compared = matched && left.every((o: Output,i: number) => correct(values[i],o) && correct(values[i] ?? 0,right[i]));
+  return [
+    observation(recorded, recorded ? 'Pokus A sadrži sva četiri slučaja.' : 'U A uključi prazno očitanje, nulu, vrijednost izvan raspona i valjanu vrijednost do 5 °C od jedne od granica.'),
+    observation(recorded && trial.every((t,i) => correct(t,checked[i])), 'Provjeravaju se odluka, temperatura i razlog pri izostanku, nuli te na granicama raspona i oko njih.'),
+    observation(matched, matched ? 'Vremena i preostali ulazi podudaraju se.' : 'U B zamijeni izostala očitanja nulom i zabilježi pokus uz završni program.'),
+    observation(compared, compared ? 'U A je prekid, u B valjana nula. Ostale odluke su potvrđene.' : 'Usporedi odgovarajuće retke obaju tragova i razloge odluka.'),
+  ];
+}

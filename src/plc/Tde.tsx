@@ -4,17 +4,15 @@ import { pressEvents, tdeKeys, type Press } from './inputs';
 
 export interface TdeFrame {
   messages: string[];
-  inputs: string;
-  outputs: string;
   count: number;
   controls: Controls;
   time: number;
 }
 
 export function tdeLines(frame: TdeFrame) {
-  const messages = frame.messages.length ? frame.messages : ['PLC P01 · SPREMAN', 'I: ' + frame.inputs, 'Q: ' + frame.outputs];
+  if (!frame.controls.power) return [];
   const lines: string[] = [];
-  for (const msg of messages) {
+  for (const msg of frame.messages) {
     for (const paragraph of msg.split(/\r\n?|\n/)) {
       let chars = Array.from(paragraph);
       while (chars.length > 20) {
@@ -31,12 +29,13 @@ export function tdeLines(frame: TdeFrame) {
 
 export function TdeScreen({ frame, miniature = false }: { frame: TdeFrame; miniature?: boolean }) {
   const lines = tdeLines(frame);
+  const text = lines.filter(Boolean).join(' · ');
   return (
     <svg className={miniature ? 'plc-tde-mini' : 'plc-tde-lcd'}
       {...(miniature ? { x: 334.5, y: 84.5, width: 108, height: 39 } : {})}
       viewBox="0 0 140 52" preserveAspectRatio="none" role="img"
-      aria-label={'Tekstni zaslon · ' + lines.filter(Boolean).join(' · ')}>
-      <rect width="140" height="52" rx="1" fill="#c5dfa6" />
+      aria-label={!frame.controls.power ? 'Tekstni zaslon bez napajanja' : text ? 'Tekstni zaslon · ' + text : 'Prazan tekstni zaslon'}>
+      <rect width="140" height="52" rx="1" fill={frame.controls.power ? '#c5dfa6' : '#48514e'} />
       <g fill="#203923" fontFamily="ui-monospace, monospace" fontSize="8.2">
         {lines.map((line, i) => (
           <text key={i} x="4" y={8 + i * 8.2} xmlSpace="preserve"
@@ -60,7 +59,7 @@ export function Tde({ frame, press }: { frame: TdeFrame; press: Press }) {
           ))}
         </div>
       </div>
-      <small>{frame.time} ms · brojilo {frame.count}</small>
+      {frame.controls.power && <small>{frame.time} ms · brojilo {frame.count}</small>}
     </section>
   );
 }

@@ -294,8 +294,6 @@ export function Workspace({
     return () => clearInterval(id);
   }, [running, compiled]);
   const frame = (): TdeFrame => ({
-    inputs: inputs.map((k) => +!!sessionRef.current.scan.sampled[k]).join(''),
-    outputs: outputs.map((k) => +!!sessionRef.current.scan.image.bits[k]).join(''),
     time: sessionRef.current.scan.time,
     controls: sessionRef.current.controls,
     count: sessionRef.current.scan.image.count,
@@ -611,6 +609,7 @@ export function Workspace({
           <PanelDrawing
             wires={project.wires}
             controls={session.controls}
+            running={running}
             panel={currentPanel}
             frame={frame()}
             press={press}

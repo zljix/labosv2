@@ -120,6 +120,9 @@ test('panel presses, short taps and the three TDE views drive the same running P
   const draft = await context.newPage();
   await draft.goto(url + '?plc=PLC01');
   await expect(draft.getByRole('button', { name: 'Pokreni', exact: true })).toBeDisabled();
+  await draft.getByRole('button', { name: 'Na panelu · S0', exact: true }).tap();
+  await expect(draft.getByRole('img', { name: 'Prazan PLC zaslon' })).toBeVisible();
+  await expect(draft.locator('.plc-tde-mini')).toHaveAccessibleName('Prazan tekstni zaslon');
   const opened = context.waitForEvent('page');
   await draft.getByRole('link', { name: /Pokreni ogledni pokus/ }).click();
   const page = await opened;
@@ -134,6 +137,8 @@ test('panel presses, short taps and the three TDE views drive the same running P
     await page.mouse.down();
   }
   await expect(page.getByRole('button', { name: 'Pauziraj' })).toBeEnabled();
+  await expect(page.getByRole('img', { name: 'PLC zaslon · RUN' })).toBeVisible();
+  await expect(page.locator('.plc-tde-mini')).toHaveAccessibleName('Prazan tekstni zaslon');
   await down(front('START'));
   await expect(front('START')).toHaveAttribute('aria-pressed', 'true');
   await signal(true);
@@ -147,6 +152,7 @@ test('panel presses, short taps and the three TDE views drive the same running P
   await page.keyboard.up('Space');
   await signal(false);
   await page.getByRole('button', { name: 'Pauziraj' }).click();
+  await expect(page.getByRole('img', { name: 'Prazan PLC zaslon' })).toBeVisible();
   await page.getByRole('button', { name: 'Zadrži START' }).click();
   await page.getByRole('button', { name: 'Jedan ciklus' }).click();
   await signal(true);
@@ -186,6 +192,15 @@ test('panel presses, short taps and the three TDE views drive the same running P
   const popup = page.waitForEvent('popup');
   await page.getByRole('button', { name: 'Otvori TDE u novoj kartici' }).click();
   const detached = await popup;
+  await expect(detached.locator('.plc-tde-lcd')).toHaveAccessibleName(/Spremno · komada 0/);
+  await front('S0').tap();
+  await expect(page.getByRole('img',{name:'PLC zaslon bez napajanja'})).toBeVisible();
+  for (const screen of [mini, lcd, detached.locator('.plc-tde-lcd')]) {
+    await expect(screen).toHaveAccessibleName('Tekstni zaslon bez napajanja');
+    await expect(screen.locator('text')).toHaveCount(0);
+  }
+  await front('S0').tap();
+  await expect(page.getByRole('img',{name:'PLC zaslon bez napajanja'})).toHaveCount(0);
   await expect(detached.locator('.plc-tde-lcd')).toHaveAccessibleName(/Spremno · komada 0/);
   const f1 = detached.getByRole('button', { name: 'F1', exact: true });
   await f1.focus();

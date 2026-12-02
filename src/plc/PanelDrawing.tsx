@@ -36,6 +36,7 @@ const panelControls: PanelControl[] = [
 export default function PanelDrawing({
   wires,
   controls,
+  running,
   panel,
   frame,
   press,
@@ -46,6 +47,7 @@ export default function PanelDrawing({
 }: {
   wires: Wire[];
   controls: Controls;
+  running: boolean;
   panel: Electrical;
   frame: TdeFrame;
   press: Press;
@@ -103,6 +105,10 @@ export default function PanelDrawing({
       <div className="plc-panel-scroll">
         <svg viewBox="0 0 700 500" className="plc-panel-svg" aria-label="Prednja ploča P01 s priključnicama">
           <image href={front} width="700" height="500" />
+          <g role="img" aria-label={!controls.power ? 'PLC zaslon bez napajanja' : running ? 'PLC zaslon · RUN' : 'Prazan PLC zaslon'}>
+            <rect x="207" y="89" width="48" height="22" rx="1" fill={controls.power ? '#DCE9BC' : '#48514e'} stroke="#657751" />
+            {controls.power && running && <text x="213" y="102" fontFamily="DejaVu Sans, sans-serif" fontSize="5" fill="#233747">RUN</text>}
+          </g>
           <TdeScreen frame={frame} miniature />
           <rect className="plc-lcd-open" x="334" y="84" width="109" height="40" rx="1" role="button" tabIndex={0}
             aria-label="Povećaj zaslon LOGO! TDE" onClick={enlarge} onKeyDown={(e) => {

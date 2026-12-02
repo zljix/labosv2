@@ -255,7 +255,9 @@ test('native drafts and JSON preserve both source diagrams, coordinates, replay 
 });
 
 test('TDE keeps program messages in six rows of twenty cells across all three views', () => {
-  const frame = { messages: ['Pogon spreman za rad u paru', '12345678901234567890Ž', 'Četvrta\nPeta', 'Višak'], inputs: '01000000', outputs: '0000', time: 0, count: 0, controls: { power: true } };
+  const frame = { messages: ['Pogon spreman za rad u paru', '12345678901234567890Ž', 'Četvrta\nPeta', 'Višak'], time: 0, count: 0, controls: { power: true } };
+  assert.deepEqual(tdeLines({ ...frame, controls: { power: false } }), []);
+  assert.deepEqual(tdeLines({ ...frame, controls: { power: false }, messages: [] }), []);
   assert.deepEqual(tdeLines(frame), ['Pogon spreman za rad', 'u paru', '12345678901234567890', 'Ž', 'Četvrta', 'Peta']);
-  assert.deepEqual(tdeLines({ ...frame, messages: [] }), ['PLC P01 · SPREMAN', 'I: 01000000', 'Q: 0000', '', '', '']);
+  assert.deepEqual(tdeLines({ ...frame, messages: [] }), ['', '', '', '', '', '']);
 });

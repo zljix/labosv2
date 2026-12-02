@@ -46,3 +46,17 @@ for (const path of ['iot2','us2'] as const) {
     assert.equal(await score(),4);
   });
 }
+
+test('uvoz starije predaje čuva B samo kad se radni trag podudara sa spremljenim pokusom', () => {
+  const d = fresh('iot2','Z2.2');
+  delete d.temperatureB;
+  const inputs = sequenceInputs(temperatureSamples).map(u => ({...u,temperatura:u.temperatura ?? 0}));
+  d.frames = inputs.map(input => ({input, output:{temperatura:input.temperatura,valjano:true}}));
+  d.experiments = {B:{kind:'koraci',source:d.source,inputs}};
+  const restored = importDraft(jsonDraft(d),d.path,d.unit);
+  assert.deepEqual(restored.temperatureB,d.frames);
+  d.frames = d.frames.slice(0,1);
+  assert.deepEqual(importDraft(jsonDraft(d),d.path,d.unit).temperatureB,[]);
+  restored.frames = [];
+  assert.deepEqual(importDraft(jsonDraft(restored),d.path,d.unit).temperatureB,restored.temperatureB);
+});

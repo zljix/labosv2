@@ -1,3 +1,4 @@
+import {recordedTemperature} from '../grade4/temperatureSamples';
 import {BenchSummary} from '../putanje/PhysicalWork';
 import {isGrade4,parseDocument,schoolDraft} from '../grade4/school';
 import {pathUrl} from '../grade4/catalog';
@@ -167,6 +168,15 @@ function Grade4Snapshot({value}:{value:unknown}){
   const d=schoolDraft(parseDocument(value));
   if(d.bench)return <BenchSummary d={d}/>;
   return <section><h4>{d.unit} · učenički pokus</h4><p>{d.note||'Učenik još nije upisao zaključak.'}</p>
+    {d.unit === 'Z2.2' && <section>
+      {d.prediction && <p><strong>Predviđanje prije pokusa</strong> · {d.prediction}</p>}
+      {(['A','B'] as const).map(slot => {
+        const frames = recordedTemperature(d, slot);
+        if (!frames.length) return null;
+        return <p key={slot}>Spremljeni pokus {slot} · broj uzoraka {frames.length} ·
+          {' '}prihvaćeno {frames.filter(f => f.output.valjano === true).length}</p>;
+      })}
+    </section>}
     {d.previousSubmission && <p>Nastavak iz školske predaje broj {d.previousSubmission}.</p>}
     {d.unit==='I6.1' && <ul>{(['A','B'] as const).map(slot=>{
       const e=d.experiments?.[slot];

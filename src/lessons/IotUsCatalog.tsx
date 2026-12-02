@@ -1,3 +1,4 @@
+import {yearConditions} from '../putanje/yearTrials';
 import {thirdYear,parts} from '../putanje/plan';
 import {forTrack,parent} from '../dvosati/native';
 import {stationVersion,type StationId} from '../network/stationLab';
@@ -40,11 +41,18 @@ export function sequence(track: Track) {
   return [...chapter(1), ...(track === 'iot' ? chapter(2) : [...chapter(3), 'V2.S' as const]), ...chapter(4)];
 }
 
-export function IotUsCatalog({track, busy, open, simulate, initialEdition, initialExercise}: {simulate:(key:PracticeKey)=>void;initialEdition?:Edition;track: Track; busy: boolean; initialExercise?:ExerciseId; open: (track: Track, exercise:RunnableId) => void}) {
-  const year=thirdYear(track),[choice,setChoice]=useState('C1-01');
-  const current=year.find(l=>l.id===choice)??year[0];
-  const pilotId=forTrack(track).find(id=>id===current.id);
+interface CatalogProps {
+  track: Track;
+  busy: boolean;
+  initialEdition?: Edition;
+  initialExercise?: ExerciseId;
+  activeLesson?: PracticeKey;
+  open: (track: Track, exercise: RunnableId) => void;
+  simulate: (key: PracticeKey) => void;
+}
 
+export function IotUsCatalog({track, busy, open, simulate, initialEdition, initialExercise, activeLesson}: CatalogProps) {
+  const year = thirdYear(track);
   const order = sequence(track);
   const available: ExerciseId[] = ['P0',...order];
   const key = 'labos.zbirka.v14.' + track;
@@ -55,22 +63,70 @@ export function IotUsCatalog({track, busy, open, simulate, initialEdition, initi
     const saved=prior('exercise') as ExerciseId;
     return initialExercise ?? (available.includes(saved)?saved:'P0');
   });
+  const activeId = activeLesson?.annualId ?? activeLesson?.yearId ?? activeLesson?.pilotId;
+  const [choice, setChoice] = useState(() => activeId ?? prior('dvosat'));
+  const current = year.find(lesson => lesson.id === choice) ?? year[0];
+  const pilotId = forTrack(track).find(id => id === current.id);
+  const firstPart = parts(track, current)[0];
+  const standard: PracticeKey = pilotId && pilotId !== 'C1-01'
+    ? {track, exercise:parent[pilotId], edition, pilotId}
+    : {...firstPart, yearTrack:track, yearId:current.id, edition};
+  const alternate: PracticeKey | undefined = !pilotId
+    ? {track, exercise:firstPart.exercise, edition, annualId:current.id}
+    : pilotId === 'C1-01' ? {track, exercise:parent[pilotId], edition, pilotId} : undefined;
+  const returning = activeId === current.id && activeLesson?.edition === edition ? activeLesson : undefined;
+  // These lessons have their own program or two-hour experiment in the annual starter.
+  const selected = returning ?? (Object.hasOwn(yearConditions, current.id) && alternate ? alternate : standard);
+  const usesAlternate = selected.annualId || (selected.pilotId === 'C1-01');
+  const other = usesAlternate ? standard : alternate;
+  const [showExercises, setShowExercises] = useState(Boolean(initialExercise && !activeId));
   const station=stationVersion(track+'/'+id)?stationDetails[id as StationId]:undefined;
   const course=advancedExercise(track+'/'+id), mqtt=mqttVersion(track+'/'+id)?mqttDetails[id as MqttId]:undefined;
   const pilot=id==='P0'||id==='V1.4'||id==='V2.1'||id==='V3.1';
   return <section className="urs-catalog" aria-label={tracks[track]}>
     <h3>{tracks[track]} · 3. razred</h3>
-    <div className="urs-filters"><label>Dvosat · 90 min<select value={current.id} onChange={e=>setChoice(e.target.value)}>{year.map(l=><option key={l.id} value={l.id}>{l[track]}. {l.id} · {l.title}</option>)}</select></label><button disabled={busy} onClick={()=>simulate(pilotId && pilotId !== 'C1-01'?{track,exercise:parent[pilotId],edition,pilotId}:{...parts(track,current)[0],yearTrack:track,yearId:current.id,edition})}>Otvori dvosat · {edition}</button>
-      {!pilotId && <button disabled={busy} onClick={()=>simulate({track,exercise:parts(track,current)[0].exercise,edition,annualId:current.id})}>Otvori dvosat sa školskom rubrikom</button>}
-      {pilotId==='C1-01' && <button disabled={busy} onClick={()=>simulate({track,exercise:parent[pilotId],edition,pilotId})}>Otvori C1-01 sa zajedničkim zapisnikom</button>}</div>
+    <div className="urs-filters course-selectors">
+      <label>Dvosat · 90 min
+        <select value={current.id} onChange={event => {
+          const id = event.target.value;
+          setChoice(id);
+          remember('dvosat', id);
+          setShowExercises(false);
+        }}>
+          {year.map(l => <option key={l.id} value={l.id}>{l[track]}. {l.id} · {l.title}</option>)}
+        </select>
+      </label>
+      <label>Programska izvedba
+        <select value={edition} onChange={event => {
+          const language = event.target.value as Edition;
+          setEdition(language);
+          remember('edition', language);
+        }}>
+          <option>MicroPython</option><option value="Arduino">Arduino/C++</option>
+        </select>
+      </label>
+    </div>
     <p>{current.task}</p>
-    <div className="urs-filters"><label>Programska izvedba <select value={edition} onChange={event => {setEdition(event.target.value as Edition);remember('edition',event.target.value)}}>
-      <option>MicroPython</option><option value="Arduino">Arduino/C++</option>
-    </select></label>
-    <label>Vježba <select value={id} onChange={e=>{setId(e.target.value as ExerciseId);remember('exercise',e.target.value)}}>{available.map(code=><option key={code} value={code}>{code} · {titles[code]}</option>)}</select></label></div>
+    <p><strong>Dokaz rada</strong> {current.proof}</p>
+    <button className="primary course-launch" disabled={busy} onClick={() => simulate(selected)}>
+      Otvori {current.id} · {current.title} · {edition === 'Arduino' ? 'Arduino/C++' : edition}
+    </button>
+    {other && <details className="catalog-technical" key={current.id}>
+      <summary>Dodatna izvedba dvosata {current.id}</summary>
+      <button disabled={busy} onClick={() => simulate(other)}>
+        Otvori {current.id} {other.annualId ? 'sa školskom rubrikom' : other.pilotId ? 'sa zajedničkim zapisnikom' : 'po dijelovima'}
+      </button>
+    </details>}
+    <details className="course-exercises" open={showExercises} onToggle={e => setShowExercises(e.currentTarget.open)}>
+      <summary>Pojedinačne vježbe i materijali</summary>
+      <label>Vježba
+        <select value={id} onChange={e => {setId(e.target.value as ExerciseId);remember('exercise',e.target.value)}}>
+          {available.map(code => <option key={code} value={code}>{code} · {titles[code]}</option>)}
+        </select>
+      </label>
     <h4>{id} · {titles[id]}</h4>
     <p>{station?station.steps[0]:mqtt?mqtt.steps[0]:course?courseDetails[course].instructions:id==='V2.1'?'U virtualnom pregledniku usporedi tri mjerenja, pošalji OPEN, CLOSE i AUTO te pronađi potvrde pločice.':practices[id].task}</p>
-    <button className="primary" disabled={busy} onClick={()=>simulate({track,exercise:id,edition})}>Otvori vježbu i simulaciju</button>
+    <button disabled={busy} onClick={()=>simulate({track,exercise:id,edition})}>Otvori pojedinačnu vježbu {id} · {titles[id]}</button>
     {track==='us' && id==='V3.7' && <button disabled={busy} onClick={()=>simulate({track:'iot',exercise:'V2.1',edition})}>Otvori HTTP pripremu iz V2.1</button>}
     {track==='us' && id==='V3.7' && <button disabled={busy} onClick={()=>simulate({track:'iot',exercise:'V2.3',edition})}>Usporedi HTTP i MQTT u V2.3</button>}
     <details><summary>Radni list, programi za školsku postaju i dodatne upute</summary>
@@ -99,6 +155,7 @@ export function IotUsCatalog({track, busy, open, simulate, initialEdition, initi
         {track === 'us' && id === 'V3.7' && <p>U temi 3.7 slijede dva sata vođene pripreme iz V2.1 i dijela V2.3, zatim dva sata V2.S i tri sata individualne provjere.</p>}
       </li>)}</ol>
       <CollectionDownload href={appAsset('zbirke/Popis_vjezbi_IoT_US.csv')}>Preuzmi nastavnički popis za obje zbirke (CSV)</CollectionDownload>
+    </details>
     </details>
   </section>;
 }

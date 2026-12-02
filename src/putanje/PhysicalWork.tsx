@@ -31,7 +31,7 @@ export function PhysicalWork({d,change,busy,run}:{
   function edit(i:number,field:keyof Sample,value:string){
     change({bench:{...work,rows:rows.map((r,j)=>i===j?{...r,[field]:value}:r)}});
   }
-  return <section className="g4-panel"><h2>Rad na školskoj postaji</h2>
+  return <section className="g4-panel"><h2 id="g4-pokus" tabIndex={-1}>Rad na školskoj postaji</h2>
     <p><b>Oprema</b> · {spec.equipment}</p><p><b>Mjerna točka</b> · {spec.point} ({spec.unit}).</p>
     <p>Za svaki red navedi uvjet ili mjesto mjerenja. {spec.metric==='raw'?'Dodirni tri različite označene točke i prepiši X i Y iz digitalizatora.':d.unit.startsWith('Š-U9')?'Izvedi isti niz podražaja u simulatoru i na postaji. Prebroji promjene stanja releja u oba traga.':'Prije pokusa upiši očekivanje ili referentno očitanje. Nakon pokusa upiši stvarno očitanje.'}
     {spec.metric==='binary'?' Upotrijebi 1 za uključeno, dopušteno ili prepoznato te 0 za suprotan ishod.':''}</p>
@@ -43,7 +43,7 @@ export function PhysicalWork({d,change,busy,run}:{
       {rows.length>spec.rows&&<button onClick={()=>change({bench:{...work,rows:rows.slice(0,-1)}})}>Ukloni posljednji red</button>}
       <label>{spec.calculation}<input inputMode="decimal" maxLength={40} value={work.result} onChange={e=>change({bench:{...work,result:e.target.value}})}/></label>
     </fieldset>
-    <p>{checks.complete?'Mjerna tablica je popunjena.':'Potrebni su označeni mjerni parovi ('+spec.rows+' ili više) u navedenoj jedinici.'} {checks.calculated?'Izračun odgovara tablici.':'Provjeri izračun prema vrijednostima iz tablice.'}</p>
+    <p id="g4-rezultat" tabIndex={-1}>{checks.complete?'Mjerna tablica je popunjena.':'Potrebni su označeni mjerni parovi ('+spec.rows+' ili više) u navedenoj jedinici.'} {checks.calculated?'Izračun odgovara tablici.':'Provjeri izračun prema vrijednostima iz tablice.'}</p>
     <fieldset disabled={busy}><legend>Dokazi izvedbe · do 3 MiB ukupno</legend>
       <label>Vrsta priloga<select aria-label="Vrsta priloga" value={role} onChange={e=>setRole(e.target.value)}>{[...spec.files,'Dodatni prilog'].map(r=><option key={r}>{r}</option>)}</select></label>
       <label>Dodaj dokaz<input type="file" multiple onChange={e=>{

@@ -1,3 +1,4 @@
+import type { Draft } from './drafts';
 import type { Frame, Scenario } from './scenarios';
 
 export const temperatureSamples: Scenario = {
@@ -17,6 +18,26 @@ function korak(u, s) {
     ['82 °C je unutar raspona senzora', 4, 'valjano', true],
   ],
 };
+
+// In 30C only A had a separate trace. Recover B when the working trace is still its recording.
+export function recoverTemperatureB(d: Draft): Draft {
+  const b = d.experiments?.B;
+  if (d.unit !== 'Z2.2' || d.temperatureB?.length || b?.kind !== 'koraci' || b.source !== d.source ||
+      !matchesTemperatureInputs(d.frames, b.inputs)) return d;
+  return {...d, temperatureB: d.frames};
+}
+
+function matchesTemperatureInputs(frames: Frame[], inputs: Frame['input'][]) {
+  return frames.length === inputs.length && frames.every(({input}, i) =>
+    Object.keys(input).length === Object.keys(inputs[i]).length &&
+    Object.entries(input).every(([key, value]) => inputs[i][key] === value));
+}
+
+export function recordedTemperature(d: Draft, slot: 'A' | 'B') {
+  const trial = d.experiments?.[slot];
+  const frames = slot === 'A' ? d.baseline : d.temperatureB ?? [];
+  return trial?.kind === 'koraci' && matchesTemperatureInputs(frames, trial.inputs) ? frames : [];
+}
 
 export function temperatureRow(f: Frame) {
   const value = f.input.temperatura;

@@ -119,7 +119,7 @@ export function SchoolControls({
     });
   return (
     <section className="g4-panel">
-      <h2>Školska dodjela</h2>
+      <h2 id="g4-predaja" tabIndex={-1}>Školska dodjela</h2>
       <p>
         {state.locked ? 'Zaključana predaja' : 'Otvoreni pokušaj'} · revizija {state.revision}. {state.notes}
       </p>

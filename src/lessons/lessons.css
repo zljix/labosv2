@@ -20,3 +20,11 @@
 .project-catalog select{width:100%}.project-catalog label{min-width:0}.project-catalog h3{margin-top:0}
 .project-catalog .variant-preview{margin:16px 0;padding:16px}.project-catalog .lesson-kicker{display:block;margin-bottom:6px}
 .project-targets{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}.project-targets label{flex:1 1 180px}
+
+.course-selectors{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.course-selectors label,.course-exercises label{min-width:0}
+.urs-catalog .course-launch{white-space:normal;max-width:100%;height:auto;text-align:left}
+.course-exercises{margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+.course-exercises>summary{cursor:pointer;font-weight:600}
+.course-exercises[open]>summary{margin-bottom:12px}
+@media(max-width:600px){.course-selectors{grid-template-columns:minmax(0,1fr)}}

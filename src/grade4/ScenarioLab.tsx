@@ -1,4 +1,4 @@
-import { temperatureSamples, temperatureRow, temperaturePlot } from './temperatureSamples';
+import { temperatureSamples, recordedTemperature, temperatureRow, temperaturePlot } from './temperatureSamples';
 import { capture } from './experiments';
 import { criteriaFor } from './rubrics.js';
 import { lightTiming, lightResponse, sameLightStimuli } from './lightTiming';
@@ -64,6 +64,13 @@ function LightTiming({ frames, label }: { frames: Frame[]; label: string }) {
         <td>{event.inputMs}</td><td>{event.outputMs ?? '—'}</td><td>{lightResponse(event)}</td></tr>)}</tbody>
     </table></div> : <p>Promijeni osvijetljenost, prisutnost ili ručnu naredbu da bi nastao novi zahtjev.</p>}
   </section>;
+}
+function TemperatureTable({frames}: {frames: Frame[]}) {
+  return <div className="g4-scroll"><table>
+    <caption>Odluke za svaki uzorak</caption>
+    <thead><tr>{['Vrijeme (ms)','Očitanje (°C)','Odluka','Razlog'].map(h => <th key={h}>{h}</th>)}</tr></thead>
+    <tbody>{frames.map((f,i) => <tr key={i}>{temperatureRow(f).map((v,j) => <td key={j}>{v}</td>)}</tr>)}</tbody>
+  </table></div>;
 }
 function Series({ frames }: { frames: Frame[] }) {
   if (!frames.length) return null;
@@ -233,7 +240,7 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
   return (
     <>
       <section className="g4-panel">
-        <h2>Simulacija</h2>
+        <h2 id="g4-pokus" tabIndex={-1}>Simulacija</h2>
         {id === 'Z1' && (
           <div className="g4-touch-wrap">
             <button
@@ -300,18 +307,16 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
             <button onClick={() => sequence(true)}>Provjeri zadani niz</button>
           </div>
         </fieldset>
-        {(id === 'Z2' || sampleLesson) && <Series frames={d.frames} />}
-        {id === 'U9' && <>
-          <p>U načinu AUTO usporedi osvijetljenost s osnovnim pragom. Za svaki novi zahtjev izmjeri razliku vremena ulaza i prvog opaženog odgovora releja. Zabilježi pokus A, promijeni histerezu te ponovi isti niz za B.</p>
-          <LightTiming frames={d.frames} label="Mjerenje odziva trenutačnog pokusa"/>
-          {d.baseline.length > 0 && <><LightTiming frames={d.baseline} label="Mjerenje odziva prethodnog pokusa"/>
-            {d.frames.length > 0 && <p>{sameLightStimuli(d.baseline,d.frames) ? 'Oba traga imaju iste vanjske podražaje i vremena.' : 'Za usporedbu ponovi isti niz vanjskih podražaja u istim trenucima.'}</p>}</>}
-        </>}
-         {sampleLesson && d.frames.length > 0 ? <div className="g4-scroll"><table>
-          <caption>Odluke za svaki uzorak</caption>
-          <thead><tr>{['Vrijeme (ms)','Očitanje (°C)','Odluka','Razlog'].map(h => <th key={h}>{h}</th>)}</tr></thead>
-          <tbody>{d.frames.map((f,i) => <tr key={i}>{temperatureRow(f).map((v,j) => <td key={j}>{v}</td>)}</tr>)}</tbody>
-        </table></div> : <Trace rows={d.frames} />}
+        <div id="g4-rezultat" tabIndex={-1}>
+          {(id === 'Z2' || sampleLesson) && <Series frames={d.frames} />}
+          {id === 'U9' && <>
+            <p>U načinu AUTO usporedi osvijetljenost s osnovnim pragom. Za svaki novi zahtjev izmjeri razliku vremena ulaza i prvog opaženog odgovora releja. Zabilježi pokus A, promijeni histerezu te ponovi isti niz za B.</p>
+            <LightTiming frames={d.frames} label="Mjerenje odziva trenutačnog pokusa"/>
+            {d.baseline.length > 0 && <><LightTiming frames={d.baseline} label="Mjerenje odziva prethodnog pokusa"/>
+              {d.frames.length > 0 && <p>{sameLightStimuli(d.baseline,d.frames) ? 'Oba traga imaju iste vanjske podražaje i vremena.' : 'Za usporedbu ponovi isti niz vanjskih podražaja u istim trenucima.'}</p>}</>}
+          </>}
+          {sampleLesson && d.frames.length > 0 ? <TemperatureTable frames={d.frames}/> : <Trace rows={d.frames} />}
+        </div>
         {sampleLesson && <>
           <div className="g4-actions">
             <button disabled={busy || !d.frames.length} onClick={() => change({experiments:{...d.experiments,A:capture(d)},baseline:structuredClone(d.frames)})}>
@@ -324,10 +329,18 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
               const frames = await execute(a.inputs.map(u => ({...u, temperatura: u.temperatura ?? inputs.temperatura})));
               change({frames, checks:[], inputs:{...inputs,vrijeme:Number(frames.at(-1)?.input.vrijeme) + 1000}});
             })}>Ponovi A sa zamjenom praznog očitanja</button>
-            <button disabled={busy || !d.frames.length} onClick={() => change({experiments:{...d.experiments,B:capture(d)}})}>
+            <button disabled={busy || !d.frames.length} onClick={() => change({experiments:{...d.experiments,B:capture(d)}, temperatureB:structuredClone(d.frames)})}>
               {d.experiments?.B ? 'Zamijeni pokus B' : 'Zabilježi pokus B'}</button>
           </div>
           <p role="status">Pokus A · {d.experiments?.A ? 'zabilježen' : 'prazan'} · Pokus B · {d.experiments?.B ? 'zabilježen' : 'prazan'}</p>
+          {(['A','B'] as const).map(slot => {
+            if (!d.experiments?.[slot]) return null;
+            const rows = recordedTemperature(d, slot);
+            return <details key={slot}><summary>Spremljeni pokus {slot} · tablica i graf</summary>
+              {rows.length ? <><TemperatureTable frames={rows}/><Series frames={rows}/></> :
+                <p>Stariji zapis sadrži ulaze i program. Za novu tablicu i graf ponovno izvedi i zabilježi pokus.</p>}
+            </details>;
+          })}
           <details><summary>Kriteriji za 10 bodova</summary><ul>{criteriaFor('Z2.2').map(c =>
             <li key={c.id}>{c.description} ({c.maxPoints} b.)</li>)}</ul></details>
         </>}
@@ -345,10 +358,9 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
             Započni novi trag
           </button>
         </div>
-        {d.baseline.length > 0 && (
+        {!sampleLesson && d.baseline.length > 0 && (
           <details>
-            <summary>{sampleLesson ? 'Usporedi s grafom pokusa A' : 'Usporedi s prethodnim tragom'}</summary>
-            {sampleLesson && <Series frames={d.baseline} />}
+            <summary>Usporedi s prethodnim tragom</summary>
             <Trace rows={d.baseline} />
           </details>
         )}

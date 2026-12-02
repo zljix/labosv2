@@ -61,7 +61,7 @@ export function StationPanel({
       </div>
       {d.unit.startsWith('Z') ? (
         <section className="g4-panel">
-          <h2>Čvor, REST usluga i preglednik</h2>
+          <h2 id="g4-pokus" tabIndex={-1}>Čvor, REST usluga i preglednik</h2>
           <fieldset disabled={limits}>
             <legend>Čvor · POST /mjerenja</legend>
             <div className="g4-fields">
@@ -102,8 +102,9 @@ export function StationPanel({
               Dohvati uzorak
             </button>
           </fieldset>
+          {rows.length === 0 && <p id="g4-rezultat" tabIndex={-1}>Pošalji zahtjev za prikaz odgovora i broja zapisa.</p>}
           {rows.length > 0 && (
-            <div style={{ overflowX: 'auto' }}>
+            <div id="g4-rezultat" tabIndex={-1} style={{ overflowX: 'auto' }}>
               <table>
                 <caption>Zahtjevi i odgovori redom primitka</caption>
                 <thead>
@@ -148,7 +149,7 @@ export function StationPanel({
         </section>
       ) : (
         <section className="g4-panel">
-          <h2>Upravljanje rasvjetom</h2>
+          <h2 id="g4-pokus" tabIndex={-1}>Upravljanje rasvjetom</h2>
           <p>
             Prag je 200 lx. Relej se uključuje ispod donje granice, a isključuje na gornjoj. Trajni zahtjev za
             rasvjetom promatraj od sedmog uzorka. Rok u U9.3 je 400 ms.
@@ -199,9 +200,10 @@ export function StationPanel({
               Izvedi i zabilježi niz
             </button>
           </fieldset>
+          {!last && <p id="g4-rezultat" tabIndex={-1}>Izvedi niz za prikaz vremenskog traga releja.</p>}
           {last && (
             <>
-              <h3>Vremenski trag posljednjeg pokusa</h3>
+              <h3 id="g4-rezultat" tabIndex={-1}>Vremenski trag posljednjeg pokusa</h3>
               <div style={{ overflowX: 'auto' }}>
                 <table>
                   <thead>

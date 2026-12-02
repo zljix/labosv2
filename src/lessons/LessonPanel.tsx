@@ -22,9 +22,9 @@ import {IotUsCatalog, tracks, type Collection, type Track} from './IotUsCatalog'
 
 interface CatalogProps extends ProjectActions {
   busy:boolean; initialTarget:UrsTarget; initialLab?:LabId; initialCollection?:Collection;
-  initialExercise?:ExerciseId; initialEdition?:Edition; openPilot:(track:Track,exercise:RunnableId)=>void;
+  initialExercise?:ExerciseId; activeLesson?:PracticeKey; initialEdition?:Edition; openPilot:(track:Track,exercise:RunnableId)=>void;
 }
-export function LessonCatalog({open,busy,openUrs,openStandalone,initialTarget,initialCollection,initialExercise,initialEdition,simulate,openPilot,openLab,openPlc,openGrade4,initialLab}:CatalogProps) {
+export function LessonCatalog({open,busy,openUrs,openStandalone,initialTarget,initialCollection,initialExercise,activeLesson,initialEdition,simulate,openPilot,openLab,openPlc,openGrade4,initialLab}:CatalogProps) {
   const [materials,setMaterials] = useState<PracticeKey>();
   const [collection,showCollection]=useState<Collection>(() => {
     if(initialCollection)return initialCollection;
@@ -45,7 +45,8 @@ export function LessonCatalog({open,busy,openUrs,openStandalone,initialTarget,in
     </div>
     {collection==='urs-lv' ? <UrsLabCatalog initial={initialLab} open={openLab} busy={busy}/>
       : collection==='iot'||collection==='us' ? <IotUsCatalog key={collection} track={collection} busy={busy} open={openPilot}
-        simulate={simulate} initialEdition={materials?.track===collection?materials.edition:initialCollection===collection?initialEdition:undefined}
+        simulate={simulate} activeLesson={!materials && initialCollection===collection ? activeLesson : undefined}
+        initialEdition={materials?.track===collection?materials.edition:initialCollection===collection?initialEdition:undefined}
         initialExercise={materials?.track===collection?materials.exercise:initialCollection===collection?initialExercise:undefined}/>
       : collection==='urs' ? <ProjectCatalog busy={busy} initialTarget={initialTarget} open={open} openUrs={openUrs}
         openLab={openLab} openPlc={openPlc} openGrade4={openGrade4} openStandalone={openStandalone} simulate={simulate}

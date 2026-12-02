@@ -32,8 +32,9 @@ test(
     await go('');
     await p.getByRole('button',{name:/Nastavne putanje/}).first().click();
     await p.getByRole('button',{name:/Internet stvari 1/}).click();
+    await p.getByText('Pojedinačne vježbe i materijali',{exact:true}).click();
     await p.getByRole('combobox',{name:/^Vježba/}).selectOption('V1.5');
-    await button('Otvori vježbu i simulaciju').click();
+    await p.getByRole('button',{name:/^Otvori pojedinačnu vježbu V1\.5 ·/}).click();
     await p.getByText('Mjerna postaja i zapisnik pokusa',{exact:true}).click();
     await p.getByLabel(/Moje izračunano ADC očitanje/).fill('2048');
     await button('Zabilježi točku djelitelja').click();
@@ -46,7 +47,7 @@ test(
     await expect(p.getByText(/3 \/ 10 bodova/)).toBeVisible();
     await button('Moja zbirka').click();
     await p.getByRole('combobox',{name:/^Vježba/}).selectOption('V4.2');
-    await button('Otvori vježbu i simulaciju').click();
+    await p.getByRole('button',{name:/^Otvori pojedinačnu vježbu V4\.2 ·/}).click();
     await expect(button('Uredi vent_model_ucenik.py')).toBeVisible();
     await button('Odaberi program B').click();
     await expect(button('Pokreni program B')).toBeVisible();
@@ -191,7 +192,10 @@ test('28E opens independent pilot projects and retains a relay experiment throug
     await p.goto(root+'?izbornik=putanje');
     await p.getByRole('button',{name:/Internet stvari 1/}).click();
     await p.getByLabel('Dvosat · 90 min').selectOption(id);
-    await p.getByRole('button',{name:'Otvori dvosat · MicroPython'}).click();
+    const title=await p.getByLabel('Dvosat · 90 min').locator('option:checked').innerText();
+    const launch=p.getByRole('button',{name:'Otvori '+title.replace(/^\d+\. /,'')+' · MicroPython',exact:true});
+    await expect(launch).toHaveClass(/primary/);
+    await launch.click();
     await expect(p.getByRole('heading',{name:new RegExp('^'+id)})).toBeVisible();
   }
   await open('IO1-13');
@@ -229,7 +233,7 @@ test('28F combines both programs, carries the real I5 database to I6 and freezes
  async function zip(name){const wait=p.waitForEvent('download');await btn(name).click();const dl=await wait;return unzipSync(await readFile(await dl.path()));}
  async function seal(){await btn('Spremi inačicu za predaju').click();await expect(btn('Preuzmi inačicu 1')).toBeVisible({timeout:15000});return zip('Preuzmi inačicu 1');}
  await p.goto(root+'?izbornik=putanje');await p.getByRole('button',{name:/Internet stvari 1/}).click();
- await p.getByLabel('Dvosat · 90 min').selectOption('C1-01');await btn('Otvori dvosat · MicroPython').click();
+ await p.getByLabel('Dvosat · 90 min').selectOption('C1-01');await btn('Otvori C1-01 · Od vlastite poruke do reakcije modela · MicroPython').click();
  await p.getByLabel('Izmjereni ulazi, izlazi i jedinice').fill('Nakon restarta očitana je moja poruka.');
  await btn('2. dio · V1.1').click();await expect(btn('1. dio · P0')).toBeEnabled({timeout:10000});await p.getByLabel('Izmjereni ulazi, izlazi i jedinice').fill('Drugi pokus: 24 pa 29 °C.');
  const pkg=await seal();
@@ -263,4 +267,107 @@ test('28F combines both programs, carries the real I5 database to I6 and freezes
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await ctx.setOffline(true);await p.reload();const restored=await zip('Preuzmi inačicu 1');assert.deepEqual(restored,school);
  assert.deepEqual(errors,[]);
+});
+
+test('US1-20 reopens the active network part in the US catalog and keeps its notes', {timeout:60000}, async t => {
+  const server = spawn(process.execPath,['start-local.mjs'],{env:{...process.env,LAB_LOCAL_PORT:'0'}});
+  t.after(() => server.kill());
+  const [address] = await once(server.stdout,'data');
+  const root = /http:\/\/127\.0\.0\.1:\d+\//.exec(String(address))[0];
+  const browser = await chromium.launch({executablePath:process.env.LAB_BROWSER_EXECUTABLE || undefined});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:390,height:844}});
+  await page.goto(root+'?izbornik=putanje');
+  await page.getByRole('button',{name:/Ugradbeni sustavi 1/}).click();
+  const select = page.getByLabel('Dvosat · 90 min');
+  await select.selectOption('US1-20');
+  const launch = page.getByRole('button',{name:'Otvori US1-20 · Mrežna priprema demonstracije prototipa · MicroPython',exact:true});
+  await launch.click();
+  const second = page.getByRole('button',{name:'2. dio · V2.3',exact:true});
+  await second.click();
+  await expect(second).toBeDisabled();
+  await expect(page.getByRole('heading',{name:/^V2\.3 ·/})).toBeVisible();
+  const note = page.getByLabel('Izmjereni ulazi, izlazi i jedinice');
+  await note.fill('Potvrda uređaja u drugom dijelu.');
+  await page.getByRole('button',{name:'Moja zbirka',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Ugradbeni sustavi · 3. razred'})).toBeVisible();
+  await expect(select).toHaveValue('US1-20');
+  await launch.click();
+  await expect(second).toBeDisabled();
+  await expect(note).toHaveValue('Potvrda uređaja u drugom dijelu.');
+});
+
+test('I6.1 bilježi poslani zahtjev i odgovor uz HTTP klijent', {timeout: 90000}, async t => {
+  const server = spawn(process.execPath, ['start-local.mjs'], {env: {...process.env, LAB_LOCAL_PORT: '0'}});
+  t.after(() => server.kill());
+  const [address] = await once(server.stdout, 'data');
+  const root = /http:\/\/127\.0\.0\.1:\d+\//.exec(String(address))[0];
+  const browser = await chromium.launch({executablePath: process.env.LAB_BROWSER_EXECUTABLE || undefined});
+  t.after(() => browser.close());
+  const p = await browser.newPage({viewport: {width: 390, height: 844}});
+  const btn = name => p.getByRole('button', {name, exact: true});
+  const body = p.getByLabel('Tijelo zahtjeva (JSON)');
+  const recordA = btn('Zabilježi pokus A'), recordB = btn('Zabilježi pokus B');
+  const send = async status => {
+    await btn('Pošalji zahtjev').click();
+    await expect(p.locator('.g4-response strong')).toHaveText('Odgovor ' + status);
+    await expect(btn('Pošalji zahtjev')).toBeEnabled();
+  };
+  await p.goto(root + '?putanja=iot2&vjezba=I6.1');
+  await expect(recordA).toBeDisabled();
+  await btn('Učitaj početni primjer s dva mjerenja').click();
+  await expect(p.getByRole('heading', {name: 'mjerenja · 2 prikazanih redaka'})).toBeVisible();
+  await p.getByLabel('HTTP metoda').selectOption('GET');
+  await p.getByLabel('Putanja zahtjeva').fill('/mjerenja/1');
+  await body.fill('');
+  await send(200);
+  const a = await recordA.boundingBox(), response = await p.locator('.g4-response').boundingBox();
+  assert.ok(a.y >= response.y + response.height && a.y - response.y - response.height <= 32);
+  await recordA.click();
+  const code = p.getByLabel('Izvor programa');
+  const source = await code.inputValue();
+  await code.fill(source + '\n// bilješka');
+  await expect(recordB).toBeDisabled();
+  await btn('Umetni primjer za POST').click();
+  const example = JSON.parse(await body.inputValue());
+  assert.equal(example.vrijednost, 24.5);
+  await expect(recordB).toBeDisabled();
+  await body.fill(JSON.stringify({...example, vrijednost:'24.5'}));
+  await send(400);
+  await expect(p.getByRole('heading', {name: 'mjerenja · 2 prikazanih redaka'})).toBeVisible();
+  await btn('Umetni primjer za POST').click();
+  await expect(recordB).toBeDisabled();
+  await send(201);
+  const posted = JSON.parse(await p.locator('.g4-response pre').innerText());
+  await recordB.click();
+  await p.getByLabel('HTTP metoda').selectOption('GET');
+  await body.fill('');
+  for (const id of [1, posted.id]) {
+    await p.getByLabel('Putanja zahtjeva').fill('/mjerenja/' + id);
+    await send(200);
+    await expect(p.locator('.g4-response pre')).toContainText('"id": ' + id);
+  }
+  await expect(p.getByText('Spremljeno na uređaju', {exact:true})).toBeVisible();
+  await p.reload();
+  await p.getByText('Pokus B · POST /mjerenja → HTTP 201', {exact: true}).click();
+  await expect(p.locator('details[open] pre').filter({hasText:'24.5'}).first()).toBeVisible();
+  const download = async name => {
+    const ready = p.waitForEvent('download');
+    await btn(name).click();
+    return readFile(await (await ready).path());
+  };
+  const draft = JSON.parse(await download('Izvezi rad (JSON)'));
+  assert.equal(draft.experiments.A.response.tijelo.id, 1);
+  assert.deepEqual(draft.experiments.B.response, {status:201, tijelo:posted});
+  const xml = strFromU8(unzipSync(await download('Preuzmi Word zapisnik'))['word/document.xml']);
+  assert.match(xml, /Pokus B[\s\S]*?Odgovor 201 · [^<]*24\.5/);
+  // A 30B work file already has the replay recipe, but has no saved response.
+  for (const saved of Object.values(draft.experiments)) delete saved.response;
+  for (const log of draft.logs) delete log.currentProgram;
+  await p.getByText('Uvezi ranije spremljen rad', {exact: true}).click();
+  await p.getByLabel('Uvezi rad', {exact: true}).setInputFiles({
+    name:'30B.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(draft))
+  });
+  await expect(btn('Zamijeni pokus B')).toBeDisabled();
+  await expect(p.getByText('Pokus B · POST /mjerenja', {exact:true})).toBeVisible();
 });

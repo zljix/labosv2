@@ -206,6 +206,17 @@ function validateWorkProject(mixed $p, \stdClass $initial, int $depth = 0, int &
             if (!is_string($w->$name ?? null) || strlen($w->$name) > 600000) fail(422,'project_files','Provjeri izvor i zaključak.');
         foreach (['frames'=>200,'baseline'=>200,'logs'=>100,'checks'=>0] as $name=>$limit)
             if (!is_array($w->$name ?? null) || !array_is_list($w->$name) || count($w->$name)>$limit) fail(422,'project_trace','Provjeri broj zapisa pokusa.');
+        if ($w->unit === 'Z2.2') {
+            if (property_exists($w,'prediction') && (!is_string($w->prediction) || !preg_match('/^.{0,2000}$/usD',$w->prediction)))
+                fail(422,'project_trace','Predviđanje može imati do 2000 znakova.');
+            if (property_exists($w,'temperatureB')) {
+                if (!is_array($w->temperatureB) || !array_is_list($w->temperatureB) || count($w->temperatureB)>200)
+                    fail(422,'project_trace','Provjeri zapis pokusa B.');
+                foreach ($w->temperatureB as $frame)
+                    if (!(($frame->input ?? null) instanceof \stdClass) || !(($frame->output ?? null) instanceof \stdClass))
+                        fail(422,'project_trace','U zapisu pokusa B nedostaju ulazi ili izlazi.');
+            }
+        }
         if (!($w->inputs ?? null) instanceof \stdClass || !($w->request ?? null) instanceof \stdClass ||
             !in_array($w->request->metoda ?? '', ['GET','POST','PUT','DELETE'], true) || !is_string($w->request->putanja ?? null) || !is_string($w->request->tekst ?? null))
             fail(422,'project_request','Provjeri ulaze i zahtjev.');

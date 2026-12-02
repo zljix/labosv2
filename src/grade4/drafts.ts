@@ -1,4 +1,4 @@
-import {temperatureSamples} from './temperatureSamples';
+import {recoverTemperatureB, temperatureSamples} from './temperatureSamples';
 import {emptyBench,readBench,type BenchWork} from '../putanje/stationWorksheet';
 import {fourthYear,fourthLesson} from '../putanje/plan';
 import {readAttachments,type Attachment} from '../putanje/physical';
@@ -33,6 +33,7 @@ export interface TableView {
   rows: Record<string, unknown>[];
 }
 export interface WebLog {
+  currentProgram?: boolean;
   request: RequestData;
   response: WebResponse;
 }
@@ -50,6 +51,8 @@ export interface Draft {
   inputs: Inputs;
   frames: Frame[];
   baseline: Frame[];
+  temperatureB?: Frame[];
+  prediction?: string;
   experiments?: Experiments;
   evidence: string[];
   origin?: string;
@@ -75,6 +78,7 @@ export function fresh(path: PathId, id: string): Draft {
     path,
     unit: id,
     ...(lesson?.kind==='postaja'?{bench:emptyBench()}:{}),
+    ...(id === 'Z2.2' ? {temperatureB: [], prediction: ''} : {}),
     ...(id === 'Z5.3' ? {trials: [], interpretation: ''} : {}),
     ...(isStation(id) ? {station: emptyStation()} : {}),
     source: s?.source ?? '',
@@ -170,7 +174,12 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
     throw Error('Oštećen zapis ulaza.');
   for (const k of Object.keys(empty.inputs))
     if ((id === 'Z2.2' && k === 'temperatura' && v.inputs[k] === null) || typeof v.inputs[k] === typeof empty.inputs[k]) empty.inputs[k] = v.inputs[k];
-  for (const field of ['frames', 'baseline'] as const) {
+  if (id === 'Z2.2' && v.prediction !== undefined) {
+    if (typeof v.prediction !== 'string' || v.prediction.length > 2000) throw Error('Neispravan zapis predviđanja.');
+    empty.prediction = v.prediction;
+  }
+  for (const field of ['frames', 'baseline', 'temperatureB'] as const) {
+    if (field === 'temperatureB' && (id !== 'Z2.2' || v[field] === undefined)) continue;
     if (
       !Array.isArray(v[field]) ||
       v[field].length > 200 ||
@@ -204,7 +213,7 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
   empty.evidence = v.evidence ?? [];
   if (v.experiments !== undefined) empty.experiments = readExperiments(v.experiments, id.startsWith('I'));
   // Imported client assertions are always recomputed from the restored source.
-  return empty;
+  return recoverTemperatureB(empty);
 }
 let connection: Promise<IDBDatabase> | undefined;
 function openStore() {
@@ -236,7 +245,10 @@ export async function readDraft(
       .transaction('rad')
       .objectStore('rad')
       .get(scope + '/' + path + '/' + id);
-    req.onsuccess = () => resolve(req.result ?? { revision: 0, draft: fresh(path, id) });
+    req.onsuccess = () => {
+      const row = req.result ?? {revision: 0, draft: fresh(path, id)};
+      resolve({...row, draft: recoverTemperatureB(row.draft)});
+    };
     req.onerror = () => reject(req.error);
   });
 }

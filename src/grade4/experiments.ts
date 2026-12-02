@@ -1,13 +1,13 @@
-import type { Draft, RequestData } from './drafts';
+import type { Draft, RequestData, WebResponse } from './drafts';
 import type { Inputs } from './scenarios';
 
 export type Experiment =
   | { kind: 'koraci'; source: string; inputs: Inputs[] }
-  | { kind: 'web'; model: string; api: string; orm: string; request: RequestData };
+  | { kind: 'web'; model: string; api: string; orm: string; request: RequestData; response?: WebResponse };
 export type Experiments = Partial<Record<'A' | 'B', Experiment>>;
-export function capture(d: Draft): Experiment {
+export function capture(d: Draft, response?: WebResponse): Experiment {
   if (d.unit.startsWith('I'))
-    return { kind: 'web', model: d.model, api: d.api, orm: d.orm, request: { ...d.request } };
+    return { kind: 'web', model: d.model, api: d.api, orm: d.orm, request: { ...d.request }, ...(response && {response}) };
   if (!d.frames.length) throw Error('Prvo izvedi barem jedan korak ili pokreni niz ulaza.');
   return { kind: 'koraci', source: d.source, inputs: d.frames.map((f) => ({ ...f.input })) };
 }
@@ -31,7 +31,10 @@ export function readExperiments(raw: unknown, web: boolean): Experiments {
       typeof e.request.tekst === 'string' &&
       e.request.tekst.length <= 16000
     ) {
+      if (e.response !== undefined && (!e.response || !Number.isInteger(e.response.status) ||
+        e.response.status < 100 || e.response.status > 599)) throw Error('Neispravan HTTP odgovor pokusa.');
       result[key] = {
+        ...(e.response && {response: {status: e.response.status, tijelo: e.response.tijelo}}),
         kind: 'web',
         model: e.model,
         api: e.api,

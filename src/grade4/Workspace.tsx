@@ -290,16 +290,36 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           Ishodi {unit.outcomes} · {lesson ? lesson[path]+'. dvosat · 90 min · '+[...new Set([lesson.first,lesson.second])].join(' / ') : 'godišnji sati ' + unit.hours[path] + ' · ' + unit.sim + ' nastavnih sati u simulatoru'}
         </small>
       </header>
+      {lesson && <nav className="g4-shortcuts" aria-label="Dijelovi dvosata">
+        {['Zadatak', 'Pokus', 'Rezultat', 'Zapisnik', ...(!context || schoolState ? ['Predaja'] : [])].map(label =>
+          <button type="button" key={label} onClick={() => {
+            const target = document.getElementById('g4-' + label.toLowerCase());
+            target?.focus({preventScroll: true});
+            target?.scrollIntoView({block: 'start'});
+          }}>{label}</button>)}
+      </nav>}
       {context && <p>{context.label}</p>}
       <section className="g4-panel g4-task">
-        <h2>Što treba izvesti</h2>
+        <h2 id="g4-zadatak" tabIndex={-1}>Što treba izvesti</h2>
         <p>{unit.task}</p>
-        {temperatureLesson && <ol>
-          <li><strong>Predvidi.</strong> U zapisnik upiši što očekuješ za prazno očitanje, 0 °C, 120 °C i 82 °C. Koji će uzorci dati točku na grafu?</li>
-          <li><strong>Izvedi pokus A.</strong> Pokreni zadani niz. Usporedi odluke s predviđanjima i zabilježi A uz njegov graf.</li>
-          <li><strong>Izvedi pokus B.</strong> U polje temperature upiši 0 i ponovi A sa zamjenom praznog očitanja. Zabilježi B.</li>
-          <li><strong>Objasni.</strong> U zapisniku navedi vrijeme promjene i opiši kako iz tablice i grafa možeš razlikovati izmjerenu nulu od prekida.</li>
-        </ol>}
+        {temperatureLesson && <>
+          <h3>Prvi školski sat · čitanje uzoraka</h3>
+          <ol>
+            <li><strong>Predviđanje · 10 min.</strong> U svakom trenutku senzor može poslati broj ili očitanje može izostati. Prazno polje u simulatoru znači da broj nije stigao. Za prazno polje, 0 °C, 120 °C i 82 °C predvidi odluku i hoće li se na grafu pojaviti točka.</li>
+            <li><strong>Pokus A · 20 min.</strong> Pokreni zadani niz. Pronađi sva četiri slučaja u tablici. Za svaki pročitaj vrijeme, odluku i razlog. Na grafu pronađi odgovarajuću točku ili prekid. Zabilježi pokus A.</li>
+            <li><strong>Provjera granica · 15 min.</strong> Započni novi trag. Tipkom „Izvedi korak” ispitaj −41, −40, 85 i 86 °C. U zaključak upiši koja su dva granična očitanja prihvaćena i zašto. Sačuvaj izvorni pokus A za usporedbu.</li>
+          </ol>
+          <label>Moje predviđanje prije pokusa A
+            <textarea disabled={readOnly} maxLength={2000} value={d.prediction ?? ''}
+              onChange={e => change({prediction: e.target.value})}/>
+          </label>
+          <h3>Drugi školski sat · kontrolirana usporedba</h3>
+          <ol>
+            <li><strong>Pokus B · 20 min.</strong> U polje temperature upiši 0. Odaberi „Ponovi A sa zamjenom praznog očitanja”. Ostaju isti trenuci i sva druga očitanja. Zabilježi pokus B.</li>
+            <li><strong>Tumačenje · 15 min.</strong> Otvori spremljene pokuse. U zapisnik upiši vrijeme promjene i za taj trenutak usporedi očitanje, razlog odluke i izgled grafa. Objasni što bi pogrešno zaključio kad bi se svaki izostanak automatski zamijenio nulom.</li>
+            <li><strong>Predaja · 10 min.</strong> Preuzmi Word zapisnik i provjeri ima li tvoje predviđanje, oba označena grafa i zaključak. U školskoj dodjeli zatim predaj rad.</li>
+          </ol>
+        </>}
         <p>
           <strong>Dokaz rada</strong> {unit.proof}
         </p>
@@ -324,7 +344,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
        await adopt({...next,note:d.note,experiments:undefined,previousSubmission:undefined,importedStart:undefined});setProjectLoad(n=>n+1);
       })}>Učitaj početni primjer s dva mjerenja</button></section>}
       {physical?<PhysicalWork d={d} change={change} busy={busy||readOnly} run={run}/>:isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
-        <WebLab editClient={unit.id==='I12.3'} key={reload + '/' + projectLoad} draft={engine} change={change} busy={busy || readOnly} run={run} />
+        <WebLab recordHttp={unit.id==='I6.1'} editClient={unit.id==='I12.3'} key={reload + '/' + projectLoad} draft={engine} change={change} busy={busy || readOnly} run={run} />
       ) : (
         <ScenarioLab key={reload} draft={engine} change={change} busy={busy || readOnly} run={run} />
       )}
@@ -336,42 +356,39 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
       )}
       <Checks d={d} />
       {!temperatureLesson&&!special&&!physical && <section className="g4-panel">
-        <h2>Pokusi A i B</h2>
-        <p>
-          {unit.id === 'I6.1' ? 'Učitaj početni primjer ili svoju školsku predaju. U tablici pronađi ID ranijeg mjerenja. Pošalji GET /mjerenja/ID i zabilježi ga kao A. Pošalji novi broj zahtjevom POST /mjerenja i zabilježi ga kao B. Ponovno dohvati oba ID-a i usporedi podatke.' : unit.id === 'U9'
-            ? 'Zabilježi isti niz osvjetljenja prije i poslije promjene histereze.'
-            : unit.id === 'U6'
-              ? 'Zabilježi isti niz zahtjeva prije i poslije promjene pravila.'
-              : unit.id.startsWith('I')
-                ? webReplayHint(engine.unit)
-                : 'Pokreni korak ili niz i zabilježi pokus A. Promijeni ulaz ili program, ponovi pokus i zabilježi B.'}
-        </p>
-        <div className="g4-actions">
-          {(['A', 'B'] as const).map((slot) => (
-            <button
-              key={slot}
-              disabled={busy || readOnly}
-              onClick={() =>
-                run(async () => {
-                  if(d.unit==='I6.1') {
-                    const sent=d.logs.at(-1)?.request,request=d.request;
-                    if(!sent || sent.metoda!==request.metoda || sent.putanja!==request.putanja || sent.tekst!==request.tekst)
-                      throw Error('Prvo pošalji prikazani zahtjev u HTTP klijentu, zatim zabilježi pokus.');
-                  }
-                  change({ experiments: { ...d.experiments, [slot]: capture(d) },
-                    ...(d.unit === 'U9' && slot === 'A' ? { baseline: structuredClone(d.frames) } : {}) });
-                })
-              }
-            >
-              {d.experiments?.[slot] ? 'Zamijeni pokus ' : 'Zabilježi pokus '}
-              {slot}
-            </button>
-          ))}
-        </div>
-        <p role="status">
-          Pokus A · {d.experiments?.A ? 'zabilježen' : 'prazan'} · Pokus B ·{' '}
-          {d.experiments?.B ? 'zabilježen' : 'prazan'}
-        </p>
+        {unit.id !== 'I6.1' && <>
+          <h2>Pokusi A i B</h2>
+          <p>
+            {unit.id === 'U9'
+              ? 'Zabilježi isti niz osvjetljenja prije i poslije promjene histereze.'
+              : unit.id === 'U6'
+                ? 'Zabilježi isti niz zahtjeva prije i poslije promjene pravila.'
+                : unit.id.startsWith('I')
+                  ? webReplayHint(engine.unit)
+                  : 'Pokreni korak ili niz i zabilježi pokus A. Promijeni ulaz ili program, ponovi pokus i zabilježi B.'}
+          </p>
+          <div className="g4-actions">
+            {(['A', 'B'] as const).map((slot) => (
+              <button
+                key={slot}
+                disabled={busy || readOnly}
+                onClick={() =>
+                  run(async () => {
+                    change({ experiments: { ...d.experiments, [slot]: capture(d) },
+                      ...(d.unit === 'U9' && slot === 'A' ? { baseline: structuredClone(d.frames) } : {}) });
+                  })
+                }
+              >
+                {d.experiments?.[slot] ? 'Zamijeni pokus ' : 'Zabilježi pokus '}
+                {slot}
+              </button>
+            ))}
+          </div>
+          <p role="status">
+            Pokus A · {d.experiments?.A ? 'zabilježen' : 'prazan'} · Pokus B ·{' '}
+            {d.experiments?.B ? 'zabilježen' : 'prazan'}
+          </p>
+        </>}
         <details>
           <summary>Kriteriji za 10 bodova u školskoj dodjeli</summary>
           <ul>
@@ -384,9 +401,9 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         </details>
       </section>}
       <section className="g4-panel">
-        <h2>Zapisnik učenika</h2>
+        <h2 id="g4-zapisnik" tabIndex={-1}>Zapisnik učenika</h2>
         <label>
-          Predviđanje, opažanja i zaključak
+          {temperatureLesson ? 'Opažanja i zaključak' : 'Predviđanje, opažanja i zaključak'}
           <textarea
             disabled={readOnly}
             value={d.note}
@@ -447,7 +464,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           </button>
         )}
       </section>
-      {lesson&&!context&&<section className="g4-panel"><Submission scope={archiveScope} title={unit.title} id={unit.id} disabled={busy} collect={async()=>{
+      {lesson&&!context&&<section id="g4-predaja" tabIndex={-1} className="g4-panel"><Submission scope={archiveScope} title={unit.title} id={unit.id} disabled={busy} collect={async()=>{
         await flush();if(blocked.current)throw Error('Spremanje radne inačice nije uspjelo. Izvezi JSON.');
         const current=latest.current!,name=unit.id+'.json';
         const files:Record<string,Uint8Array>={[name]:strToU8(jsonDraft(current)),'Zapisnik.docx':report(current,unit)};
@@ -531,13 +548,14 @@ export default function Grade4Workspace() {
                 ? 'Od dodirnog i govornog sučelja plastenika do vlastitog web API-ja i trajne baze mjerenja.'
                 : 'Od upravljanja ulazima i rada na PLC panelu do sigurnog prototipa rasvjete.'}
             </p>
-            <small>
-              {path === 'iot2'
-                ? '20 vježbi · 114 nastavnih sati u simulatoru'
-                : '15 vježbi i PLC panel · 84 nastavna sata u simulatoru'}
-            </small>
           </header>
-          <FourthPlan path={path}/><details><summary>Izvorne teme i izborni PLC pokusi</summary><Catalog path={path} /></details>
+          <FourthPlan key={path} path={path}/>
+          <details>
+            <summary>Izvorne teme i izborni PLC pokusi</summary>
+            <p>{path === 'iot2' ? '20 izvornih vježbi · 114 nastavnih sati u simulatoru' :
+              '15 izvornih vježbi i PLC panel · 84 nastavna sata u simulatoru'}</p>
+            <Catalog path={path} />
+          </details>
         </>
       )}
     </main>

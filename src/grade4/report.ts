@@ -1,4 +1,4 @@
-import {temperaturePlotImage,temperatureRow} from './temperatureSamples';
+import {temperaturePlotImage,temperatureRow,recordedTemperature} from './temperatureSamples';
 import {benchSpec} from '../putanje/stationWorksheet';
 import {fourthLesson} from '../putanje/plan';
 import {isStation} from '../dvosati/guide';
@@ -51,6 +51,7 @@ export function report(d: Draft, u: Unit) {
           ? [JSON.stringify(e.inputs), ...e.source.split('\n')]
           : [
               e.request.metoda + ' ' + e.request.putanja + ' ' + e.request.tekst,
+              ...(e.response ? ['Odgovor ' + e.response.status + ' · ' + JSON.stringify(e.response.tijelo ?? null)] : []),
               ...[e.model, e.api, e.orm].flatMap((source) => source.split('\n')),
             ]),
       ];
@@ -92,11 +93,17 @@ export function report(d: Draft, u: Unit) {
     'Sklop i korišteni ulaz / izlaz: ____________________',
     'Zadani podražaj, očekivani i izmjereni odziv: ____________________',
     'Opažanje učenika i potvrda nastavnika: ____________________');
-  if (d.unit === 'Z2.2' && (d.frames.length || d.baseline.length)) {
+  if (d.unit === 'Z2.2' && (d.prediction || d.frames.length || d.baseline.length || d.experiments?.A || d.experiments?.B)) {
     const images: Uint8Array[] = [];
-    let body = wordParagraphs([u.id + ' · ' + u.title, u.task, 'Zapisnik učenika', d.note || '—']);
-    for (const [label, rows] of [['Spremljeni trag za usporedbu',d.baseline],['Trenutačni trag',d.frames]] as const) {
-      if (!rows.length) continue;
+    let body = wordParagraphs([u.id + ' · ' + u.title, pathNames[d.path], u.task, 'Predviđanje prije pokusa', d.prediction || '—', 'Opažanja i zaključak', d.note || '—']);
+    const traces = (['A','B'] as const).map(slot => ({
+      label: 'Spremljeni pokus ' + slot, rows: recordedTemperature(d, slot),
+      missing: d.experiments?.[slot] ? 'Stariji zapis sadrži ulaze i program bez pripadajućeg grafa.' : 'Pokus još nije zabilježen.'
+    }));
+    if (!d.experiments?.A && !d.experiments?.B && d.frames.length)
+      traces.push({label:'Radni trag', rows:d.frames, missing:''});
+    for (const {label, rows, missing} of traces) {
+      if (!rows.length) { body += wordParagraphs([label, missing]); continue; }
       const table = [['Vrijeme (ms)','Očitanje (°C)','Odluka','Razlog'], ...rows.map(temperatureRow)];
       body += wordParagraphs([label]) + '<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/></w:tblPr>' +
         '<w:tblGrid>' + '<w:gridCol w:w="2250"/>'.repeat(4) + '</w:tblGrid>' +

@@ -62,7 +62,7 @@ export default function HumidityLab({
         </ol>
       </section>
       <section className="g4-panel">
-        <h2>Čvor i klijentski preglednik</h2>
+        <h2 id="g4-pokus" tabIndex={-1}>Čvor i klijentski preglednik</h2>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -131,7 +131,7 @@ export default function HumidityLab({
           </fieldset>
         </form>
         {trials.length >= trialLimit && <p>Dnevnik je pun. Spremi zapisnik i dovrši zaključak.</p>}
-        <h3>Odgovor poslužitelja</h3>
+        <h3 id="g4-rezultat" tabIndex={-1}>Odgovor poslužitelja</h3>
         <p role="status">
           {last
             ? 'HTTP ' +

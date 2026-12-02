@@ -739,7 +739,8 @@ export default function App() {
   const lab = labForProject(p);
   const practice = readPractice(p);
   const collection = practice ? undefined : collectionWork(p);
-  const activeTrack = practice?.track ?? collection?.track;
+  const annual=annualContext(p);
+  const activeTrack = annual?.track ?? practice?.yearTrack ?? practice?.track ?? collection?.track;
   const useActiveExercise = !chosenCollection || chosenCollection === activeTrack;
   const assignment=readSchoolAssignment(p);
   const introWork=readWork(p);
@@ -753,7 +754,6 @@ export default function App() {
               [runtime.runSource.files,p.files].every(files=>Object.keys(files).every(name=>name==='radni-list-biljeske.txt'||(/^OP-(0[1-9]|1[0-4])$/.test(worksheet?.code??'') && ['avr-build.json','s3-build.json'].includes(name))||p.files[name]===runtime.runSource?.files[name]));
   const assigned=assignment?.task?.definition;
   const taskKey = lab ? 'urs-lv/'+lab : practice ? practice.track+'/'+practice.exercise : '';
-  const annual=annualContext(p);
   const assignedProfile=assignment?.task?.rubric?.profileId;
   const rubricVersion = projectCollectionVersion(taskKey,p,annual?undefined:assignedProfile);
   const annualVersionOk=!annual||!assignedProfile||assignedProfile==='29B-'+annual.key.replace('/','-')+'@1';
@@ -1623,7 +1623,8 @@ export default function App() {
           {dialog === 'board' &&<BoardChangePanel project={p} busy={working} error={formError} create={(id,language)=>{setWorking(true);setFormError('');void (async()=>{try{const derived=deriveProject(p,id,language);await ws.flush();runtime.stop();lessonCheck.cancel();await ws.add(derived);setDialog(null);setLabTab('circuit');setMobileTab('lab');notify('Otvorena je izvedena kopija s novom pločicom.');}catch(e){setFormError((e as Error).message);}finally{setWorking(false);}})();}}/>}
           {dialog === 'matrix'&&<SupportMatrix board={p.board.id} language={p.language}/>}
           {dialog === "lessons" && <LessonCatalog openGrade4={(path,id)=>void openGrade4(path,id)} openStandalone={selectStandalone} openPlc={(id,lang)=>void openPlc(id,lang)} openLab={id=>void selectUrsLab(id)} initialLab={lab} initialCollection={chosenCollection??(lab?'urs-lv':activeTrack)}
-            initialExercise={useActiveExercise ? practice?.exercise??collection?.exercise : undefined}
+            activeLesson={useActiveExercise && practice ? (annual ? {...practice,track:annual.track,annualId:annual.lesson.id} : practice) : undefined}
+            initialExercise={!chosenCollection && activeTrack === (practice?.track ?? collection?.track) ? practice?.exercise ?? collection?.exercise : undefined}
             initialEdition={useActiveExercise ? practice?.edition??(collection?'MicroPython':undefined) : undefined} simulate={key=>void selectPractice(key)} openPilot={(track,exercise)=>void selectPilot(track,exercise)} open={(id,solution)=>void selectLesson(id,solution)} openUrs={(lesson,variant,target,peer)=>void selectUrs(lesson,variant,target,peer)} initialTarget={targetForProject(p)} busy={working}/>}
           {dialog === 'system' && <SystemPanel offline={offline} busy={runtime.busy || lessonCheck.busy || working} saveStatus={saveLabels[ws.status]} update={updateApplication}/>}
           {[

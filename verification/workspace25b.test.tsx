@@ -169,7 +169,7 @@ test('Zbirka and URS launch the selected projects and open course materials for 
     openUrs={actions('guided')} openLab={actions('lab')} simulate={actions('practice')}
     openStandalone={actions('standalone')} openPilot={actions('station')}/>));
   const button=(name:string)=>[...document.querySelectorAll('button')].find(b=>b.textContent===name)!;
-  const select=(name:string)=>[...document.querySelectorAll('label')].find(l=>l.firstChild?.textContent===name)!.querySelector('select')!;
+  const select=(name:string)=>[...document.querySelectorAll('label')].find(l=>l.firstChild?.textContent?.trim()===name)!.querySelector('select')!;
   async function choose(label:string,value:string) {
     await act(async()=>{const s=select(label);s.value=value;assert.equal(s.value,value);s.dispatchEvent(new dom.window.Event('change',{bubbles:true}));});
   }
@@ -188,7 +188,7 @@ test('Zbirka and URS launch the selected projects and open course materials for 
   await click('Otvori projekt');assert.deepEqual(calls.pop(),['practice',{track:'us',exercise:'V4.3',edition:'Arduino'}]);
   await click('Radni list i programi za postaju');
   assert.equal(document.querySelector('.lesson-catalog h4')?.textContent?.startsWith('V4.3'),true);
-  assert.equal(select('Programska izvedba ').value,'Arduino');
+  assert.equal(select('Programska izvedba').value,'Arduino');
   await click('URS');assert.equal(document.querySelector('.urs-lab-catalog h3')?.textContent,'URS');
   assert.equal(document.querySelectorAll('.urs-lab-catalog select option').length,17);
   assert.equal(document.querySelectorAll('.urs-lab-catalog details ol li').length,3);

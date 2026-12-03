@@ -21,6 +21,10 @@ reports.push(JSON.parse(readFileSync('verification/fixtures/28c-us2-u9-report.js
 // Saved results of the school worker for the published worksheet and pilot starters.
 const worksheetReports = JSON.parse(readFileSync('verification/fixtures/28p-report-samples.json','utf8'));
 reports.push(...worksheetReports);
+// Worker results from the C4-01 partial-credit and Š-Z1.1 missing-evidence cases
+// in year-school-29b.test.ts and year-school-29d-api.test.mjs, without job metadata.
+const yearReports = JSON.parse(readFileSync('verification/fixtures/year-school-report-samples.json','utf8'));
+reports.push(yearReports.annual,yearReports.physical);
 test('renders saved reports from every published family using their recorded observations or criteria',()=>{
   assert(reports.length>=19);
   const families=new Set<string>();
@@ -29,7 +33,10 @@ test('renders saved reports from every published family using their recorded obs
     families.add(schema.kind);
     const rows=gradingObservations(report);
     assert.equal(rows.length,report.samples?.length??0);
-    const html=renderToStaticMarkup(<GradingReport grading={{points:report.points,maxPoints:report.maxPoints,status:report.status,report}}/>);
+    const grading={points:report.points,maxPoints:report.maxPoints,status:report.status,profileId:report.profileId,report};
+    // The school API withholds the total until the teacher reviews the manual criteria.
+    const html=renderToStaticMarkup(<GradingReport grading={schema.kind==='physical-bench'
+      ? {...grading,points:null,automaticPoints:report.points,stationReviewPending:true} : grading}/>);
     assert(!/undefined|NaN|Infinity/.test(html),report.profileId);
     if (worksheetReports.includes(report)) {
       assert(report.criteria.length > 0);
@@ -61,6 +68,21 @@ test('renders saved reports from every published family using their recorded obs
       assert.deepEqual(report.criteria.map((criterion:any)=>criterion.points),[3,3,2,2]);
       for(const criterion of report.criteria)assert(html.includes(criterion.description),criterion.id);
       assert.match(html,/Broj preklapanja A → B: 5 → 3/);
+    }
+    if(schema.kind==='annual-third'){
+      assert.match(html,/4 \/ 10 potvrđenih bodova/);
+      assert.deepEqual(report.criteria.map((c:any)=>c.points),[4,0,0]);
+      for (const criterion of report.criteria) {
+        assert(html.includes(renderToStaticMarkup(<>{criterion.description}</>)),criterion.id);
+        assert(html.includes(renderToStaticMarkup(<small>{criterion.explanation}</small>)),criterion.id);
+      }
+    }
+    if(schema.kind==='physical-bench'){
+      assert.match(html,/Automatski potvrđeno 4 \/ 4 · 6 bodova čeka nastavnički pregled/);
+      assert.equal((html.match(/Automatski · 2 \/ 2/g)??[]).length,2);
+      assert.equal((html.match(/Nastavnik · čeka pregled/g)??[]).length,2);
+      assert.match(html,/Treba priložiti: Shema, Fotografija sklopa/);
+      assert(!html.includes('Nastavnik · 0 /'));
     }
     for(const [i,row] of rows.entries())if(typeof report.samples[i]?.passed!=='boolean')assert.equal(row.status,'recorded');
   }

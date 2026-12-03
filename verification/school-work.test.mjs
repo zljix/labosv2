@@ -5,6 +5,7 @@ import {parseProject} from '../src/project/model.ts';
 import {parsePlcProject} from '../src/plc/project.ts';
 import {parseDocument as parseStationDocument} from '../src/grade4/school.ts';
 import {schoolFixture} from './school-http-fixture.mjs';
+import {schoolYearCoverage} from '../scripts/year-school-coverage.ts';
 
 test('23D actual PHP/MySQL attempts, revisions, permissions and concurrency',{timeout:180000},async t=>{
   const f=await schoolFixture(t),teacher=await f.make('work.teacher','teacher'),other=await f.make('work.other','teacher'),a=await f.make('work.a'),b=await f.make('work.b');
@@ -80,7 +81,21 @@ test('23D actual PHP/MySQL attempts, revisions, permissions and concurrency',{ti
   });
   await t.test('every school target opens and saves its project and media',async()=>{
     const catalog=(await ok(teacher.client.call('catalog'))).catalog;
-    const savedBySet={};
+    const entries=catalog.entries;
+    assert.equal(new Set(entries.map(entry=>entry.key)).size,entries.length,'Duplicate school task key.');
+    const annual=schoolYearCoverage(entries);
+    assert.ok(annual.length>0,'Missing annual plans.');
+    assert.deepEqual(annual.filter(row=>!row[11]).map(row=>row[0]+' · '+row[2]),[],'Missing annual assignments.');
+    const expectedPairs=new Set(),savedPairs=new Set();
+    const pairKey=(entry,target)=>JSON.stringify([entry.key,target]);
+    for(const entry of entries){
+      assert.ok(entry.targets.length>0,entry.key+' has no targets.');
+      for(const target of entry.targets){
+        const pair=pairKey(entry,target);
+        assert.ok(!expectedPairs.has(pair),entry.key+' repeats '+target);
+        expectedPairs.add(pair);
+      }
+    }
     for(const entry of catalog.entries){
       const version=(await ok(teacher.client.call('publish-task',{taskKey:entry.key}),201)).task;
       for(const target of entry.targets){
@@ -96,15 +111,17 @@ test('23D actual PHP/MySQL attempts, revisions, permissions and concurrency',{ti
         }else if(target==='postaja4'){
           const station=parseStationDocument(project);
           assert.match(station.id,/^[a-f0-9]{32}$/);
-          assert.equal(station.work.path+'/'+station.work.unit,entry.key);
+          // The project preserves the lesson label (Š-); the catalog uses an ASCII key (S-).
+          assert.equal(station.work.path,entry.set,entry.key+' path');
+          assert.equal(station.work.unit,entry.lessonId,entry.key+' lesson ID');
         }else assert.deepEqual(parseProject(project),project,entry.key+' '+target);
         const body={attemptId:start.attempt.id,expectedRevision:1,requestKey:randomUUID(),project};
         const saved=await ok(a.client.call('save-work',body));assert.equal(saved.saved.revision,2,entry.key+' '+target);
         if(start.snapshot.project.radio)assert(start.snapshot.project.radio.peer.files['main.py']||start.snapshot.project.radio.peer.files['main.ino']);
-        savedBySet[entry.set]=(savedBySet[entry.set]??0)+1;
+        savedPairs.add(pairKey(entry,target));
       }
     }
-    assert.deepEqual(savedBySet,{introductory:5,urs:268,izborni:45,iot:68,us:60,'urs-lv':17,'plc-r4':30,iot2:24,us2:22});
+    assert.deepEqual(savedPairs,expectedPairs,'Every catalog task/target pair must be saved.');
   });
   await t.test('repeated migration preserves all snapshots and published versions',async()=>{
     const before=f.sql('SELECT COUNT(*) AS n FROM work_snapshots')[0].n;const r=f.command('migrate');assert.equal(r.status,0,r.stderr);

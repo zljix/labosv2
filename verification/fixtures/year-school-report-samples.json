@@ -1,0 +1,86 @@
+{
+  "annual": {
+    "profileId": "29B-us-C4-01@1",
+    "status": "evaluated",
+    "points": 4,
+    "maxPoints": 10,
+    "message": "Funkcionalni dokazi i primjena. Nastavnik zasebno pregledava zapisnik obaju sati.",
+    "criteria": [
+      {
+        "id": "dokaz-1",
+        "description": "V4.1 · U datoteci ventil napiši funkciju korekcija(t, pomak). Spremi prvi pokus. Funkcija vraća ispravnu vrijednost za tri temperature uz pozitivan pomak.",
+        "maxPoints": 4,
+        "passed": true,
+        "points": 4,
+        "explanation": "Izlazi funkcije korekcija: -4.25, 0.75, 25.75 °C."
+      },
+      {
+        "id": "dokaz-2",
+        "description": "V4.1 · Istu funkciju spremi u drugom pokusu i provjeri tri temperature uz negativan pomak.",
+        "maxPoints": 4,
+        "passed": false,
+        "points": 0,
+        "explanation": "Istu funkciju spremi u drugom pokusu i provjeri tri temperature uz negativan pomak."
+      },
+      {
+        "id": "primjena",
+        "description": "Funkcija vraća sirovu temperaturu uvećanu za pomak. Koji rezultat mora vratiti za ulaz −3,5 °C i pomak +0,8 °C?",
+        "maxPoints": 2,
+        "passed": false,
+        "points": 0,
+        "explanation": "Provjeri podatke, jedinicu i račun."
+      }
+    ]
+  },
+  "physical": {
+    "profileId": "29D-iot2-S-Z1.1@1",
+    "status": "evaluated",
+    "points": 4,
+    "maxPoints": 10,
+    "criteria": [
+      {
+        "id": "mjerenja",
+        "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (sirovi ADC kod).",
+        "maxPoints": 2,
+        "source": "automatic",
+        "passed": true,
+        "points": 2,
+        "explanation": "Mjerna tablica ima tražene vrijednosti i oznake."
+      },
+      {
+        "id": "izracun",
+        "description": "Raspon X (najveći X − najmanji X) prema predanoj tablici.",
+        "maxPoints": 2,
+        "source": "automatic",
+        "passed": true,
+        "points": 2,
+        "explanation": "Rezultat odgovara predanoj tablici."
+      },
+      {
+        "id": "izvedba",
+        "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Shema, fotografija sklopa i tri para sirovih koordinata.",
+        "maxPoints": 4,
+        "source": "teacher",
+        "passed": false,
+        "points": 0,
+        "explanation": "Treba priložiti: Shema, Fotografija sklopa"
+      },
+      {
+        "id": "tumacenje",
+        "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
+        "maxPoints": 2,
+        "source": "teacher",
+        "passed": false,
+        "points": 0,
+        "explanation": "Čeka nastavnički pregled."
+      }
+    ],
+    "stationEvidence": {
+      "missing": [
+        "Shema",
+        "Fotografija sklopa"
+      ],
+      "notePresent": true
+    }
+  }
+}

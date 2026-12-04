@@ -1,3 +1,4 @@
+import { PlcContext } from '../grade4/context/PlcScene';
 import {worksheetFor} from '../radni-listovi/catalog';
 import {fourthYear,fourthUrl} from '../putanje/plan';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -553,6 +554,18 @@ export function Workspace({
           </a>
         )}
       </section>
+      <PlcContext id={project.exercise} power={session.controls.power} loads={currentPanel.loads}
+        inputs={currentPanel.inputs} outputs={session.scan.image.bits} count={session.scan.image.count} ms={session.scan.time}>
+        <div className="scene-actions"><button type="button" aria-pressed={session.controls.power} onClick={() => control('power')}>
+          {session.controls.power ? 'Isključi napajanje prizora' : 'Uključi napajanje prizora'}</button>
+          {(project.exercise === 'PLC10' ? ['SW1','LS','START','B1'] as const : ['PLC01','PLC02'].includes(project.exercise) ? ['START','STOP'] as const : ['S1','S2'] as const).map(key => {
+            if (!isPushbutton(key)) return <button type="button" key={key} disabled={!session.controls.power} aria-pressed={!!session.controls[key]} onClick={() => control(key)}>{name(key)} u prizoru</button>;
+            return running ? <button type="button" key={key} disabled={!session.controls.power} aria-pressed={!!session.controls[key]} {...pressEvents(key,'scene',press)}>{key} u prizoru</button>
+              : <button type="button" key={key} disabled={!session.controls.power} aria-pressed={!!session.controls[key]} onClick={() => press(key,'step',!held.current.get(key)?.has('step'))}>{session.controls[key] ? 'Otpusti' : 'Zadrži'} {key} u prizoru</button>;
+          })}
+          <button type="button" disabled={!session.controls.power || running || !compiled.code} onClick={cycle}>Izvedi ciklus u prizoru</button>
+        </div>
+      </PlcContext>
       <nav className="plc-mobile-tabs" aria-label="Prikaz radnog prostora">
         {(['panel', 'program', 'dokazi'] as const).map((id) => (
           <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>
@@ -560,7 +573,7 @@ export function Workspace({
           </button>
         ))}
       </nav>
-      <div className="plc-toolbar">
+      <div className="plc-toolbar" id="plc-pokus" tabIndex={-1}>
         <button className="plc-power" aria-pressed={session.controls.power} onClick={() => control('power')}>
           S0 · {session.controls.power ? 'I' : '0'}
         </button>

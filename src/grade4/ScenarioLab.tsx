@@ -1,3 +1,5 @@
+import { FrameScene } from './context/FrameScene';
+import { useLessonScene } from './context/Scene';
 import {usLessons,usScenario} from './usPracticum';
 import {isFieldLesson,fieldScenario,replayField,replayLabel} from './fieldLessons';
 import {lessonEvidence} from './lessonEvidence';
@@ -209,6 +211,7 @@ function Voice({ onText, busy }: { onText: (s: string) => void; busy: boolean })
   );
 }
 export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) {
+  const target = useLessonScene();
   const sampleLesson = d.unit === 'Z2.2';
   const graphLesson = isTemperatureGraphLesson(d.unit);
   const temperature = sampleLesson || graphLesson;
@@ -263,11 +266,48 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
         inputs: { ...inputs, vrijeme: Number(frames.at(-1)?.input.vrijeme ?? 0) + 1000 },
       });
     });
+  const inputFields = (<div className="g4-fields">
+            {[...s.controls, { key: 'vrijeme', label: 'Vrijeme koraka · ms', initial: 1000, step: 1 }].map(
+              (c) => (
+                <label key={c.key}>
+                  {c.label}
+                  {'choices' in c && c.choices ? (
+                    <select value={String(inputs[c.key])} onChange={(e) => set(c.key, e.target.value)}>
+                      {c.choices.map((o) => (
+                        <option key={o}>{o}</option>
+                      ))}
+                    </select>
+                  ) : typeof c.initial === 'boolean' ? (
+                    <input
+                      type="checkbox"
+                      checked={Boolean(inputs[c.key])}
+                      onChange={(e) => set(c.key, e.target.checked)}
+                    />
+                  ) : (
+                    <input
+                      type={typeof c.initial === 'number' ? 'number' : 'text'}
+                      step={'step' in c ? c.step : undefined}
+                      value={String(inputs[c.key] ?? '')}
+                      onChange={(e) =>
+                        set(c.key, ((sampleLesson && c.key === 'temperatura') || (network && c.key === 'metri')) && e.target.value === '' ? null : typeof c.initial === 'number' ? Number(e.target.value) : e.target.value)
+                      }
+                    />
+                  )}
+                </label>
+              ),
+            )}
+          </div>);
+  const scene = target && <FrameScene target={target} frames={d.frames} step={step} sequence={() => sequence(false)} busy={busy}>
+    {target.station && <details><summary>Podesi ulaze oglednog modela</summary><fieldset disabled={busy}><legend>Ulazi za vlastiti događaj</legend>{inputFields}
+      <button type="button" onClick={() => step()}>Izvedi s ovim ulazima</button></fieldset></details>}
+    </FrameScene>;
+  if (target?.station) return scene;
   const lamp = d.frames.at(-1)?.output.relej;
   return (
     <>
       <section className="g4-panel">
         <h2 id="g4-pokus" tabIndex={-1}>Simulacija</h2>
+        {scene}
         {(id === 'Z1' || field?.startsWith('Z1')) && (
           <div className="g4-touch-wrap">
             <button
@@ -298,37 +338,7 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
         {(id === 'Z3' || voice) && <Voice busy={busy} onText={(govor) => step({ govor })} />}
         <fieldset disabled={busy}>
           <legend>Ulazi modela</legend>
-          <div className="g4-fields">
-            {[...s.controls, { key: 'vrijeme', label: 'Vrijeme koraka · ms', initial: 1000, step: 1 }].map(
-              (c) => (
-                <label key={c.key}>
-                  {c.label}
-                  {'choices' in c && c.choices ? (
-                    <select value={String(inputs[c.key])} onChange={(e) => set(c.key, e.target.value)}>
-                      {c.choices.map((o) => (
-                        <option key={o}>{o}</option>
-                      ))}
-                    </select>
-                  ) : typeof c.initial === 'boolean' ? (
-                    <input
-                      type="checkbox"
-                      checked={Boolean(inputs[c.key])}
-                      onChange={(e) => set(c.key, e.target.checked)}
-                    />
-                  ) : (
-                    <input
-                      type={typeof c.initial === 'number' ? 'number' : 'text'}
-                      step={'step' in c ? c.step : undefined}
-                      value={String(inputs[c.key] ?? '')}
-                      onChange={(e) =>
-                        set(c.key, ((sampleLesson && c.key === 'temperatura') || (network && c.key === 'metri')) && e.target.value === '' ? null : typeof c.initial === 'number' ? Number(e.target.value) : e.target.value)
-                      }
-                    />
-                  )}
-                </label>
-              ),
-            )}
-          </div>
+          {inputFields}
           <div className="g4-actions">
             <button className="primary" onClick={() => step()}>
               Izvedi korak

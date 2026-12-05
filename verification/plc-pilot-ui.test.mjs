@@ -153,10 +153,10 @@ test('panel presses, short taps and the three TDE views drive the same running P
   await signal(false);
   await page.getByRole('button', { name: 'Pauziraj' }).click();
   await expect(page.getByRole('img', { name: 'Prazan PLC zaslon' })).toBeVisible();
-  await page.getByRole('button', { name: 'Zadrži START' }).click();
+  await page.getByRole('button', { name: 'Zadrži START', exact: true }).click();
   await page.getByRole('button', { name: 'Jedan ciklus' }).click();
   await signal(true);
-  await page.getByRole('button', { name: 'Zadrži START' }).click();
+  await page.getByRole('button', { name: 'Zadrži START', exact: true }).click();
   await page.getByRole('button', { name: 'Jedan ciklus' }).click();
   await signal(false);
   await change('PLC02');

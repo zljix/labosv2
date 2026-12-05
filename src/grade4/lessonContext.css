@@ -1,0 +1,21 @@
+.lesson-context{--lc-ink:#193f38;min-width:0;margin:0 0 1.15rem;color:var(--lc-ink)}
+.lesson-context .lc-sources,.lesson-context .lc-players,.lesson-context .lc-start{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.lesson-context .lc-sources{margin:0 0 .75rem}
+.lesson-context .lc-sources button,.lesson-context .lc-players button,.lesson-context .lc-start button{min-height:36px;width:auto;margin:0;padding:.38em .8em;border:1px solid #aebfb7;border-radius:6px;color:#23483f;background:#fff;font:inherit;font-size:.86rem;font-weight:650;cursor:pointer}
+.lesson-context .lc-sources button[aria-pressed=true],.lesson-context .lc-start button{color:white;background:#225749;border-color:#225749}
+.lesson-context button:disabled{opacity:.52;cursor:default}
+.lesson-context button:focus-visible,.lesson-context input:focus-visible{outline:3px solid #3773b4;outline-offset:3px}
+.lesson-context .lc-timeline,.lesson-context .lc-start{border:1px solid #ccdad3;border-radius:8px;margin:.7rem 0 0;padding:.65rem .8rem;background:#f3f6f1}
+.lesson-context .lc-timeline{display:grid;grid-template-columns:auto minmax(100px,1fr) auto;align-items:center;gap:.5rem 1rem}
+.lesson-context .lc-time{display:grid;line-height:1.35;font-size:.85rem}
+.lesson-context .lc-time span,.lesson-context .lc-start span{font-size:.83rem;color:#405c50}
+.lesson-context .lc-slider{display:grid;gap:.22em;margin:0;font:inherit;font-size:.78rem;color:#405c50}
+.lesson-context .lc-slider input{padding:0;width:100%;margin:0;accent-color:#216451}
+@media(max-width:680px){.lesson-context .lc-timeline{grid-template-columns:auto 1fr}.lesson-context .lc-players{grid-column:1/-1}.lesson-context .lc-start{align-items:flex-start}}
+.lesson-context .lc-manual{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.28rem .7rem;margin:.75rem 0 0}
+.lesson-context .lc-manual strong{font-size:.92rem}
+.lesson-context .lc-manual span{font-size:.78rem;color:#486254}
+.lesson-context .lc-manual div{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem}
+.lesson-context .lc-manual button{width:auto;min-height:37px;padding:.35rem .7rem;font-size:.86rem}
+@media(max-width:600px){.lesson-context .lc-manual{grid-template-columns:1fr}}
+.lesson-context .lc-sources .lc-run-first{margin-left:auto;background:#225749;color:white;border-color:#225749}

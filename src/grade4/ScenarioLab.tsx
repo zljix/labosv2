@@ -1,5 +1,6 @@
 import { FrameScene } from './context/FrameScene';
 import { useLessonScene } from './context/Scene';
+import { hasLessonContext, LessonContext } from './LessonContext';
 import {usLessons,usScenario} from './usPracticum';
 import {isFieldLesson,fieldScenario,replayField,replayLabel} from './fieldLessons';
 import {lessonEvidence} from './lessonEvidence';
@@ -308,6 +309,7 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
       <section className="g4-panel">
         <h2 id="g4-pokus" tabIndex={-1}>Simulacija</h2>
         {scene}
+        {hasLessonContext(id) && <LessonContext draft={d} inputs={inputs} busy={busy} step={step} start={() => sequence(false)}/>}
         {(id === 'Z1' || field?.startsWith('Z1')) && (
           <div className="g4-touch-wrap">
             <button

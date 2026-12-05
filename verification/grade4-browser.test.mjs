@@ -372,3 +372,43 @@ test('I6.1 bilježi poslani zahtjev i odgovor uz HTTP klijent', {timeout: 90000}
   await expect(btn('Zamijeni pokus B')).toBeDisabled();
   await expect(p.getByText('Pokus B · POST /mjerenja', {exact:true})).toBeVisible();
 });
+
+test('Prikaz plastenika čita iste retke spremljenih pokusa A i B kao radni list', { timeout: 90000 }, async t => {
+  const server = spawn(process.execPath, ['start-local.mjs'], { env: { ...process.env, LAB_LOCAL_PORT: '0' } });
+  t.after(() => server.kill());
+  const [address] = await once(server.stdout, 'data');
+  const root = /http:\/\/127\.0\.0\.1:\d+\//.exec(String(address))[0];
+  const browser = await chromium.launch({ executablePath: process.env.LAB_BROWSER_EXECUTABLE || undefined });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const button = name => page.getByRole('button', { name, exact: true });
+  const scene = page.getByRole('region', { name: 'Interaktivni prikaz pokusa', exact: true });
+  for (const [path, id, replay] of [
+    ['iot2', 'Z4.1', 'Ponovi A na odabranoj udaljenosti'],
+    ['us2',  'Z4.2', 'Ponovi A s odabranim pristupnikom'],
+    ['us2',  'Z6.3', 'Ponovi A s prekidom nakon prvog uzorka'],
+    ['iot2', 'Z6.4', 'Ponovi A s povratkom veze na zadnjem uzorku'],
+  ]) {
+    await page.goto(root + '?' + new URLSearchParams({ putanja: path, vjezba: id }));
+    await expect(scene).toHaveCount(1);
+    await expect(button('Pokus A')).toBeDisabled();
+    await button('Pokreni prvi niz').click();
+    await expect(scene.getByRole('slider')).toBeVisible();
+    await button('Zabilježi pokus A').click();
+    if (id === 'Z4.1') await page.getByLabel('Udaljenost · m', { exact: true }).fill('120');
+    if (id === 'Z4.2') await page.getByLabel('Pristupnik dostupan', { exact: true }).uncheck();
+    await button(replay).click();
+    await button('Zabilježi pokus B').click();
+    for (const slot of ['A', 'B']) {
+      await button('Pokus ' + slot).click();
+      if (id.startsWith('Z4')) {
+        await scene.getByRole('slider').press('Home');
+        if (id === 'Z4.2') await scene.getByRole('slider').press('ArrowRight');
+        await expect(scene.locator('.lab-net-status')).toHaveText(slot === 'A' ? 'Paket je isporučen' : 'Paket nije isporučen');
+      } else {
+        const onlineAtEnd = (id === 'Z6.3') === (slot === 'A');
+        await expect(scene.locator('[data-field="remote-id"]')).toHaveText(onlineAtEnd ? 'T-5000' : 'T-1000');
+      }
+    }
+  }
+});

@@ -4,7 +4,6 @@ import { NetworkContext } from './NetworkContext';
 import { lessonEvidence } from './lessonEvidence';
 import type { Draft } from './drafts';
 import type { Frame, Inputs } from './scenarios';
-import './lessonContext.css';
 
 type Slot = 'trag' | 'A' | 'B';
 const empty: Frame[] = [];

@@ -1,6 +1,5 @@
 import React, { useId } from 'react';
 import type { Frame, Inputs } from './scenarios';
-import './field-context.css';
 
 type FieldSceneProps = {
   id: string;

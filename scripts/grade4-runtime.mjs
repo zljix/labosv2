@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 // Provide a single offline script to a worker under an opaque sandbox origin.
 export function grade4Runtime() {
@@ -21,7 +22,7 @@ export function grade4Runtime() {
         external: ['fs', 'path', 'crypto'],
         define: { 'process.env.NODE_ENV': '"production"' },
       });
-      for (const path of ['src/grade4/runner-entry.js', 'src/grade4/web-engine.js']) this.addWatchFile(path);
+      for (const path of ['src/grade4/runner-entry.js', 'src/grade4/web-engine.js']) this.addWatchFile(fileURLToPath(new URL('../' + path, import.meta.url)));
       return 'export default ' + JSON.stringify(result.outputFiles[0].text);
     },
   };

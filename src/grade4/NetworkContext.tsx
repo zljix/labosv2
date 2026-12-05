@@ -1,7 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import type {Frame, Inputs} from './scenarios';
 import {drawNetworkIllustration} from './networkIllustration';
-import './networkContext.css';
 
 type Device = 'sensor' | 'receiver' | 'service';
 type Illustration = Parameters<typeof drawNetworkIllustration>[1];

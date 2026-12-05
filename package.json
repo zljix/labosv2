@@ -1,6 +1,6 @@
 {
   "name": "esp32-micropython-lab",
-  "version": "0.19.0-beta.18",
+  "version": "0.19.0-beta.19",
   "private": true,
   "type": "module",
   "scripts": {
@@ -133,7 +133,7 @@
     "prototype:avr:integration-test": "node --import tsx --test verification/offline-avr.test.ts",
     "prototype:avr:prepare-release": "node prototypes/avr-offline/prepare-release.mjs",
     "test:station": "node --import tsx --test verification/station-course.test.ts",
-    "test:putanje4": "node --import tsx --test verification/first-lesson.test.ts verification/year-paths.test.ts verification/dvosati.test.ts verification/humidity.test.ts verification/grade4.test.ts verification/putanje-28c.test.ts verification/iot-us-collections.test.mjs"
+    "test:putanje4": "node --import tsx --test verification/lesson-context.test.tsx verification/first-lesson.test.ts verification/year-paths.test.ts verification/dvosati.test.ts verification/humidity.test.ts verification/grade4.test.ts verification/putanje-28c.test.ts verification/iot-us-collections.test.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.8.1",
@@ -167,8 +167,8 @@
     "whatwg-url": "14.2.0"
   },
   "labosRelease": {
-    "stage": "30M",
-    "title": "US 2 · mjerljivi pokusi i usporedni tragovi u 19 dvosata",
+    "stage": "30N",
+    "title": "IoT 2 i US 2 · ilustrirani prizori i pokusi u dvosatima",
     "acceptance": "technical-preview"
   }
 }

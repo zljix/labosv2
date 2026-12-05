@@ -1,3 +1,5 @@
+import { WebScene, type WebAction } from './context/WebScene';
+import { useLessonScene } from './context/Scene';
 import {ormSource} from './web-source';
 import { useState, useEffect, useRef } from 'react';
 import { checkApi, compileProgram, type WebMode, type WebResult } from './web-check';
@@ -9,6 +11,10 @@ import type { WorkProps } from './ScenarioLab';
 const exampleBody = '{"uredaj":"P1","vrijednost":24.5,"jedinica":"°C","vrijeme":1000}';
 
 export default function WebLab({ draft: d, change, run, busy, editClient, recordHttp, practicum }: WorkProps & {practicum?:Practicum; editClient?: boolean; recordHttp?: boolean}) {
+  const target = useLessonScene();
+  const [lastAction, setLastAction] = useState<WebAction>();
+  const [sceneError, setSceneError] = useState('');
+  const execution = useRef(0);
   const [view, setView] = useState<WebResult>(),
     [notice, setNotice] = useState(''),
     [file, setFile] = useState<'model' | 'api' | 'orm'>(Number(d.unit.slice(1)) <= 5 ? 'orm' : 'api');
@@ -19,10 +25,10 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
     let active = true;
     compileProgram(d, 'inspect')
       .then((r) => {
-        if (active) setView(r);
+        if (active && execution.current === 0) setView(r);
       })
       .catch((e) => {
-        if (active) setNotice(e.message);
+        if (active && execution.current === 0) setNotice(e.message);
       });
     return () => {
       active = false;
@@ -40,13 +46,16 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
   function invalidateResponse() {
     return last?.currentProgram ? {logs: [...d.logs.slice(0, -1), {...last, currentProgram: false}]} : {};
   }
-  const doWork = (mode: WebMode, request: RequestData = d.request) =>
+  const doWork = (mode: WebMode, request: RequestData = d.request, example?: string, actionName?: string) =>
     run(async () => {
+      execution.current++;
+      setSceneError('');
       setObserved(undefined);
       let result: WebResult;
       try {
-        result = await compileProgram(d, mode, request);
+        result = await compileProgram(example ? {...d, orm: example} : d, mode, request);
       } catch (error) {
+        setSceneError(error instanceof Error ? error.message : 'Izvođenje nije uspjelo.');
         if (recordRequest) {
           change(invalidateResponse());
           setNotice(error instanceof Error ? error.message : 'Slanje nije uspjelo.');
@@ -54,6 +63,7 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
         throw error;
       }
       setView(result);
+      setLastAction({mode, request, name: actionName ?? ({orm:'Moj program u pokus.ts', request:'Moj zahtjev', inspect:'Ponovno otvaranje baze', migrate:'Primjena migracije'})[mode]});
       setNotice(
         mode === 'migrate'
           ? 'Migracija primijenjena.'
@@ -97,6 +107,7 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
         );
       evidence.push((mode === 'migrate' ? 'Nakon migracije' : 'Stanje nakon pokusa') + '\n' + schema(result));
       change({
+        ...(example ? {orm: example} : {}),
         bytes: result.bytes,
         request,
         evidence: evidence.slice(-16),
@@ -114,6 +125,12 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
   const labels = d.clientLabels ?? defaultClientLabels;
   const responseKind = !response || response.status >= 400 ? 'error'
     : Array.isArray(response.tijelo) ? (response.tijelo.length ? 'list' : 'empty') : 'object';
+  const scene = target && practicum && <WebScene target={target} setups={practicum.setups} busy={busy}
+    currentRequest={req} chosen={lastAction} view={view} error={sceneError} run={(mode, setup) => {
+      if (setup?.orm && !target.station && d.orm !== ormSource && d.orm !== setup.orm && !practicum.setups.some(s => s.orm === d.orm) && !window.confirm('Izvesti odabrani primjer i njime zamijeniti trenutačni pokus.ts?')) return;
+      doWork(mode, setup?.request ?? req, setup?.orm, setup?.label);
+    }}/>;
+  if (target?.station) return scene;
   const editor = (
       <section className="g4-panel">
         <h2>Program postaje</h2>
@@ -248,6 +265,7 @@ export default function WebLab({ draft: d, change, run, busy, editClient, record
     <>
       <section className="g4-panel">
         <h2 id="g4-pokus" tabIndex={-1}>{practicum && databaseLesson?'Objekti i SQLite baza':'Čvor ESP32 i HTTP klijent'}</h2>
+        {scene}
         {practicum && <fieldset disabled={busy}><legend>Primjeri za ovaj dvosat</legend>
           <p>{databaseLesson?'Odaberi primjer za uređivanje u pokus.ts. Pročitaj program pa odaberi „Pokreni pokus ORM-a”.':'Odaberi primjer, provjeri metodu, putanju i tijelo pa odaberi „Pošalji zahtjev”. U putanji za pojedinačni zapis koristi ID iz vlastite baze.'}</p>
           <div className="g4-actions">{practicum.setups.map(setup=><button key={setup.label} onClick={()=>{

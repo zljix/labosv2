@@ -76,7 +76,7 @@ test('Godišnji plan, povratak na odabir i dijelovi radne postaje', {timeout: 30
         const label = button.textContent, targets = document.querySelectorAll('#g4-' + label.toLowerCase());
         return targets.length === 1 ? label : null;
       }));
-      assert.deepEqual(destinations,['Zadatak','Pokus','Rezultat','Zapisnik','Predaja'],path+'/'+lesson.id);
+      assert.deepEqual(destinations,['Kontekst','Zadatak','Pokus','Rezultat','Zapisnik','Predaja'],path+'/'+lesson.id);
     }
   }
 });

@@ -1,3 +1,5 @@
+import { BenchRehearsal } from './context/BenchRehearsal';
+import { LessonScene } from './context/Scene';
 import {usLessons,planRows} from './usPracticum';
 import {iotPracticum} from './iotPracticum';
 import {isFieldLesson} from './fieldLessons';
@@ -115,6 +117,7 @@ function Checks({ d }: { d: Draft }) {
   );
 }
 function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; context?: SchoolContext }) {
+  const [sceneHost, setSceneHost] = useState<HTMLDivElement | null>(null);
   const [schoolState, setSchoolState] = useState(context?.state);
   const scope = context?.scope ?? 'osobni';
   const readOnly = Boolean(schoolState?.locked || schoolState?.pending);
@@ -310,7 +313,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         </small>
       </header>
       {lesson && <nav className="g4-shortcuts" aria-label="Dijelovi dvosata">
-        {['Zadatak', 'Pokus', 'Rezultat', 'Zapisnik', ...(!context || schoolState ? ['Predaja'] : [])].map(label =>
+        {['Kontekst', 'Zadatak', 'Pokus', 'Rezultat', 'Zapisnik', ...(!context || schoolState ? ['Predaja'] : [])].map(label =>
           <button type="button" key={label} onClick={() => {
             const target = document.getElementById('g4-' + label.toLowerCase());
             target?.focus({preventScroll: true});
@@ -318,6 +321,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           }}>{label}</button>)}
       </nav>}
       {context && <p>{context.label}</p>}
+      {lesson && (physical ? <BenchRehearsal key={unit.id} path={path} id={unit.id}/> : <div ref={setSceneHost}/>)}
       <section className="g4-panel g4-task">
         <h2 id="g4-zadatak" tabIndex={-1}>Što treba izvesti</h2>
         <p>{unit.task}</p>
@@ -419,11 +423,13 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
        const next=await independentProject(unit.id,compileProgram);
        await adopt({...next,prediction:d.prediction,note:d.note,experiments:undefined,previousSubmission:undefined,importedStart:undefined});setProjectLoad(n=>n+1);
       })}>Učitaj početni primjer s dva mjerenja</button></section>}
+      <LessonScene.Provider value={lesson && !physical && sceneHost ? {id:unit.id,host:sceneHost} : null}>
       {physical?<PhysicalWork d={d} change={change} busy={busy||readOnly} run={run}/>:isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
         <WebLab practicum={practicum} recordHttp={unit.id==='I6.1'} editClient={unit.id==='I12.3'} key={reload + '/' + projectLoad} draft={engine} change={change} busy={busy || readOnly} run={run} />
       ) : (
         <ScenarioLab key={reload} draft={engine} change={change} busy={busy || readOnly} run={run} />
       )}
+      </LessonScene.Provider>
       {busy && <p role="status">Izvođenje pokusa…</p>}
       {message && (
         <p className="g4-alert" role="alert">

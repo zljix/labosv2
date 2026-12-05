@@ -1,3 +1,5 @@
+import { History, Scene, useLessonScene } from './context/Scene';
+import { RequestOutcome } from './context/Transfer';
 import { useState } from 'react';
 import { criteriaFor } from './rubrics.js';
 import { assessHumidity, replayTrials, trialLimit, type Trial } from './humidity';
@@ -12,6 +14,7 @@ export default function HumidityLab({
   change: (patch: Partial<Draft>) => void;
   disabled: boolean;
 }) {
+  const target = useLessonScene();
   const trials = draft.trials ?? [],
     rows = replayTrials(trials),
     last = rows.at(-1);
@@ -29,41 +32,7 @@ export default function HumidityLab({
     Number(count) >= 0 &&
     Number(count) <= trialLimit;
   const results = assessHumidity(trials, draft.interpretation);
-  return (
-    <>
-      <section className="g4-panel">
-        <h2>Tijek dvosata</h2>
-        <ol>
-          <li>
-            <b>0–10 min · Predviđanje.</b> Čvor šalje relativnu vlagu. Poslužitelj sprema vrijednosti od 0 do
-            100 % uključivo. Koje vrijednosti očekuješ na granicama? Zapiši pretpostavku u zapisnik.
-          </li>
-          <li>
-            <b>10–25 min · Prvo mjerenje.</b> POST šalje uzorak, a GET čita spremljeni uzorak prema njegovoj
-            oznaci (ID). Kod 201 znači da je zapis stvoren, 200 da je pronađen, 400 da zahtjev nije valjan, a
-            404 da traženi zapis ne postoji. Pošalji 65 % i pronađi ID u odgovoru.
-          </li>
-          <li>
-            <b>25–50 min · Ispitivanje granica.</b> Na papiru ili u zapisniku nacrtaj tablicu za 0 %, 100 % i
-            101 %. Popuni očekivanja pa zasebno pošalji sve tri vrijednosti. Prije svakog zahtjeva predvidi
-            status i ukupan broj zapisa nakon odgovora. Ako se predviđanje razlikuje od ishoda, pronađi prvi
-            takav redak i objasni razliku. Na kraju prvog sata provjeri potvrdu spremanja.
-          </li>
-          <li>
-            <b>50–75 min · Samostalni pokus.</b> Ispitaj još jednu negativnu vrijednost po izboru. Zatim u
-            pregledniku zatraži jedno ranije prihvaćeno mjerenje. Usporedi ID i vlagu s prvim odgovorom za taj
-            zapis. Ispitaj kako razlikuješ neprihvatljivu vrijednost od zahtjeva za čitanje nepostojećeg ID-a.
-            U zaključku navedi odgovor usluge za oba slučaja.
-          </li>
-          <li>
-            <b>75–90 min · Zaključak i predaja.</b> Navedi dva retka dnevnika koja pokazuju što se događa sa
-            starim zapisima nakon odbijanja. Obrazloži zaključak, pregledaj rubriku i predaj rad.
-          </li>
-        </ol>
-      </section>
-      <section className="g4-panel">
-        <h2 id="g4-pokus" tabIndex={-1}>Čvor i klijentski preglednik</h2>
-        <form
+  const form = (<form
           onSubmit={(e) => {
             e.preventDefault();
             if (disabled || !valid || trials.length >= trialLimit) return;
@@ -129,7 +98,50 @@ export default function HumidityLab({
             </label>
             <button disabled={!valid}>Izvedi zahtjev</button>
           </fieldset>
-        </form>
+        </form>);
+  const scene = target && <Scene target={target}>
+    <p>Predvidi status odgovora i broj zapisa prije slanja. Za vlagu su dopuštene vrijednosti od 0 do 100 %.</p>
+    <div id="g4-pokus" tabIndex={-1}>{form}</div>
+    <History rows={rows} label="Zahtjev">{r => <RequestOutcome method={r.method} status={r.status} count={r.count}
+      message={r.method === 'POST' ? r.value + ' %' : 'ID ' + r.value}
+      record={r.id === undefined ? '—' : `ID ${r.id} · ${r.humidity} %`}/>}</History>
+  </Scene>;
+  if (target?.station) return scene;
+  return (
+    <>
+      <section className="g4-panel">
+        <h2>Tijek dvosata</h2>
+        <ol>
+          <li>
+            <b>0–10 min · Predviđanje.</b> Čvor šalje relativnu vlagu. Poslužitelj sprema vrijednosti od 0 do
+            100 % uključivo. Koje vrijednosti očekuješ na granicama? Zapiši pretpostavku u zapisnik.
+          </li>
+          <li>
+            <b>10–25 min · Prvo mjerenje.</b> POST šalje uzorak, a GET čita spremljeni uzorak prema njegovoj
+            oznaci (ID). Kod 201 znači da je zapis stvoren, 200 da je pronađen, 400 da zahtjev nije valjan, a
+            404 da traženi zapis ne postoji. Pošalji 65 % i pronađi ID u odgovoru.
+          </li>
+          <li>
+            <b>25–50 min · Ispitivanje granica.</b> Na papiru ili u zapisniku nacrtaj tablicu za 0 %, 100 % i
+            101 %. Popuni očekivanja pa zasebno pošalji sve tri vrijednosti. Prije svakog zahtjeva predvidi
+            status i ukupan broj zapisa nakon odgovora. Ako se predviđanje razlikuje od ishoda, pronađi prvi
+            takav redak i objasni razliku. Na kraju prvog sata provjeri potvrdu spremanja.
+          </li>
+          <li>
+            <b>50–75 min · Samostalni pokus.</b> Ispitaj još jednu negativnu vrijednost po izboru. Zatim u
+            pregledniku zatraži jedno ranije prihvaćeno mjerenje. Usporedi ID i vlagu s prvim odgovorom za taj
+            zapis. Ispitaj kako razlikuješ neprihvatljivu vrijednost od zahtjeva za čitanje nepostojećeg ID-a.
+            U zaključku navedi odgovor usluge za oba slučaja.
+          </li>
+          <li>
+            <b>75–90 min · Zaključak i predaja.</b> Navedi dva retka dnevnika koja pokazuju što se događa sa
+            starim zapisima nakon odbijanja. Obrazloži zaključak, pregledaj rubriku i predaj rad.
+          </li>
+        </ol>
+      </section>
+      <section className="g4-panel">
+        <h2 id={target ? undefined : "g4-pokus"} tabIndex={-1}>Čvor i klijentski preglednik</h2>
+        {target ? scene : form}
         {trials.length >= trialLimit && <p>Dnevnik je pun. Spremi zapisnik i dovrši zaključak.</p>}
         <h3 id="g4-rezultat" tabIndex={-1}>Odgovor poslužitelja</h3>
         <p role="status">

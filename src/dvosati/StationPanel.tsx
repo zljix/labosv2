@@ -1,3 +1,6 @@
+import { History, Scene, useLessonScene } from '../grade4/context/Scene';
+import { RequestOutcome } from '../grade4/context/Transfer';
+import { FrameHistory } from '../grade4/context/FrameScene';
 import {LightComparison} from './LightComparison';
 import {isRestStation} from './restEvidence';
 import {RestGuide} from './RestGuide';
@@ -25,6 +28,7 @@ export function StationPanel({
   change: (p: Partial<Draft>) => void;
   disabled: boolean;
 }) {
+  const target = useLessonScene();
   const [node, setNode] = useState<'P1' | 'P2'>('P1'),
     [temp, setTemp] = useState('22'),
     [rh, setRh] = useState('55'),
@@ -58,16 +62,8 @@ export function StationPanel({
     'U9.2': 'Donja i gornja granica (lx), odvojene razmakom',
     'U9.3': 'Odabrana poluširina (lx) pri istom razmaku kao u posljednjem pokusu',
   };
-  return (
-    <>
-      <div className="g4-panel">
-         {isRestStation(d.unit)?<RestGuide unit={d.unit} prediction={d.prediction??''}
-          onPrediction={prediction=>change({prediction})} disabled={disabled}/>:<><Guide id={d.unit}/><label>Moje predviđanje prije pokusa A<textarea maxLength={2000} disabled={disabled} value={d.prediction??''} onChange={e=>change({prediction:e.target.value})}/></label></>}
-      </div>
-      {d.unit.startsWith('Z') ? (
-        <section className="g4-panel">
-          <h2 id="g4-pokus" tabIndex={-1}>Čvor, REST usluga i preglednik</h2>
-          <fieldset disabled={limits}>
+  const restControls = <>
+<fieldset disabled={limits}>
             <legend>Čvor · POST /mjerenja</legend>
             <div className="g4-fields">
               <label>
@@ -107,12 +103,9 @@ export function StationPanel({
               Dohvati uzorak
             </button>
           </fieldset>
-          <div id="g4-rezultat" tabIndex={-1}><RestHistory rows={rows}/></div>
-        </section>
-      ) : (
-        <section className="g4-panel">
-          <h2 id="g4-pokus" tabIndex={-1}>Upravljanje rasvjetom</h2>
-          <p>
+  </>;
+  const lightControls = <>
+<p>
             Prag je 200 lx. Relej se uključuje ispod donje granice, a isključuje na gornjoj. Trajni zahtjev za
             rasvjetom promatraj od sedmog uzorka. Rok u U9.3 je 400 ms.
           </p>
@@ -162,6 +155,33 @@ export function StationPanel({
               Izvedi i zabilježi niz
             </button>
           </fieldset>
+  </>;
+  const scene = target && <Scene target={target}>
+    <div id={target.station ? undefined : 'g4-pokus'} tabIndex={-1}>{d.unit.startsWith('Z') ? restControls : lightControls}</div>
+    {error && <p role="alert">{error}</p>}
+    {d.unit.startsWith('Z') ? <History rows={rows} label="Zahtjev">{r => <RequestOutcome
+      method={r.o.kind === 'send' ? 'POST' : 'GET'} status={r.status} count={r.count}
+      message={r.o.kind === 'send' ? `${r.o.node} · ${r.o.temp} °C · ${r.o.rh} %` : r.id}
+      record={r.sample ? `${r.id} · ${r.sample.temp} °C · ${r.sample.rh} %` : '—'}/>}</History>
+      : <><FrameHistory topic="U9" rows={last?.frames ?? []}/>{last && <p>Preklapanja: {last.switches}. Odziv na trajni zahtjev: {last.delay === null ? 'nije zabilježen' : last.delay + ' ms'}.</p>}</>}
+  </Scene>;
+  if (target?.station) return scene;
+  return (
+    <>
+      <div className="g4-panel">
+         {isRestStation(d.unit)?<RestGuide unit={d.unit} prediction={d.prediction??''}
+          onPrediction={prediction=>change({prediction})} disabled={disabled}/>:<><Guide id={d.unit}/><label>Moje predviđanje prije pokusa A<textarea maxLength={2000} disabled={disabled} value={d.prediction??''} onChange={e=>change({prediction:e.target.value})}/></label></>}
+      </div>
+      {d.unit.startsWith('Z') ? (
+        <section className="g4-panel">
+          <h2 id={target ? undefined : "g4-pokus"} tabIndex={-1}>Čvor, REST usluga i preglednik</h2>
+          {target ? scene : restControls}
+          <div id="g4-rezultat" tabIndex={-1}><RestHistory rows={rows}/></div>
+        </section>
+      ) : (
+        <section className="g4-panel">
+          <h2 id={target ? undefined : "g4-pokus"} tabIndex={-1}>Upravljanje rasvjetom</h2>
+          {target ? scene : lightControls}
           {!last && <p id="g4-rezultat" tabIndex={-1}>Izvedi niz za prikaz vremenskog traga releja.</p>}
           {last && (
             <>
@@ -192,7 +212,7 @@ export function StationPanel({
           )}
         </section>
       )}
-      {error && <p role="alert">{error}</p>}
+      {!target && error && <p role="alert">{error}</p>}
       {w.ops.length === 80 && <p>Dnevnik je pun. Dovrši odgovor i zaključak.</p>}
       <section className="g4-panel">
         <h2>Samostalna provjera</h2>

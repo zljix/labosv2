@@ -1,6 +1,6 @@
 import { PlcContext } from '../grade4/context/PlcScene';
 import {worksheetFor} from '../radni-listovi/catalog';
-import {fourthYear,fourthUrl} from '../putanje/plan';
+import {simulatorYear,fourthUrl} from '../putanje/plan';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { download } from '../project/archive';
 import { useOffline } from '../platform/offline';
@@ -475,7 +475,7 @@ export function Workspace({
             ))}
           </div>
         </div>
-        {new URLSearchParams(location.search).get('povratak')==='us2' && <nav aria-label="Putanja US 2"><a href="?putanja=us2">← Ugradbeni sustavi 2</a>{(()=>{const year=fourthYear('us2'),i=year.findIndex(l=>l.id===project.exercise);return i>=0&&year[i+1]?<> · <a href={fourthUrl('us2',year[i+1])}>Nastavi na {year[i+1].id} →</a></>:null;})()}</nav>}
+        {new URLSearchParams(location.search).get('povratak')==='us2' && <nav aria-label="Putanja US 2"><a href="?putanja=us2">← Ugradbeni sustavi 2</a>{(()=>{const year=simulatorYear('us2'),i=year.findIndex(l=>l.id===project.exercise);return i>=0&&year[i+1]?<> · <a href={fourthUrl('us2',year[i+1])}>Nastavi na {year[i+1].id} →</a></>:null;})()}</nav>}
         <p className="plc-lesson-meta">Vježba {plan.number} · {plan.minutes} min (2 × 45 min)</p>
         <h1>{lesson.title}</h1>
         <p>{lesson.goal}</p>

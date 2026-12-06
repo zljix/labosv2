@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { unzipSync, strFromU8, strToU8 } from 'fflate';
 import 'fake-indexeddb/auto';
-import { fourthYear, thirdYear, parts } from '../src/putanje/plan';
+import { fourthYear, simulatorYear, thirdYear, parts } from '../src/putanje/plan';
 import { createPractice, readPractice } from '../src/lessons/collectionSimulation';
 import { parseProject } from '../src/project/model';
 import { fresh, importDraft, jsonDraft, previousProjectUnit, transferProject } from '../src/grade4/drafts';
@@ -54,6 +54,16 @@ test('Four paths preserve annual hours and each dated position has its own runna
   }
   assert(!pathUnit('us2', 'I6.1'));
   assert(!pathUnit('iot2', 'Š-PLC.1'));
+});
+test('Active fourth-year paths preserve every virtual dvosat and renumber without physical work',()=>{
+  const counts={iot2:57,us2:42};
+  for(const path of ['iot2','us2'] as const){
+    const active=simulatorYear(path),original=fourthYear(path);
+    assert.equal(active.length,counts[path]);
+    assert.deepEqual(active.map(l=>l.id),original.filter(l=>l.kind!=='postaja').map(l=>l.id));
+    assert.deepEqual(active.map(l=>l[path]),Array.from({length:counts[path]},(_,i)=>i+1));
+    assert(active.every(l=>l.kind!=='postaja'&&!l.id.startsWith('Š-')));
+  }
 });
 test('Every grade-three non-pilot component starts in both languages and keeps its worksheet identity', async () => {
   const original = globalThis.fetch;

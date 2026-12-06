@@ -147,12 +147,12 @@ const activities: Record<ExerciseId, Activity[]> = {
   PLC09: [
     {
       title: 'Poveži upravljanje i poruke zaslona', minutes: 45,
-      activity: 'Spoji START, fizički STOP i B1 prema tablici spoja. Izradi pokretanje tipkalom START ili F1, prekid rada tipkalom STOP te zaustavljanje i reset brojila tipkom F2. Senzor na I3 broji dolaske. U poruke za rad i mirovanje umetni oznaku {N} za trenutačan broj.',
+      activity: 'U simulatoru spoji START, tipkalo STOP i B1 prema tablici spoja. Izradi pokretanje tipkalom START ili F1, prekid rada tipkalom STOP te zaustavljanje i reset brojila tipkom F2. Senzor na I3 broji dolaske. U poruke za rad i mirovanje umetni oznaku {N} za trenutačan broj.',
       evidence: 'Sastavi dvije poruke i zapiši uz koji ih uvjet očekuješ. Očitaj zaslon nakon dva odvojena dolaska.',
     },
     {
       title: 'Provjeri poruke i prednost naredbi', minutes: 45,
-      activity: 'Pokreni tipkom F1 na panelu. Nakon dva dolaska pritisni fizički STOP i zapiši broj. Ponovno pokreni pa pritisni F2. Usporedi isti slijed na ugrađenom i izdvojenom zaslonu. Spremi pokus i provjeri odspojeni ulaz I2 uz F1.',
+      activity: 'Pokreni tipkom F1 na panelu. Nakon dva dolaska pritisni simulirano tipkalo STOP i zapiši broj. Ponovno pokreni pa pritisni F2. Usporedi isti slijed na ugrađenom i izdvojenom zaslonu. Spremi pokus i provjeri odspojeni ulaz I2 uz F1.',
       evidence: 'Za STOP i F2 zabilježi Q1, poruku i broj komada. Objasni zašto F1 uz prekinut vod STOP-a ne može pokrenuti rad.',
     },
   ],

@@ -1,4 +1,3 @@
-import { BenchRehearsal } from './context/BenchRehearsal';
 import { LessonScene } from './context/Scene';
 import {usLessons,planRows} from './usPracticum';
 import {iotPracticum} from './iotPracticum';
@@ -15,10 +14,10 @@ import {isTemperatureGraphLesson} from './temperatureSamples';
 import {independentProject} from '../putanje/webExample';
 import {strToU8} from 'fflate';
 import {FourthPlan} from '../putanje/FourthPlan';
-import {PhysicalWork} from '../putanje/PhysicalWork';
+import {BenchSummary} from '../putanje/PhysicalWork';
 import {Submission} from '../putanje/Submission';
-import {keepStart} from '../putanje/archive';
-import {fourthLesson,fourthYear,fourthUrl} from '../putanje/plan';
+import {keepStart, versions, savedVersion} from '../putanje/archive';
+import {fourthLesson,simulatorYear,fourthUrl} from '../putanje/plan';
 import {pathUnit} from './catalog';
 import {compileProgram} from './web-check';
 import { isStation } from '../dvosati/guide';
@@ -54,8 +53,7 @@ function PlcList() {
     <section className="g4-group">
       <h2>Programirljivi logički upravljači</h2>
       <p>
-        Godišnji sati 33–64. Šest pokusa u simulatoru zauzima 12 nastavnih sati. Sljedećih 10 sati radiš na
-        školskom panelu i sastavljaš zapisnik puštanja u rad.
+        Šest redovnih PLC pokusa po 90 minuta izvodiš na virtualnom panelu. Dostupni su i četiri izborna simulacijska pokusa.
       </p>
       <div className="g4-list">{render(true)}</div>
       <details>
@@ -272,7 +270,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
     }
   };
   if (!d) return <p role="status">Učitavanje spremljenog rada…</p>;
-  const lesson=fourthLesson(path,unit.id),physical=lesson?.kind==='postaja',special=d.unit==='Z5.3'||isStation(d.unit);
+  const lesson=simulatorYear(path).find(l=>l.id===unit.id),special=d.unit==='Z5.3'||isStation(d.unit);
   const rubricVersion = schoolState?.rubric?.checkerVersion ?? context?.rubricVersion;
   const graphLesson = isTemperatureGraphLesson(unit.id);
   const temperatureLesson = graphLesson || (unit.id === 'Z2.2' && rubricVersion !== '29C.1');
@@ -280,8 +278,8 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
   const networkLesson=isNetworkLesson(unit.id);
   const evidence=lessonEvidence(unit.id);
   const practicum=path==='iot2'?iotPracticum[unit.id]:undefined;
-  const engine=lesson&&!evidence&&!temperatureLesson&&!special&&!physical?{...d,unit:lesson.first}:d;
-  const schedule=lesson?fourthYear(path):[],position=schedule.findIndex(l=>l.id===unit.id);
+  const engine=lesson&&!evidence&&!temperatureLesson&&!special?{...d,unit:lesson.first}:d;
+  const schedule=lesson?simulatorYear(path):[],position=schedule.findIndex(l=>l.id===unit.id);
   const archiveScope=[scope,path,unit.id].join('/');
   async function adopt(start:Draft){
     if(lesson&&!context){
@@ -321,7 +319,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           }}>{label}</button>)}
       </nav>}
       {context && <p>{context.label}</p>}
-      {lesson && (physical ? <BenchRehearsal key={unit.id} path={path} id={unit.id}/> : <div ref={setSceneHost}/>)}
+      {lesson && <div ref={setSceneHost}/>}
       <section className="g4-panel g4-task">
         <h2 id="g4-zadatak" tabIndex={-1}>Što treba izvesti</h2>
         <p>{unit.task}</p>
@@ -404,7 +402,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           <strong>Dokaz rada</strong> {unit.proof}
         </p>
       </section>
-      {(!lesson?fourthYear(path).filter(child=>child.first===unit.id||child.second===unit.id):[]).map(child=><p key={child.id}><a href={fourthUrl(path,child)}>Otvori dvosat {child.id} · {child.title} (90 min)</a></p>)}
+      {(!lesson?simulatorYear(path).filter(child=>child.first===unit.id||child.second===unit.id):[]).map(child=><p key={child.id}><a href={fourthUrl(path,child)}>Otvori dvosat {child.id} · {child.title} (90 min)</a></p>)}
       {previous && (!context || schoolState) && !readOnly && <ContinueProject draft={d} previous={previous}
         attemptId={schoolState?.attemptId} userId={schoolState?.userId} run={run} busy={busy} replace={async (next) => {
           if (blocked.current) throw Error('Najprije izvezi rad ili učitaj zadnju spremljenu reviziju.');
@@ -417,14 +415,14 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
             setMessage('Projekt iz ' + previous + ' spreman je za rad u ' + unit.id + '.');
           }
         }}/>}
-      {lesson&&!physical&&!special&&lesson.first.startsWith('I')&&<section className="g4-panel"><h2>Samostalan ulaz u projekt</h2><p>Primjer sadrži uređaje P1 i P2 te dva temperaturna mjerenja koja možeš odmah dohvatiti. Za nastavak vlastitog projekta koristi prijenos iz prethodne vježbe.</p>
+      {lesson&&!special&&lesson.first.startsWith('I')&&<section className="g4-panel"><h2>Samostalan ulaz u projekt</h2><p>Primjer sadrži uređaje P1 i P2 te dva temperaturna mjerenja koja možeš odmah dohvatiti. Za nastavak vlastitog projekta koristi prijenos iz prethodne vježbe.</p>
       <button disabled={busy||readOnly} onClick={()=>run(async()=>{
        if(revision.current>0&&!window.confirm('Zamijeniti radni projekt početnim primjerom? Prije zamjene možeš izvesti JSON.'))return;
        const next=await independentProject(unit.id,compileProgram);
        await adopt({...next,prediction:d.prediction,note:d.note,experiments:undefined,previousSubmission:undefined,importedStart:undefined});setProjectLoad(n=>n+1);
       })}>Učitaj početni primjer s dva mjerenja</button></section>}
-      <LessonScene.Provider value={lesson && !physical && sceneHost ? {id:unit.id,host:sceneHost} : null}>
-      {physical?<PhysicalWork d={d} change={change} busy={busy||readOnly} run={run}/>:isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
+      <LessonScene.Provider value={lesson && sceneHost ? {id:unit.id,host:sceneHost} : null}>
+      {isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
         <WebLab practicum={practicum} recordHttp={unit.id==='I6.1'} editClient={unit.id==='I12.3'} key={reload + '/' + projectLoad} draft={engine} change={change} busy={busy || readOnly} run={run} />
       ) : (
         <ScenarioLab key={reload} draft={engine} change={change} busy={busy || readOnly} run={run} />
@@ -437,7 +435,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         </p>
       )}
       <Checks d={d} />
-      {!temperatureLesson&&!special&&!physical && <section className="g4-panel">
+      {!temperatureLesson&&!special && <section className="g4-panel">
         {!practicum && <>
           <h2>Pokusi A i B</h2>
           <p>
@@ -597,6 +595,30 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
     </article>
   );
 }
+// Old physical exercises are not runnable. Read-only access keeps existing local
+// submissions and teacher review snapshots available without asking for equipment.
+function ArchivedBench({path,unit}:{path:PathId;unit:Unit}) {
+  const [record,setRecord]=useState<{revision:number;draft:Draft}>();
+  const [rows,setRows]=useState<Awaited<ReturnType<typeof versions>>>([]);
+  const [error,setError]=useState('');
+  const scope=['osobni',path,unit.id].join('/');
+  useEffect(()=>{
+    let live=true;
+    Promise.all([readDraft(path,unit.id),versions(scope)]).then(([r,v])=>{
+      if(live){setRecord(r);setRows(v);}
+    }).catch(e=>{if(live)setError(String(e));});
+    return ()=>{live=false;};
+  },[path,unit.id,scope]);
+  return <section className="g4-panel">
+    <h2>Arhiva prethodnog rada</h2>
+    <p>Ova vježba više nije dostupna za izvođenje. Labos koristi isključivo simulatore.</p>
+    {record && record.revision>0 && <><BenchSummary d={record.draft}/>
+      <button onClick={()=>download(unit.id+'.json',jsonDraft(record.draft),'application/json')}>Preuzmi prethodno spremljeni rad</button></>}
+    {rows.map((r,i)=><p key={r.key}><button onClick={async()=>{try{download(unit.id+'-v'+(rows.length-i)+'.zip',await savedVersion(scope,r.key),'application/zip');}catch(e){setError(String(e));}}}>Preuzmi inačicu {rows.length-i}</button></p>)}
+    {record?.revision===0&&!rows.length&&<p>Nema prethodno spremljenih lokalnih radova.</p>}
+    {error&&<p role="alert">{error}</p>}
+  </section>;
+}
 export default function Grade4Workspace() {
   useOffline();
   const params = new URLSearchParams(location.search),
@@ -610,6 +632,13 @@ export default function Grade4Workspace() {
       </main>
     );
   const unit = id ? pathUnit(path,id) : undefined;
+  if(unit && fourthLesson(path,unit.id)?.kind==='postaja') return <main className="g4">
+    <nav className="g4-nav"><a href={pathUrl(path)}>← {pathNames[path]}</a></nav>
+    <h1>Arhivirana vježba · {unit.id}</h1>
+    {params.has('snimka4') ? <SchoolOpening path={path} unit={unit} assignment={null} copy={params.get('snimka4')}
+      open={context=><section className="g4-panel"><h2>Arhivska snimka · samo za pregled</h2><BenchSummary d={context.initial}/></section>}/>
+      : <ArchivedBench path={path} unit={unit}/>}
+  </main>;
   return (
     <main className="g4">
       {unit ? (
@@ -642,8 +671,8 @@ export default function Grade4Workspace() {
           <FourthPlan key={path} path={path}/>
           <details>
             <summary>Izvorne teme i izborni PLC pokusi</summary>
-            <p>{path === 'iot2' ? '20 izvornih vježbi · 114 nastavnih sati u simulatoru' :
-              '15 izvornih vježbi i PLC panel · 84 nastavna sata u simulatoru'}</p>
+            <p>{path === 'iot2' ? '20 izvornih tema · dodatni simulacijski pokusi' :
+              '15 izvornih tema i PLC simulator'}</p>
             <Catalog path={path} />
           </details>
         </>

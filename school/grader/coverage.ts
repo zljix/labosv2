@@ -5,7 +5,7 @@ import {projects} from '../../src/lessons/catalogProjects';
 import {worksheetByCode,worksheetFor,starterCodes} from '../../src/radni-listovi/catalog';
 import {forTrack} from '../../src/dvosati/native';
 import {lessons as pilots} from '../../src/dvosati/guide';
-import {assignableUnits,pathNames} from '../../src/grade4/catalog';
+import {activeAssignableUnits,pathNames} from '../../src/grade4/catalog';
 import {teachingLesson,URS_GUIDE_VERSION} from '../../src/lessons/ursTeaching';
 import {ursLessons,ursTargets,variantAvailable,type UrsTarget} from '../../src/lessons/ursCatalog';
 import {lessons} from '../../src/lessons/catalog';
@@ -67,14 +67,14 @@ export function gradingCoverage(sourceVersion:string){
     ...(['iot','us'] as const).flatMap(family=>thirdYear(family).filter(l=>Object.hasOwn(recipes,l.id)).map(l=>({family,familyTitle:tracks[family],code:l.id,variantTitle:l.title,targets:['micropython','s3-cpp']}))),
     ...labIds.map(id=>({family:'urs-lv',familyTitle:'URS laboratorijske vježbe',code:id,
       variantTitle:ursLabSheets[id].title,targets:[id==='LV16'?'micropython':'nano']})),
-    ...(['iot2','us2'] as const).flatMap(path=>assignableUnits(path).map(u=>({family:path,familyTitle:pathNames[path],code:u.id,variantTitle:u.title,targets:['postaja4']}))),
+    ...(['iot2','us2'] as const).flatMap(path=>activeAssignableUnits(path).map(u=>({family:path,familyTitle:pathNames[path],code:u.id,variantTitle:u.title,targets:['postaja4']}))),
     ...projects.filter(p=>starterCodes[p.key]?.startsWith('OP-')).map(p=>({family:'izborni',familyTitle:'Izborni pokusi',code:starterCodes[p.key],
       variantTitle:worksheetFor(p.key)!.title,targets:p.targets})),
     ...course.map(l=>({family:'plc-r4',familyTitle:'PLC panel R4',code:l.id,variantTitle:l.title,targets:['plc-lad','plc-fbd']}))
   ].flatMap(({targets,...lesson})=>targets.map(target=>{
     const taskKey=stationKey(lesson.family,lesson.code),grading=gradingSupport(taskKey,target);
     return {...lesson,taskKey,target,lessonTitle:lesson.familyTitle,id:taskKey+'/'+target,
-      targetTitle:lesson.code.startsWith('Š-')?'Fizička školska postaja':target==='postaja4'?'Simulirana postaja · 4. razred':lesson.family==='plc-r4'?'PLC · '+target.slice(4).toUpperCase():lesson.code==='LV16'?'PLC · Structured Text':ursTargets[target as UrsTarget].label,
+      targetTitle:target==='postaja4'?'Simulirana postaja · 4. razred':lesson.family==='plc-r4'?'PLC · '+target.slice(4).toUpperCase():lesson.code==='LV16'?'PLC · Structured Text':ursTargets[target as UrsTarget].label,
       preparationCriteria:lesson.family==='izborni'?[worksheetByCode(lesson.code)!.proof]:grading.criteria.map(c=>c.description),grading};
   }));
   const all=[...rows,...collections,...introductory];

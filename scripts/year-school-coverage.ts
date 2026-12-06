@@ -1,5 +1,5 @@
 import {stationKey} from '../src/putanje/stationWorksheet';
-import { thirdYear, fourthYear, parts } from '../src/putanje/plan';
+import { thirdYear, simulatorYear, parts } from '../src/putanje/plan';
 
 interface Entry {
   key: string;
@@ -14,7 +14,7 @@ export function schoolYearCoverage(entries: Entry[]) {
     const third = track === 'iot' || track === 'us';
     const rows = third ? thirdYear(track).map(r => ({
       order:r[track], r, kind:'simulator', parents:parts(track,r).map(p=>p.track+'/'+p.exercise),
-    })) : fourthYear(track).map(r => ({
+    })) : simulatorYear(track).map(r => ({
       order:r[track], r, kind:r.kind, parents:[...new Set([r.first,r.second])].map(id=>track+'/'+id),
     }));
     return rows.map(({order, r, kind, parents}) => {

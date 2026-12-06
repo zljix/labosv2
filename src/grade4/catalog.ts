@@ -399,7 +399,10 @@ const schoolUnits = (path:PathId) => {
   return [...topics, ...fourthYear(path).filter(l=>l.kind!=='plc'&&!known.has(l.id)).map(l=>annualUnit(path,l))];
 };
 const catalog = {iot2: schoolUnits('iot2'), us2: schoolUnits('us2')};
+// Archived definitions stay resolvable for frozen school documents and rubrics.
 export const assignableUnits = (path:PathId) => catalog[path];
+export const activeAssignableUnits = (path:PathId) =>
+  assignableUnits(path).filter(u => fourthLesson(path,u.id)?.kind !== 'postaja');
 export function pathUnit(path:PathId,id:string) {
   const existing=catalog[path].find(u=>u.id===id);
   if(existing)return existing;

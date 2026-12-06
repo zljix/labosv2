@@ -1172,7 +1172,7 @@ export default function App() {
             entry={p.files[p.entryFile]} edit={editCollectionProgram} run={()=>{void run();setMobileTab('output')}} catalog={()=>openDialog('lessons')}
             choose={name=>{runtime.stop();ws.change('Odabir programa iz zajedničke biblioteke',next=>{next.files[next.entryFile]='import '+name;});}}/>}
           {course && !annual && <article className="lesson-content"><h2>{course.lessonId} · {course.variantTitle}</h2>
-            <p>Školska dodjela · {p.language==='micropython'?'MicroPython':'Arduino/C++'}. Za fizički pokus koristi pripadajući komplet. Uredi Word, a u izborniku Moj rad priloži ga pri zaključavanju.</p>
+            <p>Školska dodjela · {p.language==='micropython'?'MicroPython':'Arduino/C++'}. Sve pokuse izvodi u simulatoru. Uredi Word, a u izborniku Moj rad priloži ga pri zaključavanju.</p>
             {!practice&&<button onClick={()=>void selectPractice({track:course.set,exercise:course.lessonId,edition:p.language==='micropython'?'MicroPython':'Arduino'})}>Otvori zasebnu simulaciju ove vježbe</button>}
             <CollectionMaterials key={course.key+p.language} id={course.lessonId as ExerciseId} edition={p.language==='micropython'?'MicroPython':'Arduino'} pilot={false} usPreparation={course.set==='us'&&course.lessonId==='V3.7'}/>
             <StationSources key={p.id} project={p} replace={(name,code)=>{runtime.stop();ws.change('Učitan izvor sa školske postaje',next=>{if(next.id===p.id)next.files[name]=code;});}}/>

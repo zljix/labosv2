@@ -56,8 +56,7 @@ export function Scene({ target, children }: { target: SceneTarget; children: Rea
         <p>{place.story}</p>
         {bench && (
           <p className="scene-rehearsal">
-            <b>Priprema za rad na postaji.</b> U prizoru isprobavaš model. Na svojoj opremi zasebno izmjeri i
-            u zapisnik unesi vlastite rezultate. Mjerna točka: {bench.point} ({bench.unit}).
+            <b>Ogledni simulacijski pokus.</b> U prizoru isprobavaš virtualni model. Oprema izvan simulatora nije potrebna. Mjerna točka: {bench.point} ({bench.unit}).
           </p>
         )}
         {children}

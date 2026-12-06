@@ -3,11 +3,23 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {join} from 'node:path';
+import {cpSync} from 'node:fs';
 import {schoolFixture} from './school-http-fixture.mjs';
 
-test('incomplete physical work, locked revision, teacher review, resubmission, comparison and mixed final grade',async t=>{
+test('archived physical assignment keys cannot be published',async t=>{
+  const f=await schoolFixture(t),staff=await f.make('archive.teacher','teacher');
+  const catalog=await staff.client.call('catalog');
+  assert.equal(catalog.status,200);
+  assert(!catalog.json.catalog.entries.some(e=>e.bench));
+  assert(!catalog.json.catalog.gradingProfiles.some(e=>e.kind==='physical-bench'));
+  const response=await staff.client.call('publish-task',{taskKey:'iot2/S-Z1.1'});
+  assert.equal(response.status,422,response.text);
+});
+test('legacy physical submissions and grades remain readable after upgrading', {skip:!process.env.LAB_TEST_PRIOR_SCHOOL_ZIP}, async t=>{
   const f=await schoolFixture(t),staff=await f.make('bench.teacher','teacher'),learner=await f.make('bench.student');
   const ok=async(p,status=200)=>{const r=await p;assert.equal(r.status,status,r.text.slice(0,600));return r.json;};
+  const install=spawnSync('unzip',['-oq',process.env.LAB_TEST_PRIOR_SCHOOL_ZIP,'-d',f.pkg],{encoding:'utf8'});
+  assert.equal(install.status,0,install.stderr);
   const teacher=staff.client,student=learner.client;
   const c=(await ok(teacher.call('create-class',{name:'4.f',schoolYear:'2028/2029'}),201)).class;
   const csv='username;displayName\n'+learner.user.username+';'+learner.user.displayName;
@@ -61,4 +73,8 @@ test('incomplete physical work, locked revision, teacher review, resubmission, c
   assert.equal(previous.snapshot.project.work.attachments?.length??0,0);assert.deepEqual(previous.snapshot.grading,before);
   const report=await ok(teacher.call('achievements&classId='+c.id));
   const row=(report.report??report).rows.find(r=>r.assignment.id===a.id);assert.equal(row.assessment.source,'mixed');assert.equal(row.assessment.points,9);
+  cpSync('.build/school-package',f.pkg,{recursive:true});
+  const after=await ok(teacher.call('attempt&id='+final.attempt.id));
+  assert.equal(after.snapshot.grading.points,9);
+  await ok(teacher.call('create-assignment',{taskVersionId:task.id,classId:c.id,target:'postaja4'}),422);
 });

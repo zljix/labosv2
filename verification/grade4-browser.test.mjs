@@ -55,7 +55,7 @@ test(
     await expect(button('Pokreni program A')).toBeVisible();
     await go('?izbornik=putanje');
     await p.getByRole('button', { name: /Internet stvari 2/ }).click();
-    await expect(p.locator('.year-list li')).toHaveCount(84);
+    await expect(p.locator('.year-list li')).toHaveCount(57);
     await p.getByText('Izvorne teme i izborni PLC pokusi').click();
     await expect(p.locator('.g4-list a')).toHaveCount(24);
     await expect(p.getByRole('link', { name: /Z5\.3.*90 min/ })).toHaveAttribute('href', '?putanja=iot2&vjezba=Z5.3');
@@ -140,7 +140,7 @@ test(
     assert.match(u9xml,/Podražaji i vremena oba pokusa su isti/);
     assert.match(u9xml,/Bez odziva u promatranom intervalu/);
     await go('?putanja=us2');
-    await expect(p.locator('.year-list li')).toHaveCount(78);
+    await expect(p.locator('.year-list li')).toHaveCount(42);
     await p.getByText('Izvorne teme i izborni PLC pokusi').click();
     await expect(p.locator('.g4-list a')).toHaveCount(32);
     await expect(p.getByRole('link', { name: /Z5\.3.*90 min/ })).toHaveAttribute('href', '?putanja=us2&vjezba=Z5.3');
@@ -224,7 +224,7 @@ test('28E opens independent pilot projects and retains a relay experiment throug
   assert.deepEqual(errors,[]);
 });
 
-test('28F combines both programs, carries the real I5 database to I6 and freezes physical evidence offline',{timeout:140000},async(t)=>{
+test('28F combines both programs, carries the real I5 database to I6 and keeps the virtual submission available offline',{timeout:140000},async(t)=>{
  const server=spawn(process.execPath,['start-local.mjs'],{env:{...process.env,LAB_LOCAL_PORT:'0'}});
  t.after(()=>server.kill());const [address]=await once(server.stdout,'data'),root=/http:\/\/127\.0\.0\.1:\d+\//.exec(String(address))[0];
  const browser=await chromium.launch({executablePath:process.env.LAB_BROWSER_EXECUTABLE||undefined,args:['--no-sandbox']});
@@ -259,14 +259,13 @@ test('28F combines both programs, carries the real I5 database to I6 and freezes
  await expect(p.locator('.g4-response')).toContainText('Nema uzoraka za odabrani raspon.');
  const client=await seal();
  assert.equal(JSON.parse(strFromU8(client['predaja/I12.3.json'])).clientLabels.empty,'Nema uzoraka za odabrani raspon.');
- await p.goto(root+'?putanja=us2&vjezba='+encodeURIComponent('Š-Z1.1'));
- await p.getByLabel(/Dodaj dokaz/).setInputFiles({name:'dodiri.csv',mimeType:'text/csv',buffer:Buffer.from('x,y\n2,3')});
- await expect(p.getByRole('combobox',{name:'Vrsta dokaza za dodiri.csv'})).toBeVisible();
- await expect(btn('Ukloni dodiri.csv')).toBeVisible();
- await p.getByLabel('Predviđanje, opažanja i zaključak').fill('Dodir je izmjeren na fizičkoj postaji.');
- const school=await seal();assert.equal(strFromU8(school['predaja/prilozi/dodiri.csv']),'x,y\n2,3');
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
- await ctx.setOffline(true);await p.reload();const restored=await zip('Preuzmi inačicu 1');assert.deepEqual(restored,school);
+ await ctx.setOffline(true);await p.reload();const restored=await zip('Preuzmi inačicu 1');assert.deepEqual(restored,client);
+ await ctx.setOffline(false);
+ await p.goto(root+'?putanja=us2&vjezba='+encodeURIComponent('Š-Z1.1'));
+ await expect(p.getByRole('heading',{name:/Arhivirana vježba/})).toBeVisible();
+ await expect(p.getByLabel(/Dodaj dokaz/)).toHaveCount(0);
+ await expect(btn('Spremi inačicu za predaju')).toHaveCount(0);
  assert.deepEqual(errors,[]);
 });
 

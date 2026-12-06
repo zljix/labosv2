@@ -13,7 +13,7 @@ function publicCatalog(array $actor): array
 {
     requireStaff($actor); $catalog = schoolCatalog();
     foreach ($catalog['entries'] as &$entry) unset($entry['templates'], $entry['templatesByProfile']);
-    $catalog['gradingProfiles'] = gradingRegistry()['profiles'];
+    $catalog['gradingProfiles'] = array_values(array_filter(gradingRegistry()['profiles'], fn($profile) => ($profile['kind'] ?? '') !== 'physical-bench'));
     return $catalog;
 }
 
@@ -51,7 +51,7 @@ function publishTask(\PDO $pdo, array $actor, array $body): array
 {
     requireStaff($actor); $key = $body['taskKey'] ?? null; $catalog = schoolCatalog();
     $entry = null; foreach ($catalog['entries'] as $item) if ($item['key'] === $key) { $entry = $item; break; }
-    if (!$entry) fail(422, 'task_key', 'Odaberi postojeću vježbu i varijantu iz školskog kataloga.');
+    if (!$entry || isset($entry['bench'])) fail(422, 'task_key', 'Odaberi aktivnu simulacijsku vježbu iz školskog kataloga.');
     $notes = textField($body['teacherNotes'] ?? '', 6000, 'Nastavnička uputa', true);
     $profileId = $body['gradingProfile'] ?? null;
     if ($profileId !== null && (!is_string($profileId) || ($body['criteria'] ?? null) !== null)) fail(422, 'grading_profile', 'Za automatsku provjeru koristi njezine objavljene kriterije.');
@@ -109,7 +109,9 @@ function createAssignment(\PDO $pdo, array $actor, array $body): array
     return transaction($pdo, function () use ($pdo, $actor, $body, $versionId, $target, $due) {
         $actor = lockActor($pdo, $actor); requireStaff($actor); $class = schoolClass($pdo, $actor, $body['classId'] ?? null, true, true);
         $version = query($pdo, 'SELECT definition FROM task_versions WHERE id=?', [$versionId])->fetchColumn();
-        if (!$version || !in_array($target, json_decode($version, true, 64, JSON_THROW_ON_ERROR)['targets'], true)) fail(422, 'task_target', 'Inačica zadatka ne podržava taj cilj.');
+        $definition = $version ? json_decode($version, true, 64, JSON_THROW_ON_ERROR) : null;
+        if (!$definition || !in_array($target, $definition['targets'], true)) fail(422, 'task_target', 'Inačica zadatka ne podržava taj cilj.');
+        if (isset($definition['bench'])) fail(422, 'task_archived', 'Fizička postaja je arhivirana i nije dostupna za novu dodjelu.');
         query($pdo, 'INSERT INTO class_assignments (class_id, task_version_id, target, available, due_at, created_by) VALUES (?, ?, ?, ?, ?, ?)', [$class['id'], $versionId, $target, (int)($body['available'] ?? true), $due, $actor['id']]);
         $id = (int)$pdo->lastInsertId(); audit($pdo, (int)$actor['id'], null, 'assignment.created', ['classId' => $class['id'], 'assignmentId' => $id, 'taskVersionId' => $versionId]);
         return readAssignment($pdo, $actor, $id);

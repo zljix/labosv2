@@ -147,10 +147,6 @@ export function report(d: Draft, u: Unit) {
     ]),
     ...[d.source, d.model, d.api, d.orm].filter(Boolean).flatMap((s) => ['Izvor programa', ...s.split('\n')]),
   ];
-  if (['U8', 'U9'].includes(u.id)) lines.push('Provjera na školskoj postaji',
-    'Sklop i korišteni ulaz / izlaz: ____________________',
-    'Zadani podražaj, očekivani i izmjereni odziv: ____________________',
-    'Opažanje učenika i potvrda nastavnika: ____________________');
   const evidence=lessonEvidence(d.unit);
   if(evidence && (isVoiceLesson(d.unit) || evidence.keys.some(k=>d[k]) || d.usPlan || d.prediction || d.sketchRight!==undefined)){
     const {columns,row}=evidence;

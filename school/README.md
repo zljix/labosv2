@@ -1,8 +1,10 @@
 # Školska predaja i automatsko ocjenjivanje
 
+Sve aktivne vježbe rade se u virtualnom laboratoriju; stvarna školska oprema i fotografiranje fizičkih sklopova nisu potrebni. Školsko izdanje služi prijavi, dodjelama, predaji i ocjenjivanju simulacija. Ranije fizičke dodjele ostaju samo u povijesnoj evidenciji; ne objavljuju se nove inačice takvih zadataka.
+
 ## Mjerenje u učionici
 
-Na školskoj stranici otvori **Izmjeri trajanje dvosata** (pilot.html). U uzorak ulaze C1-01, V2.1, V4.2, I6.1, URS LV03, PLC01, fizička postaja Š-Z1.1 i Z2.2 u predmetima IoT 2 i US 2. Za svaki pokušaj odaberi dvosat i vrstu **Stvarni učenički pilot**. Upiši šifru učenika bez imena te stvarni uređaj i preglednik.
+Na školskoj stranici otvori **Izmjeri trajanje dvosata** (pilot.html). U uzorak ulaze C1-01, V2.1, V4.2, I6.1, URS LV03, PLC01 i Z2.2 u predmetima IoT 2 i US 2. Za svaki pokušaj odaberi dvosat i vrstu **Stvarni učenički pilot**. Upiši šifru učenika bez imena te stvarni uređaj i preglednik.
 
 Za Z2.2 odaberi poveznicu svojeg predmeta. Planiraj 10 minuta za predviđanje i 20 za vođeni pokus A. Samostalni rad obuhvaća provjeru granica (15 min), pokus B (20 min) i tumačenje (15 min). Odmor dolazi nakon provjere granica. Za provjeru zapisnika i predaju predviđeno je završnih 10 minuta. Usporedi opažene minute s planom po fazama i kad je cijeli rad trajao manje od 90 minuta.
 
@@ -10,13 +12,9 @@ Mjeri minute čitanja upute, vođenog izvođenja, samostalnog rada i predaje. Za
 
 Preuzmi pojedinačni JSON zapis. U odjeljku za pregled odaberi sve datoteke koje želiš usporediti. Za dvosat dulji od 90 minuta pronađi korak na kojem se trošilo vrijeme, doradi uputu i izvedi novo mjerenje. U novom zapisu odaberi ponovljeno mjerenje i opiši promjenu. Sačuvaj oba zapisa. Učenička mjerenja počinju prvim stvarnim izvođenjem u razredu.
 
-## Etapa 29D · Praktični rad na školskoj postaji
+## Arhiva ranijih fizičkih vježbi (29D)
 
-U školskom katalogu odaberi putanju i oznaku koja počinje sa Š-. Svaka od 63 dodjele prikazuje opremu, mjernu točku, jedinicu i dokaz rada. Učenik unosi očekivane i opažene vrijednosti, računa rezultat i objašnjava opažanja. Priloge dodaje izravno u postaju (do 3 MiB ukupno). Word je dodatna mogućnost.
-
-U Š-Z1.1 dodirni tri označena mjesta na zaslonu. Prepiši sirove koordinate X i Y s digitalizatora. Od najvećeg X oduzmi najmanji X. Priloži shemu i fotografiju kao dva označena dokaza. U Š-U9.2 ponovi isti niz podražaja u simulaciji i na stvarnom releju prije i nakon promjene praga. Za svaki uvjet prebroji preklapanja u oba traga i izračunaj najveće apsolutno odstupanje.
-
-Poslužitelj provjerava mjernu tablicu (2 boda) i izračun (2 boda). Za zaključanu reviziju nastavnik u pregledu otvara priloge, zatim u povratnim informacijama odabire „Potvrdi kriterije praktičnog rada”. Dodjeljuje do 4 boda za izvedbu i dokaze te do 2 boda za obrazloženje. Konačna ocjena čeka taj pregled. Za dopunu odaberi zaključanu predaju i upiši što treba popraviti. Učenik u novom pokušaju dobiva prethodni rad i razlog dopune. Pri pregledu nove predaje otvori „Usporedi s izvornom zaključanom predajom”. Izvještaj sadrži konačni zbroj i podrijetlo bodova.
+Ranijih 63 dodjele (50 jedinstvenih oznaka) više nisu dio aktivnog kataloga. Nastavnički pregled postojećih predaja, priloga i bodova ostaje dostupan. Stari rad ne briše se i ne pretvara se automatski u novu simulacijsku predaju. 
 
 ## Etapa 29C · Školske dodjele četvrtog razreda
 
@@ -80,9 +78,9 @@ U školskom sučelju preuzmi paket od 116 Word dokumenata i tablicu koja povezuj
 
 ## Labos 0.18.0-beta.6 · Godišnji slijed dvosata (28F)
 
-U Nastavnim putanjama IoT 1 i US 1 izaberi redni broj dvosata i programsku izvedbu. Svaka putanja ima 38 termina. Ako pokus povezuje dvije teme, gumbi u radnom listu otvaraju pripadne programe i sklopove. Oba dijela ulaze u jednu lokalnu predaju. U četvrtom razredu godišnji slijed uključuje simulatore, razvojne projekte i školske postaje. U IoT-u 2 ponuđena su 84 termina, a u US-u 2 njih 78.
+U Nastavnim putanjama IoT 1 i US 1 izaberi redni broj dvosata i programsku izvedbu. Svaka putanja ima 38 termina. Ako pokus povezuje dvije teme, gumbi u radnom listu otvaraju pripadne programe i sklopove. Oba dijela ulaze u jednu lokalnu predaju. U četvrtom razredu slijed uključuje isključivo simulatore i virtualne razvojne projekte: 57 dvosata u IoT-u 2 i 42 u US-u 2.
 
-Za dvosate I1–I14 možeš otvoriti početni primjer s dva mjerenja ili prenijeti vlastiti projekt iz prethodnog simuliranog dvosata. Pri prijenosu se kopiraju izvori i baza. Novi pokus ima vlastiti dnevnik. Za školske postaje pripremi traženu opremu i priloži zapis stvarne izvedbe. Gumb „Spremi inačicu za predaju” sprema na uređaj novu kopiju s Word zapisnikom koju učenik može preuzeti za nastavnika. Zasebne školske dodjele i automatske rubrike iz 28E dostupne su kroz postojeći školski katalog.
+Za dvosate I1–I14 možeš otvoriti početni primjer s dva mjerenja ili prenijeti vlastiti projekt iz prethodnog simuliranog dvosata. Pri prijenosu se kopiraju izvori i baza. Novi pokus ima vlastiti dnevnik. Gumb „Spremi inačicu za predaju” sprema na uređaj novu kopiju s Word zapisnikom koju učenik može preuzeti za nastavnika. Zasebne školske dodjele i automatske rubrike iz 28E dostupne su kroz postojeći školski katalog.
 
 ## Labos 0.18.0-beta.5 · Pilot-vježbe od 90 minuta
 
@@ -98,7 +96,7 @@ Za dvosat o valjanosti mjerenja vlage nastavnik u katalogu odabire Z5.3 i dodjel
 
 Za nove dodjele V1.2, V1.3, V1.5, V1.7 i V1.8 na obje putanje te V3.1–V3.5 na putanji US nastavnik vidi pet kriterija. Početni program vrijedi 2 boda, početno mjerenje ili odabir dijela 1, izmjena programa 3, ponovljeno mjerenje ili popravak 2 i tumačenje 2. U V4.2 i V4.3 na obje putanje S1, S2 i S3 nose 3, 2 i 3 boda. Posljednja 2 boda traže da učenik izvede programe A i B s istom dovršenom bibliotekom. Za izmijenjene Arduino programe koristi školski prevoditelj ESP32-S3. Stare dodjele povezane su s izvornim predloškom i rubrikom.
 
-Za probni rad u razredu dodijeli I5 i I6 istom učeniku. U I5 neka pohrani mjerenje, a u I6 preuzme projekt i pokaže isti redak u bazi te snimi novi pokus. U U9 usporedite dvije serije s istim rasporedom podražaja. Na stvarnoj postaji zabilježite kojim ste instrumentom i u kojem trenutku promatrali ulaz i relej te usporedite rezultat sa simulacijom. U zapisnik upišite opaženo odstupanje.
+Za probni rad u razredu dodijeli I5 i I6 istom učeniku. U I5 neka pohrani mjerenje, a u I6 preuzme projekt i pokaže isti redak u bazi te snimi novi pokus. U U9 usporedite dvije serije s istim rasporedom podražaja. U simulatoru usporedite trenutke promjene ulaza i releja u oba traga. U zapisnik upišite opaženo odstupanje.
 
 ## Labos 0.18.0-beta.2 · Nastavne putanje i službeni bodovi za 4. razred
 
@@ -134,7 +132,7 @@ U inačici 0.16.0-beta.6 nova dodjela IoT V2.1 koristi virtualnu HTTP uslugu u o
 
 U inačici 0.16.0-beta.5 nove dodjele LV01 nude deset provjerljivih uvjeta. P1 i P2 donose po tri boda, a P3 četiri. U LV02 i LV07 tehnička oznaka prikaza sprema se uz program P1. Ranije objavljene dodjele koriste spremljenu rubriku i pragove.
 
-Učenik u IoT-u i US-u zabilježi početni i izmijenjeni pokus te odgovori na pitanje. U URS laboratorijskim vježbama spremi svaku od tri inačice programa. Probna provjera u pregledniku prikazuje ostvarene kriterije. Službeni rezultat vidi se u **Moji bodovi**, nastavničkom pregledu i izvozu po razredu. Tehnička pogreška servisa ostavlja ocjenu praznom. Opažanja na fizičkoj opremi nastavnik pregledava u priloženom Wordu.
+Učenik u IoT-u i US-u zabilježi početni i izmijenjeni pokus te odgovori na pitanje. U URS laboratorijskim vježbama spremi svaku od tri inačice programa. Probna provjera u pregledniku prikazuje ostvarene kriterije. Službeni rezultat vidi se u **Moji bodovi**, nastavničkom pregledu i izvozu po razredu. Tehnička pogreška servisa ostavlja ocjenu praznom. Nastavnik u priloženom Wordu pregledava opažanja iz simulacije.
 
 Nastavnik na stranici `school.html` odabere razred, objavi inačicu vježbe iz zbirke i dodijeli MicroPython ili Arduino. Učenik otvori dodjelu, preuzme odgovarajući radni list, upiše opažanja i priloži dokaze. Program izmijenjen u Thonnyju ili Arduino IDE-u može učitati u projekt prije zaključavanja. Pri završetku učenik prilaže popunjeni Word do 12 MiB ili izričito označava da dokazi nedostaju. Na fotografijama i u Wordu treba prethodno ukloniti lozinke, ključeve i druge privatne podatke.
 
@@ -142,7 +140,7 @@ U pregledu razreda nastavnik odabere vježbu, učenika i zaključanu reviziju. M
 
 **Postojeća instalacija.** Sačuvaj sigurnosnu kopiju baze i privatne konfiguracije. Raspakiraj novo izdanje u zasebnu mapu. Zadrži postojeću konfiguraciju i ključ. Iz korijena novog paketa pokreni `php tools/console.php migrate /putanja/do/config.php`, a zatim `php tools/preflight.php /putanja/do/config.php`. Migracija 009 dodaje pohranu predanih dokumenata. Apache treba posluživati samo mapu `web/`. Za prvu instalaciju slijedi upute za profil školskog poslužitelja u nastavku.
 
-**Pokus u učionici.** Na dvije postaje dodijeli IoT V1.4 u MicroPythonu i US V3.1 u Arduinu. Na svakoj provjeri program na stvarnoj pločici, zapiši opažanje u pripadni Word i predaj ga. Na nastavničkom računalu otvori obje predaje, vrati jednu na dopunu i usporedi prvu i ponovljenu predaju. Zabilježi model pločice, preglednik, trajanje i korak na kojem je učeniku trebala pomoć.
+**Pokus u učionici.** Na dvije postaje dodijeli IoT V1.4 u MicroPythonu i US V3.1 u Arduinu. Na svakoj pokreni program na virtualnoj pločici, zapiši opažanje iz simulatora u pripadni Word i predaj ga. Na nastavničkom računalu otvori obje predaje, vrati jednu na dopunu i usporedi prvu i ponovljenu predaju. Zabilježi model pločice, preglednik, trajanje i korak na kojem je učeniku trebala pomoć.
 
 ## Prethodno izdanje 0.15.0-beta.1 · 25A
 

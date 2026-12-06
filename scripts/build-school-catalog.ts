@@ -3,7 +3,7 @@ import {yearCoverageCsv} from './year-school-coverage';
 import {worksheetWord} from '../src/radni-listovi/word';
 import {createStandalone,projects} from '../src/lessons/catalogProjects';
 import {worksheetFor,starterCodes,starterFile,stages} from '../src/radni-listovi/catalog';
-import {assignableUnits,pathNames} from '../src/grade4/catalog';
+import {activeAssignableUnits,pathNames} from '../src/grade4/catalog';
 import {fresh,previousProjectUnit} from '../src/grade4/drafts';
 import {documentOf} from '../src/grade4/school';
 import {schoolCollections} from './collection-school-starters';
@@ -97,7 +97,7 @@ try {
       criteria:[sheet.proof],targets,templates,wordHashes,gradingSupport:Object.fromEntries(targets.map(t=>[t,gradingSupport(key,t)]))});
   }
   for (const path of ['iot2','us2'] as const) {
-    for (const u of assignableUnits(path)) {
+    for (const u of activeAssignableUnits(path)) {
       const key=stationKey(path,u.id), spec=benchSpec(u.id),filename=key.replace('/','-')+'.json';
       writeFileSync(resolve(directory,filename),JSON.stringify(documentOf(fresh(path,u.id),'starter-'+path+'-'+u.id)));
       entries.push({set:path,key,lessonId:u.id,variantId:u.id,code:u.id,title:pathNames[path]+' · 4. razred',

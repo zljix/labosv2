@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { fourthUrl, fourthYear } from './plan';
+import { fourthUrl, simulatorYear } from './plan';
 import type { PathId } from '../grade4/catalog';
 
 function searchable(text: string) {
@@ -11,7 +11,7 @@ function initialFilters(key: string) {
     const saved = JSON.parse(sessionStorage.getItem(key) ?? 'null');
     return {
       query: typeof saved?.query === 'string' ? saved.query : '',
-      kind: ['simulator', 'postaja'].includes(saved?.kind) ? String(saved.kind) : 'svi',
+      kind: ['simulator', 'plc'].includes(saved?.kind) ? String(saved.kind) : 'svi',
     };
   } catch {
     return {query: '', kind: 'svi'};
@@ -19,7 +19,7 @@ function initialFilters(key: string) {
 }
 
 export function FourthPlan({ path }: { path: PathId }) {
-  const all = fourthYear(path);
+  const all = simulatorYear(path);
   const key = 'labos/plan/' + path;
   const [filters, setFilters] = useState(() => initialFilters(key));
   const {kind, query} = filters;
@@ -29,17 +29,16 @@ export function FourthPlan({ path }: { path: PathId }) {
     try { sessionStorage.setItem(key, JSON.stringify(next)); } catch { /* The filters still work in memory. */ }
   }
   const rows = all.filter(r => {
-    if (kind !== 'svi' && (kind === 'postaja') !== (r.kind === 'postaja')) return false;
+    if (kind !== 'svi' && r.kind !== kind) return false;
     const name = searchable(r.id + ' ' + r.title);
     return words.every(w => /^\d+$/.test(w) ? String(r[path]) === w : name.includes(w));
   });
   const filtered = words.length > 0 || kind !== 'svi';
   return (
     <section className="g4-panel">
-      <h2>Godišnji slijed dvosata</h2>
+      <h2>Slijed simulacijskih dvosata</h2>
       <p>
-        {all.length} termina po 90 minuta · {all.filter((r) => r.kind !== 'postaja').length} u simulatoru i{' '}
-        {all.filter((r) => r.kind === 'postaja').length} na školskoj postaji.
+        {all.length} dvosata po 90 minuta. Sve pokuse izvodiš u virtualnom laboratoriju; stvarna školska oprema nije potrebna.
       </p>
       <div className="g4-plan-filters">
         <label>Pronađi dvosat
@@ -50,7 +49,7 @@ export function FourthPlan({ path }: { path: PathId }) {
           <select value={kind} onChange={e => update({query, kind: e.target.value})}>
             <option value="svi">Cijela putanja</option>
             <option value="simulator">Simulator</option>
-            <option value="postaja">Školska postaja</option>
+            <option value="plc">PLC simulator</option>
           </select>
         </label>
       </div>
@@ -61,7 +60,7 @@ export function FourthPlan({ path }: { path: PathId }) {
           <li key={r.id} value={r[path]}>
             <a href={fourthUrl(path, r)}>
               <span><b>{r.id}</b> · {r.title}</span>
-              <small>{r.kind === 'postaja' ? 'školska postaja' : r.kind === 'plc' ? 'PLC simulator' : 'simulator'}</small>
+              <small>{r.kind === 'plc' ? 'PLC simulator' : 'simulator'}</small>
             </a>
           </li>
         ))}

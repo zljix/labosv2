@@ -8,6 +8,10 @@ export type FourthLesson = (typeof fourth)[number];
 export const thirdYear = (track: ThirdTrack) =>
   third.filter((l) => l[track]).sort((a, b) => a[track] - b[track]);
 export const fourthYear = (path: PathId) => fourth.filter((l) => l[path]).sort((a, b) => a[path] - b[path]);
+// Keep the original plan for previously saved drafts, rubrics and historical reports.
+// The active learning path includes only executable virtual exercises.
+export const simulatorYear = (path: PathId): FourthLesson[] =>
+  fourthYear(path).filter(l => l.kind !== 'postaja').map((l, i) => ({...l, [path]: i + 1}));
 export const fourthLesson = (path: PathId, id: string) => fourth.find((l) => l.id === id && l[path] > 0);
 export const thirdLesson = (track: ThirdTrack, id?: string) => third.find((l) => l.id === id && l[track] > 0);
 export function parts(track: ThirdTrack, l: ThirdLesson): { track: ThirdTrack; exercise: ExerciseId }[] {

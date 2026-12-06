@@ -1,4 +1,8 @@
-# Labos 0.19.0-beta.5 · Trajanje dvosata u učionici
+# Labos – virtualni laboratorij
+
+Sve aktivne vježbe izvode se isključivo u simulatorima. IoT 2 nudi 57, a US 2 42 simulacijska dvosata po 90 minuta (uključujući šest PLC dvosata). Fizičke postaje iz ranijih izdanja više se ne nude za novo izvođenje ni dodjelu. Njihovi prethodno spremljeni radovi i ocjene ostaju u arhivi. U nastavku je povijest ranijih izdanja.
+
+## Labos 0.19.0-beta.5 · Trajanje dvosata u učionici
 
 Na školskoj stranici otvori **Izmjeri trajanje dvosata**. U obrascu nastavnik može zabilježiti četiri faze rada, mjesto na kojem je učeniku zatrebala pomoć i rezultat ponovljenog mjerenja nakon dorade upute. [Postupak za nastavnike](school/README.md)
 
@@ -20,7 +24,7 @@ U **Internetu stvari 2** otvori **Nastavi projekt iz I5** na početku I6. Prenos
 
 U putanjama za **3. razred** zabilježi očitanja uz sklop, predviđanje ADC-a, referentne točke ili stanje prototipa prije i nakon popravka. U V4.2 dopuni funkcije S1–S3 u svojoj biblioteci. Zatim provjeri kako isti kôd upravlja ventilom pri promjeni temperature u programu A i prema vremenskom rasporedu u B. Biblioteku možeš prenijeti u V4.3.
 
-U **Ugradbenim sustavima 2**, u U9 pokreni zadani niz i zabilježi A. Povećaj histerezu na 10 lx, ponovi niz i zabilježi B. Usporedi broj preklapanja i vrijeme između promjene ulaza i izlaza releja. Zapisnik u Wordu prikazuje oba traga i ima prostor za mjerenje na školskoj postaji.
+U **Ugradbenim sustavima 2**, u U9 pokreni zadani niz i zabilježi A. Povećaj histerezu na 10 lx, ponovi niz i zabilježi B. Usporedi broj preklapanja i vrijeme između promjene ulaza i izlaza releja. Zapisnik u Wordu prikazuje oba simulacijska traga.
 
 ## Labos 0.18.0-beta.2 · Službeno bodovanje za IoT 2 i US 2
 

@@ -35,7 +35,7 @@ export const common = [
       '1–12/65–76',
       'Dodirni kontroler javlja koordinate. Pravokutna zona zaslona pretvara dodir u naredbu releju.',
       'Dodirni sredinu, rub i područje izvan zone. Pomakni desni rub tako da je x = 265 unutar zone, a x = 285 izvan nje pri y = 100.',
-      'Zabilježi položaj dodira i potvrđeno stanje releja. Na postaji spoji ILI9341 i XPT2046.',
+      'Zabilježi položaj dodira i potvrđeno stanje releja u simulatoru zaslona i dodirnog kontrolera.',
     ],
     [
       'Z2',
@@ -56,8 +56,8 @@ export const common = [
       10,
       '25–35/89–99',
       'Govorno sučelje povezuje prijepis izgovora s namjerom, izlazom i povratnom porukom.',
-      'Poslušaj obje naredbe i nepoznatu uputu. Dodaj sinonim „upali svjetlo” i isprobaj ga govorom ili prijepisom.',
-      'Usporedi namjeru, odgovor i izlaz. Na postaji demonstriraj naredbu vlastitim glasom.',
+      'Isprobaj prijepise poznatih naredbi i nepoznate upute. Dodaj sinonim „upali svjetlo” i provjeri ga unosom prijepisa.',
+      'Priloži zapis simulatora: prijepis, prepoznata namjera, odgovor i stanje izlaza.',
     ],
   ]),
   ...units('Komunikacijski protokoli', 'both', [
@@ -291,7 +291,7 @@ export const embedded = [
       '23–32',
       'Dozvola povezuje prepoznatu oznaku, rok i izlaz. Zaključani i otključani položaj predstavljaju dva stanja serva.',
       'Isprobaj važeću, nepoznatu i isteklu oznaku. Promijeni trajanje dozvole te provjeri ponovno zaključavanje.',
-      'Priloži trag stanja i položaj serva. Na postaji provjeri izlaz stvarnog sklopa.',
+      'Priloži trag stanja brave i položaja virtualnog serva, uključujući ponovno zaključavanje.',
     ],
   ]),
   ...units('Sigurnost ugradbenih sustava', 'us2', [
@@ -315,7 +315,7 @@ export const embedded = [
       '145–156',
       'Pouzdana veza i ovlast korisnika zasebni su uvjeti. Čitatelj smije očitati stanje, a upravitelj zadati izlaz.',
       'U modelu ispitaj uloge i uvjet povjerenja u certifikat. Provjeri dopušteno očitanje i odbijenu naredbu.',
-      'Priloži matricu dozvola i promjene izlaza. Na postaji potvrdi TLS stvarnim klijentom.',
+      'Priloži matricu dozvola, trag odluka modela povjerenja u certifikat i promjene izlaza; ne izvodi se stvarna TLS veza.',
     ],
     [
       'U6',
@@ -350,7 +350,7 @@ export const embedded = [
       '187–206',
       'Prototip povezuje ulaze osvjetljenja i prisutnosti, upravljački program i rasvjetu.',
       'Provjeri svaki ulaz zasebno, zatim automatsko i ručno upravljanje u cijelom sklopu.',
-      'Priloži program i trag za granični slučaj. Na postaji sastavi i demonstriraj stvarni prototip.',
+      'Priloži program i trag virtualnog prototipa za automatski, ručni i granični slučaj.',
     ],
     [
       'U9',

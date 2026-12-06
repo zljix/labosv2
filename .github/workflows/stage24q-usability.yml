@@ -18,6 +18,8 @@ jobs:
       - run: npm ci
       - name: Pripremi školske predloške prije regresija
         run: node --import tsx scripts/build-school-catalog.ts
+      - name: Provjeri godišnje putanje i virtualno vrijeme N1
+        run: npm run test:putanje4
       - run: node --test verification/environment-evidence.test.mjs
       - run: npm run test:usability
       - name: Projekti, URS izvoz, školsko spremanje i završetak

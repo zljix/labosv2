@@ -31169,6 +31169,144 @@
           "runMs": 35000
         }
       }
+    },
+    {
+      "id": "N2-iot2-Z1.3@1",
+      "taskKey": "iot2/Z1.3",
+      "kind": "grade4-station",
+      "checkerVersion": "29C.1",
+      "title": "Z1.3 · Zaslon prikazuje sliku, ali dodir ne stiže",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predaj sheme i vremenske tragove za početni i popravljeni spoj.",
+      "criteria": [
+        {
+          "id": "predvidi",
+          "maxPoints": 1,
+          "description": "Predviđanje primitka prvog dodira uz početni pokus."
+        },
+        {
+          "id": "pokus-a",
+          "maxPoints": 1,
+          "description": "Izvršiva početna shema i zadana tri dodira."
+        },
+        {
+          "id": "dodiri",
+          "maxPoints": 2,
+          "description": "Tri odgovarajuća para koordinata i kontrolni dodir."
+        },
+        {
+          "id": "simbol",
+          "maxPoints": 2,
+          "description": "Simbol na zaslonu ostaje ispravan u oba pokusa."
+        },
+        {
+          "id": "vod",
+          "maxPoints": 1,
+          "description": "Promijenjen je samo vod TOUCH.CS."
+        },
+        {
+          "id": "pokus-b",
+          "maxPoints": 1,
+          "description": "Pokus B ponavlja se sa završnom shemom."
+        },
+        {
+          "id": "par",
+          "maxPoints": 1,
+          "description": "Točno očitan prvi primljeni par u B uz izostanak para u A."
+        },
+        {
+          "id": "vrijeme",
+          "maxPoints": 1,
+          "description": "Točno označen prvi različiti redak vremenske osi."
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "iot2",
+        "unit": "Z1.3",
+        "suite": "N2-Z1.3",
+        "scenario": {
+          "touchCS": 6,
+          "displayCS": 5
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "N2-us2-Z1.3@1",
+      "taskKey": "us2/Z1.3",
+      "kind": "grade4-station",
+      "checkerVersion": "29C.1",
+      "title": "Z1.3 · Zaslon prikazuje sliku, ali dodir ne stiže",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predaj sheme i vremenske tragove za početni i popravljeni spoj.",
+      "criteria": [
+        {
+          "id": "predvidi",
+          "maxPoints": 1,
+          "description": "Predviđanje primitka prvog dodira uz početni pokus."
+        },
+        {
+          "id": "pokus-a",
+          "maxPoints": 1,
+          "description": "Izvršiva početna shema i zadana tri dodira."
+        },
+        {
+          "id": "dodiri",
+          "maxPoints": 2,
+          "description": "Tri odgovarajuća para koordinata i kontrolni dodir."
+        },
+        {
+          "id": "simbol",
+          "maxPoints": 2,
+          "description": "Simbol na zaslonu ostaje ispravan u oba pokusa."
+        },
+        {
+          "id": "vod",
+          "maxPoints": 1,
+          "description": "Promijenjen je samo vod TOUCH.CS."
+        },
+        {
+          "id": "pokus-b",
+          "maxPoints": 1,
+          "description": "Pokus B ponavlja se sa završnom shemom."
+        },
+        {
+          "id": "par",
+          "maxPoints": 1,
+          "description": "Točno očitan prvi primljeni par u B uz izostanak para u A."
+        },
+        {
+          "id": "vrijeme",
+          "maxPoints": 1,
+          "description": "Točno označen prvi različiti redak vremenske osi."
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "Z1.3",
+        "suite": "N2-Z1.3",
+        "scenario": {
+          "touchCS": 6,
+          "displayCS": 5
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
     }
   ]
 }

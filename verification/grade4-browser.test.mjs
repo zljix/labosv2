@@ -55,7 +55,7 @@ test(
     await expect(button('Pokreni program A')).toBeVisible();
     await go('?izbornik=putanje');
     await p.getByRole('button', { name: /Internet stvari 2/ }).click();
-    await expect(p.locator('.year-list li')).toHaveCount(57);
+    await expect(p.locator('.year-list li')).toHaveCount(58);
     await p.getByText('Izvorne teme i izborni PLC pokusi').click();
     await expect(p.locator('.g4-list a')).toHaveCount(24);
     await expect(p.getByRole('link', { name: /Z5\.3.*90 min/ })).toHaveAttribute('href', '?putanja=iot2&vjezba=Z5.3');
@@ -140,7 +140,7 @@ test(
     assert.match(u9xml,/Podražaji i vremena oba pokusa su isti/);
     assert.match(u9xml,/Bez odziva u promatranom intervalu/);
     await go('?putanja=us2');
-    await expect(p.locator('.year-list li')).toHaveCount(42);
+    await expect(p.locator('.year-list li')).toHaveCount(43);
     await p.getByText('Izvorne teme i izborni PLC pokusi').click();
     await expect(p.locator('.g4-list a')).toHaveCount(32);
     await expect(p.getByRole('link', { name: /Z5\.3.*90 min/ })).toHaveAttribute('href', '?putanja=us2&vjezba=Z5.3');

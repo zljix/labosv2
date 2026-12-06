@@ -390,7 +390,7 @@ function annualUnit(path:PathId,l:FourthLesson):Unit {
  const topic=byId.get(l.first),other=byId.get(l.second);
  return {id,title:l.title,group:l.kind==='postaja'?'Školska postaja':topic!.group,
    outcomes:l.outcomes || [...new Set([topic?.outcomes,other?.outcomes].filter(Boolean))].join(' · ')||'PLC panel R4',
-   sim:l.kind==='postaja'?0:2,work:2,hours:{[path]:String(l[path])},concept:topic?.concept??'Pokus na školskom PLC panelu prema radnom nalogu.',
+   sim:l.kind==='postaja'?0:2,work:2,hours:{[path]:String(l[path])},concept:id==='Z1.3'?'SPI prenosi naredbe i podatke. Svaki sklop ima svoj vod CS kojim ga upravljač odabire.':topic?.concept??'Pokus na školskom PLC panelu prema radnom nalogu.',
    task:l.task,proof:l.proof} satisfies Unit;
 }
 const schoolUnits = (path:PathId) => {

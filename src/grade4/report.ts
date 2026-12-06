@@ -151,6 +151,8 @@ export function report(d: Draft, u: Unit) {
   if(evidence && (isVoiceLesson(d.unit) || evidence.keys.some(k=>d[k]) || d.usPlan || d.prediction || d.sketchRight!==undefined)){
     const {columns,row}=evidence;
     let body=wordParagraphs([u.id+' · '+u.title,pathNames[d.path],u.task,'Predviđanje prije pokusa',d.prediction || '—']);
+    if(d.unit==='Z1.3')body+=wordParagraphs(['Predviđeni primitak dodira: '+(d.inputs.prediction||'—'),
+      'Prva razlika (ms): '+(d.inputs.firstMs||'—'),'Prvi primljeni par: '+(d.inputs.pair||'—')]);
     if(planRows[d.unit])body+=wordTable([['Kriterij','Plan učenika'],...planRows[d.unit].map((v,i)=>[v,d.usPlan?.[i]||'—'])]);
     const images:Uint8Array[]=[];
     if(sketchText(d)){
@@ -171,7 +173,7 @@ export function report(d: Draft, u: Unit) {
       const frames=evidence.read(d,slot);
       body+=frames.length ? wordTable([columns,...frames.map(row)]) :
         wordParagraphs(['Stariji zapis sadrži ulaze i program.',...trial.inputs.map(i=>isVoiceLesson(d.unit) ? i.vrijeme+' ms · '+i.govor : JSON.stringify(i))]);
-      sources.push('Program pokusa '+slot,...trial.source.split('\n'));
+      sources.push((d.unit==='Z1.3'?'Shema pokusa ':'Program pokusa ')+slot,...trial.source.split('\n'));
     }
     for (const [label,frames] of [['Radni trag',d.frames],['Trag za usporedbu',d.baseline]] as const) {
       if(frames.length)body+=wordParagraphs([label])+wordTable([columns,...frames.map(row)]);

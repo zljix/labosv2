@@ -3,6 +3,7 @@ import {readStation,stationAssess} from '../../src/dvosati/station';
 import { readTrials, assessHumidity } from '../../src/grade4/humidity';
 import { readExperiments } from '../../src/grade4/experiments';
 import { checkScenarioPair, checkSteps, checkTemperatureSamples } from './grade4-scenarios';
+import {assessBus} from '../../src/grade4/touchBus';
 import {annualFocus} from '../../src/grade4/rubrics.js';
 import { checkWeb, checkContinuation, checkIotOrmPair } from './grade4-web';
 import { LimitError, StudentError } from './grade4-realm.mjs';
@@ -50,6 +51,7 @@ async function assess() {
   }
   const n = 1 + (parseInt(seed.slice(0, 8), 16) % 19);
   try {
+    if(unit==='Z1.3')return {status:'evaluated',observations:assessBus(path,w.source,pair,w.inputs??{})};
     if(unit==='Z2.2' && checkerVersion==='30A.1') return {status:'evaluated',observations:checkTemperatureSamples(w.source,pair,n)};
     if(unit==='I6.1')return {status:'evaluated',observations:checkContinuation(w,pair,previousBytes)};
     if(web){

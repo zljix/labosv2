@@ -160,6 +160,16 @@ export function annualFocus(unit) {
 }
 /** @returns {{id:string,description:string,maxPoints:number}[]} */
 export function criteriaFor(unit, version = '') {
+  if(unit==='Z1.3')return [
+    ['predvidi',1,'Predviđanje primitka prvog dodira uz početni pokus.'],
+    ['pokus-a',1,'Izvršiva početna shema i zadana tri dodira.'],
+    ['dodiri',2,'Tri odgovarajuća para koordinata i kontrolni dodir.'],
+    ['simbol',2,'Simbol na zaslonu ostaje ispravan u oba pokusa.'],
+    ['vod',1,'Promijenjen je samo vod TOUCH.CS.'],
+    ['pokus-b',1,'Pokus B ponavlja se sa završnom shemom.'],
+    ['par',1,'Točno očitan prvi primljeni par u B uz izostanak para u A.'],
+    ['vrijeme',1,'Točno označen prvi različiti redak vremenske osi.'],
+  ].map(([id,maxPoints,description])=>({id:String(id),maxPoints:Number(maxPoints),description:String(description)}));
   if (unit === 'Z2.2' && version !== '29C.1') return [
     {id:'pokus',maxPoints:2,description:'Zabilježen je ponovljiv niz s izostalim očitanjem, nulom, očitanjem izvan raspona i valjanim ekstremom.'},
     {id:'ishod',maxPoints:4,description:'Program razlikuje izostanak, valjanu nulu, očitanje izvan raspona i prihvatljiv ekstrem te za svaki slučaj vraća razlog.'},
@@ -204,6 +214,9 @@ export function schoolProfile(path, unit, title, version = '') {
     title:unit+' · '+title,targets:['postaja4'],instructions:'Predvidi odluke, zabilježi pokus A s prekidom i pokus B s nulom u istom trenutku. Usporedi tablicu i graf.',
     criteria:criteriaFor(unit),contract:{version:1,station:'postaja4',path,unit,suite:'30A.1',
       scenario:{minTemperature:-40,maxTemperature:85,missing:null},limits:{projectBytes:2097152,outputBytes:65536,runMs:35000}}};
+  if(unit==='Z1.3')return {id:'N2-'+path+'-Z1.3@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'29C.1',
+    title:unit+' · '+title,targets:['postaja4'],instructions:'Predaj sheme i vremenske tragove za početni i popravljeni spoj.',
+    criteria:criteriaFor(unit),contract:{version:1,station:'postaja4',path,unit,suite:'N2-Z1.3',scenario:{touchCS:6,displayCS:5},limits:{projectBytes:2097152,outputBytes:65536,runMs:35000}}};
   if(annualFocus(unit)!==undefined)return {
     id:'29C-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'29C.1',
     title:unit+' · '+title,targets:['postaja4'],instructions:'Izvedi zadatak dvosata i zabilježi pokuse A i B. Nastavnik zasebno pregledava zapisnik.',

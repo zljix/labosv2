@@ -3,9 +3,9 @@
   "version": 1,
   "sourceVersion": "0.19.0-beta.19",
   "totals": {
-    "exercises": 369,
-    "combinations": 733,
-    "supported": 733
+    "exercises": 371,
+    "combinations": 735,
+    "supported": 735
   },
   "collections": [
     {
@@ -15381,6 +15381,80 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "Z1.3",
+      "variantTitle": "Zaslon prikazuje sliku, ali dodir ne stiže",
+      "taskKey": "iot2/Z1.3",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z1.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje primitka prvog dodira uz početni pokus.",
+        "Izvršiva početna shema i zadana tri dodira.",
+        "Tri odgovarajuća para koordinata i kontrolni dodir.",
+        "Simbol na zaslonu ostaje ispravan u oba pokusa.",
+        "Promijenjen je samo vod TOUCH.CS.",
+        "Pokus B ponavlja se sa završnom shemom.",
+        "Točno očitan prvi primljeni par u B uz izostanak para u A.",
+        "Točno označen prvi različiti redak vremenske osi."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "N2-iot2-Z1.3@1",
+        "checkerVersion": "29C.1",
+        "title": "Z1.3 · Zaslon prikazuje sliku, ali dodir ne stiže",
+        "instructions": "Predaj sheme i vremenske tragove za početni i popravljeni spoj.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđanje primitka prvog dodira uz početni pokus."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Izvršiva početna shema i zadana tri dodira."
+          },
+          {
+            "id": "dodiri",
+            "maxPoints": 2,
+            "description": "Tri odgovarajuća para koordinata i kontrolni dodir."
+          },
+          {
+            "id": "simbol",
+            "maxPoints": 2,
+            "description": "Simbol na zaslonu ostaje ispravan u oba pokusa."
+          },
+          {
+            "id": "vod",
+            "maxPoints": 1,
+            "description": "Promijenjen je samo vod TOUCH.CS."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "Pokus B ponavlja se sa završnom shemom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Točno očitan prvi primljeni par u B uz izostanak para u A."
+          },
+          {
+            "id": "vrijeme",
+            "maxPoints": 1,
+            "description": "Točno označen prvi različiti redak vremenske osi."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "Z2.1",
       "variantTitle": "Od deset uzoraka do grafa",
       "taskKey": "iot2/Z2.1",
@@ -19420,6 +19494,80 @@
             "id": "usporedba",
             "maxPoints": 2,
             "description": "Usporedba ponovljenih pokusa potvrđuje razliku u ishodu."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z1.3",
+      "variantTitle": "Zaslon prikazuje sliku, ali dodir ne stiže",
+      "taskKey": "us2/Z1.3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z1.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje primitka prvog dodira uz početni pokus.",
+        "Izvršiva početna shema i zadana tri dodira.",
+        "Tri odgovarajuća para koordinata i kontrolni dodir.",
+        "Simbol na zaslonu ostaje ispravan u oba pokusa.",
+        "Promijenjen je samo vod TOUCH.CS.",
+        "Pokus B ponavlja se sa završnom shemom.",
+        "Točno očitan prvi primljeni par u B uz izostanak para u A.",
+        "Točno označen prvi različiti redak vremenske osi."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "N2-us2-Z1.3@1",
+        "checkerVersion": "29C.1",
+        "title": "Z1.3 · Zaslon prikazuje sliku, ali dodir ne stiže",
+        "instructions": "Predaj sheme i vremenske tragove za početni i popravljeni spoj.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđanje primitka prvog dodira uz početni pokus."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Izvršiva početna shema i zadana tri dodira."
+          },
+          {
+            "id": "dodiri",
+            "maxPoints": 2,
+            "description": "Tri odgovarajuća para koordinata i kontrolni dodir."
+          },
+          {
+            "id": "simbol",
+            "maxPoints": 2,
+            "description": "Simbol na zaslonu ostaje ispravan u oba pokusa."
+          },
+          {
+            "id": "vod",
+            "maxPoints": 1,
+            "description": "Promijenjen je samo vod TOUCH.CS."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "Pokus B ponavlja se sa završnom shemom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Točno očitan prvi primljeni par u B uz izostanak para u A."
+          },
+          {
+            "id": "vrijeme",
+            "maxPoints": 1,
+            "description": "Točno označen prvi različiti redak vremenske osi."
           }
         ],
         "maxPoints": 10,

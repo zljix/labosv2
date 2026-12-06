@@ -18,7 +18,7 @@ test('all regular simulated lessons open the matching school starter and rubric'
   const rows=schoolYearCoverage(entries);
   for(const path of ['iot2','us2'] as const){
     const lessons=fourthYear(path).filter(l=>l.kind!=='postaja');
-    assert.equal(lessons.length,path==='iot2'?57:42);
+    assert.equal(lessons.length,path==='iot2'?58:43);
     assert.deepEqual(lessons.filter(l=>l.kind==='plc').map(l=>l.id),path==='iot2'?[]:plcRequired);
     for(const l of lessons){
       const key=(l.kind==='plc'?'plc-r4':path)+'/'+l.id;
@@ -216,4 +216,21 @@ test('US 2 grades both executed runs for each embedded-systems practicum',async(
     if(points!==10)failures.push(id+' '+points+'/10');
   }
   assert.deepEqual(failures,[]);
+});
+
+test('Z1.3 replays both subject-specific touch traces and ignores copied conclusions and stale wiring',async()=>{
+  const {wiring,touchInputs,runTouchBus,busRow}=await import('../src/grade4/touchBus');
+  for(const path of ['iot2','us2'] as const){
+    const d=fresh(path,'Z1.3'),inputs=touchInputs(path);
+    assert.equal(await scoreDraft(d),0);
+    d.inputs.prediction='izostaje';
+    d.frames=runTouchBus(d.source,inputs);d.experiments={A:capture(d)};
+    assert.equal(await scoreDraft(d),2);
+    d.source=wiring(6);d.frames=runTouchBus(d.source,inputs);d.experiments.B=capture(d);
+    d.inputs.firstMs='2000';d.inputs.pair=busRow(d.frames[1])[4];
+    assert.equal(await scoreDraft(schoolDraft(documentOf(d,'test'))),10);
+    assert(d.experiments.B.kind==="koraci");
+    d.experiments.B.inputs[1]={...inputs[1],x:0};
+    assert.equal(await scoreDraft(d),2);
+  }
 });

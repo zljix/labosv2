@@ -2,6 +2,7 @@ import { LessonScene } from './context/Scene';
 import {usLessons,planRows} from './usPracticum';
 import {iotPracticum} from './iotPracticum';
 import {isFieldLesson} from './fieldLessons';
+import {TouchBusLab} from './TouchBusLab';
 import {FieldWorksheet} from './FieldWorksheet';
 import {lessonEvidence} from './lessonEvidence';
 import {isRestStation} from '../dvosati/restEvidence';
@@ -422,7 +423,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
        await adopt({...next,prediction:d.prediction,note:d.note,experiments:undefined,previousSubmission:undefined,importedStart:undefined});setProjectLoad(n=>n+1);
       })}>Učitaj početni primjer s dva mjerenja</button></section>}
       <LessonScene.Provider value={lesson && sceneHost ? {id:unit.id,host:sceneHost} : null}>
-      {isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
+      {d.unit==='Z1.3' ? <TouchBusLab d={d} change={change} disabled={busy || readOnly}/> : isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
         <WebLab practicum={practicum} recordHttp={unit.id==='I6.1'} editClient={unit.id==='I12.3'} key={reload + '/' + projectLoad} draft={engine} change={change} busy={busy || readOnly} run={run} />
       ) : (
         <ScenarioLab key={reload} draft={engine} change={change} busy={busy || readOnly} run={run} />

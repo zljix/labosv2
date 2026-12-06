@@ -17,11 +17,11 @@ import { schoolYearCoverage, yearCoverageCsv } from '../scripts/year-school-cove
 import { parseProject, type Project } from '../src/project/model';
 const resources = {load:loadMicroPython, machine:readFileSync('public/machine.py','utf8')};
 
-test('175 active simulator slots map to actual assignable keys for the correct subject', () => {
+test('177 active simulator slots map to actual assignable keys for the correct subject', () => {
   const catalog=JSON.parse(readFileSync('.build/school-catalog/catalog.json','utf8'));
   const rows=schoolYearCoverage(catalog.entries);
-  assert.deepEqual([...new Set(rows.map(r=>r[0]))].map(name=>rows.filter(r=>r[0]===name).length),[38,38,57,42]);
-  assert.equal(new Set(rows.map(r=>r[0]+'/'+r[1])).size,175);
+  assert.deepEqual([...new Set(rows.map(r=>r[0]))].map(name=>rows.filter(r=>r[0]===name).length),[38,38,58,43]);
+  assert.equal(new Set(rows.map(r=>r[0]+'/'+r[1])).size,177);
   assert.equal(new Set(rows.filter(r=>r[2]==='Z5.3').map(r=>r[13])).size,2);
   assert.deepEqual(rows.filter(r=>r[2]==='C1-01').map(r=>r[11]),['iot/C1-01','us/C1-01']);
   assert(rows.filter(r=>r[5]==='plc').every(r=>String(r[11]).startsWith('plc-r4/')));

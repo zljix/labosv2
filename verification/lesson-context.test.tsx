@@ -18,6 +18,7 @@ import { isStation } from '../src/dvosati/guide';
 import { StationPanel } from '../src/dvosati/StationPanel';
 import HumidityLab from '../src/grade4/HumidityLab';
 import WebLab from '../src/grade4/WebLab';
+import {TouchBusLab} from '../src/grade4/TouchBusLab';
 import ScenarioLab from '../src/grade4/ScenarioLab';
 import type { Frame } from '../src/grade4/scenarios';
 
@@ -52,7 +53,7 @@ test('Every annual slot opens its illustrated, actionable scene on the correct w
       } else {
         const draft = fresh(path, l.id),
           props = { draft, change: idle, run: idle, busy: false };
-        const lab = isStation(l.id) ? (
+        const lab = l.id==='Z1.3' ? <TouchBusLab d={draft} change={idle} disabled={false}/> : isStation(l.id) ? (
           <StationPanel d={draft} change={idle} disabled={false} />
         ) : l.id === 'Z5.3' ? (
           <HumidityLab draft={draft} change={idle} disabled={false} />
@@ -76,7 +77,7 @@ test('Every annual slot opens its illustrated, actionable scene on the correct w
       seen.add(l.id);
     }
   }
-  assert.equal(seen.size, 132);
+  assert.equal(seen.size, 133);
 });
 
 test('Artwork follows the actual program output, even when it differs from the starter', () => {

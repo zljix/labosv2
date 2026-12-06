@@ -29,6 +29,7 @@ export async function gradeStation(
         version: doc.version,
         target: doc.target,
         work: { format, path: doc.work?.path, unit: doc.work?.unit, source, model, api, orm, experiments,
+          ...(unit==='Z1.3'?{inputs:doc.work.inputs}:{}),
           ...(isStation(unit)?{station:doc.work.station}:{}),
           ...(unit === 'Z5.3' ? {trials: doc.work.trials, interpretation: doc.work.interpretation} : {}) },
       },

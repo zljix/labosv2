@@ -1,4 +1,5 @@
 import {planRows,usLessons,usScenario} from './usPracticum';
+import {busDefaults,wiring} from './touchBus';
 import {fieldScenario,isFieldLesson} from './fieldLessons';
 import {isRestStation} from '../dvosati/restEvidence';
 import {isNetworkLesson,networkScenario} from './networkLesson';
@@ -95,7 +96,7 @@ export function fresh(path: PathId, id: string): Draft {
     ...(isTemperatureLesson(id) ? {temperatureB: [], prediction: ''} : {}),
     ...(id === 'Z5.3' ? {trials: [], interpretation: ''} : {}),
     ...(isStation(id) ? {station: emptyStation()} : {}),
-    source: s?.source ?? '',
+    source: id==='Z1.3'?wiring(4):s?.source ?? '',
     model: web ? modelSource : '',
     api: web ? initialApi(['I7.4','I8.3','I8.4','I11.3','I13.3'].includes(id) ? '' : engine) : '',
     orm: web ? ormSource : '',
@@ -104,7 +105,7 @@ export function fresh(path: PathId, id: string): Draft {
       putanja: '/mjerenja',
       tekst: JSON.stringify({ uredaj: 'P1', vrijednost: 24.5, jedinica: '°C', vrijeme: 1000 }, null, 2),
     },
-    inputs: s ? { ...defaults(s), vrijeme: 1000 } : {},
+    inputs: id==='Z1.3'?{...busDefaults}:s ? { ...defaults(s), vrijeme: 1000 } : {},
     frames: [],
     baseline: [],
     logs: [],
@@ -201,7 +202,7 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
     empty.sketchRight=v.sketchRight;
   }
   for (const field of ['frames', 'baseline', 'temperatureA', 'temperatureB', 'voiceA', 'voiceB', 'networkA', 'networkB', 'fieldA', 'fieldB'] as const) {
-    if ((field==='fieldA'||field==='fieldB') && ((!isFieldLesson(id)&&!usLessons[id])||v[field]===undefined)) continue;
+    if ((field==='fieldA'||field==='fieldB') && ((id!=='Z1.3'&&!isFieldLesson(id)&&!usLessons[id])||v[field]===undefined)) continue;
     if ((field === 'networkA' || field === 'networkB') && (!isNetworkLesson(id) || v[field] === undefined)) continue;
     if ((field === 'voiceA' || field === 'voiceB') && (!isVoiceLesson(id) || v[field] === undefined)) continue;
     if (field === 'temperatureA' && (!isTemperatureGraphLesson(id) || v[field] === undefined)) continue;

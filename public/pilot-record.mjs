@@ -15,8 +15,8 @@ export const pilotSamples=[
  {key:'us2/Z2.2',label:'US 2 · Z2.2 · Očitanja temperature',targets:['temperature-series'],plan:temperaturePlan},
  {key:'urs-lv/LV03',label:'URS LV03 · LM35 i DS18B20, promjene P1–P3',targets:['nano']},
  {key:'plc-r4/PLC01',label:'PLC01 · Panel i ciklus',targets:['plc-lad','plc-fbd']},
- {key:'iot2/S-Z1.1',label:'Š-Z1.1 · Digitalizator na fizičkoj postaji',targets:['physical']},
 ];
+const archivedSample = {key:'iot2/S-Z1.1', targets:['physical']};
 export const phases={reading:'Čitanje upute i predviđanje',execution:'Vođeno izvođenje',independent:'Samostalni rad',handover:'Predaja i provjera primitka'};
 function observedMinutes(value){
  if(typeof value!=='string'||!/^\d+(?:[.,]\d)?$/.test(value))return null;
@@ -35,7 +35,7 @@ export function phaseDifference(value,planned){
 const limits={participant:80,date:10,appVersion:80,computer:300,browser:200,minutes:10,assistance:6000,issues:6000,measurements:6000,conclusion:6000};
 const choices={recordKind:['unselected','pupil','device','development'],input:['Miš i tipkovnica','Samo tipkovnica','Dodir'],target:['micropython','s3-cpp','uno','nano','plc-lad','plc-fbd','web-project','physical','temperature-series'],peer:['none','micropython','s3-cpp','uno','nano'],outcome:['unconfirmed','independent','assisted','blocked'],offlineMethod:['untried','pwa','local-http']};
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
-export function pilotObservations(input,lessons){
+export function pilotObservations(input,lessons,readArchive=false){
  if(!object(input))throw Error('Zapis nema objekt opažanja.');
  const result={};
  for(const [key,max]of Object.entries(limits)){
@@ -48,9 +48,10 @@ export function pilotObservations(input,lessons){
   if(!values.includes(value))throw Error('Nepodržana vrijednost: '+key+'.');
   result[key]=value;
  }
- if(typeof input.lesson!=='string'||!lessons.includes(input.lesson))throw Error('Nepoznata vježba ili varijanta.');
+ const archived = input.lesson === archivedSample.key;
+ if(typeof input.lesson!=='string'||(archived ? !readArchive : !lessons.includes(input.lesson)))throw Error('Nepoznata vježba ili varijanta.');
  result.lesson=input.lesson;
- const sample=pilotSamples.find(s=>s.key===input.lesson);
+ const sample=archived ? archivedSample : pilotSamples.find(s=>s.key===input.lesson);
  if(!sample&& !['micropython','s3-cpp','uno','nano'].includes(result.target))throw Error('Odabrani cilj ne pripada ovoj vježbi.');
  if(sample){
    if(!sample.targets.includes(result.target))throw Error('Cilj ne pripada odabranom dvosatu.');
@@ -100,8 +101,9 @@ export function importPilotRecord(text,lessons){
  let record;try{record=JSON.parse(text);}catch{throw Error('Datoteka nije valjan JSON zapis.');}
  if(!object(record)||record.format!=='esp32-lab-pilot'||![2,3,4].includes(record.version))throw Error('Nepodržan format ili inačica zapisa pilota.');
  if(typeof record.generatedForVersion!=='string'||record.generatedForVersion.length>80||typeof record.recordedAt!=='string'||!Number.isFinite(Date.parse(record.recordedAt)))throw Error('Nevaljani metapodaci zapisa.');
- // Old records remain editable without assigning a previously unknown scope.
- return {sourceVersion:record.version,observations:pilotObservations(record.observations,lessons)};
+ const observations = pilotObservations(record.observations, lessons, true);
+ if (observations.lesson === archivedSample.key) return {sourceVersion:record.version, observations, archived:true};
+ return {sourceVersion:record.version, observations};
 }
 
 export function measuredSample(observations){

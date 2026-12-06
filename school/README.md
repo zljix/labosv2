@@ -14,7 +14,7 @@ Preuzmi pojedinačni JSON zapis. U odjeljku za pregled odaberi sve datoteke koje
 
 ## Arhiva ranijih fizičkih vježbi (29D)
 
-Ranijih 63 dodjele (50 jedinstvenih oznaka) više nisu dio aktivnog kataloga. Nastavnički pregled postojećih predaja, priloga i bodova ostaje dostupan. Stari rad ne briše se i ne pretvara se automatski u novu simulacijsku predaju. 
+Arhiva obuhvaća 63 ranije dodjele s 50 jedinstvenih oznaka. Nastavnik i dalje može pregledati izvorne predaje, priloge i bodove.
 
 ## Etapa 29C · Školske dodjele četvrtog razreda
 

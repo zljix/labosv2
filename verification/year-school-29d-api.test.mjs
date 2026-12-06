@@ -73,8 +73,14 @@ test('legacy physical submissions and grades remain readable after upgrading', {
   assert.equal(previous.snapshot.project.work.attachments?.length??0,0);assert.deepEqual(previous.snapshot.grading,before);
   const report=await ok(teacher.call('achievements&classId='+c.id));
   const row=(report.report??report).rows.find(r=>r.assignment.id===a.id);assert.equal(row.assessment.source,'mixed');assert.equal(row.assessment.points,9);
+  const saved = await ok(teacher.call('attempt&id='+final.attempt.id));
   cpSync('.build/school-package',f.pkg,{recursive:true});
   const after=await ok(teacher.call('attempt&id='+final.attempt.id));
-  assert.equal(after.snapshot.grading.points,9);
+  assert.deepEqual(after.snapshot, saved.snapshot);
+  assert.deepEqual(after.submission, saved.submission);
+  assert.deepEqual(await grade(final), g);
+  const upgradedReport = await ok(teacher.call('achievements&classId='+c.id));
+  const upgradedRow = (upgradedReport.report??upgradedReport).rows.find(r=>r.assignment.id===a.id);
+  assert.deepEqual(upgradedRow.assessment, row.assessment);
   await ok(teacher.call('create-assignment',{taskVersionId:task.id,classId:c.id,target:'postaja4'}),422);
 });

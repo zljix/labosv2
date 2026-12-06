@@ -11,7 +11,7 @@ test('school confirms only a received receipt and a lost acknowledgement is retr
   const csv='username;displayName\n'+student.user.username+';'+student.user.displayName;
   const preview=await ok(teacher.client.call('preview-students',{classId:c.id,csv}));
   await ok(teacher.client.call('import-students',{classId:c.id,csv,previewToken:preview.previewToken,linkExisting:true}));
-  const task=(await ok(teacher.client.call('publish-task',{taskKey:'iot2/S-Z1.1'}),201)).task;
+  const task=(await ok(teacher.client.call('publish-task',{taskKey:'iot2/Z1.1'}),201)).task;
   const assignment=(await ok(teacher.client.call('create-assignment',{taskVersionId:task.id,classId:c.id,target:'postaja4'}),201)).assignment;
   const child=spawn('python',['verification/year-school-29e-receipt.py'],{stdio:['pipe','ignore','pipe']});
   let error='';child.stderr.on('data',v=>error+=v);
@@ -19,6 +19,10 @@ test('school confirms only a received receipt and a lost acknowledgement is retr
   assert.equal((await closed)[0],0,error);
   const state=await ok(student.client.call('begin-attempt',{assignmentId:assignment.id}));
   assert.equal(state.attempt.status,'locked');assert.equal(state.snapshot.revision,2);
-  assert.equal(state.snapshot.project.work.note,'Mjerenje spremljeno tijekom prekida veze.');
+  assert.equal(state.snapshot.project.work.note,'Pokus s dodirom spremljen tijekom prekida veze.');
+  const {A,B} = state.snapshot.project.work.experiments;
+  assert.equal(B.inputs.length, A.inputs.length+1);
+  assert.deepEqual(B.inputs.slice(0,-1), A.inputs);
+  assert.match(state.submission.word.name, /\.docx$/i);
   assert.equal(f.sql('SELECT COUNT(*) AS n FROM school_submissions WHERE attempt_id=?',[state.attempt.id])[0].n,1);
 });

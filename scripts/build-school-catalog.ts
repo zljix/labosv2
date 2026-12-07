@@ -133,7 +133,7 @@ try {
     const support=gradingSupport(key,targets[0]),diagnostic=diagnostics[lesson.id];
     entries.push({set:'plc-r5',key,lessonId:lesson.id,variantId:lesson.id,code:lesson.id,
       title:'PLC-700 R5 · '+lesson.title,variantTitle:lesson.title,goal:lesson.task,minutes:90,
-      before:'CPU 1214C AC/DC/RLY · KTP700 Basic PN · virtualni ciklus 100 ms. '+lesson.concept,
+      before:'CPU 1214C AC/DC/RLY · KTP700 Basic PN · virtualni ciklus 100 ms. '+lesson.task,
       concepts:r5LessonSteps.map(step=>[step.title+' · '+step.minutes+' min',step.activity]),
       change:'A: '+lesson.A+' B: '+lesson.B+' '+lesson.extra,fault:diagnostic.task,expected:lesson.task,
       questions:[diagnostic.task,'Usporedi oba traga i obrazloži prvi razlaz.'],

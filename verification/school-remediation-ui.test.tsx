@@ -6,6 +6,10 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {GradingReport} from '../src/platform/SchoolGrading';
 import {gradingObservations} from '../src/platform/gradingObservations';
 import registry from '../school/grader/profiles.json';
+import {createR5Project} from '../src/plc/profiles/course-r5';
+import {gradeR5} from '../src/plc/profiles/grade-r5';
+import {captureR5Experiment,experimentTrace,firstR5Difference} from '../src/plc/adapters/experiments-r5';
+import {initialR5Controls} from '../src/plc/profiles/r5';
 
 const reports:any[]=[];
 function collect(value:any){
@@ -25,6 +29,21 @@ reports.push(...worksheetReports);
 // in year-school-29b.test.ts and year-school-29d-api.test.mjs, without job metadata.
 const yearReports = JSON.parse(readFileSync('verification/fixtures/year-school-report-samples.json','utf8'));
 reports.push(yearReports.annual,yearReports.physical);
+// Live R5 rubric projection for UI regression. The official job and contract
+// binding itself are exercised in plc-r5-school.test.ts.
+const r5Profile=registry.profiles.find(p=>p.id==='R5-PLC01@2')!;
+const on={...initialR5Controls(),main:true,s0:true};
+let r5=createR5Project('PLC01','LAD',true);
+r5.prediction={output:'1',lamp:'0',terminal:'H1-'};
+r5.events=[{controls:on,cycles:1},{controls:{...on,START:true},cycles:1}];
+r5=captureR5Experiment(r5,'A');
+r5=captureR5Experiment({...r5,wires:r5.wires.filter(w=>!w.includes('H1-'))},'B');
+const r5Result=gradeR5(r5);
+const a=experimentTrace(r5.experiments!.A!),b=experimentTrace(r5.experiments!.B!),difference=firstR5Difference(a,b);
+reports.push({profileId:r5Profile.id,status:'evaluated',points:r5Result.score,maxPoints:10,message:'Panel R5 · LAD',
+  criteria:r5Profile.criteria.map((c,i)=>({...c,points:Number(r5Result.points[i].passed),passed:r5Result.points[i].passed,explanation:r5Result.points[i].detail})),
+  provenance:{model:'PLC-700-R5',rubric:2,language:'LAD',engineVersion:'2.0.0',scanMs:100,
+    experimentCycles:{A:a.length,B:b.length},firstDifferentCycle:difference?difference.index+1:null}});
 test('renders saved reports from every published family using their recorded observations or criteria',()=>{
   assert(reports.length>=19);
   const families=new Set<string>();
@@ -62,6 +81,15 @@ test('renders saved reports from every published family using their recorded obs
       assert(!html.includes('Opažanja po scenarijima'));
       for(const c of report.criteria)assert(html.includes(c.description),c.id);
       assert.match(html,/H1 · očekivano 1, opaženo 0/);
+    }
+    if(schema.kind==='plc-panel-r5'){
+      assert.match(html,/9 \/ 10 potvrđenih bodova/);
+      assert.match(html,/Panel R5 · LAD/);
+      assert.match(html,/Pokus A: 2 ciklusa · Pokus B: 2 ciklusa/);
+      assert.match(html,/Prvi različiti ciklus: 2/);
+      assert.equal(report.criteria.length,10);
+      assert.equal(report.criteria.filter((c:any)=>c.passed).length,9);
+      assert(!html.includes('Opažanja po scenarijima'));
     }
     if(schema.kind==='grade4-station'){
       assert.match(html,/10 \/ 10 potvrđenih bodova/);

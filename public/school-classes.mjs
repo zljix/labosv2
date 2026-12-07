@@ -125,7 +125,7 @@ export function createSchoolPortal({request,getUser,run,message,reloadUsers}) {
     if(staff()){
       const selected=$('#class-select').value;
       if(!catalog)catalog=(await request('catalog')).catalog;if(tick!==epoch)return;
-      options($('#task-key'),catalog.entries.map(e=>[e.key,e.code+' · '+e.title+' · '+e.variantTitle+(e.minutes===90?' · 90 min':'')]),'Odaberi vježbu',$('#task-key').value);
+      options($('#task-key'),catalog.entries.map(e=>[e.key,e.code+' · '+(e.set==='plc-r4'?'R4 · ':e.set==='plc-r5'?'R5 · ':'')+e.title+' · '+e.variantTitle+(e.minutes===90?' · 90 min':'')]),'Odaberi vježbu',$('#task-key').value);
       versions=(await request('task-versions')).versions;if(tick!==epoch)return;
       options($('#assignment-version'),versions.filter(v=>!v.definition.bench).map(v=>[v.id,v.definition.code+' · '+v.definition.variantTitle+' · v'+v.version]),'Odaberi objavljenu inačicu',$('#assignment-version').value);
       options($('#class-select'),classes.map(c=>[c.id,c.name+' · '+c.schoolYear]),'Odaberi razred',selected||classes[0]?.id);

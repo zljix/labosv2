@@ -6,6 +6,12 @@ import type { Wire } from '../legacy/r4/panel';
 
 export const r5ExerciseIds = ['PLC01','PLC02','PLC03','PLC04','PLC05','PLC10'] as const;
 export type R5ExerciseId = (typeof r5ExerciseIds)[number];
+export interface R5Experiment {
+  language: Language;
+  wires: Wire[];
+  program: Program;
+  events: R5Event[];
+}
 export interface R5Project {
   format: 'labos-plc-panel';
   version: 2;
@@ -20,6 +26,7 @@ export interface R5Project {
   prediction: Prediction;
   events: R5Event[];
   series?: Partial<Record<'normal' | 'interrupted', R5Event[]>>;
+  experiments?: Partial<Record<'A' | 'B', R5Experiment>>;
 }
 export type VersionedPlcProject = R4Project | R5Project;
 
@@ -66,6 +73,17 @@ function validateR5Program(program: Program, exercise: R5ExerciseId) {
   if (tags.some(t => ['F3','F4'].includes(t) || (exercise !== 'PLC10' && ['F1','F2'].includes(t))))
     throw Error('R5 ne koristi TDE F3/F4. ACK i RESET dopušteni su u PLC10.');
 }
+function parseExperiment(input: unknown, exercise: R5ExerciseId): R5Experiment {
+  const x = object(input);
+  if (x.language !== 'LAD' && x.language !== 'FBD') throw Error('Nevaljan jezik pokusa R5.');
+  const program = x.program as Program;
+  validateR5Program(program, exercise);
+  const events = parseEvents(x.events);
+  if (!events.length) throw Error('Pokus treba sadržavati najmanje jedan ciklus.');
+  compile(program, x.language);
+  return { language: x.language, wires: validateR5Wires(x.wires),
+    program: structuredClone(program), events };
+}
 export function parseR5Project(input: unknown): R5Project {
   const p = object(input);
   if (p.format !== 'labos-plc-panel' || p.version !== 2 || p.model !== R5_MODEL ||
@@ -92,10 +110,18 @@ export function parseR5Project(input: unknown): R5Project {
     if (stored.normal !== undefined) series.normal = parseEvents(stored.normal);
     if (stored.interrupted !== undefined) series.interrupted = parseEvents(stored.interrupted);
   }
+  let experiments: R5Project['experiments'];
+  if (p.experiments !== undefined) {
+    const stored = object(p.experiments);
+    if (Object.keys(stored).some(k => k !== 'A' && k !== 'B')) throw Error('Nevaljane oznake pokusa R5.');
+    experiments = {};
+    if (stored.A !== undefined) experiments.A = parseExperiment(stored.A, exercise);
+    if (stored.B !== undefined) experiments.B = parseExperiment(stored.B, exercise);
+  }
   if (events.length || Object.values(series ?? {}).some(e => e.length)) compile(program, p.language);
   return { format: 'labos-plc-panel', version: 2, model: R5_MODEL, rubric: 2,
     engineVersion: '2.0.0', exercise, language: p.language, scanMs: R5_SCAN_MS,
-    wires, program: structuredClone(program), prediction, events, ...(series && {series}) };
+    wires, program: structuredClone(program), prediction, events, ...(series && {series}), ...(experiments && {experiments}) };
 }
 // Do not use in the active school parser until both rubrics and assignment routing
 // have been implemented. Never silently convert a legacy v1 record to v2.

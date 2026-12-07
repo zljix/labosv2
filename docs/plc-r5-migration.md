@@ -27,3 +27,7 @@ R5 profil odvaja glavno napajanje, S0 i zaštitu; prikazuje I1–I8 i Q1–Q4 uz
 Novi verzijski parser je zaseban od aktivnog školskog parsera: R4 v1 usmjerava na zamrznuti ugovor, R5 v2 validira model, rubriku, jezik, vodove i vremenski ograničene događaje. R5 runtime koristi 100 ms i odvaja glavno napajanje, S0 i zaštitu. Analogni brojevi dostupni su za prikaz i trag, ali analogno programiranje još nije implementirano. Referentni digitalni programi PLC01–PLC05 su pripremljeni, a PLC02 dobiva R5 E-06 uvjet spremnosti za novi START. Stare R4 reference nisu promijenjene.
 
 Aktivni Labos UI, dodjele i ocjenjivanje još ne koriste R5; adapter samostalnog PLC700-program formata, novi KTP700, PLC10 i offline/školska integracija ostaju sljedeće etape. Ne interpretirati razvojni format rubrike 2 kao dovršenu rubriku.
+
+## R5.2b – referentni programi i rubrika 2 (još bez aktivacije u školi)
+
+PLC10 dobiva B1 na I8, zaseban STOP bez brisanja CV ili alarma, 2 s potvrde kutije, uzlazne bridove B1/START/JOG, alarm pri gubitku kutije, ACK za zvuk i RESET za novu seriju. Ručni JOG blokiran je dok je alarm aktivan ili RESET pritisnut; ovo je eksplicitno novo pravilo R5. Učenik ne može biti prebačen na ovu rubriku bez dodjele v2. Izvršavanje i automatsko bodovanje šest referenci pokrivaju zasebni testovi za oba jezika. Ostaje ugraditi panel, stvarni radni list, predaje i izvanmrežne pakete.

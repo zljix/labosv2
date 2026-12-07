@@ -5,7 +5,7 @@ import { compile, contact, newRung, newBlock, ports, type Block, type Program, t
 import type { R5ExerciseId } from '../adapters/versioned-project';
 
 export type BasicR5ExerciseId = Exclude<R5ExerciseId, 'PLC10'>;
-function graphFor(lad: Rung[]): Block[] {
+export function graphFor(lad: Rung[]): Block[] {
   const code = compile({ lad, fbd: [] }, 'LAD'), blocks: Block[] = [];
   const ids = new Map<string,string>(), depths = new Map<string,number>(), rows = new Map<number,number>();
   function emit(kind: Block['kind'], inputs: string[], tag: string, preset: number, message: string): string {

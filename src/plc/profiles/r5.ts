@@ -62,8 +62,10 @@ export function solveR5Circuit(wires: Wire[], controls: R5Controls, commands: Bi
   if (resetProtection && !controls.s0) tripped = false;
   const powered = branchOn(controls, tripped);
   const digital = Object.fromEntries(digitalControls.map(key => [key, !!controls[key]]));
-  const result = electrical(validated, { ...digital, power: powered }, commands, previous?.electrical);
+  const result = electrical(validated, { ...digital, power: powered }, commands, previous?.electrical,
+    tripped ? 'Zaštita F3 isključila je radnu granu. Isključi S0 i poništi zaštitu.' : '');
   if (powered && result.fault.startsWith('Kratki spoj')) tripped = true;
+  if (tripped && !result.fault) result.fault = 'Zaštita F3 isključila je radnu granu. Isključi S0 i poništi zaštitu.';
   const active = branchOn(controls, tripped) && !result.fault;
   return { electrical: result, protectionTripped: tripped, branchPowered: active,
     analog: { AI0: rawAnalog(controls.p1, active), AI1: rawAnalog(controls.p2, active) } };

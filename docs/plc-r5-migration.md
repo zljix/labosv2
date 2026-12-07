@@ -1,0 +1,23 @@
+# R5.1 – zamrznuti ugovor R4 i početak R5 profila
+
+Polazište Labosv2: `a1affa248dc1311d91a9d48eeed44c03328b9d65` (spojeni PR #24).
+Izvor R5: zljix/plcsimulator `33542e06db03c3dd8a90daf7209edf42e89761ea`, verzija 0.55.
+
+## Namjena
+
+Ovo nije aktiviranje R5 za učenike. Postojeći parser, runtime, bodovanje, katalog, SQL, nacrti i školsko izdanje ostaju neizmijenjeni. Kopija u src/plc/legacy/r4 sadrži identične Git blobove iz polazišta, s lokalnim relativnim uvozima; služi kao zamrznuti izvršivi orakul za v1 i kasnije kao kompatibilni put za R4. Ne uređivati je tijekom migracije R5.
+
+Regresijski test obuhvaća PLC01–PLC05 i PLC10, LAD i FBD, sve stare scenarije, ponovljeno izvršavanje, usporedbu bodova, prekid H1 i nepotpune odgovore. Posebno čuva serije i packing radni list iz PR #24. Testovi ulaze u postojeći npm run test:plc i školski CI.
+
+## R5 profil – izolirani temelj
+
+Svih 76 oznaka prednjih priključnica jednako je; 56 koordinata jednako je, a 20 priključnica tipkala i trošila pomaknuto je s y=255 na y=309. panel-r5.json preuzima koordinate data.ports iz verzije 0.55; opis i boje zasad su naslijeđeni iz R4. R5 grafički prikaz još nije ugrađen.
+
+R5 profil odvaja glavno napajanje, S0 i zaštitu; prikazuje I1–I8 i Q1–Q4 uz Siemensove adrese, AI0/AI1 na IW64/IW66 i idealizirani raspon 0–10 V → 0–27648. HMI ACK i RESET odvojeni su od fizičkih signala. Funkcija solveR5Circuit koristi postojeći solver električnih veza, uz eksplicitnu zaštitu i analogni prikaz. Nije izvršavanje R5 LAD/FBD programa; nije verifikacija stvarnog TIA/PLCSIM sustava. Pravilo poništavanja zaštite tek treba uskladiti s cijelim korisničkim sučeljem R5.
+
+## Sljedeća integracijska kontrola
+
+- Verzijski parser i rubrika, bez automatske migracije starih predaja i nacrta.
+- R5 runtime i LAD/FBD, 100 ms za Labos; E-06 novi START i zaseban PLC10 profil.
+- KTP700, SVG iz stvarnog rasporeda, radni listovi A/B, offline i školska predaja.
+- Ne spajati dok se ne dokažu kompatibilnost i novi scenariji; ne objavljivati razvojni profil kao gotovu nastavnu verziju.

@@ -576,3 +576,18 @@ body:has(.plc-loading) {
 .plc-pilot .plc-table th[scope="row"] { min-width: 190px; max-width: 310px; background: transparent; color: inherit; font-weight: 450; position: static; white-space: normal; }
 .plc-pilot-sequence .plc-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .plc-pilot-result { border-left: 4px solid #197566; padding: 8px 12px; background: #e8f5f1; color: #194d46; }
+
+
+/* Isolated R5 technical preview. R4 styles and assignments are unchanged. */
+.plc-r5-preview .plc-r5-layout {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:16px;align-items:start}
+.plc-r5-preview .plc-r5-card {background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px;min-width:0;margin:12px 0}
+.plc-r5-preview .plc-r5-hmi {background:#30434a;border:2px solid #6e8085;border-radius:8px;padding:12px;color:#eff6f4}
+.plc-r5-preview .plc-r5-hmi-top {display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:8px}
+.plc-r5-preview .plc-r5-hmi-screen {background:#e8f4ef;border:2px solid #163b42;border-radius:4px;padding:12px;color:#173b50;min-height:180px}
+.plc-r5-preview .plc-r5-hmi-off {padding:40px 10px;text-align:center;background:#15232a;color:#c7d0d5}
+.plc-r5-preview .plc-r5-bits {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.plc-r5-preview .plc-r5-bit {display:flex;justify-content:space-between;background:#fff;border:1px solid #b4c6c3;border-radius:4px;padding:5px;font-size:12px}
+.plc-r5-preview .plc-r5-bit.active {background:#bce9c8;border-color:#51936a}
+.plc-r5-preview .plc-r5-table-wrap {overflow:auto;max-height:360px}
+.plc-r5-preview .plc-r5-status {background:#eff6f2;border-left:4px solid #177d66;padding:8px}
+@media(max-width:850px){.plc-r5-preview .plc-r5-layout{grid-template-columns:minmax(0,1fr)}}

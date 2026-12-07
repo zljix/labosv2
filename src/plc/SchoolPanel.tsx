@@ -172,7 +172,7 @@ export function SchoolDelivery<P extends VersionedPlcProject>({
       {state.locked ? (
         <>
           <p>
-            {state.baseline.model} · {state.baseline.exercise} · predani jezik {state.baseline.language} · predaja #{state.submissionId}
+            {state.baseline.model==='PLC-700-R5'?'PLC-700 R5 · ':''}{state.baseline.exercise} · predani jezik {state.baseline.language} · predaja #{state.submissionId}
           </p>
           {state.word ? (
             <a

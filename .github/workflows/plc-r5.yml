@@ -26,8 +26,13 @@ jobs:
         run: npm run test:plc
       - name: Tipovi i kompatibilnost izvornog koda
         run: npx --no-install tsc --noEmit
-      - name: Školski provjeravač R4
+      - name: Školski provjeravač R4 i R5
         run: npm run test:plc-school
+      - name: Katalog, objavljene rubrike i pokrivenost
+        run: |
+          node --import tsx scripts/build-school-catalog.ts
+          node --import tsx scripts/build-school-coverage.ts
+          node --import tsx --test verification/school-catalog.test.ts verification/school-coverage.test.ts
   plc-r5-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 18

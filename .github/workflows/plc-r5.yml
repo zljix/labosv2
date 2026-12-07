@@ -1,0 +1,29 @@
+name: PLC R5 · Regresija i razvojna jezgra
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/plc/**'
+      - 'verification/plc-*.test.ts'
+      - 'package.json'
+      - '.github/workflows/plc-r5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plc-r5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Zamrznuti R4 ugovor i R5 model
+        run: npm run test:plc
+      - name: Tipovi i kompatibilnost izvornog koda
+        run: npx --no-install tsc --noEmit
+      - name: Školski provjeravač R4
+        run: npm run test:plc-school

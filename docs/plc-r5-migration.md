@@ -21,3 +21,9 @@ R5 profil odvaja glavno napajanje, S0 i zaštitu; prikazuje I1–I8 i Q1–Q4 uz
 - R5 runtime i LAD/FBD, 100 ms za Labos; E-06 novi START i zaseban PLC10 profil.
 - KTP700, SVG iz stvarnog rasporeda, radni listovi A/B, offline i školska predaja.
 - Ne spajati dok se ne dokažu kompatibilnost i novi scenariji; ne objavljivati razvojni profil kao gotovu nastavnu verziju.
+
+## R5.2 – izolirani parser i izvršavanje (razvojni prototip)
+
+Novi verzijski parser je zaseban od aktivnog školskog parsera: R4 v1 usmjerava na zamrznuti ugovor, R5 v2 validira model, rubriku, jezik, vodove i vremenski ograničene događaje. R5 runtime koristi 100 ms i odvaja glavno napajanje, S0 i zaštitu. Analogni brojevi dostupni su za prikaz i trag, ali analogno programiranje još nije implementirano. Referentni digitalni programi PLC01–PLC05 su pripremljeni, a PLC02 dobiva R5 E-06 uvjet spremnosti za novi START. Stare R4 reference nisu promijenjene.
+
+Aktivni Labos UI, dodjele i ocjenjivanje još ne koriste R5; adapter samostalnog PLC700-program formata, novi KTP700, PLC10 i offline/školska integracija ostaju sljedeće etape. Ne interpretirati razvojni format rubrike 2 kao dovršenu rubriku.

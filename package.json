@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "node scripts/sync-release.mjs && node --import tsx scripts/build-school-coverage.ts && node --import tsx scripts/build-urs-exports.ts && node --import tsx scripts/build-plc-pilot.ts && node --import tsx scripts/build-worksheets.ts && tsc --noEmit && vite build",
     "test": "node --import tsx --test verification/project.test.ts verification/circuit.test.ts verification/plc-panel.test.ts",
-    "test:plc": "node --import tsx --test verification/plc-panel.test.ts verification/plc-pilot.test.ts verification/plc-r4-compat.test.ts verification/plc-r5-profile.test.ts",
+    "test:plc": "node --import tsx --test verification/plc-panel.test.ts verification/plc-pilot.test.ts verification/plc-r4-compat.test.ts verification/plc-r5-profile.test.ts verification/plc-r5-runtime.test.ts",
     "test:plc-school": "node scripts/build-school-grader.mjs && node --import tsx --test verification/plc-school.test.ts",
     "test:runtime": "node verification/run.mjs && node verification/stage1-runtime.mjs",
     "test:simulation": "node --import tsx --test verification/simulation.test.ts",

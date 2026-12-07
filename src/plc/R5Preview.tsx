@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useOffline } from '../platform/offline';
 import { download } from '../project/archive';
 import { PlcContext } from '../grade4/context/PlcScene';
@@ -149,8 +149,9 @@ export default function R5Preview({initial,language}:{initial:R5ExerciseId;langu
     }catch(e){setNotice((e as Error).message);}
   }
   function selectedHmi(){setHmi(true);requestAnimationFrame(()=>hmiRef.current?.scrollIntoView({block:'nearest'}));}
-  const a=p.experiments?.A?experimentTrace(p.experiments.A):undefined,b=p.experiments?.B?experimentTrace(p.experiments.B):undefined;
-  const difference=a&&b?firstR5Difference(a,b):undefined;
+  const a=useMemo(()=>p.experiments?.A?experimentTrace(p.experiments.A):undefined,[p.experiments?.A]);
+  const b=useMemo(()=>p.experiments?.B?experimentTrace(p.experiments.B):undefined,[p.experiments?.B]);
+  const difference=useMemo(()=>a&&b?firstR5Difference(a,b):undefined,[a,b]);
   const controls=session.controls,scan=session.scan;
   return <main className="plc-app plc-r5-preview">
     <h1>PLC-700 R5 · razvojni pregled</h1>

@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+// @ts-expect-error jsdom is a test-only dependency without bundled TypeScript declarations.
+import { JSDOM } from 'jsdom';
 import { jacks } from '../src/plc/legacy/r4/panel';
 import { r5Jacks, r5Addresses, initialR5Controls, rawAnalog, solveR5Circuit, validateR5Wires } from '../src/plc/profiles/r5';
 import { referenceWires } from '../src/plc/legacy/r4/exercises';
@@ -48,4 +51,14 @@ test('R5 separates coil command, open load and the protection latch', () => {
   const reset = solveR5Circuit(wires,{...controls,s0:false},command,off,true);
   assert.equal(reset.protectionTripped,false);
   assert.equal(solveR5Circuit(wires,controls,command,reset).electrical.loads.H1,true);
+});
+
+test('R5 source SVG contains the exact centres of all 76 front sockets',()=>{
+  const svg=new JSDOM(readFileSync('src/plc/panel-r5.svg','utf8'),{contentType:'image/svg+xml'}).window.document;
+  assert.equal(svg.querySelectorAll('[data-jack]').length,76);
+  for(const jack of r5Jacks){
+    const group=svg.querySelector('[data-jack="'+jack.tag+'"]');
+    assert.ok(group?.querySelector('circle[cx="'+jack.x+'"][cy="'+jack.y+'"]'),jack.tag);
+  }
+  assert.ok(svg.querySelector('#potDial0')&&svg.querySelector('#potDial1')&&svg.querySelector('#r5Hmi'));
 });

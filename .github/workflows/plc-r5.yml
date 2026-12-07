@@ -5,6 +5,7 @@ on:
     paths:
       - 'src/plc/**'
       - 'verification/plc-*.test.ts'
+      - 'verification/plc-r5-ui.test.mjs'
       - 'package.json'
       - '.github/workflows/plc-r5.yml'
   workflow_dispatch:
@@ -27,3 +28,22 @@ jobs:
         run: npx --no-install tsc --noEmit
       - name: Školski provjeravač R4
         run: npm run test:plc-school
+  plc-r5-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Izgradi lokalni paket za pregled
+        run: npm run build
+      - name: Pripremi Chromium
+        working-directory: prototypes/avr-offline/ci
+        run: |
+          npm ci
+          npx --no-install playwright install --with-deps chromium
+      - name: R5 panel, A/B, lokalna pohrana i offline povratak u R4
+        run: node --test verification/plc-r5-ui.test.mjs

@@ -62,6 +62,26 @@ document.querySelector('#record-file').onchange=async event=>{
  try{
   if(file.size>131072)throw Error('Datoteka zapisa smije imati najviše 128 KiB.');
   const record=importPilotRecord(await file.text(),options.lessons);
+  if (record.archived) {
+    const dialog = document.querySelector('#archived-pilot');
+    const list = dialog.querySelector('dl');
+    list.replaceChildren();
+    for (const [name, value] of Object.entries(record.observations)) {
+      if (value === '') continue;
+      const control = field(name);
+      const label = control?.labels?.[0];
+      const term = document.createElement('dt');
+      const detail = document.createElement('dd');
+      term.textContent = label ? Array.from(label.childNodes).filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim() : name;
+      if (typeof value === 'boolean') detail.textContent = value ? 'Da' : 'Ne';
+      else if (name === 'lesson') detail.textContent = 'Š-Z1.1 · Digitalizator';
+      else if (name === 'target') detail.textContent = 'Fizička školska postaja';
+      else detail.textContent = Array.from(control?.options ?? []).find(option => option.value === value)?.label ?? value;
+      list.append(term, detail);
+    }
+    dialog.showModal();
+    return;
+  }
   if(dirty&&!window.confirm('Uvoz će zamijeniti unesena opažanja. Najprije preuzmi nacrt ako ih želiš sačuvati. Nastaviti s uvozom?'))return;
   form.reset();
   for(const [name,value]of Object.entries(record.observations)){const field=form.elements[name];if(pilotChecks.includes(name))field.checked=value;else field.value=value;}

@@ -1,3 +1,4 @@
+import {activeAssignableUnits} from '../src/grade4/catalog';
 import {isGrade4,parseDocument,schoolDraft} from '../src/grade4/school';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,8 +30,12 @@ test('every frozen school starter opens as a new local project with its precise 
     ++count;
   }
   assert.equal(catalog.entries.filter((e:any)=>e.set==='plc-r4').length,10);
-  assert.equal(catalog.entries.filter((e:any)=>e.set==='iot2').length,104);
-  assert.equal(catalog.entries.filter((e:any)=>e.set==='us2').length,87);
+  for (const path of ['iot2','us2'] as const) {
+    const keys=catalog.entries.filter((entry:any)=>entry.set===path).map((entry:any)=>entry.key).sort();
+    assert.deepEqual(keys,activeAssignableUnits(path).map(unit=>path+'/'+unit.id).sort());
+    assert(keys.includes(path+'/Z1.3'));
+    assert(keys.includes(path+'/Z1.4'));
+  }
   const labs=catalog.entries.filter((e:{set:string})=>e.set==='urs-lv');
   assert.deepEqual(labs.map((e:{lessonId:string})=>e.lessonId),labIds);
   assert(labs.every((e:{variantTitle:string})=>e.variantTitle==='URS · P1–P3'));

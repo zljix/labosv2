@@ -22,21 +22,17 @@ test('Godišnji plan, povratak na odabir i dijelovi radne postaje', {timeout: 30
     const go = search => page.goto(root + '?' + search);
     const query = page.getByLabel('Pronađi dvosat');
     for (const path of ['iot2','us2']) {
-      const expected = lessons.filter(l => l[path] > 0).sort((a,b) => a[path]-b[path]);
+      const expected = lessons.filter(l => l[path] > 0 && l.kind !== 'postaja').sort((a,b) => a[path]-b[path]).map((l,i)=>({...l,[path]:i+1}));
       await go('putanja=' + path);
       const links = page.locator('.year-list a');
       await expect(links).toHaveCount(expected.length);
       const routes = await links.evaluateAll(items => items.map(a => a.getAttribute('href')));
       assert.deepEqual(routes, expected.map(l => '?' + new URLSearchParams(l.kind === 'plc' ?
         {plc:l.id,povratak:path} : {putanja:path,vjezba:l.id})));
-      await query.fill('s-z1.1'); // accept Croatian letters typed without diacritics
-      await expect(links).toHaveCount(1);
-      const physical = expected.find(l=>l.id === 'Š-Z1.1');
-      await expect(links).toHaveText(new RegExp(physical.id));
-      assert.equal(await links.locator('..').getAttribute('value'), String(physical[path]));
-      await page.getByLabel('Prikaži termine').selectOption('simulator');
+      await query.fill('s-z1.1');
       await expect(links).toHaveCount(0);
       await expect(page.getByRole('status')).toContainText('Nema termina');
+      await expect(page.getByLabel('Prikaži termine').locator('option[value="postaja"]')).toHaveCount(0);
       await page.getByRole('button',{name:'Prikaži sve termine'}).click();
       const sample = expected.find(l=>l.id === 'Z2.2');
       await query.fill(String(sample[path]));
@@ -68,7 +64,7 @@ test('Godišnji plan, povratak na odabir i dijelovi radne postaje', {timeout: 30
   const page = await browser.newPage({viewport:{width:390,height:844}});
   // Every non-PLC dvosat uses the shared workspace. PLC opens its own panel.
   for (const path of ['iot2','us2']) {
-    for (const lesson of lessons.filter(l => l[path] && l.kind !== 'plc')) {
+    for (const lesson of lessons.filter(l => l[path] && l.kind === 'simulator')) {
       await page.goto(root+'?'+new URLSearchParams({putanja:path,vjezba:lesson.id}), {waitUntil:'domcontentloaded'});
       const nav = page.getByRole('navigation', {name:'Dijelovi dvosata'});
       await nav.waitFor();

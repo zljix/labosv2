@@ -18,12 +18,14 @@ jobs:
       - run: npm ci
       - name: Pripremi školske predloške prije regresija
         run: node --import tsx scripts/build-school-catalog.ts
+      - name: Provjeri godišnje putanje i virtualno vrijeme N1
+        run: npm run test:putanje4
       - run: node --test verification/environment-evidence.test.mjs
       - run: npm run test:usability
       - name: Projekti, URS izvoz, školsko spremanje i završetak
         run: node --import tsx --test verification/project.test.ts verification/circuit.test.ts verification/urs.test.ts verification/lessons.test.ts verification/school-catalog.test.ts verification/school-sync.test.ts verification/school-finish-ui.test.tsx verification/school-remediation-ui.test.tsx
       - run: npm run build:pages
-      - run: node --test verification/pages.test.mjs verification/school-pilot.test.mjs
+      - run: node --test verification/pages.test.mjs verification/school-pilot.test.mjs verification/pilot.test.mjs
       - name: Root paket za zasebnu offline provjeru
         run: npm run build
       - run: npm run test:offline
@@ -37,3 +39,7 @@ jobs:
         run: |
           node --test verification/detached-views.test.mjs
           LAB_BROWSER_ENGINE=webkit node --test verification/detached-views.test.mjs
+      - name: Provjeri Z1.4 bez mreže u oba predmeta
+        run: |
+          node --test --test-name-pattern='Z1[.]4' verification/grade4-browser.test.mjs
+          LAB_BROWSER_ENGINE=webkit node --test --test-name-pattern='Z1[.]4' verification/grade4-browser.test.mjs

@@ -64,10 +64,14 @@ test('generated page exposes record recovery and all offline assets without inli
  const guide=readFileSync('public/guide.html','utf8');assert(guide.includes('ukupno '+JSON.parse(readFileSync('public/urs-catalog-summary.json','utf8')).total+' kombinacija'));assert(!guide.includes('a 33 na S3'));assert(guide.includes('id="guide-version">'+config.appVersion+'<'));
 });
 
-test('all nine classroom samples require four observed phases and retain separate outcomes and repeats',async()=>{
+test('all active classroom samples require four observed phases and retain separate outcomes and repeats',async()=>{
  const {pilotSamples,measuredSample}=await import('../public/pilot-record.mjs');
  const samples={...config,lessons:pilotSamples.map(s=>s.key)};
- assert.equal(new Set(samples.lessons).size,9);
+ assert.equal(new Set(samples.lessons).size,8);
+ assert(pilotSamples.every(sample => !sample.targets.includes('physical')));
+ const page = readFileSync('public/pilot.html','utf8');
+ assert(!page.includes('<option value="physical">'));
+ assert(!page.includes('<option value="iot2/S-Z1.1">'));
  for(const sample of pilotSamples){
    const data={...completed(),lesson:sample.key,target:sample.targets[0],reading:'12,5',execution:'37.5',independent:'40',handover:'0'};
    const record=createPilotRecord(data,samples,stamp);
@@ -83,6 +87,19 @@ test('all nine classroom samples require four observed phases and retain separat
    }
    assert.equal(measuredSample(createPilotRecord({...data,round:'repeat',revisionNote:'Dodali smo primjer.'},samples,stamp).observations).round,'repeat');
  }
+});
+
+test('archived pilot observations open for reading and stay outside active measurement totals', async()=>{
+ const {measuredSample} = await import('../public/pilot-record.mjs');
+ const observations = {...completed(), lesson:'iot2/S-Z1.1', target:'physical', reading:'10', execution:'25', independent:'45', handover:'10'};
+ const old = {format:'esp32-lab-pilot', version:4, generatedForVersion:'0.19.0', recordedAt:stamp, observations};
+ const restored = importPilotRecord(JSON.stringify(old), config.lessons);
+ assert.equal(restored.archived, true);
+ assert.equal(restored.observations.minutes, '90');
+ assert.equal(restored.observations.conclusion, observations.conclusion);
+ assert.equal(measuredSample(restored.observations), null);
+ assert.throws(() => createPilotRecord(observations, {...config, lessons:[observations.lesson]}, stamp));
+ assert.throws(() => importPilotRecord(JSON.stringify({...old, observations:{...observations, target:'nano'}}), config.lessons));
 });
 
 test('temperature plans cover both school hours and distinguish missing, zero and fractional observations',async()=>{

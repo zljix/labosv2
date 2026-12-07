@@ -1,0 +1,18 @@
+.g4 .plan-pilot {
+  display: block;
+}
+
+.g4 .plan-pilot fieldset .g4-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: end;
+}
+
+.g4 .plan-pilot .g4-fields label {
+  min-width: 0;
+}
+
+.g4 .plan-pilot select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}

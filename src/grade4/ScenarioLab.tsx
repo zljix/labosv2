@@ -1,3 +1,8 @@
+import { DoorTimerLab } from './DoorTimerLab';
+import {T1Samples} from './T1Samples';
+import {P1Workshop} from './P1Workshop';
+import { MicroComparison } from './MicroComparison';
+import { isMicroLesson } from './microComparison';
 import { FrameScene } from './context/FrameScene';
 import { useLessonScene } from './context/Scene';
 import { hasLessonContext, LessonContext } from './LessonContext';
@@ -16,6 +21,7 @@ import { useEffect, useRef, useState } from 'react';
 import { appAsset } from '../platform/assets';
 import { inSandbox } from './sandbox';
 import type { Draft } from './drafts';
+import { LockAuditWorkshop } from './LockAuditWorkshop';
 import {
   defaults,
   evaluateProbes,
@@ -309,6 +315,9 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
       <section className="g4-panel">
         <h2 id="g4-pokus" tabIndex={-1}>Simulacija</h2>
         {scene}
+        {id === 'U6.2' && d.path === 'us2' && <LockAuditWorkshop work={d.lockAudit} disabled={busy} onChange={lockAudit => change({lockAudit})}/>}
+        {sampleLesson && <T1Samples note={d.note} disabled={busy} onSave={note=>change({note})}/>}
+        {(id==='Z6.3'||id==='Z6.4') && <P1Workshop work={d.p1Work} disabled={busy} onChange={p1Work=>change({p1Work})}/>}
         {hasLessonContext(id) && <LessonContext draft={d} inputs={inputs} busy={busy} step={step} start={() => sequence(false)}/>}
         {(id === 'Z1' || field?.startsWith('Z1')) && (
           <div className="g4-touch-wrap">
@@ -452,6 +461,8 @@ export default function ScenarioLab({ draft: d, change, run, busy }: WorkProps) 
           </details>
         )}
       </section>
+      {d.path === 'us2' && id === 'U3.2' && <DoorTimerLab work={d.doorWork} disabled={busy} change={doorWork=>change({doorWork})}/>}
+      {d.path === 'us2' && isMicroLesson(id) && <MicroComparison id={id} work={d.microWork} disabled={busy} change={microWork=>change({microWork})}/>}
       <section className="g4-panel">
         <h2>Upravljački program</h2>
         <p>

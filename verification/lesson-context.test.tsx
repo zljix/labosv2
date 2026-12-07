@@ -18,6 +18,12 @@ import { isStation } from '../src/dvosati/guide';
 import { StationPanel } from '../src/dvosati/StationPanel';
 import HumidityLab from '../src/grade4/HumidityLab';
 import WebLab from '../src/grade4/WebLab';
+import {ExtensionLab} from '../src/grade4/ExtensionLab';
+import {isExtension} from '../src/grade4/extensionScenarios';
+import {PlanPilotLab} from '../src/grade4/PlanPilotLab';
+import {isPlanPilot} from '../src/grade4/planPilots';
+import {TouchBusLab} from '../src/grade4/TouchBusLab';
+import {TouchCalibrationLab} from '../src/grade4/TouchCalibrationLab';
 import ScenarioLab from '../src/grade4/ScenarioLab';
 import type { Frame } from '../src/grade4/scenarios';
 
@@ -27,7 +33,7 @@ test('Every annual slot opens its illustrated, actionable scene on the correct w
   for (const path of ['iot2', 'us2'] as const) {
     for (const l of fourthYear(path)) {
       let element;
-      if (l.kind === 'plc') {
+      if (l.kind === 'plc' && !isPlanPilot(l.id)) {
         element = (
           <PlcContext
             id={exerciseById(l.id)!.id}
@@ -52,7 +58,8 @@ test('Every annual slot opens its illustrated, actionable scene on the correct w
       } else {
         const draft = fresh(path, l.id),
           props = { draft, change: idle, run: idle, busy: false };
-        const lab = isStation(l.id) ? (
+        const lab = isPlanPilot(l.id) ? <PlanPilotLab d={draft} change={idle} disabled={false}/> :
+          isExtension(l.id) ? <ExtensionLab id={l.id} d={draft} change={idle} disabled={false}/> : l.id === 'Z1.4'  ? <TouchCalibrationLab d={draft} change={idle} disabled={false}/> : l.id==='Z1.3' ? <TouchBusLab d={draft} change={idle} disabled={false}/> : isStation(l.id) ? (
           <StationPanel d={draft} change={idle} disabled={false} />
         ) : l.id === 'Z5.3' ? (
           <HumidityLab draft={draft} change={idle} disabled={false} />
@@ -76,7 +83,7 @@ test('Every annual slot opens its illustrated, actionable scene on the correct w
       seen.add(l.id);
     }
   }
-  assert.equal(seen.size, 132);
+  assert.equal(seen.size, 139);
 });
 
 test('Artwork follows the actual program output, even when it differs from the starter', () => {

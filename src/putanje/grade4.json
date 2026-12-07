@@ -24,6 +24,30 @@
     "proof": "Skica granice i dokaz da je prvi dodir prihvaćen, a drugi izvan zone."
   },
   {
+    "id": "Z1.3",
+    "iot2": 3,
+    "us2": 25,
+    "first": "Z1",
+    "second": "Z1",
+    "outcomes": "K1, K2",
+    "kind": "simulator",
+    "title": "Zaslon prikazuje sliku, ali dodir ne stiže",
+    "task": "Sondom prati odabir zaslona i digitalizatora. Promijeni samo vod TOUCH.CS i ponovi ista tri dodira.",
+    "proof": "Sheme i tragovi A i B, tri para sirovih koordinata, prvi različiti redak i očuvan simbol."
+  },
+  {
+    "id": "Z1.4",
+    "iot2": 4,
+    "us2": 26,
+    "first": "Z1",
+    "second": "Z1",
+    "outcomes": "K1, K2",
+    "kind": "simulator",
+    "title": "Vrijedi li kalibracija i u suprotnom kutu?",
+    "task": "Ispitaj tri referentne točke, predvidi položaje dvaju kontrolnih dodira i izmjeri pogrešku. Ispravi preslikavanje osi i ponovi svih pet dodira.",
+    "proof": "Predviđanja za obje kontrolne točke, preslikavanja i tragovi A i B te usporedba najveće pogreške po osi u pikselima."
+  },
+  {
     "id": "Z2.1",
     "iot2": 6,
     "us2": 28,
@@ -1068,6 +1092,18 @@
     "proof": "Tri prijepisa i učinak svake odluke na izlaz i odgovor korisniku."
   },
   {
+    "id": "Z3.5",
+    "iot2": 15,
+    "us2": 37,
+    "first": "Z3",
+    "second": "Z3",
+    "outcomes": "K2, K4",
+    "kind": "simulator",
+    "title": "Koji krug rasvjete treba uključiti?",
+    "task": "Dopuni rječnik naredbi za dvije zone. Ispitaj potpunu i nepotpunu naredbu, pojašnjenje i odustajanje.",
+    "proof": "Rječnik, prijepisi, odgovor sustava i stanja obaju izlaza prije i poslije odluke."
+  },
+  {
     "id": "Š-Z3.3",
     "iot2": 15,
     "us2": 37,
@@ -1126,6 +1162,18 @@
     "title": "Mokra i suha referenca na stvarnom senzoru",
     "task": "Na istoj postaji utvrdi dvije kontrolirane referentne točke, ponovi mjerenje i procijeni raspršenje.",
     "proof": "Mjerna tablica i kalibracija dobivena iz vlastitih podataka."
+  },
+  {
+    "id": "Z6.6",
+    "iot2": 30,
+    "us2": 52,
+    "first": "Z6",
+    "second": "Z6",
+    "outcomes": "C2, C3",
+    "kind": "simulator",
+    "title": "Smije li zakašnjeli paket poništiti svježi prikaz?",
+    "task": "Isporuči noviji pa stariji uzorak istog čvora. Isti niz ponovi uz odabir zapisa prema vremenu mjerenja.",
+    "proof": "Označeni prvi razlaz, identifikatori i vremena mjerenja i dostave, lokalni alarm i povijest."
   },
   {
     "id": "Š-Z6.2",
@@ -1380,6 +1428,18 @@
     "proof": "Označena shema panela i popis provjerenih spojeva."
   },
   {
+    "id": "PLC12",
+    "iot2": 0,
+    "us2": 19,
+    "first": "PLC",
+    "second": "PLC",
+    "outcomes": "L1, L3",
+    "kind": "plc",
+    "title": "Koji impuls PLC uopće vidi?",
+    "task": "Pomakni impuls trajanja 40 ms u odnosu na očitanja svakih 100 ms. Na istoj vremenskoj osi označi ulaz detektora i procesnu sliku.",
+    "proof": "Usporedi očitanja u 100. ms za A, B i impuls čiji rub pada točno na uzorkovanje."
+  },
+  {
     "id": "Š-PLC.2",
     "iot2": 0,
     "us2": 19,
@@ -1438,6 +1498,18 @@
     "title": "Od plana zaštite do konfiguracije",
     "task": "Za školsku uslugu prevedi plan identiteta, uloge i povjerenja u tri provjerljive konfiguracijske stavke.",
     "proof": "Tri mjere s očekivanim rezultatom provjere."
+  },
+  {
+    "id": "U5.4",
+    "iot2": 0,
+    "us2": 57,
+    "first": "U5",
+    "second": "U5",
+    "outcomes": "S2, S4",
+    "kind": "simulator",
+    "title": "Kojemu se poslužitelju smije vjerovati?",
+    "task": "Na virtualnoj bravi usporedi ista dva zahtjeva kada se razlikuje samo ime usluge. Odvojeno ispitaj vrijeme valjanosti, korijen i ovlast čitatelja.",
+    "proof": "Prva odluka koja se razlikuje, stanje brave te odvojeni ishodi provjere identiteta i ovlasti."
   },
   {
     "id": "Š-U5.2",
@@ -1522,6 +1594,18 @@
     "title": "Izvedba ulazne grane prisutnosti",
     "task": "Ispitaj detekciju i prestanak prisutnosti odvojeno od automatike rasvjete.",
     "proof": "Dnevnik promjena ulaza i vrijeme povratka u mirovanje."
+  },
+  {
+    "id": "U8.6",
+    "iot2": 0,
+    "us2": 71,
+    "first": "U8",
+    "second": "U8",
+    "outcomes": "A1, A2",
+    "kind": "simulator",
+    "title": "Zašto rasvjeta bljesne pri dvjema istodobnim promjenama?",
+    "task": "Postavi odlazak i smračenje u isti trenutak. Promijeni redoslijed i provjeri što se događa kada regulator obrađuje obje promjene u jednom ciklusu.",
+    "proof": "Broj prijelaza i prvi suvišan prijelaz u A, oba poretka u B te vremenski razmaknuta kontrola."
   },
   {
     "id": "Š-U8.3",

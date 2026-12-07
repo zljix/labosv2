@@ -1,3 +1,4 @@
+import {freshness,sampleAge} from './p1Workshop';
 import {scenarios,type Scenario,type Inputs,type Frame} from './scenarios';
 import type {Draft} from './drafts';
 import {matchesStepInputs} from './experiments';
@@ -53,8 +54,10 @@ export function soilRow({input:u,output:o}:Frame){
   const remote=o.preglednik;
   const last=remote && typeof remote==='object'?remote.id+' · '+remote.vrijeme+' ms · '+remote.vlaga+' %':
     o.zadnjePrimljeno_ms==null?'Nema primljenog uzorka':o.zadnjePrimljeno_ms+' ms';
+  const age = sampleAge(u.vrijeme, remote?.vrijeme ?? o.zadnjePrimljeno_ms);
+  const ageLabel = age === null ? '' : ' · ' + age.toString().replace('.', ',') + ' s · ' + freshness(age);
   return [String(u.vrijeme),u.adc+' · '+u.mokro+' / '+u.suho,(o.vlagaTla_posto??'—')+' %',
-    (u.prag??25)+' % / '+on(o.lokalniAlarm),u.mreza?'dostupna':'prekinuta',last];
+    (u.prag??25)+' % / '+on(o.lokalniAlarm),u.mreza?'dostupna':'prekinuta',last+ageLabel];
 }
 export function recordedField(d:Draft,slot:'A'|'B'){
   const trial=d.experiments?.[slot],frames=(slot==='A'?d.fieldA:d.fieldB)??[];

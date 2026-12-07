@@ -1,3 +1,4 @@
+import { readPacking, type PackingWorksheet } from './packingWorksheet';
 import { course, exerciseById, type ExerciseId } from './course';
 import { referenceWires, starterProgram } from './exercises';
 import { devices, validateWires, type Wire } from './panel';
@@ -20,6 +21,7 @@ export interface Project {
   program: Program;
   prediction: Prediction;
   events: Event[];
+  packing?: PackingWorksheet;
   series?: Partial<Record<'normal' | 'interrupted', Event[]>>;
 }
 export function blankProject(exercise: ExerciseId, language: Language = 'LAD'): Project {
@@ -87,6 +89,7 @@ export function parsePlcProject(input: unknown): Project {
     prediction,
     events,
     ...(series ? { series } : {}),
+    ...(exercise === 'PLC10' && p.packing !== undefined && {packing:readPacking(p.packing)}),
   };
 }
 function checkEvents(events: Event[]) {

@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {exchange,exchangeSummary,restColumns,type RestRow} from './restEvidence';
 
-export function RestHistory({rows}:{rows:RestRow[]}){
+export function RestHistory({rows,onGet,disabled}:{rows:RestRow[];onGet?:(id:string)=>void;disabled?:boolean}){
   const [picked,setPicked]=useState<number|null>(null);
   const index=picked!==null && picked<rows.length?picked:rows.length-1;
   const active=rows[index];
@@ -22,6 +22,8 @@ export function RestHistory({rows}:{rows:RestRow[]}){
         <p>{message.request}</p>{message.body?<pre>{JSON.stringify(message.body,null,2)}</pre>:<p>ID uzorka nalazi se u putanji. Zahtjev GET nema tijelo.</p>}
       </section>
       <section><h4>Odgovor poslužitelja</h4><p>HTTP {active.status} · nakon ovog zahtjeva pohranjeno {active.count}</p>
+        {message.location && <><p><code>Location: {message.location}</code></p>
+          {onGet && <button type="button" disabled={disabled} onClick={()=>onGet(active.id)}>Dohvati zapis s adrese iz zaglavlja Location</button>}</>}
         <pre>{JSON.stringify(message.response,null,2)}</pre>
       </section>
     </div>

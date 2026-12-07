@@ -18,13 +18,13 @@ test('all regular simulated lessons open the matching school starter and rubric'
   const rows=schoolYearCoverage(entries);
   for(const path of ['iot2','us2'] as const){
     const lessons=fourthYear(path).filter(l=>l.kind!=='postaja');
-    assert.equal(lessons.length,path==='iot2'?57:42);
-    assert.deepEqual(lessons.filter(l=>l.kind==='plc').map(l=>l.id),path==='iot2'?[]:plcRequired);
+    assert.equal(lessons.length,path==='iot2'?61:49);
+    assert.deepEqual(lessons.filter(l=>l.kind==='plc').map(l=>l.id),path==='iot2'?[]:[...plcRequired,'PLC12']);
     for(const l of lessons){
-      const key=(l.kind==='plc'?'plc-r4':path)+'/'+l.id;
+      const key=(l.kind==='plc'&&l.id!=='PLC12'?'plc-r4':path)+'/'+l.id;
       const entry=entries.find((e:any)=>e.key===key);
       assert(rows.some(r=>r[11]===key&&r[10]==='Zasebna dodjela'));
-      if(l.kind==='plc'){assert(entry.targets.includes('plc-choice'));continue;}
+      if(l.kind==='plc'&&l.id!=='PLC12'){assert(entry.targets.includes('plc-choice'));continue;}
       assert.equal(entry.minutes,90);
       const d=schoolDraft(JSON.parse(readFileSync('.build/school-catalog/'+entry.templates.postaja4,'utf8')));
       assert.equal(d.path,path);assert.equal(d.unit,l.id);
@@ -216,4 +216,86 @@ test('US 2 grades both executed runs for each embedded-systems practicum',async(
     if(points!==10)failures.push(id+' '+points+'/10');
   }
   assert.deepEqual(failures,[]);
+});
+
+test('Z1.3 replays both subject-specific touch traces and ignores copied conclusions and stale wiring',async()=>{
+  const {wiring,touchInputs,runTouchBus,busRow}=await import('../src/grade4/touchBus');
+  for(const path of ['iot2','us2'] as const){
+    const d=fresh(path,'Z1.3'),inputs=touchInputs(path);
+    assert.equal(await scoreDraft(d),0);
+    d.inputs.prediction='izostaje';
+    d.frames=runTouchBus(d.source,inputs);d.experiments={A:capture(d)};
+    assert.equal(await scoreDraft(d),2);
+    d.source=wiring(6);d.frames=runTouchBus(d.source,inputs);d.experiments.B=capture(d);
+    d.inputs.firstMs='2000';d.inputs.pair=busRow(d.frames[1])[4];
+    assert.equal(await scoreDraft(schoolDraft(documentOf(d,'test'))),10);
+    assert(d.experiments.B.kind==="koraci");
+    d.experiments.B.inputs[1]={...inputs[1],x:0};
+    assert.equal(await scoreDraft(d),2);
+  }
+});
+
+test('Z1.4 replays subject-specific calibration and grades partial, copied and stale evidence', async () => {
+  const {calibrationInputs, initialMapping, mappingSource, runCalibration} = await import('../src/grade4/touchCalibration');
+  const {withinCalibrationTolerance} = await import('../school/grader/touch-calibration');
+  assert(withinCalibrationTolerance(-2, 2));
+  assert(!withinCalibrationTolerance(3, 0));
+  assert(!withinCalibrationTolerance(0, -3));
+
+  for (const path of ['iot2', 'us2'] as const) {
+    const d = fresh(path, 'Z1.4');
+    const inputs = calibrationInputs(path);
+    const score = () => scoreDraft(d);
+    assert.equal(d.source, initialMapping);
+    assert.equal(await score(), 0);
+
+    d.frames = runCalibration(path, d.source, inputs);
+    d.experiments = {A: capture(d)};
+    assert.equal(await score(), 1);
+    // Reasonable but incorrect predictions are still recorded as hypotheses.
+    d.inputs.prediction1 = '1, 1';
+    d.inputs.prediction2 = '240, 2';
+    assert.equal(await score(), 1);
+    d.inputs.prediction2 = '2, 2';
+    d.inputs.maxA = path === 'iot2' ? '209' : '275';
+    d.inputs.maxB = '0';
+    d.inputs.maxPoint = path === 'iot2' ? 'K2' : 'K1';
+    d.fieldB = d.frames.map(f => ({input: f.input, output: {...f.output, dx: 0, dy: 0}}));
+    d.experiments.B = capture(d); // identical snapshot, with a forged displayed trace
+    assert.equal(await score(), 2);
+
+    d.source = mappingSource({swap: false, flipX: path === 'us2', flipY: path === 'iot2'});
+    d.frames = runCalibration(path, d.source, inputs);
+    d.experiments.B = capture(d);
+    // Both runs, predictions and the initial evidence row are valid, but the wrong axis was inverted.
+    assert.equal(await score(), 4);
+
+    d.source = mappingSource({swap: false, flipX: path === 'iot2', flipY: path === 'us2'});
+    d.frames = runCalibration(path, d.source, inputs);
+    d.fieldB = d.frames;
+    d.experiments.B = capture(d);
+    assert.equal(await scoreDraft(schoolDraft(documentOf(d, 'calibration-test'))), 10);
+    d.inputs.maxB = '';
+    assert.equal(await score(), 9);
+    d.inputs.maxB = '0';
+    d.inputs.maxPoint = path === 'iot2' ? 'K1' : 'K2';
+    assert.equal(await score(), 9);
+    d.inputs.maxPoint = path === 'iot2' ? 'K2' : 'K1';
+
+    const corrected = d.source;
+    d.source = initialMapping;
+    assert.equal(await score(), 2);
+    d.source = corrected;
+    assert(d.experiments.B.kind === 'koraci');
+    const snapshot = d.experiments.B;
+    d.experiments.B = {...snapshot, inputs: inputs.slice(0, 3)};
+    assert.equal(await score(), 2);
+    d.experiments.B = {...snapshot, inputs: calibrationInputs(path === 'iot2' ? 'us2' : 'iot2')};
+    assert.equal(await score(), 2);
+    d.experiments.B = {...snapshot, inputs: inputs.map((input, i) => i === 4 ? {...input, x: 190} : input)};
+    assert.equal(await score(), 2);
+    d.experiments.B = snapshot;
+    delete d.experiments.A;
+    assert.equal(await score(), 0);
+  }
 });

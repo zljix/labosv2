@@ -3,9 +3,9 @@
   "version": 1,
   "sourceVersion": "0.19.0-beta.19",
   "totals": {
-    "exercises": 432,
-    "combinations": 796,
-    "supported": 796
+    "exercises": 380,
+    "combinations": 744,
+    "supported": 744
   },
   "collections": [
     {
@@ -15381,151 +15381,149 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-Z1.1",
-      "variantTitle": "Digitalizator i zaslon na postaji",
-      "taskKey": "iot2/S-Z1.1",
+      "code": "Z1.3",
+      "variantTitle": "Zaslon prikazuje sliku, ali dodir ne stiže",
+      "taskKey": "iot2/Z1.3",
       "target": "postaja4",
       "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z1.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "iot2/Z1.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (sirovi ADC kod).",
-        "Raspon X (najveći X − najmanji X) prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Shema, fotografija sklopa i tri para sirovih koordinata.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Predviđanje primitka prvog dodira uz početni pokus.",
+        "Izvršiva početna shema i zadana tri dodira.",
+        "Tri odgovarajuća para koordinata i kontrolni dodir.",
+        "Simbol na zaslonu ostaje ispravan u oba pokusa.",
+        "Promijenjen je samo vod TOUCH.CS.",
+        "Pokus B ponavlja se sa završnom shemom.",
+        "Točno očitan prvi primljeni par u B uz izostanak para u A.",
+        "Točno označen prvi različiti redak vremenske osi."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-iot2-S-Z1.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z1.1 · Digitalizator i zaslon na postaji",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "N2-iot2-Z1.3@1",
+        "checkerVersion": "29C.1",
+        "title": "Z1.3 · Zaslon prikazuje sliku, ali dodir ne stiže",
+        "instructions": "Predaj sheme i vremenske tragove za početni i popravljeni spoj.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (sirovi ADC kod).",
-            "maxPoints": 2
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđanje primitka prvog dodira uz početni pokus."
           },
           {
-            "id": "izracun",
-            "description": "Raspon X (najveći X − najmanji X) prema predanoj tablici.",
-            "maxPoints": 2
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Izvršiva početna shema i zadana tri dodira."
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Shema, fotografija sklopa i tri para sirovih koordinata.",
-            "maxPoints": 4
+            "id": "dodiri",
+            "maxPoints": 2,
+            "description": "Tri odgovarajuća para koordinata i kontrolni dodir."
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
+            "id": "simbol",
+            "maxPoints": 2,
+            "description": "Simbol na zaslonu ostaje ispravan u oba pokusa."
+          },
+          {
+            "id": "vod",
+            "maxPoints": 1,
+            "description": "Promijenjen je samo vod TOUCH.CS."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "Pokus B ponavlja se sa završnom shemom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Točno očitan prvi primljeni par u B uz izostanak para u A."
+          },
+          {
+            "id": "vrijeme",
+            "maxPoints": 1,
+            "description": "Točno označen prvi različiti redak vremenske osi."
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/year-school-29c.test.ts"
       }
     },
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-Z1.2",
-      "variantTitle": "Usklađivanje prikaza i fizičkog dodira",
-      "taskKey": "iot2/S-Z1.2",
+      "code": "Z1.4",
+      "variantTitle": "Vrijedi li kalibracija i u suprotnom kutu?",
+      "taskKey": "iot2/Z1.4",
       "target": "postaja4",
       "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z1.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "iot2/Z1.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (px).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tablica očekivanih i izmjerenih položaja s najvećim odstupanjem.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Upisana su predviđanja položaja piksela za oba kontrolna dodira u pokusu A.",
+        "Početno preslikavanje ponavlja svih pet zadanih dodira.",
+        "Odstupanje na obje kontrolne točke i dodatnom kontrolnom dodiru iznosi najviše 2 px po osi.",
+        "Tri referentne točke zadržavaju ispravnu međusobnu orijentaciju po objema osima.",
+        "Između A i B promijenjen je samo smjer obrnute osi.",
+        "Pokus B ponavlja istih pet dodira iz predane završne postavke.",
+        "Točno su očitane najveće apsolutne pogreške po osi na kontrolnim točkama u A i B.",
+        "Odabrana je kontrolna točka koja dokazuje najveću pogrešku u pokusu A."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-iot2-S-Z1.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z1.2 · Usklađivanje prikaza i fizičkog dodira",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "N2-iot2-Z1.4@1",
+        "checkerVersion": "29C.1",
+        "title": "Z1.4 · Vrijedi li kalibracija i u suprotnom kutu?",
+        "instructions": "Zabilježi početno i ispravljeno preslikavanje istih pet dodira. Predaj oba traga, najveće pogreške po osi i kontrolnu točku koja potvrđuje početnu pogrešku.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (px).",
-            "maxPoints": 2
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Upisana su predviđanja položaja piksela za oba kontrolna dodira u pokusu A."
           },
           {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početno preslikavanje ponavlja svih pet zadanih dodira."
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tablica očekivanih i izmjerenih položaja s najvećim odstupanjem.",
-            "maxPoints": 4
+            "id": "kontrola",
+            "maxPoints": 2,
+            "description": "Odstupanje na obje kontrolne točke i dodatnom kontrolnom dodiru iznosi najviše 2 px po osi."
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
+            "id": "orijentacija",
+            "maxPoints": 2,
+            "description": "Tri referentne točke zadržavaju ispravnu međusobnu orijentaciju po objema osima."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Između A i B promijenjen je samo smjer obrnute osi."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "Pokus B ponavlja istih pet dodira iz predane završne postavke."
+          },
+          {
+            "id": "pogreske",
+            "maxPoints": 1,
+            "description": "Točno su očitane najveće apsolutne pogreške po osi na kontrolnim točkama u A i B."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabrana je kontrolna točka koja dokazuje najveću pogrešku u pokusu A."
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-Z1.3",
-      "variantTitle": "Prihvat upravljanja rasvjetom dodirom",
-      "taskKey": "iot2/S-Z1.3",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z1.3/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Praktična demonstracija i tri opažanja potvrđena na postaji.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-Z1.3@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z1.3 · Prihvat upravljanja rasvjetom dodirom",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Praktična demonstracija i tri opažanja potvrđena na postaji.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/year-school-29c.test.ts"
       }
     },
     {
@@ -15681,106 +15679,6 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-Z2.1",
-      "variantTitle": "Uzorci iz stvarne okoline",
-      "taskKey": "iot2/S-Z2.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z2.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Datoteka mjerenja s vremenima, jedinicama i intervalom.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-Z2.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z2.1 · Uzorci iz stvarne okoline",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Datoteka mjerenja s vremenima, jedinicama i intervalom.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-Z2.2",
-      "variantTitle": "Provjera grafa na računalu",
-      "taskKey": "iot2/S-Z2.2",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z2.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Označeni graf i zaključak koji se može provjeriti u izvornom nizu.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-Z2.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z2.2 · Provjera grafa na računalu",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Označeni graf i zaključak koji se može provjeriti u izvornom nizu.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
       "code": "Z3.1",
       "variantTitle": "Od prijepisa do namjere",
       "taskKey": "iot2/Z3.1",
@@ -15881,151 +15779,57 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-Z3.1",
-      "variantTitle": "Snimanje govornih naredbi vlastitim glasom",
-      "taskKey": "iot2/S-Z3.1",
+      "code": "Z3.5",
+      "variantTitle": "Koji krug rasvjete treba uključiti?",
+      "taskKey": "iot2/Z3.5",
       "target": "postaja4",
       "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z3.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "iot2/Z3.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tablica izgovorenih i prepoznatih riječi uz uvjete pokusa.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Pokus A može se ponoviti iz zadanog početnog stanja.",
+        "Nakon potpune naredbe mijenja se samo odabrani krug.",
+        "Dvosmislena naredba čeka pojašnjenje, a odustajanje ne pomiče izlaze.",
+        "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+        "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-iot2-S-Z3.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z3.1 · Snimanje govornih naredbi vlastitim glasom",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "US2-R1-iot2-Z3.5@1",
+        "checkerVersion": "US2-R1.1",
+        "title": "Z3.5 · Koji krug rasvjete treba uključiti?",
+        "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
+            "id": "pokus-a",
+            "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
             "maxPoints": 2
           },
           {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
+            "id": "ishod-1",
+            "description": "Nakon potpune naredbe mijenja se samo odabrani krug.",
             "maxPoints": 2
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tablica izgovorenih i prepoznatih riječi uz uvjete pokusa.",
-            "maxPoints": 4
+            "id": "ishod-2",
+            "description": "Dvosmislena naredba čeka pojašnjenje, a odustajanje ne pomiče izlaze.",
+            "maxPoints": 2
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
+            "id": "pokus-b",
+            "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "usporedba",
+            "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
             "maxPoints": 2
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-Z3.2",
-      "variantTitle": "Razumljiv odgovor govornog sučelja",
-      "taskKey": "iot2/S-Z3.2",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z3.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri prijepisa i učinak svake odluke na izlaz i odgovor korisniku.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-Z3.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z3.2 · Razumljiv odgovor govornog sučelja",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri prijepisa i učinak svake odluke na izlaz i odgovor korisniku.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-Z3.3",
-      "variantTitle": "Pojedinačna demonstracija govornog upravljanja",
-      "taskKey": "iot2/S-Z3.3",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z3.3/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Nastavnička potvrda demonstracije i učenikovo objašnjenje ponovljenog pokušaja.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-Z3.3@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z3.3 · Pojedinačna demonstracija govornog upravljanja",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Nastavnička potvrda demonstracije i učenikovo objašnjenje ponovljenog pokušaja.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/us2-workshop-grading.test.ts"
       }
     },
     {
@@ -16126,156 +15930,6 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-Z4.1",
-      "variantTitle": "Provjera veze raspoloživom opremom",
-      "taskKey": "iot2/S-Z4.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z4.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Rezultati dvaju stvarnih pokusa prijenosa i označene tehnologije za koje postoji samo model.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-Z4.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z4.1 · Provjera veze raspoloživom opremom",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Rezultati dvaju stvarnih pokusa prijenosa i označene tehnologije za koje postoji samo model.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-Z5.1",
-      "variantTitle": "Čvor i lokalna REST usluga",
-      "taskKey": "iot2/S-Z5.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z5.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapis pristupa usluzi i pripadna dva retka senzora.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-Z5.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z5.1 · Čvor i lokalna REST usluga",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapis pristupa usluzi i pripadna dva retka senzora.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-Z5.2",
-      "variantTitle": "Neovisni preglednik na lokalnoj mreži",
-      "taskKey": "iot2/S-Z5.2",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z5.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (HTTP status).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Klijentski zahtjev i odgovor povezani sa stvarnim zapisom postaje.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-Z5.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z5.2 · Neovisni preglednik na lokalnoj mreži",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (HTTP status).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Klijentski zahtjev i odgovor povezani sa stvarnim zapisom postaje.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
       }
     },
     {
@@ -16481,101 +16135,57 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-Z6.1",
-      "variantTitle": "Mokra i suha referenca na stvarnom senzoru",
-      "taskKey": "iot2/S-Z6.1",
+      "code": "Z6.6",
+      "variantTitle": "Smije li zakašnjeli paket poništiti svježi prikaz?",
+      "taskKey": "iot2/Z6.6",
       "target": "postaja4",
       "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z6.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "iot2/Z6.6/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ADC kod).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Mjerna tablica i kalibracija dobivena iz vlastitih podataka.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Pokus A može se ponoviti iz zadanog početnog stanja.",
+        "Na tragu razlikuje vrijeme mjerenja od vremena dostave i očitava prikazani uzorak.",
+        "Provjerava broj sačuvanih zapisa i osvježavanje pokazivača nakon dolaska novijeg uzorka.",
+        "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+        "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-iot2-S-Z6.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z6.1 · Mokra i suha referenca na stvarnom senzoru",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "US2-R1-iot2-Z6.6@1",
+        "checkerVersion": "US2-R1.1",
+        "title": "Z6.6 · Smije li zakašnjeli paket poništiti svježi prikaz?",
+        "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ADC kod).",
+            "id": "pokus-a",
+            "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
             "maxPoints": 2
           },
           {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
+            "id": "ishod-1",
+            "description": "Na tragu razlikuje vrijeme mjerenja od vremena dostave i očitava prikazani uzorak.",
             "maxPoints": 2
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Mjerna tablica i kalibracija dobivena iz vlastitih podataka.",
-            "maxPoints": 4
+            "id": "ishod-2",
+            "description": "Provjerava broj sačuvanih zapisa i osvježavanje pokazivača nakon dolaska novijeg uzorka.",
+            "maxPoints": 2
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
+            "id": "pokus-b",
+            "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "usporedba",
+            "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
             "maxPoints": 2
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-Z6.2",
-      "variantTitle": "Demonstracija lokalnog rada pri prekidu prijenosa",
-      "taskKey": "iot2/S-Z6.2",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-Z6.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Potvrda nastavnika o lokalnom izlazu i identifikator prvog novog mjerenja.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-Z6.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z6.2 · Demonstracija lokalnog rada pri prekidu prijenosa",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Potvrda nastavnika o lokalnom izlazu i identifikator prvog novog mjerenja.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/us2-workshop-grading.test.ts"
       }
     },
     {
@@ -16831,56 +16441,6 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-I2.1",
-      "variantTitle": "Ključevi u stvarnoj projektnoj bazi",
-      "taskKey": "iot2/S-I2.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I2.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Projekt, prikaz sheme i rezultat valjanog i odbijenog upisa.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I2.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I2.1 · Ključevi u stvarnoj projektnoj bazi",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Projekt, prikaz sheme i rezultat valjanog i odbijenog upisa.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
       "code": "I3.1",
       "variantTitle": "Upis serije preko repozitorija",
       "taskKey": "iot2/I3.1",
@@ -17081,56 +16641,6 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-I3.1",
-      "variantTitle": "Ponovljivi upiti nad školskom bazom",
-      "taskKey": "iot2/S-I3.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I3.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Podatkovni skup i dva ponovljiva upita s očekivanim ID-ovima.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I3.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I3.1 · Ponovljivi upiti nad školskom bazom",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Podatkovni skup i dva ponovljiva upita s očekivanim ID-ovima.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
       "code": "I4.1",
       "variantTitle": "Plan migracije modela s podacima",
       "taskKey": "iot2/I4.1",
@@ -17226,56 +16736,6 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-I4.1",
-      "variantTitle": "Preživljava li provjereni upit migraciju?",
-      "taskKey": "iot2/S-I4.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I4.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ID).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapis migracije i isti skup izvornih ID-ova prije i poslije promjene.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I4.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I4.1 · Preživljava li provjereni upit migraciju?",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ID).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapis migracije i isti skup izvornih ID-ova prije i poslije promjene.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
       }
     },
     {
@@ -17431,56 +16891,6 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-I5.1",
-      "variantTitle": "Praktični prihvat ORM projekta",
-      "taskKey": "iot2/S-I5.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I5.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ID).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Predana baza i ponovljena provjera s očuvanim usporednim retkom.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I5.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I5.1 · Praktični prihvat ORM projekta",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ID).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Predana baza i ponovljena provjera s očuvanim usporednim retkom.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
       "code": "I6.1",
       "variantTitle": "Zahtjev s brojem koji API može spremiti",
       "taskKey": "iot2/I6.1",
@@ -17576,56 +16986,6 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-I6.1",
-      "variantTitle": "Pokretanje vlastite usluge na školskom poslužitelju",
-      "taskKey": "iot2/S-I6.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I6.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (HTTP status).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izvor i dva stvarna para zahtjev–odgovor iz školske usluge.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I6.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I6.1 · Pokretanje vlastite usluge na školskom poslužitelju",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (HTTP status).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izvor i dva stvarna para zahtjev–odgovor iz školske usluge.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
       }
     },
     {
@@ -17831,56 +17191,6 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-I7.1",
-      "variantTitle": "Četiri metode iz vanjskog klijenta",
-      "taskKey": "iot2/S-I7.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I7.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (HTTP status).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapis metoda i završni dohvat već obrisanog ID-a.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I7.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I7.1 · Četiri metode iz vanjskog klijenta",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (HTTP status).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapis metoda i završni dohvat već obrisanog ID-a.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
       "code": "I8.1",
       "variantTitle": "Tipovi i obvezna polja ugovora",
       "taskKey": "iot2/I8.1",
@@ -18081,56 +17391,6 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-I8.1",
-      "variantTitle": "Ugovor API-ja na ispitnom skupu",
-      "taskKey": "iot2/S-I8.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I8.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Popis početnih očekivanja i stvarnih statusa te broj upisanih redaka.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I8.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I8.1 · Ugovor API-ja na ispitnom skupu",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Popis početnih očekivanja i stvarnih statusa te broj upisanih redaka.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
       "code": "I9.1",
       "variantTitle": "Nova putanja za vlagu",
       "taskKey": "iot2/I9.1",
@@ -18281,106 +17541,6 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-I9.1",
-      "variantTitle": "Novi resurs za drugi tip senzora",
-      "taskKey": "iot2/S-I9.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I9.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izvor izmjene i odvojeni dohvat temperature i vlage.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I9.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I9.1 · Novi resurs za drugi tip senzora",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izvor izmjene i odvojeni dohvat temperature i vlage.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-I9.2",
-      "variantTitle": "Obrana javnog sučelja",
-      "taskKey": "iot2/S-I9.2",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I9.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (HTTP status).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Individualna demonstracija i dva stara slučaja koja i dalje prolaze.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I9.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I9.2 · Obrana javnog sučelja",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (HTTP status).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Individualna demonstracija i dva stara slučaja koja i dalje prolaze.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
       "code": "I10.1",
       "variantTitle": "Prvi upis iz API-ja u trajnu bazu",
       "taskKey": "iot2/I10.1",
@@ -18476,56 +17636,6 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-I10.1",
-      "variantTitle": "Usluga s trajnom školskom bazom",
-      "taskKey": "iot2/S-I10.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I10.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ID).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Konfiguracija bez pristupnih tajni i potvrđeni zapis nakon pokretanja.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I10.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I10.1 · Usluga s trajnom školskom bazom",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ID).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Konfiguracija bez pristupnih tajni i potvrđeni zapis nakon pokretanja.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
       }
     },
     {
@@ -18681,56 +17791,6 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-I11.1",
-      "variantTitle": "Javna i interna polja na dva klijenta",
-      "taskKey": "iot2/S-I11.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I11.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Dva odgovora i prikaz pripadnog internog retka s izdvojenim javnim poljima.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I11.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I11.1 · Javna i interna polja na dva klijenta",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Dva odgovora i prikaz pripadnog internog retka s izdvojenim javnim poljima.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
       "code": "I12.1",
       "variantTitle": "Jedan objekt ili niz u JSON-u?",
       "taskKey": "iot2/I12.1",
@@ -18876,56 +17936,6 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-I12.1",
-      "variantTitle": "Mogu li se filtrirani podaci ponovno dobiti nakon restarta?",
-      "taskKey": "iot2/S-I12.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I12.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Trajni ID-ovi i jednak rezultat vremenskog filtra iz nove sesije.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I12.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I12.1 · Mogu li se filtrirani podaci ponovno dobiti nakon restarta?",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Trajni ID-ovi i jednak rezultat vremenskog filtra iz nove sesije.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
       }
     },
     {
@@ -19081,56 +18091,6 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
-      "code": "Š-I13.1",
-      "variantTitle": "Provjera validacije uz stvarni upis",
-      "taskKey": "iot2/S-I13.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I13.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapis statusa i stvarni broj redaka uz svaki pokušaj.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I13.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I13.1 · Provjera validacije uz stvarni upis",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapis statusa i stvarni broj redaka uz svaki pokušaj.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
       "code": "I14.1",
       "variantTitle": "Dva čvora i jedna trajna postaja",
       "taskKey": "iot2/I14.1",
@@ -19226,56 +18186,6 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
-      }
-    },
-    {
-      "family": "iot2",
-      "familyTitle": "Internet stvari 2",
-      "code": "Š-I14.1",
-      "variantTitle": "Pojedinačna primopredaja projekta plastenika",
-      "taskKey": "iot2/S-I14.1",
-      "target": "postaja4",
-      "lessonTitle": "Internet stvari 2",
-      "id": "iot2/S-I14.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ID).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Verzija izvora, shema, ponovljiv postupak i potvrda praktične demonstracije.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-iot2-S-I14.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-I14.1 · Pojedinačna primopredaja projekta plastenika",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ID).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Verzija izvora, shema, ponovljiv postupak i potvrda praktične demonstracije.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
       }
     },
     {
@@ -20481,106 +19391,6 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U1.1",
-      "variantTitle": "Stvarni analogni ulaz i referenca",
-      "taskKey": "us2/S-U1.1",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U1.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (V).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri para vrijednosti s naponima, rasponom i mjernim mjestom.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U1.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U1.1 · Stvarni analogni ulaz i referenca",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (V).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri para vrijednosti s naponima, rasponom i mjernim mjestom.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U1.2",
-      "variantTitle": "Provjera ograničenog izlaza",
-      "taskKey": "us2/S-U1.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U1.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izvor i tablica fizički opaženog izlaza na rubovima.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U1.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U1.2 · Provjera ograničenog izlaza",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izvor i tablica fizički opaženog izlaza na rubovima.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
       "code": "U2.1",
       "variantTitle": "Koliko ima stvarnih pritisaka?",
       "taskKey": "us2/U2.1",
@@ -20676,56 +19486,6 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U2.1",
-      "variantTitle": "Stvarno tipkalo i broj stvarnih pritisaka",
-      "taskKey": "us2/S-U2.1",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U2.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Broj pritisaka i vremenski tragovi prije i poslije podešavanja.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U2.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U2.1 · Stvarno tipkalo i broj stvarnih pritisaka",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Broj pritisaka i vremenski tragovi prije i poslije podešavanja.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
       }
     },
     {
@@ -20831,351 +19591,57 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U3.1",
-      "variantTitle": "Izrada postaje za kontrolu pristupa",
-      "taskKey": "us2/S-U3.1",
+      "code": "PLC12",
+      "variantTitle": "Koji impuls PLC uopće vidi?",
+      "taskKey": "us2/PLC12",
       "target": "postaja4",
       "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U3.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "us2/PLC12/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (°).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Shema i mjerena ili opažena stanja uz dvije različite dozvole.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Pokus A može se ponoviti iz zadanog početnog stanja.",
+        "Prepoznaje da impuls od 30 do 70 ms nije očitan ni u jednom od triju ciklusa.",
+        "Predviđa očitanje pomaknutog i rubnog impulsa te provjerava zadržavanje do resetiranja.",
+        "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+        "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-us2-S-U3.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U3.1 · Izrada postaje za kontrolu pristupa",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "US2-R1-us2-PLC12@1",
+        "checkerVersion": "US2-R1.1",
+        "title": "PLC12 · Koji impuls PLC uopće vidi?",
+        "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (°).",
+            "id": "pokus-a",
+            "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
             "maxPoints": 2
           },
           {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
+            "id": "ishod-1",
+            "description": "Prepoznaje da impuls od 30 do 70 ms nije očitan ni u jednom od triju ciklusa.",
             "maxPoints": 2
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Shema i mjerena ili opažena stanja uz dvije različite dozvole.",
-            "maxPoints": 4
+            "id": "ishod-2",
+            "description": "Predviđa očitanje pomaknutog i rubnog impulsa te provjerava zadržavanje do resetiranja.",
+            "maxPoints": 2
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
+            "id": "pokus-b",
+            "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "usporedba",
+            "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
             "maxPoints": 2
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U3.2",
-      "variantTitle": "Demonstracija isteka dozvole",
-      "taskKey": "us2/S-U3.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U3.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ms).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izmjereno vrijeme, položaj izlaza i potvrda nastavnika.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U3.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U3.2 · Demonstracija isteka dozvole",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ms).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izmjereno vrijeme, položaj izlaza i potvrda nastavnika.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-PLC.1",
-      "variantTitle": "Prepoznavanje sklopa i kontrola spojeva",
-      "taskKey": "us2/S-PLC.1",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-PLC.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Označena shema panela i popis provjerenih spojeva.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-PLC.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-PLC.1 · Prepoznavanje sklopa i kontrola spojeva",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Označena shema panela i popis provjerenih spojeva.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-PLC.2",
-      "variantTitle": "Ulaz, izlaz i ciklus na panelu",
-      "taskKey": "us2/S-PLC.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-PLC.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri opažena stanja i bilješka o podudarnosti sa simulacijom.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-PLC.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-PLC.2 · Ulaz, izlaz i ciklus na panelu",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri opažena stanja i bilješka o podudarnosti sa simulacijom.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-PLC.3",
-      "variantTitle": "Vremenski član i brojilo na panelu",
-      "taskKey": "us2/S-PLC.3",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-PLC.3/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ms).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izmjereno kašnjenje i brojanje za dogovoreni niz.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-PLC.3@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-PLC.3 · Vremenski član i brojilo na panelu",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ms).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izmjereno kašnjenje i brojanje za dogovoreni niz.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-PLC.4",
-      "variantTitle": "Puštanje sekvencije u rad",
-      "taskKey": "us2/S-PLC.4",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-PLC.4/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Kontrolna tablica s opaženim izlazima i uvjetima prijelaza.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-PLC.4@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-PLC.4 · Puštanje sekvencije u rad",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Kontrolna tablica s opaženim izlazima i uvjetima prijelaza.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-PLC.5",
-      "variantTitle": "Samostalni prihvat fizičkog PLC panela",
-      "taskKey": "us2/S-PLC.5",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-PLC.5/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izvor u odabranom jeziku, zapisnik i potvrda samostalne izvedbe.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-PLC.5@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-PLC.5 · Samostalni prihvat fizičkog PLC panela",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izvor u odabranom jeziku, zapisnik i potvrda samostalne izvedbe.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/us2-workshop-grading.test.ts"
       }
     },
     {
@@ -21281,151 +19747,149 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z1.1",
-      "variantTitle": "Digitalizator i zaslon na postaji",
-      "taskKey": "us2/S-Z1.1",
+      "code": "Z1.3",
+      "variantTitle": "Zaslon prikazuje sliku, ali dodir ne stiže",
+      "taskKey": "us2/Z1.3",
       "target": "postaja4",
       "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z1.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "us2/Z1.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (sirovi ADC kod).",
-        "Raspon X (najveći X − najmanji X) prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Shema, fotografija sklopa i tri para sirovih koordinata.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Predviđanje primitka prvog dodira uz početni pokus.",
+        "Izvršiva početna shema i zadana tri dodira.",
+        "Tri odgovarajuća para koordinata i kontrolni dodir.",
+        "Simbol na zaslonu ostaje ispravan u oba pokusa.",
+        "Promijenjen je samo vod TOUCH.CS.",
+        "Pokus B ponavlja se sa završnom shemom.",
+        "Točno očitan prvi primljeni par u B uz izostanak para u A.",
+        "Točno označen prvi različiti redak vremenske osi."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-us2-S-Z1.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z1.1 · Digitalizator i zaslon na postaji",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "N2-us2-Z1.3@1",
+        "checkerVersion": "29C.1",
+        "title": "Z1.3 · Zaslon prikazuje sliku, ali dodir ne stiže",
+        "instructions": "Predaj sheme i vremenske tragove za početni i popravljeni spoj.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (sirovi ADC kod).",
-            "maxPoints": 2
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđanje primitka prvog dodira uz početni pokus."
           },
           {
-            "id": "izracun",
-            "description": "Raspon X (najveći X − najmanji X) prema predanoj tablici.",
-            "maxPoints": 2
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Izvršiva početna shema i zadana tri dodira."
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Shema, fotografija sklopa i tri para sirovih koordinata.",
-            "maxPoints": 4
+            "id": "dodiri",
+            "maxPoints": 2,
+            "description": "Tri odgovarajuća para koordinata i kontrolni dodir."
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
+            "id": "simbol",
+            "maxPoints": 2,
+            "description": "Simbol na zaslonu ostaje ispravan u oba pokusa."
+          },
+          {
+            "id": "vod",
+            "maxPoints": 1,
+            "description": "Promijenjen je samo vod TOUCH.CS."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "Pokus B ponavlja se sa završnom shemom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Točno očitan prvi primljeni par u B uz izostanak para u A."
+          },
+          {
+            "id": "vrijeme",
+            "maxPoints": 1,
+            "description": "Točno označen prvi različiti redak vremenske osi."
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/year-school-29c.test.ts"
       }
     },
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z1.2",
-      "variantTitle": "Usklađivanje prikaza i fizičkog dodira",
-      "taskKey": "us2/S-Z1.2",
+      "code": "Z1.4",
+      "variantTitle": "Vrijedi li kalibracija i u suprotnom kutu?",
+      "taskKey": "us2/Z1.4",
       "target": "postaja4",
       "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z1.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "us2/Z1.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (px).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tablica očekivanih i izmjerenih položaja s najvećim odstupanjem.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Upisana su predviđanja položaja piksela za oba kontrolna dodira u pokusu A.",
+        "Početno preslikavanje ponavlja svih pet zadanih dodira.",
+        "Odstupanje na obje kontrolne točke i dodatnom kontrolnom dodiru iznosi najviše 2 px po osi.",
+        "Tri referentne točke zadržavaju ispravnu međusobnu orijentaciju po objema osima.",
+        "Između A i B promijenjen je samo smjer obrnute osi.",
+        "Pokus B ponavlja istih pet dodira iz predane završne postavke.",
+        "Točno su očitane najveće apsolutne pogreške po osi na kontrolnim točkama u A i B.",
+        "Odabrana je kontrolna točka koja dokazuje najveću pogrešku u pokusu A."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-us2-S-Z1.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z1.2 · Usklađivanje prikaza i fizičkog dodira",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "N2-us2-Z1.4@1",
+        "checkerVersion": "29C.1",
+        "title": "Z1.4 · Vrijedi li kalibracija i u suprotnom kutu?",
+        "instructions": "Zabilježi početno i ispravljeno preslikavanje istih pet dodira. Predaj oba traga, najveće pogreške po osi i kontrolnu točku koja potvrđuje početnu pogrešku.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (px).",
-            "maxPoints": 2
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Upisana su predviđanja položaja piksela za oba kontrolna dodira u pokusu A."
           },
           {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početno preslikavanje ponavlja svih pet zadanih dodira."
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tablica očekivanih i izmjerenih položaja s najvećim odstupanjem.",
-            "maxPoints": 4
+            "id": "kontrola",
+            "maxPoints": 2,
+            "description": "Odstupanje na obje kontrolne točke i dodatnom kontrolnom dodiru iznosi najviše 2 px po osi."
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
+            "id": "orijentacija",
+            "maxPoints": 2,
+            "description": "Tri referentne točke zadržavaju ispravnu međusobnu orijentaciju po objema osima."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Između A i B promijenjen je samo smjer obrnute osi."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "Pokus B ponavlja istih pet dodira iz predane završne postavke."
+          },
+          {
+            "id": "pogreske",
+            "maxPoints": 1,
+            "description": "Točno su očitane najveće apsolutne pogreške po osi na kontrolnim točkama u A i B."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabrana je kontrolna točka koja dokazuje najveću pogrešku u pokusu A."
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z1.3",
-      "variantTitle": "Prihvat upravljanja rasvjetom dodirom",
-      "taskKey": "us2/S-Z1.3",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z1.3/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Praktična demonstracija i tri opažanja potvrđena na postaji.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-Z1.3@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z1.3 · Prihvat upravljanja rasvjetom dodirom",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Praktična demonstracija i tri opažanja potvrđena na postaji.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/year-school-29c.test.ts"
       }
     },
     {
@@ -21581,106 +20045,6 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z2.1",
-      "variantTitle": "Uzorci iz stvarne okoline",
-      "taskKey": "us2/S-Z2.1",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z2.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Datoteka mjerenja s vremenima, jedinicama i intervalom.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-Z2.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z2.1 · Uzorci iz stvarne okoline",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Datoteka mjerenja s vremenima, jedinicama i intervalom.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z2.2",
-      "variantTitle": "Provjera grafa na računalu",
-      "taskKey": "us2/S-Z2.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z2.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Označeni graf i zaključak koji se može provjeriti u izvornom nizu.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-Z2.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z2.2 · Provjera grafa na računalu",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Označeni graf i zaključak koji se može provjeriti u izvornom nizu.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
       "code": "Z3.1",
       "variantTitle": "Od prijepisa do namjere",
       "taskKey": "us2/Z3.1",
@@ -21781,151 +20145,57 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z3.1",
-      "variantTitle": "Snimanje govornih naredbi vlastitim glasom",
-      "taskKey": "us2/S-Z3.1",
+      "code": "Z3.5",
+      "variantTitle": "Koji krug rasvjete treba uključiti?",
+      "taskKey": "us2/Z3.5",
       "target": "postaja4",
       "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z3.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "us2/Z3.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tablica izgovorenih i prepoznatih riječi uz uvjete pokusa.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Pokus A može se ponoviti iz zadanog početnog stanja.",
+        "Nakon potpune naredbe mijenja se samo odabrani krug.",
+        "Dvosmislena naredba čeka pojašnjenje, a odustajanje ne pomiče izlaze.",
+        "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+        "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-us2-S-Z3.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z3.1 · Snimanje govornih naredbi vlastitim glasom",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "US2-R1-us2-Z3.5@1",
+        "checkerVersion": "US2-R1.1",
+        "title": "Z3.5 · Koji krug rasvjete treba uključiti?",
+        "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
+            "id": "pokus-a",
+            "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
             "maxPoints": 2
           },
           {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
+            "id": "ishod-1",
+            "description": "Nakon potpune naredbe mijenja se samo odabrani krug.",
             "maxPoints": 2
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tablica izgovorenih i prepoznatih riječi uz uvjete pokusa.",
-            "maxPoints": 4
+            "id": "ishod-2",
+            "description": "Dvosmislena naredba čeka pojašnjenje, a odustajanje ne pomiče izlaze.",
+            "maxPoints": 2
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
+            "id": "pokus-b",
+            "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "usporedba",
+            "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
             "maxPoints": 2
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z3.2",
-      "variantTitle": "Razumljiv odgovor govornog sučelja",
-      "taskKey": "us2/S-Z3.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z3.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri prijepisa i učinak svake odluke na izlaz i odgovor korisniku.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-Z3.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z3.2 · Razumljiv odgovor govornog sučelja",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri prijepisa i učinak svake odluke na izlaz i odgovor korisniku.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z3.3",
-      "variantTitle": "Pojedinačna demonstracija govornog upravljanja",
-      "taskKey": "us2/S-Z3.3",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z3.3/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Nastavnička potvrda demonstracije i učenikovo objašnjenje ponovljenog pokušaja.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-Z3.3@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z3.3 · Pojedinačna demonstracija govornog upravljanja",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Nastavnička potvrda demonstracije i učenikovo objašnjenje ponovljenog pokušaja.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/us2-workshop-grading.test.ts"
       }
     },
     {
@@ -22026,156 +20296,6 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z4.1",
-      "variantTitle": "Provjera veze raspoloživom opremom",
-      "taskKey": "us2/S-Z4.1",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z4.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Rezultati dvaju stvarnih pokusa prijenosa i označene tehnologije za koje postoji samo model.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-Z4.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z4.1 · Provjera veze raspoloživom opremom",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Rezultati dvaju stvarnih pokusa prijenosa i označene tehnologije za koje postoji samo model.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z5.1",
-      "variantTitle": "Čvor i lokalna REST usluga",
-      "taskKey": "us2/S-Z5.1",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z5.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapis pristupa usluzi i pripadna dva retka senzora.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-Z5.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z5.1 · Čvor i lokalna REST usluga",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (°C).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapis pristupa usluzi i pripadna dva retka senzora.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z5.2",
-      "variantTitle": "Neovisni preglednik na lokalnoj mreži",
-      "taskKey": "us2/S-Z5.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z5.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (HTTP status).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Klijentski zahtjev i odgovor povezani sa stvarnim zapisom postaje.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-Z5.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z5.2 · Neovisni preglednik na lokalnoj mreži",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (HTTP status).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Klijentski zahtjev i odgovor povezani sa stvarnim zapisom postaje.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
       }
     },
     {
@@ -22381,101 +20501,57 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z6.1",
-      "variantTitle": "Mokra i suha referenca na stvarnom senzoru",
-      "taskKey": "us2/S-Z6.1",
+      "code": "Z6.6",
+      "variantTitle": "Smije li zakašnjeli paket poništiti svježi prikaz?",
+      "taskKey": "us2/Z6.6",
       "target": "postaja4",
       "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z6.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "us2/Z6.6/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ADC kod).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Mjerna tablica i kalibracija dobivena iz vlastitih podataka.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Pokus A može se ponoviti iz zadanog početnog stanja.",
+        "Na tragu razlikuje vrijeme mjerenja od vremena dostave i očitava prikazani uzorak.",
+        "Provjerava broj sačuvanih zapisa i osvježavanje pokazivača nakon dolaska novijeg uzorka.",
+        "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+        "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-us2-S-Z6.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z6.1 · Mokra i suha referenca na stvarnom senzoru",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "US2-R1-us2-Z6.6@1",
+        "checkerVersion": "US2-R1.1",
+        "title": "Z6.6 · Smije li zakašnjeli paket poništiti svježi prikaz?",
+        "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ADC kod).",
+            "id": "pokus-a",
+            "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
             "maxPoints": 2
           },
           {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
+            "id": "ishod-1",
+            "description": "Na tragu razlikuje vrijeme mjerenja od vremena dostave i očitava prikazani uzorak.",
             "maxPoints": 2
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Mjerna tablica i kalibracija dobivena iz vlastitih podataka.",
-            "maxPoints": 4
+            "id": "ishod-2",
+            "description": "Provjerava broj sačuvanih zapisa i osvježavanje pokazivača nakon dolaska novijeg uzorka.",
+            "maxPoints": 2
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
+            "id": "pokus-b",
+            "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "usporedba",
+            "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
             "maxPoints": 2
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-Z6.2",
-      "variantTitle": "Demonstracija lokalnog rada pri prekidu prijenosa",
-      "taskKey": "us2/S-Z6.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-Z6.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Potvrda nastavnika o lokalnom izlazu i identifikator prvog novog mjerenja.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-Z6.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-Z6.2 · Demonstracija lokalnog rada pri prekidu prijenosa",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Potvrda nastavnika o lokalnom izlazu i identifikator prvog novog mjerenja.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/us2-workshop-grading.test.ts"
       }
     },
     {
@@ -22631,101 +20707,57 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U5.1",
-      "variantTitle": "Od plana zaštite do konfiguracije",
-      "taskKey": "us2/S-U5.1",
+      "code": "U5.4",
+      "variantTitle": "Kojemu se poslužitelju smije vjerovati?",
+      "taskKey": "us2/U5.4",
       "target": "postaja4",
       "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U5.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "us2/U5.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri mjere s očekivanim rezultatom provjere.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Pokus A može se ponoviti iz zadanog početnog stanja.",
+        "Određuje na kojem je koraku odbijen identitet usluge.",
+        "Razlikuje istek valjanosti, odbijenu naredbu i dopušteno očitanje zaključane brave.",
+        "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+        "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-us2-S-U5.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U5.1 · Od plana zaštite do konfiguracije",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "US2-R1-us2-U5.4@1",
+        "checkerVersion": "US2-R1.1",
+        "title": "U5.4 · Kojemu se poslužitelju smije vjerovati?",
+        "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
+            "id": "pokus-a",
+            "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
             "maxPoints": 2
           },
           {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
+            "id": "ishod-1",
+            "description": "Određuje na kojem je koraku odbijen identitet usluge.",
             "maxPoints": 2
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri mjere s očekivanim rezultatom provjere.",
-            "maxPoints": 4
+            "id": "ishod-2",
+            "description": "Razlikuje istek valjanosti, odbijenu naredbu i dopušteno očitanje zaključane brave.",
+            "maxPoints": 2
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
+            "id": "pokus-b",
+            "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "usporedba",
+            "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
             "maxPoints": 2
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U5.2",
-      "variantTitle": "Potvrda TLS veze stvarnim klijentom",
-      "taskKey": "us2/S-U5.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U5.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Stvarna potvrda klijenta i dokaz koja je odluka o pristupu uslijedila.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U5.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U5.2 · Potvrda TLS veze stvarnim klijentom",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Stvarna potvrda klijenta i dokaz koja je odluka o pristupu uslijedila.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/us2-workshop-grading.test.ts"
       }
     },
     {
@@ -22881,106 +20913,6 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U6.1",
-      "variantTitle": "Usporedna provjera politike na postaji",
-      "taskKey": "us2/S-U6.1",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U6.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Dnevnik prije i poslije s mjerljivim promjenama odluka.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U6.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U6.1 · Usporedna provjera politike na postaji",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Dnevnik prije i poslije s mjerljivim promjenama odluka.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U6.2",
-      "variantTitle": "Pojedinačna provjera mjera zaštite",
-      "taskKey": "us2/S-U6.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U6.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapisnik praktičnog ispita i zaključak o preostalom ograničenju.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U6.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U6.2 · Pojedinačna provjera mjera zaštite",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Zapisnik praktičnog ispita i zaključak o preostalom ograničenju.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
       "code": "U7.1",
       "variantTitle": "Specifikacija automatske rasvjete",
       "taskKey": "us2/U7.1",
@@ -23026,106 +20958,6 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U7.1",
-      "variantTitle": "Mjerenje uvjeta prostora za rasvjetu",
-      "taskKey": "us2/S-U7.1",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U7.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (lx).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Mjerni zapisi s mjestima, vremenima i jedinicama.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U7.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U7.1 · Mjerenje uvjeta prostora za rasvjetu",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (lx).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Mjerni zapisi s mjestima, vremenima i jedinicama.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U7.2",
-      "variantTitle": "Dogovor i praktična provjera kriterija",
-      "taskKey": "us2/S-U7.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U7.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ms).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri mjerljiva kriterija i izmjereni odziv za odabrani slučaj.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U7.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U7.2 · Dogovor i praktična provjera kriterija",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ms).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Tri mjerljiva kriterija i izmjereni odziv za odabrani slučaj.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
       }
     },
     {
@@ -23281,351 +21113,57 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U8.1",
-      "variantTitle": "Izvedba ulazne grane svjetlosti",
-      "taskKey": "us2/S-U8.1",
+      "code": "U8.6",
+      "variantTitle": "Zašto rasvjeta bljesne pri dvjema istodobnim promjenama?",
+      "taskKey": "us2/U8.6",
       "target": "postaja4",
       "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U8.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
+      "id": "us2/U8.6/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
       "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ADC kod).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Shema i tri izmjerene točke ulaza.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
+        "Pokus A može se ponoviti iz zadanog početnog stanja.",
+        "U pojedinačnoj obradi prepoznaje koji poredak istodobnih događaja privremeno uključuje relej.",
+        "Provjerava oba poretka u skupnoj obradi i prepoznaje međustanje na vremenski razmaknutim događajima.",
+        "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+        "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom."
       ],
       "grading": {
         "status": "supported",
-        "profileId": "29D-us2-S-U8.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U8.1 · Izvedba ulazne grane svjetlosti",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
+        "profileId": "US2-R1-us2-U8.6@1",
+        "checkerVersion": "US2-R1.1",
+        "title": "U8.6 · Zašto rasvjeta bljesne pri dvjema istodobnim promjenama?",
+        "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
         "criteria": [
           {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ADC kod).",
+            "id": "pokus-a",
+            "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
             "maxPoints": 2
           },
           {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
+            "id": "ishod-1",
+            "description": "U pojedinačnoj obradi prepoznaje koji poredak istodobnih događaja privremeno uključuje relej.",
             "maxPoints": 2
           },
           {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Shema i tri izmjerene točke ulaza.",
-            "maxPoints": 4
+            "id": "ishod-2",
+            "description": "Provjerava oba poretka u skupnoj obradi i prepoznaje međustanje na vremenski razmaknutim događajima.",
+            "maxPoints": 2
           },
           {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
+            "id": "pokus-b",
+            "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "usporedba",
+            "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
             "maxPoints": 2
           }
         ],
         "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U8.2",
-      "variantTitle": "Izvedba ulazne grane prisutnosti",
-      "taskKey": "us2/S-U8.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U8.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (ms).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Dnevnik promjena ulaza i vrijeme povratka u mirovanje.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U8.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U8.2 · Izvedba ulazne grane prisutnosti",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (ms).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Dnevnik promjena ulaza i vrijeme povratka u mirovanje.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U8.3",
-      "variantTitle": "Integracija senzora i izvršnog elementa",
-      "taskKey": "us2/S-U8.3",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U8.3/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Radni fizički prototip i ispunjena tablica kombinacija.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U8.3@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U8.3 · Integracija senzora i izvršnog elementa",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Radni fizički prototip i ispunjena tablica kombinacija.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U8.4",
-      "variantTitle": "Ugradnja ručnog preuzimanja",
-      "taskKey": "us2/S-U8.4",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U8.4/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-        "Broj podudarnih parova prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Dva usmjerena ispitivanja prijelaza i izvor nakon dorade.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U8.4@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U8.4 · Ugradnja ručnog preuzimanja",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (0 ili 1).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Broj podudarnih parova prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Dva usmjerena ispitivanja prijelaza i izvor nakon dorade.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U9.1",
-      "variantTitle": "Početno snimanje odziva sklopa",
-      "taskKey": "us2/S-U9.1",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U9.1/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izvorni mjerni niz i dvije početne mjere uspješnosti.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U9.1@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U9.1 · Početno snimanje odziva sklopa",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Izvorni mjerni niz i dvije početne mjere uspješnosti.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U9.2",
-      "variantTitle": "Optimizacija uz ponovljena mjerenja",
-      "taskKey": "us2/S-U9.2",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U9.2/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Usporedba ponavljanja i odabrani pragovi prema kriterijima U7.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U9.2@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U9.2 · Optimizacija uz ponovljena mjerenja",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Usporedba ponavljanja i odabrani pragovi prema kriterijima U7.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
-      }
-    },
-    {
-      "family": "us2",
-      "familyTitle": "Ugradbeni sustavi 2",
-      "code": "Š-U9.3",
-      "variantTitle": "Završna demonstracija rasvjete",
-      "taskKey": "us2/S-U9.3",
-      "target": "postaja4",
-      "lessonTitle": "Ugradbeni sustavi 2",
-      "id": "us2/S-U9.3/postaja4",
-      "targetTitle": "Fizička školska postaja",
-      "preparationCriteria": [
-        "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-        "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-        "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Potvrda demonstracije, program i izmjereni pokazatelji prije i nakon dorade.",
-        "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja."
-      ],
-      "grading": {
-        "status": "supported",
-        "profileId": "29D-us2-S-U9.3@1",
-        "checkerVersion": "29D.1",
-        "title": "Š-U9.3 · Završna demonstracija rasvjete",
-        "instructions": "Podaci i izračun nose 4 boda. Nastavnik pregledava praktičnu izvedbu i obrazloženje za preostalih 6.",
-        "criteria": [
-          {
-            "id": "mjerenja",
-            "description": "Popunjeni označeni parovi mjerenja u traženoj jedinici (broj).",
-            "maxPoints": 2
-          },
-          {
-            "id": "izracun",
-            "description": "Najveće apsolutno odstupanje između dvaju stupaca prema predanoj tablici.",
-            "maxPoints": 2
-          },
-          {
-            "id": "izvedba",
-            "description": "Po 1 bod za pripremu postaje, ispravan postupak, podudarnost dokaza s mjerenjem i ponovljivost izvedbe. Traženi dokaz: Potvrda demonstracije, program i izmjereni pokazatelji prije i nakon dorade.",
-            "maxPoints": 4
-          },
-          {
-            "id": "tumacenje",
-            "description": "1 bod za usporedbu opažanja s očekivanjem i 1 bod za obrazloženje podudarnosti ili odstupanja.",
-            "maxPoints": 2
-          }
-        ],
-        "maxPoints": 10,
-        "reason": "Mjerna tablica i izračun do 4 boda, nastavnički pregled do 6 bodova.",
-        "requirement": "Poslužitelj provjerava mjernu tablicu i izračun, nastavnik potvrđuje izvedbu i obrazloženje.",
-        "evidence": "verification/year-school-29d.test.ts"
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/us2-workshop-grading.test.ts"
       }
     },
     {

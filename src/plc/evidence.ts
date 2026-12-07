@@ -1,3 +1,4 @@
+import { packingTrials, packingHeaders, packingCells, packingRows } from './packingWorksheet';
 import {worksheetFor} from '../radni-listovi/catalog';
 import { strToU8, zipSync } from 'fflate';
 import { inputs, lamps, outputs } from './panel';
@@ -214,6 +215,17 @@ export async function evidenceDocx(project: Project, rows: Trace[], drawing: SVG
       p(kind === 'normal' ? 'Uredna serija' : 'Prekinuta serija', true),
       tableOfChanges(replay(compile(project.program, project.language), project.wires, events).trace),
     ]),
+    ...(project.packing ? [
+      p('Radionica pakiranja · ciklus od 10 ms · PV = 3',true),
+      p('Početno predviđanje · '+project.packing.prediction),
+      ...packingTrials.flatMap(trial=>{
+        const connected = project.packing!.runs[trial];
+        if (connected === undefined) return [];
+        return [p('Profil '+trial+' · vod do pogona '+(connected?'spojen':'otvoren'),true),
+          table([packingHeaders,...packingRows(trial,connected).map(packingCells)])];
+      }), p('Odabrani ciklus · '+project.packing.trial+' · '+project.packing.cycle*10+' ms'),
+      p('Zaključak · '+project.packing.conclusion),
+    ] : []),
     p('Dijagnostika', true),
     p(fault.task),
     p(

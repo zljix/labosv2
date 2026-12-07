@@ -1,4 +1,8 @@
+import {readDoor,type DoorWork} from './doorTimer';
+import {isMicroLesson,readMicro,type MicroWork} from './microComparison';
 import {planRows,usLessons,usScenario} from './usPracticum';
+import {busDefaults,wiring} from './touchBus';
+import {calibrationDefaults,initialMapping,readMapping,runCalibration} from './touchCalibration';
 import {fieldScenario,isFieldLesson} from './fieldLessons';
 import {isRestStation} from '../dvosati/restEvidence';
 import {isNetworkLesson,networkScenario} from './networkLesson';
@@ -42,7 +46,17 @@ export interface WebLog {
   request: RequestData;
   response: WebResponse;
 }
+import {isExtension} from './extensionScenarios';
+import {newExtensionWork, readExtensionWork, type ExtensionWork} from './extensionWork';
+import {isPlanPilot, pilotInitial} from './planPilots';
+import {readP1Work,type P1Work} from './p1Workshop';
+
+import {readLockAudit, type LockAuditWork} from './lockAudit';
+
 export interface Draft {
+  lockAudit?: LockAuditWork;
+  traceWorksheet?: ExtensionWork;
+  p1Work?: P1Work;
   format: 1;
   path: PathId;
   unit: string;
@@ -67,6 +81,8 @@ export interface Draft {
   temperatureB?: Frame[];
   prediction?: string;
   usPlan?: string[];
+  microWork?: MicroWork;
+  doorWork?: DoorWork;
   experiments?: Experiments;
   evidence: string[];
   origin?: string;
@@ -86,6 +102,20 @@ export function fresh(path: PathId, id: string): Draft {
   const lesson=fourthLesson(path,id);
   const engine=lesson?.kind==='simulator'&&!isStation(id)&&id!=='Z5.3'?lesson.first:id;
   const s = usLessons[id] ? usScenario(id) : isFieldLesson(id) ? fieldScenario(id) : isNetworkLesson(id) ? networkScenario(id) : id === 'Z2.2' ? temperatureSamples : scenarios[engine],web=engine.startsWith('I');
+  let source = s?.source ?? '';
+  let inputs: Inputs = s ? { ...defaults(s), vrijeme: 1000 } : {};
+  if (isPlanPilot(id)) {
+    ({source,inputs} = pilotInitial(id));
+  } else if (isExtension(id)) {
+    source = id + ' · model 1';
+    inputs = {};
+  } else if (id === 'Z1.3') {
+    source = wiring(4);
+    inputs = {...busDefaults};
+  } else if (id === 'Z1.4') {
+    source = initialMapping;
+    inputs = {...calibrationDefaults};
+  }
 
   return {
     format: 1,
@@ -93,9 +123,10 @@ export function fresh(path: PathId, id: string): Draft {
     unit: id,
     ...(lesson?.kind==='postaja'?{bench:emptyBench()}:{}),
     ...(isTemperatureLesson(id) ? {temperatureB: [], prediction: ''} : {}),
+    ...(isExtension(id) ? {traceWorksheet:newExtensionWork(id,path)} : {}),
     ...(id === 'Z5.3' ? {trials: [], interpretation: ''} : {}),
     ...(isStation(id) ? {station: emptyStation()} : {}),
-    source: s?.source ?? '',
+    source,
     model: web ? modelSource : '',
     api: web ? initialApi(['I7.4','I8.3','I8.4','I11.3','I13.3'].includes(id) ? '' : engine) : '',
     orm: web ? ormSource : '',
@@ -104,7 +135,7 @@ export function fresh(path: PathId, id: string): Draft {
       putanja: '/mjerenja',
       tekst: JSON.stringify({ uredaj: 'P1', vrijednost: 24.5, jedinica: '°C', vrijeme: 1000 }, null, 2),
     },
-    inputs: s ? { ...defaults(s), vrijeme: 1000 } : {},
+    inputs,
     frames: [],
     baseline: [],
     logs: [],
@@ -192,6 +223,9 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
     if (typeof v.prediction !== 'string' || v.prediction.length > 2000) throw Error('Neispravan zapis predviđanja.');
     empty.prediction = v.prediction;
   }
+  if (path === 'us2' && id === 'U6.2' && v.lockAudit !== undefined) empty.lockAudit = readLockAudit(v.lockAudit);
+  if(path==='us2' && id==='U3.2' && v.doorWork!==undefined)empty.doorWork=readDoor(v.doorWork);
+  if(path==='us2' && isMicroLesson(id) && v.microWork!==undefined)empty.microWork=readMicro(v.microWork);
   if(planRows[id] && v.usPlan!==undefined){
     if(!Array.isArray(v.usPlan)||v.usPlan.length!==3||!v.usPlan.every((x:unknown)=>typeof x==='string' && x.length<=600))throw Error('Neispravan plan provjere.');
     empty.usPlan=v.usPlan;
@@ -201,7 +235,7 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
     empty.sketchRight=v.sketchRight;
   }
   for (const field of ['frames', 'baseline', 'temperatureA', 'temperatureB', 'voiceA', 'voiceB', 'networkA', 'networkB', 'fieldA', 'fieldB'] as const) {
-    if ((field==='fieldA'||field==='fieldB') && ((!isFieldLesson(id)&&!usLessons[id])||v[field]===undefined)) continue;
+    if ((field==='fieldA'||field==='fieldB') && ((id!=='Z1.3' && id!=='Z1.4' && !isFieldLesson(id) && !usLessons[id]) || v[field]===undefined)) continue;
     if ((field === 'networkA' || field === 'networkB') && (!isNetworkLesson(id) || v[field] === undefined)) continue;
     if ((field === 'voiceA' || field === 'voiceB') && (!isVoiceLesson(id) || v[field] === undefined)) continue;
     if (field === 'temperatureA' && (!isTemperatureGraphLesson(id) || v[field] === undefined)) continue;
@@ -238,6 +272,19 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
     throw Error('Oštećen zapis sheme baze.');
   empty.evidence = v.evidence ?? [];
   if (v.experiments !== undefined) empty.experiments = readExperiments(v.experiments, id.startsWith('I'));
+  if (id === 'Z1.4') {
+    // The mapping and measured inputs are sufficient to restore the actual observations.
+    if (!readMapping(empty.source)) throw Error('Nepoznato preslikavanje koordinata.');
+    if (empty.frames.length) empty.frames = runCalibration(path, empty.source, empty.frames.map(f => f.input));
+    for (const slot of ['A', 'B'] as const) {
+      const trial = empty.experiments?.[slot];
+      if (trial?.kind === 'koraci') {
+        empty[slot === 'A' ? 'fieldA' : 'fieldB'] = runCalibration(path, trial.source, trial.inputs);
+      }
+    }
+  }
+  if (isExtension(id)) empty.traceWorksheet = readExtensionWork(id,path,v.traceWorksheet);
+  if ((id==='Z6.3'||id==='Z6.4') && v.p1Work !== undefined) empty.p1Work = readP1Work(v.p1Work);
   // Imported client assertions are always recomputed from the restored source.
   return recoverTemperatureB(empty);
 }

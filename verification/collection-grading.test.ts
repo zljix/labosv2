@@ -62,7 +62,13 @@ test('OLED text recognises adjacent rows printed at the worksheet line spacing',
 
 test('every published collection/target has its own current executable rubric and sums to ten', () => {
   const matrix = gradingCoverage('test');
-  assert.deepEqual(matrix.totals, { exercises: 432, combinations: 796, supported: 796 });
+  // Active catalogue excludes the 63 archived path/target combinations.
+  assert.deepEqual(matrix.totals, { exercises: 380, combinations: 744, supported: 744 });
+  const archived = registry.profiles.filter(p => p.kind === 'physical-bench');
+  assert(archived.length > 0, 'Historical physical rubrics must remain available');
+  const archivedKeys = new Set(archived.map(p => p.taskKey));
+  assert(matrix.collections.every(r => !archivedKeys.has(r.taskKey)),
+    'Archived physical rubrics must not be offered as active assignments');
   const classic=matrix.collections.filter(r=>['iot','us','urs-lv'].includes(r.family)&&!['28E.2','29B.1','29B.2'].includes(r.grading.checkerVersion!));
   assert.equal(classic.length, 115);
   assert.equal(matrix.collections.filter(r=>r.family==='plc-r4').length,20);

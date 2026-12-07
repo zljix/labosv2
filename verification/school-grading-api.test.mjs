@@ -35,7 +35,11 @@ test('23E actual PHP/MySQL queue, isolated results, immutable binding, permissio
   const c=(await ok(teacher.client.call('create-class',{name:'4.f bodovanje',schoolYear:'2026/2027'}),201)).class;
   const csv='username;displayName\n'+[a,b].map(p=>p.user.username+';'+p.user.displayName).join('\n');
   const preview=await ok(teacher.client.call('preview-students',{classId:c.id,csv}));await ok(teacher.client.call('import-students',{classId:c.id,csv,previewToken:preview.previewToken,linkExisting:true}));
-  const profiles=(await ok(teacher.client.call('catalog'))).catalog.gradingProfiles;assert.deepEqual(profiles,JSON.parse(readFileSync('school/grader/profiles.json','utf8')).profiles);
+  const profiles=(await ok(teacher.client.call('catalog'))).catalog.gradingProfiles;
+  const storedProfiles=JSON.parse(readFileSync('school/grader/profiles.json','utf8')).profiles;
+  assert(storedProfiles.some(p=>p.kind==='physical-bench'), 'Historical rubrics must not be deleted');
+  assert.deepEqual(profiles,storedProfiles.filter(p=>p.kind!=='physical-bench'));
+  assert(profiles.every(p=>p.kind!=='physical-bench'));
   const publish=async(i=0)=> (await ok(teacher.client.call('publish-task',{taskKey:profiles[i].taskKey,gradingProfile:profiles[i].id}),201)).task;
   const task=await publish(),assignment=(await ok(teacher.client.call('create-assignment',{classId:c.id,taskVersionId:task.id,target:'micropython'}),201)).assignment;
   const privateCall=(action,body)=>{const r=f.gradingCommand(action,body);assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);};

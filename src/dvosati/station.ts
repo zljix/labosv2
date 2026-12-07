@@ -1,6 +1,7 @@
 export { stationCriteria } from './stationRules.js';
 import { lightTiming } from '../grade4/lightTiming';
 import type { Frame } from '../grade4/scenarios';
+import { readClassroomWork, type ClassroomWork } from './classroomLight';
 import { isStation } from './guide';
 
 export interface Send {
@@ -23,6 +24,7 @@ export interface Light {
 export type Op = Send | Get | Light;
 export interface StationWork {
   ops: Op[];
+  classroom?: ClassroomWork;
   answer: string;
 }
 export const emptyStation = (): StationWork => ({ ops: [], answer: '' });
@@ -67,7 +69,8 @@ export function readStation(v: any, id: string): StationWork {
       return { kind: 'light', width: o.width, interval: o.interval, predicted: o.predicted };
     throw Error('Nevaljan ulaz pokusa.');
   });
-  return { ops, answer: v.answer };
+  const classroom = (id === 'U9.2' || id === 'U9.3') && v.classroom !== undefined ? readClassroomWork(v.classroom) : undefined;
+  return { ops, answer: v.answer, ...(classroom && {classroom}) };
 }
 export function restTrace(ops: Op[]) {
   const records = new Map<string, Send>();

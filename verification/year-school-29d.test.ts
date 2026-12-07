@@ -3,23 +3,24 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fourthYear} from '../src/putanje/plan';
 import {stationKey,benchProfile,benchSpec,benchChecks,readBench} from '../src/putanje/stationWorksheet';
-import {parseDocument,schoolDraft} from '../src/grade4/school';
+import {parseDocument,schoolDraft,documentOf} from '../src/grade4/school';
+import {fresh} from '../src/grade4/drafts';
 import {readAttachments} from '../src/putanje/physical';
 import {schoolYearCoverage} from '../scripts/year-school-coverage';
 import registry from '../school/grader/profiles.json';
 const entries=JSON.parse(readFileSync('.build/school-catalog/catalog.json','utf8')).entries;
-test('all 63 physical slots have a school starter, equipment, units, evidence and a frozen hybrid rubric',()=>{
+test('all 63 archived physical slots are excluded from new assignments but keep their frozen rubric and draft format',()=>{
   const annual=schoolYearCoverage(entries);
-  assert.equal(annual.length,238);assert(annual.every(r=>r[10]==='Zasebna dodjela'));
+  assert.equal(annual.length,186);assert(annual.every(r=>r[10]==='Zasebna dodjela'));
   for(const path of ['iot2','us2'] as const){
     const lessons=fourthYear(path).filter(l=>l.kind==='postaja');
     assert.equal(lessons.length,path==='iot2'?27:36);
     for(const l of lessons){
       const key=stationKey(path,l.id),spec=benchSpec(l.id)!;
       const e=entries.find((r:any)=>r.key===key);
-      assert.equal(e.minutes,90);assert.equal(e.expected,l.proof);assert.deepEqual(e.bench,spec);
+      assert.equal(e,undefined);
       assert(spec.equipment&&spec.point&&spec.unit&&spec.rows);
-      const starter=JSON.parse(readFileSync('.build/school-catalog/'+e.templates.postaja4,'utf8'));
+      const starter=documentOf(fresh(path,l.id),'legacy-test');
       const work=schoolDraft(parseDocument(starter));assert.equal(work.unit,l.id);assert.equal(work.path,path);
       const p=benchProfile(path,l.id);assert.deepEqual(registry.profiles.find(r=>r.id===p.id),p);
       assert.deepEqual(p.criteria.map(c=>c.maxPoints),[2,2,4,2]);

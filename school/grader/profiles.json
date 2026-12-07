@@ -31169,6 +31169,664 @@
           "runMs": 35000
         }
       }
+    },
+    {
+      "id": "N2-iot2-Z1.3@1",
+      "taskKey": "iot2/Z1.3",
+      "kind": "grade4-station",
+      "checkerVersion": "29C.1",
+      "title": "Z1.3 · Zaslon prikazuje sliku, ali dodir ne stiže",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predaj sheme i vremenske tragove za početni i popravljeni spoj.",
+      "criteria": [
+        {
+          "id": "predvidi",
+          "maxPoints": 1,
+          "description": "Predviđanje primitka prvog dodira uz početni pokus."
+        },
+        {
+          "id": "pokus-a",
+          "maxPoints": 1,
+          "description": "Izvršiva početna shema i zadana tri dodira."
+        },
+        {
+          "id": "dodiri",
+          "maxPoints": 2,
+          "description": "Tri odgovarajuća para koordinata i kontrolni dodir."
+        },
+        {
+          "id": "simbol",
+          "maxPoints": 2,
+          "description": "Simbol na zaslonu ostaje ispravan u oba pokusa."
+        },
+        {
+          "id": "vod",
+          "maxPoints": 1,
+          "description": "Promijenjen je samo vod TOUCH.CS."
+        },
+        {
+          "id": "pokus-b",
+          "maxPoints": 1,
+          "description": "Pokus B ponavlja se sa završnom shemom."
+        },
+        {
+          "id": "par",
+          "maxPoints": 1,
+          "description": "Točno očitan prvi primljeni par u B uz izostanak para u A."
+        },
+        {
+          "id": "vrijeme",
+          "maxPoints": 1,
+          "description": "Točno označen prvi različiti redak vremenske osi."
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "iot2",
+        "unit": "Z1.3",
+        "suite": "N2-Z1.3",
+        "scenario": {
+          "touchCS": 6,
+          "displayCS": 5
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "N2-us2-Z1.3@1",
+      "taskKey": "us2/Z1.3",
+      "kind": "grade4-station",
+      "checkerVersion": "29C.1",
+      "title": "Z1.3 · Zaslon prikazuje sliku, ali dodir ne stiže",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predaj sheme i vremenske tragove za početni i popravljeni spoj.",
+      "criteria": [
+        {
+          "id": "predvidi",
+          "maxPoints": 1,
+          "description": "Predviđanje primitka prvog dodira uz početni pokus."
+        },
+        {
+          "id": "pokus-a",
+          "maxPoints": 1,
+          "description": "Izvršiva početna shema i zadana tri dodira."
+        },
+        {
+          "id": "dodiri",
+          "maxPoints": 2,
+          "description": "Tri odgovarajuća para koordinata i kontrolni dodir."
+        },
+        {
+          "id": "simbol",
+          "maxPoints": 2,
+          "description": "Simbol na zaslonu ostaje ispravan u oba pokusa."
+        },
+        {
+          "id": "vod",
+          "maxPoints": 1,
+          "description": "Promijenjen je samo vod TOUCH.CS."
+        },
+        {
+          "id": "pokus-b",
+          "maxPoints": 1,
+          "description": "Pokus B ponavlja se sa završnom shemom."
+        },
+        {
+          "id": "par",
+          "maxPoints": 1,
+          "description": "Točno očitan prvi primljeni par u B uz izostanak para u A."
+        },
+        {
+          "id": "vrijeme",
+          "maxPoints": 1,
+          "description": "Točno označen prvi različiti redak vremenske osi."
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "Z1.3",
+        "suite": "N2-Z1.3",
+        "scenario": {
+          "touchCS": 6,
+          "displayCS": 5
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "N2-iot2-Z1.4@1",
+      "taskKey": "iot2/Z1.4",
+      "kind": "grade4-station",
+      "checkerVersion": "29C.1",
+      "title": "Z1.4 · Vrijedi li kalibracija i u suprotnom kutu?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Zabilježi početno i ispravljeno preslikavanje istih pet dodira. Predaj oba traga, najveće pogreške po osi i kontrolnu točku koja potvrđuje početnu pogrešku.",
+      "criteria": [
+        {
+          "id": "predvidi",
+          "maxPoints": 1,
+          "description": "Upisana su predviđanja položaja piksela za oba kontrolna dodira u pokusu A."
+        },
+        {
+          "id": "pokus-a",
+          "maxPoints": 1,
+          "description": "Početno preslikavanje ponavlja svih pet zadanih dodira."
+        },
+        {
+          "id": "kontrola",
+          "maxPoints": 2,
+          "description": "Odstupanje na obje kontrolne točke i dodatnom kontrolnom dodiru iznosi najviše 2 px po osi."
+        },
+        {
+          "id": "orijentacija",
+          "maxPoints": 2,
+          "description": "Tri referentne točke zadržavaju ispravnu međusobnu orijentaciju po objema osima."
+        },
+        {
+          "id": "promjena",
+          "maxPoints": 1,
+          "description": "Između A i B promijenjen je samo smjer obrnute osi."
+        },
+        {
+          "id": "pokus-b",
+          "maxPoints": 1,
+          "description": "Pokus B ponavlja istih pet dodira iz predane završne postavke."
+        },
+        {
+          "id": "pogreske",
+          "maxPoints": 1,
+          "description": "Točno su očitane najveće apsolutne pogreške po osi na kontrolnim točkama u A i B."
+        },
+        {
+          "id": "dokaz",
+          "maxPoints": 1,
+          "description": "Odabrana je kontrolna točka koja dokazuje najveću pogrešku u pokusu A."
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "iot2",
+        "unit": "Z1.4",
+        "suite": "N2-Z1.4",
+        "scenario": {
+          "reversedAxis": "x",
+          "referencePoints": 3,
+          "controlPoints": 2,
+          "tolerancePx": 2
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "N2-us2-Z1.4@1",
+      "taskKey": "us2/Z1.4",
+      "kind": "grade4-station",
+      "checkerVersion": "29C.1",
+      "title": "Z1.4 · Vrijedi li kalibracija i u suprotnom kutu?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Zabilježi početno i ispravljeno preslikavanje istih pet dodira. Predaj oba traga, najveće pogreške po osi i kontrolnu točku koja potvrđuje početnu pogrešku.",
+      "criteria": [
+        {
+          "id": "predvidi",
+          "maxPoints": 1,
+          "description": "Upisana su predviđanja položaja piksela za oba kontrolna dodira u pokusu A."
+        },
+        {
+          "id": "pokus-a",
+          "maxPoints": 1,
+          "description": "Početno preslikavanje ponavlja svih pet zadanih dodira."
+        },
+        {
+          "id": "kontrola",
+          "maxPoints": 2,
+          "description": "Odstupanje na obje kontrolne točke i dodatnom kontrolnom dodiru iznosi najviše 2 px po osi."
+        },
+        {
+          "id": "orijentacija",
+          "maxPoints": 2,
+          "description": "Tri referentne točke zadržavaju ispravnu međusobnu orijentaciju po objema osima."
+        },
+        {
+          "id": "promjena",
+          "maxPoints": 1,
+          "description": "Između A i B promijenjen je samo smjer obrnute osi."
+        },
+        {
+          "id": "pokus-b",
+          "maxPoints": 1,
+          "description": "Pokus B ponavlja istih pet dodira iz predane završne postavke."
+        },
+        {
+          "id": "pogreske",
+          "maxPoints": 1,
+          "description": "Točno su očitane najveće apsolutne pogreške po osi na kontrolnim točkama u A i B."
+        },
+        {
+          "id": "dokaz",
+          "maxPoints": 1,
+          "description": "Odabrana je kontrolna točka koja dokazuje najveću pogrešku u pokusu A."
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "Z1.4",
+        "suite": "N2-Z1.4",
+        "scenario": {
+          "reversedAxis": "y",
+          "referencePoints": 3,
+          "controlPoints": 2,
+          "tolerancePx": 2
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "US2-R1-iot2-Z3.5@1",
+      "taskKey": "iot2/Z3.5",
+      "kind": "grade4-station",
+      "checkerVersion": "US2-R1.1",
+      "title": "Z3.5 · Koji krug rasvjete treba uključiti?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
+      "criteria": [
+        {
+          "id": "pokus-a",
+          "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-1",
+          "description": "Nakon potpune naredbe mijenja se samo odabrani krug.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-2",
+          "description": "Dvosmislena naredba čeka pojašnjenje, a odustajanje ne pomiče izlaze.",
+          "maxPoints": 2
+        },
+        {
+          "id": "pokus-b",
+          "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "iot2",
+        "unit": "Z3.5",
+        "suite": "US2-R1.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "US2-R1-us2-Z3.5@1",
+      "taskKey": "us2/Z3.5",
+      "kind": "grade4-station",
+      "checkerVersion": "US2-R1.1",
+      "title": "Z3.5 · Koji krug rasvjete treba uključiti?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
+      "criteria": [
+        {
+          "id": "pokus-a",
+          "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-1",
+          "description": "Nakon potpune naredbe mijenja se samo odabrani krug.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-2",
+          "description": "Dvosmislena naredba čeka pojašnjenje, a odustajanje ne pomiče izlaze.",
+          "maxPoints": 2
+        },
+        {
+          "id": "pokus-b",
+          "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "Z3.5",
+        "suite": "US2-R1.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "US2-R1-iot2-Z6.6@1",
+      "taskKey": "iot2/Z6.6",
+      "kind": "grade4-station",
+      "checkerVersion": "US2-R1.1",
+      "title": "Z6.6 · Smije li zakašnjeli paket poništiti svježi prikaz?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
+      "criteria": [
+        {
+          "id": "pokus-a",
+          "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-1",
+          "description": "Na tragu razlikuje vrijeme mjerenja od vremena dostave i očitava prikazani uzorak.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-2",
+          "description": "Provjerava broj sačuvanih zapisa i osvježavanje pokazivača nakon dolaska novijeg uzorka.",
+          "maxPoints": 2
+        },
+        {
+          "id": "pokus-b",
+          "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "iot2",
+        "unit": "Z6.6",
+        "suite": "US2-R1.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "US2-R1-us2-Z6.6@1",
+      "taskKey": "us2/Z6.6",
+      "kind": "grade4-station",
+      "checkerVersion": "US2-R1.1",
+      "title": "Z6.6 · Smije li zakašnjeli paket poništiti svježi prikaz?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
+      "criteria": [
+        {
+          "id": "pokus-a",
+          "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-1",
+          "description": "Na tragu razlikuje vrijeme mjerenja od vremena dostave i očitava prikazani uzorak.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-2",
+          "description": "Provjerava broj sačuvanih zapisa i osvježavanje pokazivača nakon dolaska novijeg uzorka.",
+          "maxPoints": 2
+        },
+        {
+          "id": "pokus-b",
+          "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "Z6.6",
+        "suite": "US2-R1.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "US2-R1-us2-PLC12@1",
+      "taskKey": "us2/PLC12",
+      "kind": "grade4-station",
+      "checkerVersion": "US2-R1.1",
+      "title": "PLC12 · Koji impuls PLC uopće vidi?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
+      "criteria": [
+        {
+          "id": "pokus-a",
+          "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-1",
+          "description": "Prepoznaje da impuls od 30 do 70 ms nije očitan ni u jednom od triju ciklusa.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-2",
+          "description": "Predviđa očitanje pomaknutog i rubnog impulsa te provjerava zadržavanje do resetiranja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "pokus-b",
+          "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "PLC12",
+        "suite": "US2-R1.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "US2-R1-us2-U5.4@1",
+      "taskKey": "us2/U5.4",
+      "kind": "grade4-station",
+      "checkerVersion": "US2-R1.1",
+      "title": "U5.4 · Kojemu se poslužitelju smije vjerovati?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
+      "criteria": [
+        {
+          "id": "pokus-a",
+          "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-1",
+          "description": "Određuje na kojem je koraku odbijen identitet usluge.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-2",
+          "description": "Razlikuje istek valjanosti, odbijenu naredbu i dopušteno očitanje zaključane brave.",
+          "maxPoints": 2
+        },
+        {
+          "id": "pokus-b",
+          "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U5.4",
+        "suite": "US2-R1.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "US2-R1-us2-U8.6@1",
+      "taskKey": "us2/U8.6",
+      "kind": "grade4-station",
+      "checkerVersion": "US2-R1.1",
+      "title": "U8.6 · Zašto rasvjeta bljesne pri dvjema istodobnim promjenama?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.",
+      "criteria": [
+        {
+          "id": "pokus-a",
+          "description": "Pokus A može se ponoviti iz zadanog početnog stanja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-1",
+          "description": "U pojedinačnoj obradi prepoznaje koji poredak istodobnih događaja privremeno uključuje relej.",
+          "maxPoints": 2
+        },
+        {
+          "id": "ishod-2",
+          "description": "Provjerava oba poretka u skupnoj obradi i prepoznaje međustanje na vremenski razmaknutim događajima.",
+          "maxPoints": 2
+        },
+        {
+          "id": "pokus-b",
+          "description": "Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.",
+          "maxPoints": 2
+        },
+        {
+          "id": "usporedba",
+          "description": "Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U8.6",
+        "suite": "US2-R1.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
     }
   ]
 }

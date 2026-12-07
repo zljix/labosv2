@@ -1,6 +1,7 @@
+import { CycleReader, PackingLab } from './WorksheetTraces';
 import { PlcContext } from '../grade4/context/PlcScene';
 import {worksheetFor} from '../radni-listovi/catalog';
-import {fourthYear,fourthUrl} from '../putanje/plan';
+import {simulatorYear,fourthUrl} from '../putanje/plan';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { download } from '../project/archive';
 import { useOffline } from '../platform/offline';
@@ -475,7 +476,7 @@ export function Workspace({
             ))}
           </div>
         </div>
-        {new URLSearchParams(location.search).get('povratak')==='us2' && <nav aria-label="Putanja US 2"><a href="?putanja=us2">← Ugradbeni sustavi 2</a>{(()=>{const year=fourthYear('us2'),i=year.findIndex(l=>l.id===project.exercise);return i>=0&&year[i+1]?<> · <a href={fourthUrl('us2',year[i+1])}>Nastavi na {year[i+1].id} →</a></>:null;})()}</nav>}
+        {new URLSearchParams(location.search).get('povratak')==='us2' && <nav aria-label="Putanja US 2"><a href="?putanja=us2">← Ugradbeni sustavi 2</a>{(()=>{const year=simulatorYear('us2'),i=year.findIndex(l=>l.id===project.exercise);return i>=0&&year[i+1]?<> · <a href={fourthUrl('us2',year[i+1])}>Nastavi na {year[i+1].id} →</a></>:null;})()}</nav>}
         <p className="plc-lesson-meta">Vježba {plan.number} · {plan.minutes} min (2 × 45 min)</p>
         <h1>{lesson.title}</h1>
         <p>{lesson.goal}</p>
@@ -712,6 +713,9 @@ export function Workspace({
         </section>
         <section className="plc-section plc-evidence">
           <h2>Vremenski trag i provjera</h2>
+          {(project.exercise === 'PLC01' || project.exercise === 'PLC10') && <CycleReader trace={trace} events={session.events} packing={project.exercise === 'PLC10'}/>}
+          {project.exercise === 'PLC10' && <PackingLab saved={project.packing}
+            change={packing=>replace({...projectRef.current,events:structuredClone(sessionRef.current.events),packing},false,false)}/>}
           {project.exercise === 'PLC10' && (
             <div className="plc-actions">
               {(['normal', 'interrupted'] as const).map((kind) => (

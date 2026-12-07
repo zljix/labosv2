@@ -12,12 +12,24 @@ with sync_playwright() as pw:
     assert context.request.post(api+'login',headers={'X-CSRF-Token':csrf,'Origin':url},data={
         'username':config['username'],'password':config['password']}).ok
     page=context.new_page();page.set_default_timeout(12000)
-    page.goto(url+'/?schoolAssignment='+str(config['assignment'])+'&putanja=iot2&vjezba=%C5%A0-Z1.1')
-    note=page.get_by_label('Predviđanje, opažanja i zaključak')
+    page.goto(url+'/?schoolAssignment='+str(config['assignment'])+'&putanja=iot2&vjezba=Z1.1')
+    note=page.get_by_role('textbox',name='Opažanja i zaključak',exact=True)
     expect(note).to_be_editable()
     context.set_offline(True)
-    note.fill('Mjerenje spremljeno tijekom prekida veze.')
+    page.get_by_role('button',name='Pokreni zadani niz',exact=True).click()
+    page.get_by_role('button',name='Zabilježi pokus A',exact=True).click()
+    page.get_by_role('button',name='Izvedi korak',exact=True).click()
+    page.get_by_role('button',name='Zabilježi pokus B',exact=True).click()
+    note.fill('Pokus s dodirom spremljen tijekom prekida veze.')
     expect(page.get_by_text('Spremljeno na uređaju',exact=True)).to_be_visible()
+    with page.expect_download() as downloading:
+        page.get_by_role('button',name='Preuzmi Word zapisnik',exact=True).click()
+    word=downloading.value
+    page.get_by_label('Popunjeni Word zapisnik').set_input_files({
+        'name':word.suggested_filename,
+        'mimeType':'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'buffer':word.path().read_bytes(),
+    })
     page.get_by_role('button',name='Predaj i zaključaj reviziju').click()
     retry=page.get_by_role('button',name='Ponovi slanje zahtjeva')
     expect(retry).to_be_visible()
@@ -39,5 +51,5 @@ with sync_playwright() as pw:
     expect(page.get_by_text('Zaključana predaja · revizija',exact=False)).to_be_visible()
     page.reload()
     expect(page.get_by_text('Zaključana predaja · revizija',exact=False)).to_be_visible()
-    expect(note).to_have_value('Mjerenje spremljeno tijekom prekida veze.')
+    expect(note).to_have_value('Pokus s dodirom spremljen tijekom prekida veze.')
     browser.close()

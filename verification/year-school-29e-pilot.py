@@ -26,15 +26,17 @@ with tempfile.TemporaryDirectory() as mount, sync_playwright() as pw:
         page.get_by_role('link', name='Izmjeri trajanje dvosata').click()
         expect(page).to_have_url(f'http://127.0.0.1:{server.server_port}/labosv2/pilot.html')
         field = lambda name: page.locator(f'[name="{name}"]')
-        expect(field('lesson').locator('optgroup option')).to_have_count(9)
-        field('lesson').select_option('iot2/S-Z1.1')
-        expect(field('target')).to_have_value('physical')
+        expect(field('lesson').locator('optgroup option')).to_have_count(8)
+        expect(field('lesson').locator('option[value="iot2/S-Z1.1"]')).to_have_count(0)
+        expect(field('target').locator('option[value="physical"]')).to_have_count(0)
+        field('lesson').select_option('iot2/I6.1')
+        expect(field('target')).to_have_value('web-project')
         field('recordKind').select_option('pupil')
         field('outcome').select_option('assisted')
         inputs = {'participant':'TEST','date':'2026-12-01','computer':'Testno računalo',
                   'browser':'Testni Chromium','reading':'12','execution':'30','independent':'40',
-                  'handover':'9','conclusion':'Provjera obrasca.','helpStep':'Druga točka mjerenja',
-                  'assistance':'Provjera broja koordinate.'}
+                  'handover':'9','conclusion':'Provjera obrasca.','helpStep':'Drugi zahtjev prema API-ju',
+                  'assistance':'Provjera odgovora poslužitelja.'}
         for name, value in inputs.items():
             field(name).fill(value)
         expect(field('minutes')).to_have_value('91')
@@ -46,12 +48,22 @@ with tempfile.TemporaryDirectory() as mount, sync_playwright() as pw:
         def file(name, **changes):
             fixture={**record, 'observations':{**record['observations'],**changes}}
             return {'name':name+'.json', 'mimeType':'application/json','buffer':json.dumps(fixture).encode()}
+        archived=file('arhiva',lesson='iot2/S-Z1.1',target='physical',conclusion='Sačuvan zaključak starog pilota.')
+        field('conclusion').fill('Nedovršeni aktivni zapis.')
+        page.locator('#record-file').set_input_files(archived)
+        archive=page.get_by_role('dialog',name='Arhivirani zapis pilota')
+        expect(archive).to_contain_text('Sačuvan zaključak starog pilota.')
+        expect(archive).to_contain_text('Š-Z1.1')
+        archive.get_by_role('button',name='Zatvori zapis').click()
+        expect(field('conclusion')).to_have_value('Nedovršeni aktivni zapis.')
+        expect(field('lesson')).to_have_value('iot2/I6.1')
+        page.once('dialog', lambda dialog: dialog.accept())
         page.locator('#sample-files').set_input_files([
             file('prvo'), file('kopija'), file('uredaj',recordKind='device'),
             file('ponovljeno',round='repeat',revisionNote='Dodan primjer.',handover='7'),
-            file('prekinuto',outcome='blocked',issues='Pokus prekinut.')])
-        expect(page.locator('#summary-status')).to_contain_text('1 / 9. Učeničkih zapisa u pregledu: 3. Preskočeno: 2.')
-        cells=page.locator('#sample-results tr').filter(has_text='Š-Z1.1').locator('td')
+            file('prekinuto',outcome='blocked',issues='Pokus prekinut.'), archived])
+        expect(page.locator('#summary-status')).to_contain_text('1 / 8. Učeničkih zapisa u pregledu: 3. Preskočeno: 3.')
+        cells=page.locator('#sample-results tr').filter(has_text='I6.1').locator('td')
         assert cells.all_text_contents()[1:]==['2','1','1','1']
         page.locator('#record-file').set_input_files(file('restore',round='repeat',revisionNote='Dodan primjer.'))
         expect(field('revisionNote')).to_have_value('Dodan primjer.')
@@ -76,13 +88,13 @@ with tempfile.TemporaryDirectory() as mount, sync_playwright() as pw:
         page.locator('#sample-files').set_input_files([
             file('iot',**common,lesson='iot2/Z2.2',outcome='independent'),
             file('us',**common,lesson='us2/Z2.2',round='repeat',revisionNote='Dodan primjer.')])
-        expect(page.locator('#summary-status')).to_contain_text('2 / 9.')
+        expect(page.locator('#summary-status')).to_contain_text('2 / 8.')
         for label,counts in [('IoT 2','1. Dovršeno uz pomoć: 0'),('US 2','0. Dovršeno uz pomoć: 1')]:
             row=page.locator('#sample-results tr').filter(has_text=label+' · Z2.2')
             expect(row).to_contain_text('Samostalno do 90 min: '+counts)
             row.locator('summary').click()
             expect(row).to_contain_text('Vođeno izvođenje +2,5 min')
-        print('Pages /labosv2/ · devet dvosata, oba predmeta, odstupanja, izvoz i uvoz prolaze.')
+        print('Pages /labosv2/ · osam simuliranih dvosata, oba predmeta, odstupanja, izvoz i uvoz prolaze.')
     finally:
         browser.close()
         server.shutdown()

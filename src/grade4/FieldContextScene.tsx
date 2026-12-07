@@ -1,3 +1,4 @@
+import {freshness,sampleAge} from './p1Workshop';
 import React, { useId } from 'react';
 import type { Frame, Inputs } from './scenarios';
 
@@ -117,11 +118,11 @@ export function FieldContextScene({ id, frames, index }: FieldSceneProps) {
   const link = frame?.input.mreza;
   const sample = readSample(frame);
   const time = frame?.input.vrijeme;
-  const age = sample && finite(time) ? time - sample.time : null;
+  const age = sampleAge(time,sample?.time);
   const remoteState = !frame ? 'Čeka mjerenje' : !sample ?
     (output?.preglednik === null ? 'Bez uzorka' : 'Nepotpun zapis') :
-    age === null ? 'Starost nepoznata' : age === 0 ? 'Svjež uzorak' :
-    age > 0 ? 'Stariji uzorak' : 'Provjeri oznaku vremena';
+    age === null ? 'Starost nepoznata' : age < 0 ? 'Provjeri oznaku vremena' :
+    freshness(age) === 'zastarjelo' ? 'Zastario uzorak' : 'Svjež uzorak';
   const same = sample && readSample(previous);
   const status = !frame ? 'Pokreni zadani niz ili izvedi jedan korak.' :
     delivered === false ? (sample ? 'Prijenos je izostao. Preglednik zadržava zadnje primljeno mjerenje.' :
@@ -151,11 +152,11 @@ export function FieldContextScene({ id, frames, index }: FieldSceneProps) {
         <div className="fctx-title"><span>Mjesto nadzora</span><strong>Udaljeni preglednik</strong></div>
         <div className="fctx-screen"><div className="fctx-browserbar" aria-hidden="true"><i/><i/><i/><b/></div>
           <div className="fctx-display">
-            <div className="fctx-screenhead"><span className="fctx-freshness" data-aged={finite(age) && age > 0}>{remoteState}</span></div>
+            <div className="fctx-screenhead"><span className="fctx-freshness" data-aged={finite(age) && age > 60}>{remoteState}</span></div>
             <div className="fctx-remote-value" data-field="remote-moisture">{numberText(sample?.moisture, ' %')}</div>
             <dl><div><dt>ID uzorka</dt><dd data-field="remote-id">{sample?.id ?? '—'}</dd></div>
               <div><dt>Vrijeme uzorka</dt><dd>{numberText(sample?.time, ' ms')}</dd></div>
-              <div><dt>Starost u ovom koraku</dt><dd data-field="remote-age">{numberText(age, ' ms')}</dd></div>
+              <div><dt>Starost u ovom koraku</dt><dd data-field="remote-age">{numberText(age, ' s')}</dd></div>
             </dl>
           </div>
         </div>
@@ -172,7 +173,7 @@ export function FieldContextScene({ id, frames, index }: FieldSceneProps) {
     <details className="fctx-inspect">
       <summary>{recovery ? 'Kako očitati starost prikazanog uzorka?' : 'Kako čvor odlučuje o alarmu?'}</summary>
       {recovery ? <p>{sample && finite(age) && finite(time)
-        ? <>Od vremena ovog koraka oduzmi vrijeme uzorka u pregledniku. Ovdje je to <b>{numberText(time, ' ms')} − {numberText(sample.time, ' ms')} = {numberText(age, ' ms')}</b>.</>
+        ? <>Od vremena ovog koraka oduzmi vrijeme uzorka u pregledniku. Ovdje je to <b>{numberText(time, ' ms')} − {numberText(sample.time, ' ms')} = {numberText(age*1000, ' ms')} = {numberText(age, ' s')}</b>. Granica svježine je 60 s uključivo.</>
         : 'Starost možeš izračunati čim preglednik primi uzorak. Do tada preglednik nema vremensku oznaku s kojom bi usporedio vrijeme koraka.'}</p>
         : <p>U početnom programu čvor uspoređuje vlagu s pragom nakon svakog mjerenja. Kad je vlaga strogo manja od praga, uključuje alarm. Pri jednakosti alarm je isključen.
           {finite(wet) && finite(frame?.input.prag) && <> U odabranom koraku čvor bilježi vlagu <b>{numberText(wet, ' %')}</b> uz zadani prag <b>{numberText(frame.input.prag, ' %')}</b>.</>}</p>}

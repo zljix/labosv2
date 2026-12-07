@@ -147,6 +147,10 @@ jobs:
         run: |
           node -p "'version=' + require('./school/release.json').version" >> "$GITHUB_OUTPUT"
           npm run build:school
+      - name: Ponovi pokuse Z1.3 i Z1.4 iz školskih predaja i provjeri djelomične bodove
+        run: node --import tsx --test --test-name-pattern='Z1[.][34] replays' verification/year-school-29c.test.ts
+      - name: Provjeri školske predaje pokusa US 2
+        run: node --import tsx --test verification/us2-workshop-grading.test.ts
       - name: Provjeri PHP sintaksu
         run: find school -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: npm run test:school-introductory

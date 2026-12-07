@@ -3,7 +3,10 @@ import { useOffline } from '../platform/offline';
 import { download } from '../project/archive';
 import { PlcContext } from '../grade4/context/PlcScene';
 import { course, diagnostics } from './legacy/r4/course';
-import { createR5Project as createProject, r5Lessons as lessons } from './profiles/course-r5';
+import { createR5Project as createProject, r5Lessons as lessons, r5Course, r5SchoolMatch } from './profiles/course-r5';
+import { saveR5Draft } from './drafts-r5';
+import { SchoolDelivery } from './SchoolPanel';
+import type { R5SchoolPanelState } from './school';
 import { compile } from './legacy/r4/program';
 import { BlockEditor, LadderEditor } from './Diagrams';
 import PanelDrawingR5, { isR5Momentary, r5Momentary, r5PressEvents, type R5Switch, type R5Momentary, type R5Press } from './PanelDrawingR5';
@@ -40,22 +43,41 @@ function traceTable(rows:Row[]){
       <td>{Array.from({length:4},(_,i)=>Number(!!r.outputs['Q'+(i+1)])).join('')}</td><td>{['H1','H2','H3','BZ'].map(k=>Number(!!r.loads[k])).join('')}</td>
       <td>{r.count}</td><td>{r.analog.AI0}</td><td>{r.analog.AI1}</td><td>{r.protectionTripped?'isključena':'spremna'}</td></tr>)}</tbody></table></div>;
 }
-export default function R5Preview({initial,language}:{initial:R5ExerciseId;language:R5Project['language']}){
+export default function R5Preview({initial,language,starting,schoolDraftKey,revision=0,school,detachedCopy=false}:{
+  initial:R5ExerciseId;language:R5Project['language'];starting?:R5Project;schoolDraftKey?:string;revision?:number;
+  school?:R5SchoolPanelState;detachedCopy?:boolean;
+}){
   useOffline();
-  const [session,setSession]=useState(()=>readDraft(initial,language)),latest=useRef(session);
+  const [schoolState,setSchoolState]=useState(school),schoolRef=useRef(schoolState);schoolRef.current=schoolState;
+  const [session,setSession]=useState(()=>starting?restore(starting):readDraft(initial,language)),latest=useRef(session);
+  const draftRevision=useRef(revision),draftQueue=useRef(Promise.resolve()),draftError=useRef('');
+  const [saved,setSaved]=useState(revision?'Spremljen na uređaju':'');
+  const blocked=()=>!!(schoolRef.current?.locked||schoolRef.current?.pending?.finish);
+  function persistSchoolDraft(project:R5Project){
+    if(!schoolDraftKey)return;
+    if(draftError.current){setSaved('Lokalna kopija nije spremljena');return;}
+    setSaved('Spremanje…');
+    draftQueue.current=draftQueue.current.then(async()=>{
+      if(draftError.current)return;
+      try{draftRevision.current=await saveR5Draft(schoolDraftKey,project,draftRevision.current);
+        if(latest.current.project===project)setSaved('Spremljen na uređaju');}
+      catch(e){draftError.current=(e as Error).message;setSaved('Lokalna kopija nije spremljena');setNotice(draftError.current);}
+    });
+  }
   const [running,setRunning]=useState(false),runningRef=useRef(false);
-  const [notice,setNotice]=useState('Razvojni pregled: nije školska predaja.'),[hmi,setHmi]=useState(false);
+  const [notice,setNotice]=useState(school?'Školska R5 dodjela otvorena.':detachedCopy?'Odvojena kopija snimke.':'Razvojni pregled: nije školska predaja.'),[hmi,setHmi]=useState(false);
   const [result,setResult]=useState<ReturnType<typeof gradeR5>>();
   const [tab,setTab]=useState<'panel'|'program'|'dokazi'>('panel');
   const pending=useRef<R5Controls[]>([]),held=useRef(new Map<R5Momentary,Set<string>>());
   const hmiRef=useRef<HTMLDivElement>(null);
-  const p=session.project,lesson=course.find(x=>x.id===p.exercise)!,question=diagnostics[p.exercise];
+  const p=session.project,lesson=r5Course.find(x=>x.id===p.exercise)!,question=diagnostics[p.exercise];
   function commit(s:Session){latest.current=s;setSession(s);}
   function stop(){
     runningRef.current=false;setRunning(false);pending.current=[];held.current.clear();
     const s=latest.current;commit({...s,controls:released(s.controls)});
   }
   function changeControl(key:R5Switch,value:boolean){
+    if(blocked())return;
     const s=latest.current;if(!!s.controls[key]===value)return;
     const controls={...s.controls,[key]:value};
     commit({...s,controls});
@@ -71,11 +93,13 @@ export default function R5Preview({initial,language}:{initial:R5ExerciseId;langu
   };
   function toggle(key:R5Switch){changeControl(key,!latest.current.controls[key]);}
   function setAnalog(key:'p1'|'p2',value:number){
+    if(blocked())return;
     const s=latest.current,controls={...s.controls,[key]:Math.round(value*10)/10};commit({...s,controls});
     // Analog slider movements are sampled at the next cycle, not queued at pointer frequency.
   }
   function tick(resetProtection=false){
     try{
+      if(blocked()){stop();return;}
       const s=latest.current;
       if(s.scan.index>=3600||s.project.events.length>=2400){stop();setNotice('Dosegnuta je granica traga. Spremi pokus i započni novi.');return;}
       const code=compile(s.project.program,s.project.language),controls=pending.current.shift()??s.controls;
@@ -103,29 +127,40 @@ export default function R5Preview({initial,language}:{initial:R5ExerciseId;langu
     return ()=>{window.removeEventListener('blur',release);document.removeEventListener('visibilitychange',visibility);};
   },[]);
   function start(){
+    if(blocked())return;
     try{compile(latest.current.project.program,latest.current.project.language);pending.current=[];
       runningRef.current=true;setRunning(true);setNotice('Simulacija radi; virtualni ciklus 100 ms.');}
     catch(e){setNotice((e as Error).message);}
   }
   function edit(patch:Partial<R5Project>){
+    if(blocked())return;
     try{const old=latest.current.project,next=parseR5Project({...old,...patch,events:[],series:undefined});
-      stop();commit(restore(next));setResult(undefined);setNotice('Program ili spoj promijenjen; započni novi trag. Snimke A/B su očuvane.');}
+      if(schoolRef.current&&!r5SchoolMatch(next,schoolRef.current.baseline,schoolRef.current.target))throw Error('Ova dodjela zahtijeva zadani dvosat i jezik.');
+      stop();commit(restore(next));persistSchoolDraft(next);setResult(undefined);setNotice('Program ili spoj promijenjen; započni novi trag. Snimke A/B su očuvane.');}
     catch(e){setNotice((e as Error).message);}
   }
-  function load(p:R5Project){stop();commit(restore(p));setResult(undefined);setNotice('R5 projekt učitan.');}
+  function load(p:R5Project){
+    if(blocked())return;
+    if(schoolRef.current&&!r5SchoolMatch(p,schoolRef.current.baseline,schoolRef.current.target))throw Error('Učitaj samo projekt dodijeljenog dvosata i jezika R5.');
+    stop();commit(restore(p));persistSchoolDraft(p);setResult(undefined);setNotice('R5 projekt učitan.');
+  }
   function answer(patch:Partial<R5Project['prediction']>){
-    const s=latest.current;commit({...s,project:{...s.project,prediction:{...s.project.prediction,...patch}}});setResult(undefined);
+    if(blocked())return;
+    const s=latest.current,project={...s.project,prediction:{...s.project.prediction,...patch}};commit({...s,project});persistSchoolDraft(project);setResult(undefined);
   }
   function capture(key:'A'|'B'){
-    try{stop();const s=latest.current;commit({...s,project:captureR5Experiment(s.project,key)});setNotice('Pokus '+key+' spremljen u projekt.');}
+    if(blocked())return;
+    try{stop();const s=latest.current,project=captureR5Experiment(s.project,key);commit({...s,project});persistSchoolDraft(project);setNotice('Pokus '+key+' spremljen u projekt.');}
     catch(e){setNotice((e as Error).message);}
   }
   function save(exportFile=false){
     try{const s=latest.current,p=parseR5Project(s.project),json=JSON.stringify(p);
       if(new TextEncoder().encode(json).length>512*1024)throw Error('Projekt prelazi 512 KiB.');
       if(exportFile)download(p.exercise+'-R5-'+p.language+'.json',json,'application/json');
+      else if(schoolDraftKey)persistSchoolDraft(s.project);
+      else if(detachedCopy)throw Error('Odvojenu snimku spremi izvozom JSON-a.');
       else localStorage.setItem(draftKey(p.exercise),json);
-      setNotice(exportFile?'R5 JSON izvezen.':'R5 nacrt spremljen lokalno, odvojeno od R4.');
+      setNotice(exportFile?'R5 JSON izvezen.':schoolDraftKey?'Školski nacrt stavljen je u red lokalnog spremanja.':'R5 nacrt spremljen lokalno, odvojeno od R4.');
     }catch(e){setNotice((e as Error).message);}
   }
   function selectedHmi(){setHmi(true);requestAnimationFrame(()=>hmiRef.current?.scrollIntoView({block:'nearest'}));}
@@ -133,16 +168,21 @@ export default function R5Preview({initial,language}:{initial:R5ExerciseId;langu
   const b=useMemo(()=>p.experiments?.B?experimentTrace(p.experiments.B):undefined,[p.experiments?.B]);
   const difference=useMemo(()=>a&&b?firstR5Difference(a,b):undefined,[a,b]);
   const controls=session.controls,scan=session.scan;
+  const delivery=schoolState&&<SchoolDelivery state={schoolState}
+    update={next=>{schoolRef.current=next;setSchoolState(next);}}
+    snapshot={()=>{stop();const project=latest.current.project;persistSchoolDraft(project);return project;}}
+    accept={p=>{stop();commit(restore(p));persistSchoolDraft(p);setResult(undefined);}}/>;
+  if(schoolState?.locked||schoolState?.pending?.finish)return <main className="plc-app plc-r5-preview"><h1>PLC-700 R5 · školska predaja</h1>{delivery}</main>;
   return <main className="plc-app plc-r5-preview">
-    <h1>PLC-700 R5 · razvojni pregled</h1>
-    <p className="plc-r5-status">Tehnički pregled, bez školske predaje. Stari R4 projekti ostaju nepromijenjeni. CPU 1214C AC/DC/RLY · KTP700 Basic PN · 100 ms.</p>
+    <h1>{schoolState?'PLC-700 R5 · školska vježba':detachedCopy?'PLC-700 R5 · odvojena snimka':'PLC-700 R5 · razvojni pregled'}</h1>
+    <p className="plc-r5-status">{schoolState?'Rad je vezan uz dodijeljenu školsku reviziju R5.':detachedCopy?'Kopija ne mijenja zaključanu predaju.':'Tehnički pregled, bez školske predaje.'} Stari R4 projekti ostaju nepromijenjeni. CPU 1214C AC/DC/RLY · KTP700 Basic PN · 100 ms.</p>
     <div className="plc-actions">
-      <label>Dvosat<select value={p.exercise} onChange={e=>{stop();commit(readDraft(e.target.value as R5ExerciseId,p.language));setResult(undefined);}}>
+      <label>Dvosat<select disabled={!!schoolDraftKey||detachedCopy} value={p.exercise} onChange={e=>{stop();commit(readDraft(e.target.value as R5ExerciseId,p.language));setResult(undefined);}}>
         {r5ExerciseIds.map(id=><option key={id} value={id}>{id} · {course.find(x=>x.id===id)!.title}</option>)}</select></label>
-      <label>Jezik<select value={p.language} onChange={e=>edit({language:e.target.value as R5Project['language']})}><option>LAD</option><option>FBD</option></select></label>
-      <button onClick={()=>load(createProject(p.exercise,p.language))}>Novi rad</button>
-      <button onClick={()=>load(createProject(p.exercise,p.language,true))}>Učitaj ogledni spoj i program</button>
-      <button onClick={()=>save()}>Spremi lokalno</button><button onClick={()=>save(true)}>Izvezi JSON</button>
+      <label>Jezik<select disabled={!!schoolState&&schoolState.target!=='plc-choice'} value={p.language} onChange={e=>edit({language:e.target.value as R5Project['language']})}><option>LAD</option><option>FBD</option></select></label>
+      {!schoolState&&<><button onClick={()=>load(createProject(p.exercise,p.language))}>Novi rad</button>
+      <button onClick={()=>load(createProject(p.exercise,p.language,true))}>Učitaj ogledni spoj i program</button></>}
+      {!detachedCopy&&<button onClick={()=>save()}>Spremi lokalno</button>}<button onClick={()=>save(true)}>Izvezi JSON</button>
       <label>Uvoz R5 / PLC700-program<input type="file" accept=".json,application/json" onChange={async e=>{
         const file=e.target.files?.[0];e.target.value='';if(!file)return;
         try{if(file.size>512*1024)throw Error('Najveća veličina projekta je 512 KiB.');
@@ -152,19 +192,20 @@ export default function R5Preview({initial,language}:{initial:R5ExerciseId;langu
         }catch(e){setNotice((e as Error).message);}
       }}/></label>
     </div>
-    <p role="status">{notice}</p>
+    <p role="status">{notice}</p>{saved&&<p role="status">{saved}</p>}
+    {delivery}
     <section className="plc-r5-card"><h2>{p.exercise} · {lesson.title} · 90 min</h2>
-      <p>{lesson.goal}</p><p><strong>A:</strong> {lessons[p.exercise].A}</p><p><strong>B:</strong> {lessons[p.exercise].B}</p>
+      <p>{lesson.goal}</p><p>{lesson.task}</p><p><strong>A:</strong> {lessons[p.exercise].A}</p><p><strong>B:</strong> {lessons[p.exercise].B}</p>
       <p><strong>Provjera:</strong> {lessons[p.exercise].extra}</p>
       <p>10 min predviđanje · 20 min spoj/program · 25 min A · 20 min B · 10 min dijagnostika · 5 min spremanje.</p>
     </section>
     <div className="plc-actions" id="plc-pokus">
       <button aria-pressed={controls.main} onClick={()=>toggle('main')}>Glavno napajanje · {controls.main?'I':'0'}</button>
       <button aria-pressed={controls.s0} onClick={()=>toggle('s0')}>S0 · {controls.s0?'I':'0'}</button>
-      <button onClick={()=>running?stop():start()}>{running?'Pauziraj':'Pokreni'}</button>
+      <button onClick={()=>{if(running){stop();persistSchoolDraft(latest.current.project);}else start();}}>{running?'Pauziraj':'Pokreni'}</button>
       <button disabled={running} onClick={()=>tick()}>Jedan ciklus · 100 ms</button>
       <button disabled={running||controls.s0||!scan.circuit.protectionTripped} onClick={()=>tick(true)}>Poništi zaštitu F3</button>
-      <button onClick={()=>{stop();const s=latest.current;commit(restore({...s.project,events:[]}));}}>Novi trag</button>
+      <button onClick={()=>{stop();const s=latest.current;const project={...s.project,events:[]};commit(restore(project));persistSchoolDraft(project);}}>Novi trag</button>
       <span>Ciklus {scan.index} · {scan.time} ms</span>
     </div>
     <div className="plc-actions">{(['START','STOP','S1','S2','SW1','SW2','LS','B1'] as const).map(key=><button key={key}
@@ -202,7 +243,7 @@ export default function R5Preview({initial,language}:{initial:R5ExerciseId;langu
         <label>{question.load}<select value={p.prediction.lamp} onChange={e=>answer({lamp:e.target.value as R5Project['prediction']['lamp']})}><option value="">Odaberi</option><option>0</option><option>1</option></select></label>
         <label>Prekinuta priključnica<select value={p.prediction.terminal} onChange={e=>answer({terminal:e.target.value})}><option value="">Odaberi</option>{question.options.map(x=><option key={x}>{x}</option>)}</select></label></div>
       {result&&<><h3>{result.score}/10 bodova · razvojna rubrika</h3><ol>{result.points.map((x,i)=><li key={i}>{x.passed?'✓':'✗'} {x.label} · {x.detail}</li>)}</ol></>}
-      <details><summary>Referentni scenariji za razvojni pregled</summary><ol>{r5Scenarios(p.exercise).map(x=><li key={x.name}>{x.name}</li>)}</ol></details>
+      {!schoolState&&<details><summary>Referentni scenariji za razvojni pregled</summary><ol>{r5Scenarios(p.exercise).map(x=><li key={x.name}>{x.name}</li>)}</ol></details>}
     </section>}
   </main>;
 }

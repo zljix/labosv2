@@ -68,7 +68,7 @@ export default function SchoolAssignment({project,open,confirm,expanded=true,onE
 }
 
 function redirectPanel(assignment:any){
-  if(assignment?.task?.definition?.set!=='plc-r4')return false;
+  if(!['plc-r4','plc-r5'].includes(assignment?.task?.definition?.set))return false;
   const url=new URL(location.href);url.searchParams.set('plc',assignment.task.definition.lessonId);
   location.replace(url);return true;
 }

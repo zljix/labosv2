@@ -1,9 +1,13 @@
+import {isExtension} from '../../src/grade4/extensionScenarios';
+import {readExtensionWork,extensionResults} from '../../src/grade4/extensionWork';
+import {isPlanPilot,assessPilot} from '../../src/grade4/planPilots';
 import {isStation} from '../../src/dvosati/guide';
 import {readStation,stationAssess} from '../../src/dvosati/station';
 import { readTrials, assessHumidity } from '../../src/grade4/humidity';
 import { readExperiments } from '../../src/grade4/experiments';
 import { checkScenarioPair, checkSteps, checkTemperatureSamples } from './grade4-scenarios';
 import {assessBus} from '../../src/grade4/touchBus';
+import { assessCalibration } from './touch-calibration';
 import {annualFocus} from '../../src/grade4/rubrics.js';
 import { checkWeb, checkContinuation, checkIotOrmPair } from './grade4-web';
 import { LimitError, StudentError } from './grade4-realm.mjs';
@@ -25,6 +29,15 @@ async function assess() {
     w.unit !== unit
   )
     return { status: 'program_error', message: 'Predana postaja ne odgovara putanji i vježbi.' };
+  if (isExtension(unit) || isPlanPilot(unit)) {
+    try {
+      const flags = isExtension(unit)
+        ? extensionResults(unit,path,readExtensionWork(unit,path,w.traceWorksheet))
+        : assessPilot(unit,w.source,readExperiments(w.experiments,false),w.inputs ?? {});
+      return {status:'evaluated',observations:flags.map(pass=>({pass,
+        explanation:pass?'Potvrđeno ponavljanjem pokusa.':'Provjeri spremljene postavke, trag i odgovor za ovaj kriterij.'}))};
+    } catch { return {status:'program_error',message:'Postavke ili trag radionice nisu ispravni.'}; }
+  }
   if(isStation(unit)){
     try{return {status:'evaluated',observations:stationAssess(unit,readStation(w.station,unit))};}
     catch{return {status:'program_error',message:'Nevaljan dnevnik pokusa.'};}
@@ -52,6 +65,7 @@ async function assess() {
   const n = 1 + (parseInt(seed.slice(0, 8), 16) % 19);
   try {
     if(unit==='Z1.3')return {status:'evaluated',observations:assessBus(path,w.source,pair,w.inputs??{})};
+    if (unit === 'Z1.4') return {status: 'evaluated', observations: assessCalibration(path, w.source, pair, w.inputs ?? {})};
     if(unit==='Z2.2' && checkerVersion==='30A.1') return {status:'evaluated',observations:checkTemperatureSamples(w.source,pair,n)};
     if(unit==='I6.1')return {status:'evaluated',observations:checkContinuation(w,pair,previousBytes)};
     if(web){

@@ -113,7 +113,7 @@ test('REST evidence preserves request direction, both invalid fields, and the or
   assert.deepEqual(missing.response,{greska:'ID nije pronađen.'});
   assert.equal(found.request,'GET /mjerenja/P1-1');
   assert.deepEqual(found.response,created.body);
-  assert.deepEqual(rows.map(exchangeSummary).map(r=>r.slice(3)),[['HTTP 201','1'],['HTTP 400','1'],['HTTP 404','1'],['HTTP 200','1']]);
+  assert.deepEqual(rows.map(exchangeSummary).map(r=>r.slice(3)),[['HTTP 201','1','/mjerenja/P1-1'],['HTTP 400','1','—'],['HTTP 404','1','—'],['HTTP 200','1','—']]);
   for(const path of ['iot2','us2'] as const)for(const id of ['Z5.1','Z5.2','Z5.4']){
     const d=fresh(path,id);
     d.prediction='Odbijeni uzorak neće biti spremljen.';
@@ -123,6 +123,6 @@ test('REST evidence preserves request direction, both invalid fields, and the or
     assert.equal(importDraft(jsonDraft(d),path,id).prediction,d.prediction);
     const unit=assignableUnits(path).find(u=>u.id===id)!;
     const xml=strFromU8(unzipSync(report(d,unit))['word/document.xml']);
-    for(const text of ['<w:tbl>',d.prediction,'POST /mjerenja','GET /mjerenja/P1-1','HTTP 404','vlaga_posto','temperatura_C'])assert(xml.includes(text));
+    for(const text of ['<w:tbl>',d.prediction,'POST /mjerenja','GET /mjerenja/P1-1','HTTP 404','Location','/mjerenja/P1-1','vlaga_posto','temperatura_C'])assert(xml.includes(text));
   }
 });

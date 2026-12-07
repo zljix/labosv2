@@ -5,6 +5,7 @@ import { once } from 'node:events';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { unzipSync, strFromU8 } from 'fflate';
+import { calibrateScreen } from './touch-calibration-browser-fixture.mjs';
 const require = createRequire(import.meta.url);
 const { chromium, webkit } = require('../prototypes/avr-offline/ci/node_modules/playwright');
 const { expect } = require('../prototypes/avr-offline/ci/node_modules/playwright/test');
@@ -55,7 +56,7 @@ test(
     await expect(button('Pokreni program A')).toBeVisible();
     await go('?izbornik=putanje');
     await p.getByRole('button', { name: /Internet stvari 2/ }).click();
-    await expect(p.locator('.year-list li')).toHaveCount(58);
+    await expect(p.locator('.year-list li')).toHaveCount(61);
     await p.getByText('Izvorne teme i izborni PLC pokusi').click();
     await expect(p.locator('.g4-list a')).toHaveCount(24);
     await expect(p.getByRole('link', { name: /Z5\.3.*90 min/ })).toHaveAttribute('href', '?putanja=iot2&vjezba=Z5.3');
@@ -140,9 +141,9 @@ test(
     assert.match(u9xml,/Podražaji i vremena oba pokusa su isti/);
     assert.match(u9xml,/Bez odziva u promatranom intervalu/);
     await go('?putanja=us2');
-    await expect(p.locator('.year-list li')).toHaveCount(43);
+    await expect(p.locator('.year-list li')).toHaveCount(49);
     await p.getByText('Izvorne teme i izborni PLC pokusi').click();
-    await expect(p.locator('.g4-list a')).toHaveCount(32);
+    await expect(p.locator('.g4-list a')).toHaveCount(33);
     await expect(p.getByRole('link', { name: /Z5\.3.*90 min/ })).toHaveAttribute('href', '?putanja=us2&vjezba=Z5.3');
     await p.locator('.year-list').getByRole('link', { name: /PLC01.*Panel i ciklus/ }).click();
     await expect(p.getByRole('heading', { name: 'Panel i ciklus' })).toBeVisible();
@@ -410,4 +411,47 @@ test('Prikaz plastenika čita iste retke spremljenih pokusa A i B kao radni list
       }
     }
   }
+});
+
+test('Z1.4 keeps both subjects’ five-point calibrations separate across offline reopening', {timeout: 150000}, async t => {
+  const server = spawn(process.execPath, ['start-local.mjs'], {env: {...process.env, LAB_LOCAL_PORT: '0'}});
+  t.after(() => server.kill());
+  const [address] = await once(server.stdout, 'data');
+  const root = /http:\/\/127\.0\.0\.1:\d+\//.exec(String(address))[0];
+  const engine = process.env.LAB_BROWSER_ENGINE === 'webkit' ? webkit : chromium;
+  const browser = await engine.launch({executablePath: process.env.LAB_BROWSER_EXECUTABLE || undefined});
+  t.after(() => browser.close());
+  const context = await browser.newContext({viewport: {width: 390, height: 844}, acceptDownloads: true});
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(root + '?izbornik=putanje');
+  await page.getByRole('button', {name: /Internet stvari 2/}).click();
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, {timeout: 80000});
+  const stopped = once(server, 'exit');
+  server.kill();
+  await stopped;
+  await assert.rejects(fetch(root));
+
+  for (const path of ['iot2', 'us2']) {
+    if (path === 'us2') {
+      await page.setViewportSize({width: 1280, height: 800});
+      await page.goto(root + '?putanja=us2');
+    }
+    await page.locator('.year-list').getByRole('link', {name: /Z1\.4 ·/}).click();
+    await expect(page.getByLabel('Predviđanje za K1 (x, y)', {exact:true})).toHaveValue('');
+    if (path === 'us2') {
+      const bench = await page.locator('.calibration-bench').boundingBox();
+      assert.ok(bench && bench.width >= 600 && bench.height < bench.width,
+        'The desktop layout needs room for the screen and controls side by side');
+    }
+    await calibrateScreen(page, path, () => page.reload());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+  await page.goto(root + '?putanja=iot2&vjezba=Z1.4');
+  await expect(page.getByLabel('Predviđanje za K1 (x, y)', {exact:true})).toHaveValue('182, 112');
+  await expect(page.getByLabel('Smjer osi x')).toHaveValue('reverse');
+  await expect(page.getByLabel('Smjer osi y')).toHaveValue('normal');
+  await expect(page.getByRole('button', {name: 'Zamijeni pokus B', exact: true})).toBeVisible();
+  assert.deepEqual(errors, []);
 });

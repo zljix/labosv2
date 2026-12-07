@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import {unzipSync, strFromU8} from 'fflate';
 import {schoolFixture} from './school-http-fixture.mjs';
+import {calibrateScreen} from './touch-calibration-browser-fixture.mjs';
 
 const require = createRequire(import.meta.url);
 const {chromium, expect} = require('../prototypes/avr-offline/ci/node_modules/playwright/test');
@@ -42,14 +43,41 @@ test('Z1 i Z6 · dodir, kalibracija i prijenos u školskoj predaji', {timeout: 2
     return page;
   }
   const review = await enter(teacher.user, 1280);
-  for (const path of ['iot2','us2']) for(const unit of ['Z1.1','Z1.2','Z1.3','Z6.1','Z6.2','Z6.3','Z6.4']) {
+  for (const path of ['iot2','us2']) for(const unit of ['Z1.1','Z1.2','Z1.3','Z1.4','Z6.1','Z6.2','Z6.3','Z6.4']) {
     const {task} = await teacherCall('publish-task', {taskKey:path+'/'+unit}, 201);
     const {assignment} = await teacherCall('create-assignment', {taskVersionId:task.id,classId:group.id,target:'postaja4'},201);
     {
-      const i=path==='iot2'?0:1,pupil=unit==='Z1.3'?pupils[0]:pupils[i];
+      const i=path==='iot2'?0:1,pupil=['Z1.3','Z1.4'].includes(unit)?pupils[0]:pupils[i];
       const p = await enter(pupil.user, i === 0 ? 390 : 1280);
       const btn = name => p.getByRole('button',{name,exact:true});
       await p.goto(f.origin + '/?putanja='+path+'&vjezba='+unit+'&schoolAssignment='+assignment.id);
+      if (unit === 'Z1.4') {
+        await expect(p.getByLabel('Predviđanje za K1 (x, y)', {exact:true})).toHaveValue('');
+        const word = await calibrateScreen(p, path, async () => {
+          await p.reload();
+          await expect(btn('Zamijeni pokus A')).toBeVisible();
+          await p.context().setOffline(true);
+        });
+        await p.context().setOffline(false);
+        await p.getByLabel('Popunjeni Word zapisnik').setInputFiles({
+          name: 'Z1.4.docx', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          buffer: word
+        });
+        await btn('Predaj i zaključaj reviziju').click();
+        await expect(p.getByText(/^Zaključana predaja · revizija/)).toBeVisible();
+        await expect(p.getByLabel('Smjer osi x')).toBeDisabled();
+        const run = spawnSync(process.execPath, [join(f.pkg, 'tools/grade-once.mjs')], {cwd:f.pkg, env:f.env, encoding:'utf8'});
+        assert.equal(run.status, 0, run.stderr);
+        const state = (await pupil.client.call('begin-attempt', {assignmentId: assignment.id})).json;
+        assert.equal(state.snapshot.project.work.path, path);
+        assert.equal(state.attempt.status, 'locked');
+        assert.equal(state.snapshot.grading.points, 10, JSON.stringify(state.snapshot.grading));
+        const uploaded = await teacher.client.download('submission-word&id=' + state.attempt.id + '&revision=' + state.attempt.revision);
+        assert.equal(uploaded.status, 200);
+        assert.deepEqual(uploaded.bytes, word);
+        await p.context().close();
+        continue;
+      }
       if(unit==='Z1.3'){
         await p.getByLabel('Predviđanje za prvi dodir u A').selectOption('izostaje');
         await btn('Iscrtaj simbol i izvedi tri dodira').click();

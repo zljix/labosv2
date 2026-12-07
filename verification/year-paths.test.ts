@@ -41,7 +41,9 @@ test('Four paths preserve annual hours and each dated position has its own runna
       Array.from({ length: n }, (_, i) => i + 1),
     );
     const reused = rows.filter((r,i) => i>0 && rows[i-1][p]===r[p]);
-    assert.deepEqual(reused.map(r=>r.id),['Š-Z1.1']);
+    assert.deepEqual(reused.map(r=>r.id), p==='iot2' ?
+      ['Š-Z1.1','Š-Z1.2','Š-Z3.3','Š-Z6.2'] :
+      ['Š-PLC.2','Š-Z1.1','Š-Z1.2','Š-Z3.3','Š-Z6.2','Š-U5.2','Š-U8.3']);
     assert.equal(rows.filter((r) => r.kind === 'postaja').length, p === 'iot2' ? 27 : 36);
     for (const l of rows) {
       if (l.kind === 'plc') continue;
@@ -58,7 +60,7 @@ test('Four paths preserve annual hours and each dated position has its own runna
   assert(!pathUnit('iot2', 'Š-PLC.1'));
 });
 test('Active fourth-year paths preserve every virtual dvosat and renumber without physical work',()=>{
-  const counts={iot2:58,us2:43};
+  const counts={iot2:61,us2:49};
   for(const path of ['iot2','us2'] as const){
     const active=simulatorYear(path),original=fourthYear(path);
     assert.equal(active.length,counts[path]);

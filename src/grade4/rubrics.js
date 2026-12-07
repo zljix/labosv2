@@ -158,8 +158,45 @@ export function annualFocus(unit) {
   const [topic, part] = unit.split('.');
   return focusByPart[topic]?.[Number(part)-1];
 }
+const traceOutcomes = {
+  "Z3.5": [
+    "Nakon potpune naredbe mijenja se samo odabrani krug.",
+    "Dvosmislena naredba čeka pojašnjenje, a odustajanje ne pomiče izlaze."
+  ],
+  "Z6.6": [
+    "Na tragu razlikuje vrijeme mjerenja od vremena dostave i očitava prikazani uzorak.",
+    "Provjerava broj sačuvanih zapisa i osvježavanje pokazivača nakon dolaska novijeg uzorka."
+  ],
+  "PLC12": [
+    "Prepoznaje da impuls od 30 do 70 ms nije očitan ni u jednom od triju ciklusa.",
+    "Predviđa očitanje pomaknutog i rubnog impulsa te provjerava zadržavanje do resetiranja."
+  ],
+  "U5.4": [
+    "Određuje na kojem je koraku odbijen identitet usluge.",
+    "Razlikuje istek valjanosti, odbijenu naredbu i dopušteno očitanje zaključane brave."
+  ],
+  "U8.6": [
+    "U pojedinačnoj obradi prepoznaje koji poredak istodobnih događaja privremeno uključuje relej.",
+    "Provjerava oba poretka u skupnoj obradi i prepoznaje međustanje na vremenski razmaknutim događajima."
+  ]
+};
 /** @returns {{id:string,description:string,maxPoints:number}[]} */
 export function criteriaFor(unit, version = '') {
+  if(Object.hasOwn(traceOutcomes,unit)) {
+    const descriptions=['Pokus A može se ponoviti iz zadanog početnog stanja.',...traceOutcomes[unit],
+      'Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.','Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.'];
+    return descriptions.map((description,i)=>({id:['pokus-a','ishod-1','ishod-2','pokus-b','usporedba'][i],description,maxPoints:2}));
+  }
+  if (unit === 'Z1.4') return [
+    {id:'predvidi', maxPoints:1, description:'Upisana su predviđanja položaja piksela za oba kontrolna dodira u pokusu A.'},
+    {id:'pokus-a', maxPoints:1, description:'Početno preslikavanje ponavlja svih pet zadanih dodira.'},
+    {id:'kontrola', maxPoints:2, description:'Odstupanje na obje kontrolne točke i dodatnom kontrolnom dodiru iznosi najviše 2 px po osi.'},
+    {id:'orijentacija', maxPoints:2, description:'Tri referentne točke zadržavaju ispravnu međusobnu orijentaciju po objema osima.'},
+    {id:'promjena', maxPoints:1, description:'Između A i B promijenjen je samo smjer obrnute osi.'},
+    {id:'pokus-b', maxPoints:1, description:'Pokus B ponavlja istih pet dodira iz predane završne postavke.'},
+    {id:'pogreske', maxPoints:1, description:'Točno su očitane najveće apsolutne pogreške po osi na kontrolnim točkama u A i B.'},
+    {id:'dokaz', maxPoints:1, description:'Odabrana je kontrolna točka koja dokazuje najveću pogrešku u pokusu A.'},
+  ];
   if(unit==='Z1.3')return [
     ['predvidi',1,'Predviđanje primitka prvog dodira uz početni pokus.'],
     ['pokus-a',1,'Izvršiva početna shema i zadana tri dodira.'],
@@ -209,6 +246,22 @@ export function criteriaFor(unit, version = '') {
   }));
 }
 export function schoolProfile(path, unit, title, version = '') {
+  if(Object.hasOwn(traceOutcomes,unit)) return {
+    id:'US2-R1-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'US2-R1.1',
+    title:unit+' · '+title,targets:['postaja4'],
+    instructions:'Spremi pokuse A i B, provjeri neovisan slučaj i obrazloži razliku iz svojih tragova.',
+    criteria:criteriaFor(unit),contract:{version:1,station:'postaja4',path,unit,suite:'US2-R1.1',
+      scenario:{cleanStart:true,independentCase:true},limits:{projectBytes:2097152,outputBytes:65536,runMs:35000}}};
+
+  if (unit === 'Z1.4') return {
+    id:'N2-'+path+'-Z1.4@1', taskKey:path+'/'+unit, kind:'grade4-station', checkerVersion:'29C.1',
+    title:unit+' · '+title, targets:['postaja4'],
+    instructions:'Zabilježi početno i ispravljeno preslikavanje istih pet dodira. Predaj oba traga, najveće pogreške po osi i kontrolnu točku koja potvrđuje početnu pogrešku.',
+    criteria:criteriaFor(unit),
+    contract:{version:1, station:'postaja4', path, unit, suite:'N2-Z1.4',
+      scenario:{reversedAxis:path==='iot2'?'x':'y', referencePoints:3, controlPoints:2, tolerancePx:2},
+      limits:{projectBytes:2097152, outputBytes:65536, runMs:35000}},
+  };
   if (unit === 'Z2.2' && version !== '29C.1') return {
     id:'30A-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'30A.1',
     title:unit+' · '+title,targets:['postaja4'],instructions:'Predvidi odluke, zabilježi pokus A s prekidom i pokus B s nulom u istom trenutku. Usporedi tablicu i graf.',

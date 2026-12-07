@@ -388,15 +388,21 @@ export const topicUnits = (path: PathId) => courses[path].flatMap(u => {
 function annualUnit(path:PathId,l:FourthLesson):Unit {
  const id=l.id;
  const topic=byId.get(l.first),other=byId.get(l.second);
- return {id,title:l.title,group:l.kind==='postaja'?'Školska postaja':topic!.group,
+ const touchConcepts: Record<string, string> = {
+   'Z1.3': 'SPI prenosi naredbe i podatke. Svaki sklop ima svoj vod CS kojim ga upravljač odabire.',
+   'PLC12': 'PLC na početku ciklusa očitava ulaz u procesnu sliku. Impuls detektora može početi i završiti između dvaju očitanja.',
+   'U8.6': 'Regulator prima vrijednost osvijetljenosti i stanje prisutnosti. Odluka može ovisiti o tome kada obrađuje ulaze iz istog trenutka.',
+   'Z1.4': 'Digitalizator mjeri položaj dodira sirovim brojevima. Kalibracijom ih preslikavaš u piksele zaslona. Referentne točke služe podešavanju, a kontrolne točke služe provjeri.',
+ };
+ return {id,title:l.title,group:l.kind==='postaja'?'Školska postaja':l.kind==='plc'?'Programirljivi logički upravljači':topic!.group,
    outcomes:l.outcomes || [...new Set([topic?.outcomes,other?.outcomes].filter(Boolean))].join(' · ')||'PLC panel R4',
-   sim:l.kind==='postaja'?0:2,work:2,hours:{[path]:String(l[path])},concept:id==='Z1.3'?'SPI prenosi naredbe i podatke. Svaki sklop ima svoj vod CS kojim ga upravljač odabire.':topic?.concept??'Pokus na školskom PLC panelu prema radnom nalogu.',
+   sim:l.kind==='postaja'?0:2,work:2,hours:{[path]:String(l[path])},concept:touchConcepts[id]??topic?.concept??'Pokus na školskom PLC panelu prema radnom nalogu.',
    task:l.task,proof:l.proof} satisfies Unit;
 }
 const schoolUnits = (path:PathId) => {
   const topics = topicUnits(path);
   const known = new Set(topics.map(u=>u.id));
-  return [...topics, ...fourthYear(path).filter(l=>l.kind!=='plc'&&!known.has(l.id)).map(l=>annualUnit(path,l))];
+  return [...topics, ...fourthYear(path).filter(l=>(l.kind!=='plc'||l.id==='PLC12')&&!known.has(l.id)).map(l=>annualUnit(path,l))];
 };
 const catalog = {iot2: schoolUnits('iot2'), us2: schoolUnits('us2')};
 // Archived definitions stay resolvable for frozen school documents and rubrics.

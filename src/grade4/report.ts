@@ -1,3 +1,7 @@
+import {precheckRows,touchHeadings} from './voicePrecheck';
+import {doorNotes,doorTables} from './doorTimer';
+import { classroomEvidence, lightTraceHeadings, resultText, traceCells } from '../dvosati/classroomLight';
+import {isMicroLesson,microNotes,microTables} from './microComparison';
 import {lightHeaders,lightComparison} from '../dvosati/LightComparison';
 import {planRows} from './usPracticum';
 import {observationLabel} from './experiments';
@@ -43,7 +47,37 @@ function touchSketch(right:number) {
   ctx.fillText('y = 65 … 165',342,143);
   return Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]), c=>c.charCodeAt(0));
 }
+import {isExtension,extensionConfig,runExtension} from './extensionScenarios';
+import {newExtensionWork,traceSlots,traceSlotTitle} from './extensionWork';
+import {isPlanPilot,pilotExport} from './planPilots';
+import {p1WordRows} from './p1Workshop';
+import {auditCells, auditHeadings, auditMetrics, auditRows, lockProbes, recheckRoot} from './lockAudit';
+
 export function report(d: Draft, u: Unit) {
+  if(isPlanPilot(d.unit))
+    return wordDocument(wordParagraphs([u.id+' · '+u.title,pathNames[d.path],...pilotExport(d),'Zaključak učenika',d.note || '—']));
+  if(isExtension(d.unit)) {
+    const work=d.traceWorksheet ?? newExtensionWork(d.unit,d.path), config=extensionConfig(d.unit,d.path);
+    let body=wordParagraphs([u.id+' · '+u.title,pathNames[d.path],u.task,'Predviđanje',work.prediction || '—']);
+    if (d.unit==='Z3.5' && d.path==='us2' && work.precheck) {
+      const pre=work.precheck;
+      body+=wordParagraphs(['Predprovjera zaslona i senzora T1','Izlaz slike upravljača → '+(pre.display||'nespojeno'),
+        'Izlaz koordinata dodira → '+(pre.touch||'nespojeno')]);
+      if (pre.touches.length) body+=wordTable([touchHeadings,...precheckRows(pre)]);
+      if (pre.t1Notes) body+=wordParagraphs(pre.t1Notes.split('\n'));
+      if (pre.interpretation) body+=wordParagraphs(['Moje tumačenje grafa T1',pre.interpretation]);
+    }
+    for (const slot of traceSlots) {
+      body+=wordParagraphs([traceSlotTitle[slot]]);
+      const saved=work.captures[slot];
+      if (!saved) {body+=wordParagraphs(['Čeka izvođenje.']);continue;}
+      body+=wordParagraphs(config.settings.filter(f=>!f.slots||f.slots.includes(slot)).map(f=>f.label+' · '+saved[f.key]));
+      const {columns,rows}=runExtension(d.unit,slot,saved,d.path);
+      body+=wordTable([['Redak',...columns],...rows.map((r,i)=>[String(i+1)+(work.selected[slot]===i?' ✓':''),...r])]);
+    }
+    return wordDocument(body+wordParagraphs([config.questions[0],work.one||'—',config.questions[1],work.two||'—',
+      config.compareQuestion,work.comparison||'—','Zaključak učenika',d.note||'—']));
+  }
   const physical=fourthLesson(d.path,d.unit)?.kind==='postaja';
   if(isRestStation(d.unit) && d.station){
     const rows=restTrace(d.station.ops);
@@ -66,6 +100,24 @@ export function report(d: Draft, u: Unit) {
     let body=wordParagraphs([u.id+' · '+u.title,pathNames[d.path],u.task,u.proof,'Predviđanje prije pokusa',d.prediction||'—','Dnevnik izvedenih pokusa']);
     if(traces.length)body+=wordTable([lightHeaders,...lightComparison(d.station)]);
     for(const [i,t] of traces.entries())body+=wordParagraphs(['Pokus '+(i+1)])+wordTable([['Vrijeme (ms)','Osvijetljenost (lx)','Relej'],...t.frames.map(f=>[String(f.input.vrijeme),String(f.input.lux),f.output.relej?'uključen':'isključen'])]);
+    const workshop = d.station.classroom;
+    if (workshop) {
+      body += wordParagraphs(['Radionica · Rasvjeta pri ulasku u učionicu · revizija '+workshop.version]);
+      for (const stage of ['M','R-A','R-B','N'] as const) {
+        const trial = workshop.trials[stage];
+        if (trial?.predicted) body += wordParagraphs([stage+' · predviđeno prvo svjetlo tijekom prisutnosti · '+(trial.predicted === 'bez' ? 'bez odziva' : trial.predicted+' s')+(trial.ran?'':' · pokus još nije izveden')]);
+      }
+      for (const run of classroomEvidence(workshop)) {
+        body += wordParagraphs([run.stage+' · početno Q = 0 · pragovi 300 lx i '+run.lower+'/350 lx'])
+          + wordTable([lightTraceHeadings,...run.rows.map(traceCells)])
+          + wordTable([['Pravilo','Promjene Q','Ulazak','Prvo svjetlo','Odziv od ulaska'],
+            ...[run.single,run.dual].map((m,i)=>[i===0?'Jedan prag':'Dva praga',String(m.switches),resultText(m.entry),resultText(m.on),resultText(m.elapsed)])])
+          + wordTable([['Zahtjev','Početak (ms)','Odziv releja (ms)','Trajanje'],
+            ...run.dual.events.map(e=>[e.on?'Uključi':'Isključi',String(e.inputMs),String(e.outputMs??'—'),lightResponse(e)])]);
+      }
+      body += wordParagraphs(['Prvi razlaz R-A/R-B prema učeničkoj oznaci · '+(workshop.marked === 'isti' ? 'oba traga su jednaka' : workshop.marked ? workshop.marked+' s' : '—'),
+        'Učionica, skladište i prodavaonica',workshop.conclusion||'—']);
+    }
     return wordDocument(body+wordParagraphs(['Samostalna provjera',d.station.answer||'—','Opažanja i zaključak',d.note||'—',...stationAssess(d.unit,d.station).map((v,i)=>criteriaFor(d.unit)[i].description+' · '+(v.pass?'prolazi':'doradi'))]));
   }
   const lines = [
@@ -148,11 +200,24 @@ export function report(d: Draft, u: Unit) {
     ...[d.source, d.model, d.api, d.orm].filter(Boolean).flatMap((s) => ['Izvor programa', ...s.split('\n')]),
   ];
   const evidence=lessonEvidence(d.unit);
-  if(evidence && (isVoiceLesson(d.unit) || evidence.keys.some(k=>d[k]) || d.usPlan || d.prediction || d.sketchRight!==undefined)){
+  if(evidence && (d.lockAudit || d.p1Work || d.unit==='Z1.4' || isVoiceLesson(d.unit) || d.microWork || d.doorWork || evidence.keys.some(k=>d[k]) || d.usPlan || d.prediction || d.sketchRight!==undefined)){
     const {columns,row}=evidence;
-    let body=wordParagraphs([u.id+' · '+u.title,pathNames[d.path],u.task,'Predviđanje prije pokusa',d.prediction || '—']);
+    const calibration = d.unit === 'Z1.4';
+    const prediction = calibration ? [
+      'Predviđeni prikazani položaji prije kontrolnih dodira u pokusu A (x, y u px)',
+      'K1 · ' + (d.inputs.prediction1 || '—'), 'K2 · ' + (d.inputs.prediction2 || '—'),
+    ] : ['Predviđanje prije pokusa',d.prediction || '—'];
+    let body=wordParagraphs([u.id+' · '+u.title,pathNames[d.path],u.task,...prediction]);
     if(d.unit==='Z1.3')body+=wordParagraphs(['Predviđeni primitak dodira: '+(d.inputs.prediction||'—'),
       'Prva razlika (ms): '+(d.inputs.firstMs||'—'),'Prvi primljeni par: '+(d.inputs.pair||'—')]);
+    if(d.path==='us2' && d.unit==='U3.2' && d.doorWork){
+      body+=wordParagraphs(doorNotes(d.doorWork));
+      for(const table of doorTables(d.doorWork))body+=wordParagraphs([table.caption])+wordTable([table.headers,...table.rows]);
+    }
+    if(d.path==='us2' && isMicroLesson(d.unit) && d.microWork){
+      body+=wordParagraphs(microNotes(d.unit,d.microWork));
+      for(const table of microTables(d.unit,d.microWork))body+=wordParagraphs([table.caption])+wordTable([table.headers,...table.rows]);
+    }
     if(planRows[d.unit])body+=wordTable([['Kriterij','Plan učenika'],...planRows[d.unit].map((v,i)=>[v,d.usPlan?.[i]||'—'])]);
     const images:Uint8Array[]=[];
     if(sketchText(d)){
@@ -161,6 +226,31 @@ export function report(d: Draft, u: Unit) {
         images.push(touchSketch(d.sketchRight));
         body+=wordImage(images.length);
       }
+    }
+    if (d.unit === 'U6.2' && d.lockAudit) {
+      const audit = d.lockAudit;
+      body += wordParagraphs(['Sigurnosna radionica · T1–T6 · revizija ' + audit.revision,
+        'Svaka proba počinje sa zaključanom bravom. Vrijeme služi za uparivanje dnevnika.'])
+        + wordTable([['Proba / s','Uloga i radnja','Ime usluge','Korijen','Predviđanje'],
+          ...lockProbes.map((p,i) => [p.id+' · '+p.time, p.role+' · '+p.action, p.nameMatches?'odgovara':'ne odgovara',
+            p.knownRoot?'poznat':'nepoznat',audit.predictions[i]||'—'])]);
+      for (const mode of ['A','B'] as const) {
+        const rows = auditRows(audit, mode);
+        body += wordParagraphs(['Dnevnik '+mode+' · '+rows.length+'/6 zapisa']);
+        if (rows.length) body += wordTable([auditHeadings, ...rows.map(auditCells)]);
+        if (rows.length === lockProbes.length) {
+          const m = auditMetrics(rows);
+          body += wordParagraphs(['Nedopuštena otključavanja · '+m.wrongUnlock,
+            'Uspjele dopuštene radnje · '+m.allowedSuccess+'/'+m.expectedAllowed,
+            'Nedopuštena očitanja · '+m.wrongDisclosure]);
+        }
+      }
+      if (audit.rechecked) body += wordParagraphs(['T6 · poznat korijen umjesto nepoznatoga']) + wordTable([auditHeadings, auditCells(recheckRoot())]);
+      body += wordParagraphs(['Prva različita odluka prema učeniku · '+(audit.marked||'—'), audit.explanation||'—']);
+    }
+    if (d.p1Work && (d.unit==='Z6.3'||d.unit==='Z6.4')) {
+      const rows = p1WordRows(d.p1Work);
+      if (rows.length) body += wordParagraphs(['P1 · mjerenje tijekom prekida']) + wordTable(rows);
     }
     const sources:string[]=[];
     for (const slot of ['A','B'] as const) {
@@ -173,13 +263,22 @@ export function report(d: Draft, u: Unit) {
       const frames=evidence.read(d,slot);
       body+=frames.length ? wordTable([columns,...frames.map(row)]) :
         wordParagraphs(['Stariji zapis sadrži ulaze i program.',...trial.inputs.map(i=>isVoiceLesson(d.unit) ? i.vrijeme+' ms · '+i.govor : JSON.stringify(i))]);
-      sources.push((d.unit==='Z1.3'?'Shema pokusa ':'Program pokusa ')+slot,...trial.source.split('\n'));
+      sources.push((calibration?'Preslikavanje u pokusu ':d.unit==='Z1.3'?'Shema pokusa ':'Program pokusa ')+slot,...trial.source.split('\n'));
     }
-    for (const [label,frames] of [['Radni trag',d.frames],['Trag za usporedbu',d.baseline]] as const) {
-      if(frames.length)body+=wordParagraphs([label])+wordTable([columns,...frames.map(row)]);
+    if (!calibration) {
+      for (const [label,frames] of [['Radni trag',d.frames],['Trag za usporedbu',d.baseline]] as const) {
+        if(frames.length)body+=wordParagraphs([label])+wordTable([columns,...frames.map(row)]);
+      }
     }
-    return wordDocument(body+wordParagraphs(['Opažanja i zaključak',d.note || '—','Lokalna samoprovjera',
-      ...d.checks.map(c=>c.label+' · '+(c.pass?'prolazi':'doradi')),...sources,'Predani program',...d.source.split('\n')]), images);
+    if (calibration) {
+      body += wordParagraphs(['Učenikova usporedba kontrolnih točaka',
+        'Najveće odstupanje po jednoj osi u A (px) · ' + (d.inputs.maxA || '—'),
+        'Kontrolna točka najvećeg odstupanja u A · ' + (d.inputs.maxPoint || '—'),
+        'Najveće odstupanje po jednoj osi u B (px) · ' + (d.inputs.maxB || '—')]);
+    }
+    return wordDocument(body+wordParagraphs(['Opažanja i zaključak',d.note || '—',
+      ...(!calibration || d.checks.length ? ['Lokalna samoprovjera',...d.checks.map(c=>c.label+' · '+(c.pass?'prolazi':'doradi'))] : []),
+      ...sources,calibration?'Završno preslikavanje':'Predani program',...d.source.split('\n')]), images);
   }
   if (isTemperatureLesson(d.unit) && (d.prediction || d.frames.length || d.baseline.length || d.experiments?.A || d.experiments?.B)) {
     const graphLesson = isTemperatureGraphLesson(d.unit);

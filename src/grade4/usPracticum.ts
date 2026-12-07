@@ -30,7 +30,7 @@ export const usLessons:Record<string,Lesson>={
   'U3.2':{predict:'Vrijeme valjanosti oznake i trajanje otključavanja dvije su različite postavke. Kada se servo vraća ako oznaka stigne pri 100 ms i otključavanje traje 800 ms?',observe:'Provjeri stanje pri 899 i 900 ms bez ponovnog čitanja oznake.',compare:'Ponovi niz uz trajanje 1200 ms. Pronađi oba trenutka zaključavanja.',independent:'Zadaj trajanje 500 ms. Dodaj korake neposredno prije i na isteku.',samples:[tag(100,'A'),...[899,900,1299,1300].map(t=>tag(t,'bez očitanja'))],probes:[['Zaključano na isteku',2,'otvoreno',false]],repeat:changeInput('trajanje',1200)},
   'U4.1':{predict:'Identitet, ovlast i povjerenje u vezu zasebni su uvjeti. Za svaku od triju provjera odredi očekivanu odluku.',observe:'U zapisu pronađi anoniman zahtjev, naredbu čitatelja i vezu bez potvrđenog povjerenja. U plan upiši posljedicu, mjeru i kriterij provjere.',compare:'Ponovi zahtjeve s potvrđenim povjerenjem. Utvrdi gdje ta jedna promjena može omogućiti radnju.',independent:'Poredaj tri mjere po važnosti za svoj model i obrazloži prvi izbor u zaključku.',samples:[anon,denied,untrusted],probes:[['Zahtjev bez identiteta',0,'odluka','odbijeno']],repeat:changeInput('povjerenje',true)},
   'U5.1':{predict:'Identitet govori tko šalje zahtjev, a uloga što smije učiniti. Smije li čitatelj uključiti relej koji može očitati?',observe:'Usporedi očitanje i upravljanje uz potvrđenu vezu. Poveži svaku odluku sa stanjem releja.',compare:'Zadrži radnje, a svim zahtjevima dodijeli ulogu upravitelja. Pronađi prvu novu dopuštenu radnju.',independent:'Ispitaj isključenje dok je relej već uključen, jednom kao čitatelj i jednom kao upravitelj.',samples:[reader,denied,member,call('čitatelj','isključi')],probes:[['Čitatelj ne upravlja',1,'odluka','odbijeno']],repeat:changeInput('uloga','upravitelj')},
-  'U5.2':{predict:'U modelu potvrda certifikata označava povjerenje u vezu. Je li sama potvrda dovoljna za naredbu čitatelja?',observe:'Za upravitelja i čitatelja usporedi istu naredbu na potvrđenoj i nepotvrđenoj vezi.',compare:'Ponovi sva četiri slučaja sa zahtjevom za očitanje. Odvoji učinak promjene radnje od učinka povjerenja.',independent:'Na potvrđenoj vezi promijeni samo ulogu. Sastavi pravilo koje objašnjava sva četiri slučaja.',samples:[member,untrusted,denied,call('čitatelj','uključi',false)],probes:[['Nepotvrđena veza',1,'odluka','odbijeno']],repeat:changeInput('radnja','očitaj')},
+  'U5.2':{predict:'U modelu potvrda certifikata označava povjerenje u vezu. Je li sama potvrda dovoljna za naredbu čitatelja?',observe:'Za upravitelja i čitatelja usporedi istu naredbu na potvrđenoj i nepotvrđenoj vezi. Usporedi stupac s fazom odluke te stanje prije i nakon zahtjeva. Samo odobreno očitanje vraća korisniku stanje.',compare:'Ponovi sva četiri slučaja sa zahtjevom za očitanje. Odvoji učinak promjene radnje od učinka povjerenja.',independent:'Na potvrđenoj vezi promijeni samo ulogu. Sastavi pravilo koje objašnjava sva četiri slučaja.',samples:[member,untrusted,denied,call('čitatelj','uključi',false)],probes:[['Nepotvrđena veza',1,'odluka','odbijeno']],repeat:changeInput('radnja','očitaj')},
   'U6.1':{predict:'Politika je skup pravila za pojedini zahtjev. Hoće li početni program provjeriti sve uvjete koji su navedeni u planu?',observe:'Prema rednom broju zahtjeva zapiši ulogu, radnju i opaženu odluku. Posebno provjeri treći zahtjev.',compare:'U početnom programu na mjestu označenog uvjeta poveži dozvolu s u.povjerenje. Ponovi iste zahtjeve i usporedi dnevnik.',independent:'Dodaj zahtjev čitatelja za očitanje na potvrđenoj vezi. Dokaži da se očekivani rad nastavlja.',samples:permissions,probes:[['Potvrđena naredba upravitelja',4,'odluka','dopušteno']],repeat:same},
   'U6.2':{predict:'Ako se mijenja samo politika, koji bi redak dnevnika trebao dobiti novu odluku?',observe:'Zabilježi referentni niz prije izmjene programa. Prati i redove u kojima se zadržalo prethodno stanje releja.',compare:'Dopuni uvjet dozvole provjerom u.povjerenje. Ponovi izvorne zahtjeve bez promjene redoslijeda ili vremena.',independent:'Iz obaju dnevnika izdvoji promijenjenu odluku i primjer dopuštenog upravljanja nakon izmjene.',samples:permissions,probes:[['Anoniman zahtjev',3,'odluka','odbijeno']],repeat:same},
   'U6.3':{predict:'Nakon primjene politike mora ostati moguć cijeli dopušteni postupak. Predvidi izlaz nakon redoslijeda uključi, očitaj, isključi.',observe:'Zabilježi polazni niz. Provjeri koji zahtjev početni program obrađuje bez potrebne potvrde.',compare:'Dopuni uvjet dozvole s u.povjerenje i ponovi isti niz za B.',independent:'Ručno izvedi novi redoslijed upravitelj uključi, čitatelj očitaj, upravitelj isključi. Za svaki zapiši odluku i izlaz.',samples:[untrusted,member,reader,call('upravitelj','isključi')],probes:[['Dopušteno isključenje',3,'relej',false]],repeat:same},
@@ -45,14 +45,31 @@ const fields:Record<string,[string,string][]> = {
  U3:[['oznaka','Oznaka'],['vrijedi','Valjana do (ms)'],['trajanje','Trajanje (ms)'],['odluka','Odluka'],['servo_stupnjevi','Servo (°)']],
 };
 const policyFields:[string,string][]=[['uloga','Uloga'],['radnja','Radnja'],['povjerenje','Povjerenje'],['odluka','Odluka'],['relej','Relej']];
+const trustTraceSource = `function korak(u, s) {
+  const prije = Boolean(s.relej);
+  let faza = "dopuštena radnja";
+  if (!u.povjerenje) faza = "provjera povjerenja";
+  else if (u.uloga === "anoniman") faza = "provjera identiteta";
+  else if (u.uloga !== "upravitelj" && !(u.uloga === "čitatelj" && u.radnja === "očitaj"))
+    faza = "provjera ovlasti";
+  const dopusteno = faza === "dopuštena radnja";
+  if (dopusteno && u.radnja !== "očitaj") s.relej = u.radnja === "uključi";
+  const relej = Boolean(s.relej);
+  const odgovor = dopusteno && u.radnja === "očitaj" ? (relej ? "uključen" : "isključen") : "bez podatka o stanju";
+  return {odluka: dopusteno ? "dopušteno" : "odbijeno", faza, prije, relej, odgovor};
+}`;
+const trustColumns: [string,string][] = [
+  ...policyFields.slice(0, 3), ['faza','Faza odluke'], ['odluka','Odluka'],
+  ['prije','Relej prije'], ['relej','Relej poslije'], ['odgovor','Stanje vraćeno korisniku'],
+];
 const lightFields:[string,string][]=[['prostor','Prostor'],['lux','Osvijetljenost (lx)'],['prisutan','Prisutnost'],['nacin','Način'],['prag','Prag (lx)'],['relej','Relej']];
 export const planRows:Record<string,string[]>={'U4.1':['Identitet','Ovlast','Povjerenje u vezu'],'U7.1':['Prag osvjetljenja','Uvjet prisutnosti','Ručno preuzimanje']};
 export function usScenario(id:string):Scenario {
  const base=scenarios[id.split('.')[0]], lesson=usLessons[id];
- return {...base,samples:lesson.samples,probes:lesson.probes};
+ return {...base,source:id==='U5.2'?trustTraceSource:base.source,samples:lesson.samples,probes:lesson.probes};
 }
 export function usEvidence(id:string){
- const topic=id.split('.')[0], keys=fields[topic]??(['U4','U5','U6'].includes(topic)?policyFields:lightFields);
+ const topic=id.split('.')[0], keys=id==='U5.2'?trustColumns:fields[topic]??(['U4','U5','U6'].includes(topic)?policyFields:lightFields);
  const cell=(value:unknown)=>value===true?'da':value===false?'ne':String(value??'—');
  return {columns:['Vrijeme (ms)',...keys.map(k=>k[1])],
   row:(f:Frame)=>[cell(f.input.vrijeme),...keys.map(([k])=>cell(f.output[k]??f.input[k]))],

@@ -34,6 +34,7 @@ test('every frozen school starter opens as a new local project with its precise 
     const keys=catalog.entries.filter((entry:any)=>entry.set===path).map((entry:any)=>entry.key).sort();
     assert.deepEqual(keys,activeAssignableUnits(path).map(unit=>path+'/'+unit.id).sort());
     assert(keys.includes(path+'/Z1.3'));
+    assert(keys.includes(path+'/Z1.4'));
   }
   const labs=catalog.entries.filter((e:{set:string})=>e.set==='urs-lv');
   assert.deepEqual(labs.map((e:{lessonId:string})=>e.lessonId),labIds);

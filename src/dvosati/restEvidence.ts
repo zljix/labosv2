@@ -16,10 +16,11 @@ export function exchange(row:RestRow){
   return {
     request:o.kind==='send'?'POST /mjerenja':'GET /mjerenja/'+id,
     body:o.kind==='send'?payload(id,o):null,
+    location: status === 201 ? '/mjerenja/' + id : null,
     response:sample?payload(id,sample):{greska:status===404?'ID nije pronađen.':errors.join(' ')},
   };
 }
-export const restColumns=['Redni broj','Zahtjev','ID uzorka','Odgovor','Broj pohranjenih uzoraka'];
+export const restColumns=['Redni broj','Zahtjev','ID uzorka','Odgovor','Broj pohranjenih uzoraka','Location'];
 export function exchangeSummary(row:RestRow,index:number){
-  return [String(index+1),exchange(row).request,row.id,'HTTP '+row.status,String(row.count)];
+  return [String(index+1),exchange(row).request,row.id,'HTTP '+row.status,String(row.count),exchange(row).location ?? '—'];
 }

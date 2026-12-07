@@ -39,3 +39,7 @@ jobs:
         run: |
           node --test verification/detached-views.test.mjs
           LAB_BROWSER_ENGINE=webkit node --test verification/detached-views.test.mjs
+      - name: Provjeri Z1.4 bez mreže u oba predmeta
+        run: |
+          node --test --test-name-pattern='Z1[.]4' verification/grade4-browser.test.mjs
+          LAB_BROWSER_ENGINE=webkit node --test --test-name-pattern='Z1[.]4' verification/grade4-browser.test.mjs

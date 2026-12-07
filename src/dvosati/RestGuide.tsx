@@ -28,7 +28,7 @@ const guides={
 export function RestGuide({unit,prediction,onPrediction,disabled}:{unit:RestUnit;prediction:string;onPrediction:(v:string)=>void;disabled:boolean}){
   const g=guides[unit];
   return <section><h3>Prvi školski sat · čvor i upis</h3>
-    <p>Čvor šalje mjerenje zahtjevom POST. Tijelo zahtjeva nosi podatke kao JSON, skup imenovanih vrijednosti. Oznaka ID prati jedan uzorak. Status 201 znači da je poslužitelj spremio novi uzorak, a 400 da je odbio podatke. Preglednik traži pohranjeni uzorak zahtjevom GET prema njegovu ID-u. Status 200 znači da ga je pronašao, a 404 da traženi ID nije pohranjen.</p>
+    <p>Čvor šalje mjerenje zahtjevom POST. Tijelo zahtjeva nosi podatke kao JSON, skup imenovanih vrijednosti. Oznaka ID prati jedan uzorak. Status 201 znači da je poslužitelj spremio novi uzorak, a 400 da je odbio podatke. U odgovoru 201 zaglavlje Location sadrži adresu pohranjenog uzorka. U dnevniku odaberi uspješni POST i dohvati zapis s te adrese. Preglednik šalje GET, a u odgovoru možeš usporediti ID, vrijeme i vlagu s prvim upisom. Status 200 znači da ga je pronašao, a 404 da traženi ID nije pohranjen.</p>
     <ol><li><strong>Predviđanje · 10 min.</strong> {g.prediction}</li><li><strong>Vođeni pokus · 20 min.</strong> {g.first}</li><li><strong>Usporedba · 15 min.</strong> {g.second}</li></ol>
     <label>Predviđanje prije prvog slanja<textarea value={prediction} disabled={disabled} maxLength={2000} onChange={e=>onPrediction(e.target.value)}/></label>
     <h3>Drugi školski sat · dohvat i tumačenje</h3>

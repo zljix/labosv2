@@ -1,3 +1,4 @@
+import { CycleReader, PackingLab } from './WorksheetTraces';
 import { PlcContext } from '../grade4/context/PlcScene';
 import {worksheetFor} from '../radni-listovi/catalog';
 import {simulatorYear,fourthUrl} from '../putanje/plan';
@@ -712,6 +713,9 @@ export function Workspace({
         </section>
         <section className="plc-section plc-evidence">
           <h2>Vremenski trag i provjera</h2>
+          {(project.exercise === 'PLC01' || project.exercise === 'PLC10') && <CycleReader trace={trace} events={session.events} packing={project.exercise === 'PLC10'}/>}
+          {project.exercise === 'PLC10' && <PackingLab saved={project.packing}
+            change={packing=>replace({...projectRef.current,events:structuredClone(sessionRef.current.events),packing},false,false)}/>}
           {project.exercise === 'PLC10' && (
             <div className="plc-actions">
               {(['normal', 'interrupted'] as const).map((kind) => (

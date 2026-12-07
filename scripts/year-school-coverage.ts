@@ -18,7 +18,7 @@ export function schoolYearCoverage(entries: Entry[]) {
       order:r[track], r, kind:r.kind, parents:[...new Set([r.first,r.second])].map(id=>track+'/'+id),
     }));
     return rows.map(({order, r, kind, parents}) => {
-      const key = stationKey(kind === 'plc' ? 'plc-r4' : track,r.id);
+      const key = stationKey(kind === 'plc' && r.id !== 'PLC12' ? 'plc-r4' : track,r.id);
       const direct = catalog.get(key), related = parents.filter(k=>catalog.has(k));
       const targets = kind==='postaja'?'Fizička školska postaja':direct?.targets.map(t=>labels[t] ?? t).join(' | ') ||
         (third ? 'ESP32-S3 · MicroPython ili Arduino/C++' : kind === 'postaja' ? 'Školska postaja prema uputi' : labels.postaja4);

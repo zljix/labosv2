@@ -1,3 +1,11 @@
+import {DoorTimerLab} from '../grade4/DoorTimerLab';
+import {MicroComparison} from '../grade4/MicroComparison';
+import {isMicroLesson} from '../grade4/microComparison';
+import {ExtensionLab} from '../grade4/ExtensionLab';
+import {isExtension} from '../grade4/extensionScenarios';
+import {isPlanPilot,pilotExport} from '../grade4/planPilots';
+import {P1Workshop} from '../grade4/P1Workshop';
+import { ClassroomLightLab } from '../dvosati/ClassroomLightLab';
 import {LightComparison} from '../dvosati/LightComparison';
 import {planRows} from '../grade4/usPracticum';
 import {observationLabel} from '../grade4/experiments';
@@ -174,9 +182,14 @@ function CompareBench({id}:{id:number}){
 }
 function Grade4Snapshot({value}:{value:unknown}){
   const d=schoolDraft(parseDocument(value));
+  if(isPlanPilot(d.unit)) return <section><h4>{d.unit} · zapis učenika</h4>
+    <details><summary>Postavke i vremenski tragovi</summary><pre>{pilotExport(d).join('\n')}</pre></details>
+    <p>{d.note||'Čeka zaključak učenika.'}</p></section>;
+  if(isExtension(d.unit))return <ExtensionLab key={d.unit} id={d.unit} d={d} disabled change={()=>{}}/>;
   const evidence=lessonEvidence(d.unit);
   if(/^U9\.[123]$/.test(d.unit) && d.station)return <section><h4>{d.unit} · rasvjeta</h4>
-    <p>Predviđanje · {d.prediction||'—'}</p><LightComparison work={d.station}/><p>Samostalna provjera · {d.station.answer||'—'}</p><p>Zaključak · {d.note||'—'}</p></section>;
+    <p>Predviđanje · {d.prediction||'—'}</p><LightComparison work={d.station}/><p>Samostalna provjera · {d.station.answer||'—'}</p><p>Zaključak · {d.note||'—'}</p>
+    {d.station.classroom && <ClassroomLightLab unit={d.unit} work={d.station.classroom} change={()=>{}} disabled/>}</section>;
   if(d.bench)return <BenchSummary d={d}/>;
   if(isRestStation(d.unit) && d.station)return <section>
     <h4>{d.unit} · učenički pokus</h4>
@@ -190,6 +203,9 @@ function Grade4Snapshot({value}:{value:unknown}){
       {d.prediction && <p><strong>Predviđanje prije pokusa</strong> · {d.prediction}</p>}
       {planRows[d.unit] && d.usPlan && <ul>{planRows[d.unit].map((v,i)=><li key={v}>{v} · {d.usPlan?.[i]||'—'}</li>)}</ul>}
       {sketchText(d) && <p>{sketchText(d)}</p>}
+      {d.unit==='U3.2' && d.doorWork && <DoorTimerLab work={d.doorWork} change={()=>{}} disabled/>}
+      {isMicroLesson(d.unit) && d.microWork && <MicroComparison id={d.unit} work={d.microWork} change={()=>{}} disabled/>}
+      {d.p1Work && <P1Workshop work={d.p1Work} onChange={()=>{}} disabled/>}
       {(['A','B'] as const).map(slot=>{
         const frames=evidence.read(d,slot);
         return frames.length ? <ResultTable key={slot} caption={evidence.caption+' u pokusu '+slot} frames={frames} columns={evidence.columns} row={evidence.row}/> : null;

@@ -1,6 +1,8 @@
 import { History, Scene, useLessonScene } from '../grade4/context/Scene';
 import { RequestOutcome } from '../grade4/context/Transfer';
 import { FrameHistory } from '../grade4/context/FrameScene';
+import { ClassroomLightLab } from './ClassroomLightLab';
+import { emptyClassroomWork } from './classroomLight';
 import {LightComparison} from './LightComparison';
 import {isRestStation} from './restEvidence';
 import {RestGuide} from './RestGuide';
@@ -176,7 +178,7 @@ export function StationPanel({
         <section className="g4-panel">
           <h2 id={target ? undefined : "g4-pokus"} tabIndex={-1}>Čvor, REST usluga i preglednik</h2>
           {target ? scene : restControls}
-          <div id="g4-rezultat" tabIndex={-1}><RestHistory rows={rows}/></div>
+          <div id="g4-rezultat" tabIndex={-1}><RestHistory rows={rows} disabled={limits} onGet={id=>add({kind:'get',id})}/></div>
         </section>
       ) : (
         <section className="g4-panel">
@@ -212,6 +214,8 @@ export function StationPanel({
           )}
         </section>
       )}
+      {(d.unit === 'U9.2' || d.unit === 'U9.3') && <ClassroomLightLab unit={d.unit} disabled={disabled}
+        work={w.classroom ?? emptyClassroomWork()} change={classroom=>change({station:{...w,classroom}})}/>}
       {!target && error && <p role="alert">{error}</p>}
       {w.ops.length === 80 && <p>Dnevnik je pun. Dovrši odgovor i zaključak.</p>}
       <section className="g4-panel">

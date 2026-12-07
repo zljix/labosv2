@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { fourthUrl, simulatorYear } from './plan';
+import { Us2Roadmap } from './Us2Roadmap';
+import './us2Roadmap.css';
 import type { PathId } from '../grade4/catalog';
 
 function searchable(text: string) {
@@ -40,6 +42,7 @@ export function FourthPlan({ path }: { path: PathId }) {
       <p>
         {all.length} dvosata po 90 minuta. Sve pokuse izvodiš u virtualnom laboratoriju; stvarna školska oprema nije potrebna.
       </p>
+      {path === 'us2' && <Us2Roadmap available={all}/>}
       <div className="g4-plan-filters">
         <label>Pronađi dvosat
           <input type="search" value={query} placeholder="Oznaka, naslov ili redni broj"

@@ -1,10 +1,15 @@
+import {ExtensionLab} from './ExtensionLab';
+import {isExtension} from './extensionScenarios';
+import {isPlanPilot} from './planPilots';
+import {PlanPilotLab} from './PlanPilotLab';
 import { LessonScene } from './context/Scene';
 import {usLessons,planRows} from './usPracticum';
 import {iotPracticum} from './iotPracticum';
 import {isFieldLesson} from './fieldLessons';
 import {TouchBusLab} from './TouchBusLab';
+import {TouchCalibrationLab} from './TouchCalibrationLab';
 import {FieldWorksheet} from './FieldWorksheet';
-import {lessonEvidence} from './lessonEvidence';
+import {calibrationCaptureState,lessonEvidence} from './lessonEvidence';
 import {isRestStation} from '../dvosati/restEvidence';
 import {isNetworkLesson} from './networkLesson';
 import {ResultTable} from './ResultTable';
@@ -54,9 +59,9 @@ function PlcList() {
     <section className="g4-group">
       <h2>Programirljivi logički upravljači</h2>
       <p>
-        Šest redovnih PLC pokusa po 90 minuta izvodiš na virtualnom panelu. Dostupni su i četiri izborna simulacijska pokusa.
+        Šest pokusa izvodiš na virtualnom PLC panelu. U dvosatu PLC12 istražuješ uzorkovanje ulaznog signala. Svaki dvosat traje 90 minuta.
       </p>
-      <div className="g4-list">{render(true)}</div>
+      <div className="g4-list">{render(true)}<a href={pathUrl('us2','PLC12')}><b>PLC12</b><span>Koji impuls PLC uopće vidi?</span><small>90 min</small></a></div>
       <details>
         <summary>Četiri zamjenska PLC pokusa</summary>
         <div className="g4-list">{render(false)}</div>
@@ -271,13 +276,14 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
     }
   };
   if (!d) return <p role="status">Učitavanje spremljenog rada…</p>;
-  const lesson=simulatorYear(path).find(l=>l.id===unit.id),special=d.unit==='Z5.3'||isStation(d.unit);
+  const lesson=simulatorYear(path).find(l=>l.id===unit.id),special=d.unit==='Z5.3'||isStation(d.unit)||isExtension(d.unit)||isPlanPilot(d.unit);
   const rubricVersion = schoolState?.rubric?.checkerVersion ?? context?.rubricVersion;
   const graphLesson = isTemperatureGraphLesson(unit.id);
   const temperatureLesson = graphLesson || (unit.id === 'Z2.2' && rubricVersion !== '29C.1');
   const voiceLesson=isVoiceLesson(unit.id);
   const networkLesson=isNetworkLesson(unit.id);
   const evidence=lessonEvidence(unit.id);
+  const calibrationCapture = unit.id === 'Z1.4' ? calibrationCaptureState(d) : undefined;
   const practicum=path==='iot2'?iotPracticum[unit.id]:undefined;
   const engine=lesson&&!evidence&&!temperatureLesson&&!special?{...d,unit:lesson.first}:d;
   const schedule=lesson?simulatorYear(path):[],position=schedule.findIndex(l=>l.id===unit.id);
@@ -423,7 +429,10 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
        await adopt({...next,prediction:d.prediction,note:d.note,experiments:undefined,previousSubmission:undefined,importedStart:undefined});setProjectLoad(n=>n+1);
       })}>Učitaj početni primjer s dva mjerenja</button></section>}
       <LessonScene.Provider value={lesson && sceneHost ? {id:unit.id,host:sceneHost} : null}>
-      {d.unit==='Z1.3' ? <TouchBusLab d={d} change={change} disabled={busy || readOnly}/> : isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
+      {isExtension(d.unit) ? <ExtensionLab id={d.unit} d={d} change={change} disabled={busy || readOnly}/> :
+       isPlanPilot(d.unit) ? <PlanPilotLab d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z1.4' ? (
+        <TouchCalibrationLab d={d} change={change} disabled={busy || readOnly}/>
+      ) : d.unit==='Z1.3' ? <TouchBusLab d={d} change={change} disabled={busy || readOnly}/> : isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
         <WebLab practicum={practicum} recordHttp={unit.id==='I6.1'} editClient={unit.id==='I12.3'} key={reload + '/' + projectLoad} draft={engine} change={change} busy={busy || readOnly} run={run} />
       ) : (
         <ScenarioLab key={reload} draft={engine} change={change} busy={busy || readOnly} run={run} />
@@ -452,7 +461,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
             {(['A', 'B'] as const).map((slot) => (
               <button
                 key={slot}
-                disabled={busy || readOnly}
+                disabled={busy || readOnly || (calibrationCapture && !calibrationCapture[slot])}
                 onClick={() =>
                   run(async () => {
                     change({ experiments: { ...d.experiments, [slot]: capture(d) },
@@ -469,6 +478,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
           <p role="status">
             Pokus A · {d.experiments?.A ? 'zabilježen' : 'prazan'} · Pokus B ·{' '}
             {d.experiments?.B ? 'zabilježen' : 'prazan'}
+            {!readOnly && calibrationCapture?.hint && <span> · {calibrationCapture.hint}</span>}
           </p>
           {evidence && (['A','B'] as const).map(slot=>{
             if(!d.experiments?.[slot])return null;

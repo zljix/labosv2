@@ -38,7 +38,8 @@ export function SchoolEntry({ id }: { id: number }) {
       const { state, staff, staffKey } = await openSchoolPanel(id);
       const key = state?.key ?? staffKey!,
         base = state?.baseline ?? staff!;
-      const draft = base.model==='PLC-700-R5' ? await loadR5Draft(key) : await loadDraft(key);
+      // A locked submission must open from its immutable baseline even if a local draft is damaged.
+      const draft = state?.locked ? undefined : base.model==='PLC-700-R5' ? await loadR5Draft(key) : await loadDraft(key);
       // A stale local draft from another assignment/model never replaces the
       // trusted school baseline. Keep it on disk for recovery, not submission.
       if(draft && !matchesSchoolPanel(draft.project,base,state?.target??'plc-choice'))

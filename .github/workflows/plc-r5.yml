@@ -6,6 +6,9 @@ on:
       - 'src/plc/**'
       - 'verification/plc-*.test.ts'
       - 'verification/plc-r5-ui.test.mjs'
+      - 'school/**'
+      - 'verification/plc-school-api.test.mjs'
+      - 'src/platform/experimentSchool.ts'
       - 'package.json'
       - '.github/workflows/plc-r5.yml'
   workflow_dispatch:
@@ -52,3 +55,53 @@ jobs:
           npx --no-install playwright install --with-deps chromium
       - name: R5 panel, A/B, lokalna pohrana i offline povratak u R4
         run: node --test verification/plc-r5-ui.test.mjs
+
+  plc-r5-api:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, json, session, zip
+          coverage: none
+      - name: Zasebna prazna MySQL baza za PLC
+        shell: bash
+        run: |
+          set +x
+          db_root_pass="$(openssl rand -hex 24)"
+          db_app_pass="$(openssl rand -hex 24)"
+          echo "::add-mask::$db_root_pass"
+          echo "::add-mask::$db_app_pass"
+          docker run --detach --name labosv2-plc-ci-db \
+            --publish 127.0.0.1:3306:3306 \
+            --env MYSQL_ROOT_PASSWORD="$db_root_pass" \
+            --env MYSQL_DATABASE=labosv2_test_plc \
+            --env MYSQL_USER=labosv2_ci \
+            --env MYSQL_PASSWORD="$db_app_pass" mysql:8.4.7
+          echo "LAB_TEST_DB_PASSWORD=$db_app_pass" >> "$GITHUB_ENV"
+          for attempt in $(seq 1 60); do
+            if docker exec labosv2-plc-ci-db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql --host=127.0.0.1 --user="$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT 1"' >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo 'Test MySQL did not become ready.' >&2
+          exit 1
+      - name: Izgradi školski paket i provjeri PHP sintaksu
+        run: |
+          npm run build:school
+          find school -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: R4 i R5 kroz stvarni PHP/MySQL i službenog provjeravača
+        run: node --import tsx --test verification/plc-school-api.test.mjs
+        env:
+          LAB_TEST_DB_DSN: mysql:host=127.0.0.1;port=3306;dbname=labosv2_test_plc;charset=utf8mb4
+          LAB_TEST_DB_USER: labosv2_ci
+      - if: always()
+        run: docker rm -f labosv2-plc-ci-db || true

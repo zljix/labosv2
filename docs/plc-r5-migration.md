@@ -35,3 +35,19 @@ PLC10 dobiva B1 na I8, zaseban STOP bez brisanja CV ili alarma, 2 s potvrde kuti
 ## R5.3 – tehnički pregled na razvojnoj grani
 
 Na lokalnoj izgradnji ove grane koristi `?plc=PLC01&r5Preview=1` (ili PLC02–PLC05/PLC10). Školske dodjele, TDE, stari pilot i snimke ne mogu ući kroz taj parametar. R5 ima izvorni SVG (76 priključnica), lokalni KTP700, odvojeno napajanje, S0 i F3, potenciometre i prikaz ulaza/izlaza, LAD/FBD uređivač, virtualni ciklus, snimke A/B, usporedbu i JSON. Nacrt se sprema ručno pod zasebnim lokalnim ključem, bez promjene R4 IndexedDB-a. Uvoz samostalnog PLC700-program ograničen je na dokazivo podržane digitalne mreže; odbija TP, analogne pseudokontakte, SET/RESET i ranije upisane Q kontakte. Ovo nije školska integracija niti potpuna migracija. Potrebna je nova CI i pregled u pregledniku prije aktivacije.
+
+## R5.4 – školske dodjele, verzionirano bodovanje i predaja
+
+Razvojna grana PR #25, bez spajanja ili objave. Šest novih ključeva `plc-r5/PLC01`–`PLC05` i `plc-r5/PLC10` koristi zasebne predloške R5 v2, rubriku `R5-PLCxx@2` i provjeravač `PLC-R5.1`. Zadržani su svi postojeći R4 ključevi i svih 515 prethodnih stavki registra. Ukupno je 521 stavka registra; pokrivenost kataloga raste s 380 na 386 vježbi/varijanti i sa 744 na 756 podržanih kombinacija (slobodan izbor jezika nije dodatna kombinacija).
+
+- LAD, FBD i slobodan izbor jezika koriste postojeće školske ciljeve; identitet modela, rubrike, vježbe, jezika (ako je zadan), revizije i predloška određuje stvarna dodjela, ne URL ili uvezeni projekt.
+- Zaseban R5 lokalni nacrt; zadržan postojeći IndexedDB red zahtjeva i ključevi školskih pokušaja R4. Idempotentni zahtjevi za spremanje i predaju; zaključana snimka ne ovisi o lokalnom nacrtu. Bez prepisivanja i pretvaranja R4 predaja.
+- Prije konačnog zaključavanja R5 obvezno sprema oba pokusa A i B; Word ostaje moguć ili se označava za dopunu. Automatski provjeravač reproducira program, ožičenje i scenarije; tragovi A/B čuvaju se i prikazuju bez dodavanja bodova. Šest planova po 90 minuta.
+- Nastavnik dobiva oznaku modela, rubrike, broj ciklusa A/B, prvi različiti ciklus i odvojenu kopiju spremljene snimke. Dopuna otvara novi pokušaj, ne mijenja zaključani.
+- PHP prihvaća i postojeći opcionalni R4 radni list pakiranja iz PR #24 (prethodno ga školski validator odbijao). Nema SQL migracije: postojeće dodjele već nepromjenjivo spremaju verziju zadatka, rubriku i predložak.
+
+Potvrđeno na commitu `d98cd833`: 81/81 PLC testova, 5/5 školskih testova (12 referentnih rješenja u dva jezika; 24 službene provjere s fiksnim jezikom i slobodnim izborom), 5/5 testova kataloga i pokrivenosti, TypeScript te Chromium R5/offline. CI: https://github.com/zljix/labosv2/actions/runs/47852398652 .
+
+Dodatna obvezna provjera `plc-r5-api` pokreće isti stvarni PHP/MySQL integracijski test kao puni školski CI: tri R4 predaje, R4 radni list, deset R5 dodjela, odbijanje krivog modela/jezika i nevaljanih događaja, A/B, Word, ponovno slanje, zaključavanje, bodovi, ponovni pokušaj i nepromijenjene R4 revizije. Rezultat se mora potvrditi u CI, ne pretpostaviti.
+
+Prije aktiviranja R5 kao zadane putanje ostaju usklađivanje svih učeničkih radnih listova i uputa s udžbenikom US 2, provjera nastavničkog/učeničkog rada u pregledniku na školskom paketu, konačna regresija svih putanja te odvojena odluka o prijenosu iz Labosv2 u Labos. Stvarna Siemensova integracija nije potvrđena.

@@ -6,6 +6,12 @@ const temperaturePlan={
  independent:{minutes:50,task:'Provjera granica (15 min), pokus B (20 min) i tumačenje razlike (15 min).'},
  handover:{minutes:10,task:'Preuzimanje i provjera zapisnika te predaja.'},
 };
+const iot2Plan={
+ reading:{minutes:10,task:'Upoznaj prizor i zapiši predviđanje.'},
+ execution:{minutes:40,task:'Prođi riješeni primjer (15 min) i pokus A (25 min). Spremi prvi trag do 45. minute.'},
+ independent:{minutes:25,task:'Promijeni jedno pravilo i ponovi iste ulaze u pokusu B.'},
+ handover:{minutes:15,task:'Pokreni neovisnu provjeru, usporedi očitanja, obrazloži razliku i predaj rad.'},
+};
 export const pilotSamples=[
  {key:'iot/C1-01',label:'C1-01 · Početni dvosat i reakcija modela',targets:['micropython','s3-cpp']},
  {key:'iot/V2.1',label:'V2.1 · HTTP zahtjev i odgovor',targets:['micropython','s3-cpp']},
@@ -13,6 +19,11 @@ export const pilotSamples=[
  {key:'iot2/I6.1',label:'I6.1 · Prijenos projekta iz I5.3',targets:['web-project']},
  {key:'iot2/Z2.2',label:'IoT 2 · Z2.2 · Očitanja temperature',targets:['temperature-series'],plan:temperaturePlan},
  {key:'us2/Z2.2',label:'US 2 · Z2.2 · Očitanja temperature',targets:['temperature-series'],plan:temperaturePlan},
+ {key:'iot2/Z2.5',label:'IoT 2 · Z2.5 · Trajanje prekoračenja temperature',targets:['temperature-series'],plan:iot2Plan},
+ {key:'iot2/Z4.3',label:'IoT 2 · Z4.3 · Energija i isporuka na zadanoj ruti',targets:['network-link'],plan:iot2Plan},
+ {key:'iot2/I4.3',label:'IoT 2 · I4.3 · Migracija i stari izvještaj',targets:['web-project'],plan:iot2Plan},
+ {key:'iot2/I7.5',label:'IoT 2 · I7.5 · Dva klijenta i inačica zapisa',targets:['web-project'],plan:iot2Plan},
+ {key:'iot2/I14.3',label:'IoT 2 · I14.3 · Primopredaja dvjema smjenama',targets:['web-project'],plan:iot2Plan},
  {key:'urs-lv/LV03',label:'URS LV03 · LM35 i DS18B20, promjene P1–P3',targets:['nano']},
  {key:'plc-r4/PLC01',label:'PLC01 · Panel i ciklus',targets:['plc-lad','plc-fbd']},
 ];
@@ -33,7 +44,7 @@ export function phaseDifference(value,planned){
  return minutes===null?null:(Math.round(minutes*10)-planned*10)/10;
 }
 const limits={participant:80,date:10,appVersion:80,computer:300,browser:200,minutes:10,assistance:6000,issues:6000,measurements:6000,conclusion:6000};
-const choices={recordKind:['unselected','pupil','device','development'],input:['Miš i tipkovnica','Samo tipkovnica','Dodir'],target:['micropython','s3-cpp','uno','nano','plc-lad','plc-fbd','web-project','physical','temperature-series'],peer:['none','micropython','s3-cpp','uno','nano'],outcome:['unconfirmed','independent','assisted','blocked'],offlineMethod:['untried','pwa','local-http']};
+const choices={recordKind:['unselected','pupil','device','development'],input:['Miš i tipkovnica','Samo tipkovnica','Dodir'],target:['micropython','s3-cpp','uno','nano','plc-lad','plc-fbd','web-project','physical','temperature-series','network-link'],peer:['none','micropython','s3-cpp','uno','nano'],outcome:['unconfirmed','independent','assisted','blocked'],offlineMethod:['untried','pwa','local-http']};
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 export function pilotObservations(input,lessons,readArchive=false){
  if(!object(input))throw Error('Zapis nema objekt opažanja.');

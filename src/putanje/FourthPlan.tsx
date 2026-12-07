@@ -1,3 +1,4 @@
+import {Iot2Roadmap} from './Iot2Roadmap';
 import { useState } from 'react';
 import { fourthUrl, simulatorYear } from './plan';
 import { Us2Roadmap } from './Us2Roadmap';
@@ -42,6 +43,7 @@ export function FourthPlan({ path }: { path: PathId }) {
       <p>
         {all.length} dvosata po 90 minuta. Sve pokuse izvodiš u virtualnom laboratoriju; stvarna školska oprema nije potrebna.
       </p>
+      {path === 'iot2' && <Iot2Roadmap available={all}/>}
       {path === 'us2' && <Us2Roadmap available={all}/>}
       <div className="g4-plan-filters">
         <label>Pronađi dvosat

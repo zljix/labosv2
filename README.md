@@ -1,6 +1,6 @@
 # Labos – virtualni laboratorij
 
-Sve aktivne vježbe izvode se isključivo u simulatorima. IoT 2 nudi 57, a US 2 42 simulacijska dvosata po 90 minuta (uključujući šest PLC dvosata). Fizičke postaje iz ranijih izdanja više se ne nude za novo izvođenje ni dodjelu. Njihovi prethodno spremljeni radovi i ocjene ostaju u arhivi. U nastavku je povijest ranijih izdanja.
+Sve aktivne vježbe izvode se isključivo u simulatorima. IoT 2 nudi 84, a US 2 58 simuliranih dvosata po 90 minuta. U putanji IoT 2 nastavni su izvori povezani s vježbama i završnim projektima pet cjelina. Fizičke postaje iz ranijih izdanja više se ne nude za novo izvođenje ni dodjelu. Njihovi prethodno spremljeni radovi i ocjene ostaju u arhivi. U nastavku je povijest ranijih izdanja.
 
 ## Labos 0.19.0-beta.5 · Trajanje dvosata u učionici
 

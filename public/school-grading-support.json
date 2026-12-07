@@ -3,9 +3,9 @@
   "version": 1,
   "sourceVersion": "0.19.0-beta.19",
   "totals": {
-    "exercises": 380,
-    "combinations": 744,
-    "supported": 744
+    "exercises": 412,
+    "combinations": 776,
+    "supported": 776
   },
   "collections": [
     {
@@ -15529,6 +15529,80 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "Z1.5",
+      "variantTitle": "Jedna gesta, jedna naredba",
+      "taskKey": "iot2/Z1.5",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z1.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Držanje s valjanim otpuštanjem daje jednu naredbu, dva dodira dvije.",
+        "Povlačenje s otpuštanjem izvan tipke otkazuje naredbu.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-Z1.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z1.5 · Jedna gesta, jedna naredba",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Držanje s valjanim otpuštanjem daje jednu naredbu, dva dodira dvije."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Povlačenje s otpuštanjem izvan tipke otkazuje naredbu."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "Z2.1",
       "variantTitle": "Od deset uzoraka do grafa",
       "taskKey": "iot2/Z2.1",
@@ -15679,6 +15753,154 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "Z2.4",
+      "variantTitle": "Čiji sat pomiče vrh na grafu?",
+      "taskKey": "iot2/Z2.4",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z2.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Oba impulsa poravnana su na zajedničkom satu.",
+        "Izvorna vremena i redoslijed vrhova ostaju provjerljivi.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-Z2.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z2.4 · Čiji sat pomiče vrh na grafu?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Oba impulsa poravnana su na zajedničkom satu."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Izvorna vremena i redoslijed vrhova ostaju provjerljivi."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z2.5",
+      "variantTitle": "Koliko je dugo bilo prevruće?",
+      "taskKey": "iot2/Z2.5",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z2.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Za zadani niz prekoračenje traje 6 od 10 s.",
+        "Na novom nizu rezultat odgovara zbroju označenih intervala.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-Z2.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z2.5 · Koliko je dugo bilo prevruće?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Za zadani niz prekoračenje traje 6 od 10 s."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Na novom nizu rezultat odgovara zbroju označenih intervala."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "Z3.1",
       "variantTitle": "Od prijepisa do namjere",
       "taskKey": "iot2/Z3.1",
@@ -15774,6 +15996,154 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z3.3",
+      "variantTitle": "Koliko pogrešnih uključenja prihvaćamo?",
+      "taskKey": "iot2/Z3.3",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z3.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Ispod praga izlaz zadržava stanje i traži ponavljanje.",
+        "Pri pouzdanosti jednakoj ili većoj od praga poznata naredba pokreće odgovarajući izlaz.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-Z3.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z3.3 · Koliko pogrešnih uključenja prihvaćamo?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Ispod praga izlaz zadržava stanje i traži ponavljanje."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Pri pouzdanosti jednakoj ili većoj od praga poznata naredba pokreće odgovarajući izlaz."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z3.4",
+      "variantTitle": "Smije li sučelje reći da svjetlo gori?",
+      "taskKey": "iot2/Z3.4",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z3.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Potvrda izvršenja slijedi tek nakon opaženog uključenja.",
+        "Istek daje zasebnu poruku i čuva zadnje potvrđeno stanje.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-Z3.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z3.4 · Smije li sučelje reći da svjetlo gori?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Potvrda izvršenja slijedi tek nakon opaženog uključenja."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Istek daje zasebnu poruku i čuva zadnje potvrđeno stanje."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -15930,6 +16300,228 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z4.3",
+      "variantTitle": "Koja veza isporuči cijelu rutu s 40 mJ?",
+      "taskKey": "iot2/Z4.3",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z4.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Isporučuje četiri poruke duž cijele rute.",
+        "U proračunu od 40 mJ broji sve pokušaje.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-Z4.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z4.3 · Koja veza isporuči cijelu rutu s 40 mJ?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Isporučuje četiri poruke duž cijele rute."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "U proračunu od 40 mJ broji sve pokušaje."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z5.5",
+      "variantTitle": "Jedan uzorak poslan dvaput",
+      "taskKey": "iot2/Z5.5",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z5.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Ponovljeni zahtjev vraća raniji identifikator bez dodatnog retka.",
+        "Nova oznaka s jednakom vrijednošću stvara zaseban zapis.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-Z5.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z5.5 · Jedan uzorak poslan dvaput",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Ponovljeni zahtjev vraća raniji identifikator bez dodatnog retka."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Nova oznaka s jednakom vrijednošću stvara zaseban zapis."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z5.6",
+      "variantTitle": "Kada drugi preglednik mora osvježiti prikaz?",
+      "taskKey": "iot2/Z5.6",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z5.6/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Nova inačica vraća 200 i ažurira podatke odgovarajućeg klijenta.",
+        "Ista inačica vraća 304 bez tijela i zadržava zadnji prikaz.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-Z5.6@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z5.6 · Kada drugi preglednik mora osvježiti prikaz?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Nova inačica vraća 200 i ažurira podatke odgovarajućeg klijenta."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Ista inačica vraća 304 bez tijela i zadržava zadnji prikaz."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -16130,6 +16722,80 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "Z6.5",
+      "variantTitle": "Kojoj skupini referentnih očitanja vjerovati?",
+      "taskKey": "iot2/Z6.5",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/Z6.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Kontrolna točka u B odstupa najviše 2 postotna boda.",
+        "Preglednik prikazuje upravo izračunanu vrijednost s oznakom istog mjerenja.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-Z6.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z6.5 · Kojoj skupini referentnih očitanja vjerovati?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Kontrolna točka u B odstupa najviše 2 postotna boda."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Preglednik prikazuje upravo izračunanu vrijednost s oznakom istog mjerenja."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -16441,6 +17107,80 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "I2.4",
+      "variantTitle": "Kako zamijeniti čvor s postojećom poviješću?",
+      "taskKey": "iot2/I2.4",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I2.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "P1 nestaje iz popisa aktivnih, a njegova tri retka čuvaju isti strani ključ.",
+        "P2 ostaje aktivan s prijašnjim mjerenjima.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I2.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I2.4 · Kako zamijeniti čvor s postojećom poviješću?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "P1 nestaje iz popisa aktivnih, a njegova tri retka čuvaju isti strani ključ."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "P2 ostaje aktivan s prijašnjim mjerenjima."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "I3.1",
       "variantTitle": "Upis serije preko repozitorija",
       "taskKey": "iot2/I3.1",
@@ -16641,6 +17381,80 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "I3.5",
+      "variantTitle": "Zašto druga stranica popisa preskoči mjerenje?",
+      "taskKey": "iot2/I3.5",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I3.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Svaki očekivani ID pojavljuje se točno jednom, uključujući vezane vremenske oznake.",
+        "Završna stranica je prazna, a slijed je ponovljiv.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I3.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I3.5 · Zašto druga stranica popisa preskoči mjerenje?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Svaki očekivani ID pojavljuje se točno jednom, uključujući vezane vremenske oznake."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Završna stranica je prazna, a slijed je ponovljiv."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "I4.1",
       "variantTitle": "Plan migracije modela s podacima",
       "taskKey": "iot2/I4.1",
@@ -16736,6 +17550,80 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I4.3",
+      "variantTitle": "Preživljava li izvještaj dodavanje zone?",
+      "taskKey": "iot2/I4.3",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I4.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Stari vremenski upit prije i poslije daje iste ID-ove.",
+        "Upit po zoni uključuje sve pripadne stare zapise i izostavlja uređaj bez poznate zone.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I4.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I4.3 · Preživljava li izvještaj dodavanje zone?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Stari vremenski upit prije i poslije daje iste ID-ove."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Upit po zoni uključuje sve pripadne stare zapise i izostavlja uređaj bez poznate zone."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -16891,6 +17779,80 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "I5.4",
+      "variantTitle": "Jedna korekcija mora obuhvatiti dva objekta",
+      "taskKey": "iot2/I5.4",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I5.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Nakon prekinute transakcije oba retka imaju početne vrijednosti.",
+        "U potpunom prolazu obje promjene ostaju nakon ponovnog otvaranja.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I5.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I5.4 · Jedna korekcija mora obuhvatiti dva objekta",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Nakon prekinute transakcije oba retka imaju početne vrijednosti."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "U potpunom prolazu obje promjene ostaju nakon ponovnog otvaranja."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "I6.1",
       "variantTitle": "Zahtjev s brojem koji API može spremiti",
       "taskKey": "iot2/I6.1",
@@ -16986,6 +17948,80 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I6.3",
+      "variantTitle": "Odgovara li pravi virtualni poslužitelj?",
+      "taskKey": "iot2/I6.3",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I6.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Valjani paket može se dohvatiti u odabranom okruženju s ispravnim tijelom.",
+        "Nevaljan JSON vraća 400 i ne dodaje redak ni u jednoj bazi.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I6.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I6.3 · Odgovara li pravi virtualni poslužitelj?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Valjani paket može se dohvatiti u odabranom okruženju s ispravnim tijelom."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Nevaljan JSON vraća 400 i ne dodaje redak ni u jednoj bazi."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -17191,6 +18227,80 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "I7.5",
+      "variantTitle": "Dva klijenta uređuju isti zapis",
+      "taskKey": "iot2/I7.5",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I7.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Zastarjeli PUT vraća 412 i čuva izmjenu prvog klijenta.",
+        "Nakon novog dohvata PUT s aktualnom inačicom uspijeva.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I7.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I7.5 · Dva klijenta uređuju isti zapis",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Zastarjeli PUT vraća 412 i čuva izmjenu prvog klijenta."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Nakon novog dohvata PUT s aktualnom inačicom uspijeva."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "I8.1",
       "variantTitle": "Tipovi i obvezna polja ugovora",
       "taskKey": "iot2/I8.1",
@@ -17391,6 +18501,80 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "I8.5",
+      "variantTitle": "Otkriva li moj ispitni skup neispravnu uslugu?",
+      "taskKey": "iot2/I8.5",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I8.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Svaka od dviju ciljanih pogrešaka izaziva pad odgovarajućeg testa.",
+        "Ispravna inačica prolazi cijeli učenikov skup.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I8.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I8.5 · Otkriva li moj ispitni skup neispravnu uslugu?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Svaka od dviju ciljanih pogrešaka izaziva pad odgovarajućeg testa."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Ispravna inačica prolazi cijeli učenikov skup."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "I9.1",
       "variantTitle": "Nova putanja za vlagu",
       "taskKey": "iot2/I9.1",
@@ -17541,6 +18725,154 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "I9.4",
+      "variantTitle": "Jedna ruta za tlak iz dvaju tipova senzora",
+      "taskKey": "iot2/I9.4",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I9.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Oba ulaza vraćaju 1000 hPa uz ispravnu pripadnost čvoru.",
+        "Nedopuštena jedinica ne stvara zapis, a temperaturna ruta prolazi kontrolu.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I9.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I9.4 · Jedna ruta za tlak iz dvaju tipova senzora",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Oba ulaza vraćaju 1000 hPa uz ispravnu pripadnost čvoru."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Nedopuštena jedinica ne stvara zapis, a temperaturna ruta prolazi kontrolu."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I9.5",
+      "variantTitle": "Mogu li stari i novi preglednik dobiti svoj ugovor?",
+      "taskKey": "iot2/I9.5",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I9.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Stari klijent čita broj u ranijem obliku.",
+        "Novi klijent čita istu vrijednost i jedinicu, a oba prikaza upućuju na isti ID.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I9.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I9.5 · Mogu li stari i novi preglednik dobiti svoj ugovor?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Stari klijent čita broj u ranijem obliku."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Novi klijent čita istu vrijednost i jedinicu, a oba prikaza upućuju na isti ID."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "I10.1",
       "variantTitle": "Prvi upis iz API-ja u trajnu bazu",
       "taskKey": "iot2/I10.1",
@@ -17636,6 +18968,80 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I10.3",
+      "variantTitle": "Može li izdana potvrda nadživjeti prekid usluge?",
+      "taskKey": "iot2/I10.3",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I10.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Svaki potvrđeni ID postoji nakon ponovnog pokretanja.",
+        "Prekid prije trajnog spremanja ne daje potvrdu uspjeha.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I10.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I10.3 · Može li izdana potvrda nadživjeti prekid usluge?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Svaki potvrđeni ID postoji nakon ponovnog pokretanja."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Prekid prije trajnog spremanja ne daje potvrdu uspjeha."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -17791,6 +19197,80 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "I11.4",
+      "variantTitle": "Jedan trenutak mjerenja na dvama satovima",
+      "taskKey": "iot2/I11.4",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I11.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Oba klijenta rekonstruiraju iste milisekunde kao u bazi.",
+        "Pojedinačni i skupni odgovor koriste jednak dogovoreni format vremena.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I11.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I11.4 · Jedan trenutak mjerenja na dvama satovima",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Oba klijenta rekonstruiraju iste milisekunde kao u bazi."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Pojedinačni i skupni odgovor koriste jednak dogovoreni format vremena."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "I12.1",
       "variantTitle": "Jedan objekt ili niz u JSON-u?",
       "taskKey": "iot2/I12.1",
@@ -17936,6 +19416,80 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I12.4",
+      "variantTitle": "Kako ponoviti jučerašnji izvještaj nakon kasnog upisa?",
+      "taskKey": "iot2/I12.4",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I12.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Ponovljeni zaključeni izvještaj daje izvorne ID-ove u istom poretku.",
+        "Aktualni izvještaj dodaje upravo zakašnjeli redak pravog čvora.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I12.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I12.4 · Kako ponoviti jučerašnji izvještaj nakon kasnog upisa?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Ponovljeni zaključeni izvještaj daje izvorne ID-ove u istom poretku."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Aktualni izvještaj dodaje upravo zakašnjeli redak pravog čvora."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -18091,6 +19645,80 @@
     {
       "family": "iot2",
       "familyTitle": "Internet stvari 2",
+      "code": "I13.4",
+      "variantTitle": "Koja je stavka serije stvarno spremljena?",
+      "taskKey": "iot2/I13.4",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I13.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Sprema obje valjane stavke i nastavlja nakon odbijanja.",
+        "Čuva povezanost indeksa, odluke i stvarnog ID-a pri promjeni poretka.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I13.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I13.4 · Koja je stavka serije stvarno spremljena?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Sprema obje valjane stavke i nastavlja nakon odbijanja."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Čuva povezanost indeksa, odluke i stvarnog ID-a pri promjeni poretka."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
       "code": "I14.1",
       "variantTitle": "Dva čvora i jedna trajna postaja",
       "taskKey": "iot2/I14.1",
@@ -18186,6 +19814,80 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "iot2",
+      "familyTitle": "Internet stvari 2",
+      "code": "I14.3",
+      "variantTitle": "Može li druga smjena samostalno preuzeti plastenik?",
+      "taskKey": "iot2/I14.3",
+      "target": "postaja4",
+      "lessonTitle": "Internet stvari 2",
+      "id": "iot2/I14.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Druga smjena dohvaća oba zapisa prema vraćenim ID-ovima.",
+        "Odbijeni upis čuva povijest, a starost uzorka je ispravna.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-iot2-I14.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "I14.3 · Može li druga smjena samostalno preuzeti plastenik?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Druga smjena dohvaća oba zapisa prema vraćenim ID-ovima."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Odbijeni upis čuva povijest, a starost uzorka je ispravna."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -19895,6 +21597,80 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z1.5",
+      "variantTitle": "Jedna gesta, jedna naredba",
+      "taskKey": "us2/Z1.5",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z1.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Držanje s valjanim otpuštanjem daje jednu naredbu, dva dodira dvije.",
+        "Povlačenje s otpuštanjem izvan tipke otkazuje naredbu.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-Z1.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z1.5 · Jedna gesta, jedna naredba",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Držanje s valjanim otpuštanjem daje jednu naredbu, dva dodira dvije."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Povlačenje s otpuštanjem izvan tipke otkazuje naredbu."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
       "code": "Z2.1",
       "variantTitle": "Od deset uzoraka do grafa",
       "taskKey": "us2/Z2.1",
@@ -20045,6 +21821,154 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z2.4",
+      "variantTitle": "Čiji sat pomiče vrh na grafu?",
+      "taskKey": "us2/Z2.4",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z2.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Oba impulsa poravnana su na zajedničkom satu.",
+        "Izvorna vremena i redoslijed vrhova ostaju provjerljivi.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-Z2.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z2.4 · Čiji sat pomiče vrh na grafu?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Oba impulsa poravnana su na zajedničkom satu."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Izvorna vremena i redoslijed vrhova ostaju provjerljivi."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z2.5",
+      "variantTitle": "Koliko je dugo bilo prevruće?",
+      "taskKey": "us2/Z2.5",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z2.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Za zadani niz prekoračenje traje 6 od 10 s.",
+        "Na novom nizu rezultat odgovara zbroju označenih intervala.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-Z2.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z2.5 · Koliko je dugo bilo prevruće?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Za zadani niz prekoračenje traje 6 od 10 s."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Na novom nizu rezultat odgovara zbroju označenih intervala."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
       "code": "Z3.1",
       "variantTitle": "Od prijepisa do namjere",
       "taskKey": "us2/Z3.1",
@@ -20140,6 +22064,154 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z3.3",
+      "variantTitle": "Koliko pogrešnih uključenja prihvaćamo?",
+      "taskKey": "us2/Z3.3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z3.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Ispod praga izlaz zadržava stanje i traži ponavljanje.",
+        "Pri pouzdanosti jednakoj ili većoj od praga poznata naredba pokreće odgovarajući izlaz.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-Z3.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z3.3 · Koliko pogrešnih uključenja prihvaćamo?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Ispod praga izlaz zadržava stanje i traži ponavljanje."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Pri pouzdanosti jednakoj ili većoj od praga poznata naredba pokreće odgovarajući izlaz."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z3.4",
+      "variantTitle": "Smije li sučelje reći da svjetlo gori?",
+      "taskKey": "us2/Z3.4",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z3.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Potvrda izvršenja slijedi tek nakon opaženog uključenja.",
+        "Istek daje zasebnu poruku i čuva zadnje potvrđeno stanje.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-Z3.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z3.4 · Smije li sučelje reći da svjetlo gori?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Potvrda izvršenja slijedi tek nakon opaženog uključenja."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Istek daje zasebnu poruku i čuva zadnje potvrđeno stanje."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -20296,6 +22368,228 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z4.3",
+      "variantTitle": "Koja veza isporuči cijelu rutu s 40 mJ?",
+      "taskKey": "us2/Z4.3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z4.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Isporučuje četiri poruke duž cijele rute.",
+        "U proračunu od 40 mJ broji sve pokušaje.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-Z4.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z4.3 · Koja veza isporuči cijelu rutu s 40 mJ?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Isporučuje četiri poruke duž cijele rute."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "U proračunu od 40 mJ broji sve pokušaje."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z5.5",
+      "variantTitle": "Jedan uzorak poslan dvaput",
+      "taskKey": "us2/Z5.5",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z5.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Ponovljeni zahtjev vraća raniji identifikator bez dodatnog retka.",
+        "Nova oznaka s jednakom vrijednošću stvara zaseban zapis.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-Z5.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z5.5 · Jedan uzorak poslan dvaput",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Ponovljeni zahtjev vraća raniji identifikator bez dodatnog retka."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Nova oznaka s jednakom vrijednošću stvara zaseban zapis."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z5.6",
+      "variantTitle": "Kada drugi preglednik mora osvježiti prikaz?",
+      "taskKey": "us2/Z5.6",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z5.6/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Nova inačica vraća 200 i ažurira podatke odgovarajućeg klijenta.",
+        "Ista inačica vraća 304 bez tijela i zadržava zadnji prikaz.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-Z5.6@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z5.6 · Kada drugi preglednik mora osvježiti prikaz?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Nova inačica vraća 200 i ažurira podatke odgovarajućeg klijenta."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Ista inačica vraća 304 bez tijela i zadržava zadnji prikaz."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -20496,6 +22790,80 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "Z6.5",
+      "variantTitle": "Kojoj skupini referentnih očitanja vjerovati?",
+      "taskKey": "us2/Z6.5",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/Z6.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.",
+        "Početni se pokus može ponovno izvesti.",
+        "Kontrolna točka u B odstupa najviše 2 postotna boda.",
+        "Preglednik prikazuje upravo izračunanu vrijednost s oznakom istog mjerenja.",
+        "Spremljen je promijenjeni program ili pravilo.",
+        "B i neovisni slučaj ponavljaju se s predanom izmjenom.",
+        "Usporedba navodi oba stvarna očitanja.",
+        "Odabran je odgovarajući redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-Z6.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "Z6.5 · Kojoj skupini referentnih očitanja vjerovati?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "predvidi",
+            "maxPoints": 1,
+            "description": "Predviđena vrijednost prvog opažanja odgovara početnim uvjetima."
+          },
+          {
+            "id": "pokus-a",
+            "maxPoints": 1,
+            "description": "Početni se pokus može ponovno izvesti."
+          },
+          {
+            "id": "ishod-1",
+            "maxPoints": 2,
+            "description": "Kontrolna točka u B odstupa najviše 2 postotna boda."
+          },
+          {
+            "id": "ishod-2",
+            "maxPoints": 2,
+            "description": "Preglednik prikazuje upravo izračunanu vrijednost s oznakom istog mjerenja."
+          },
+          {
+            "id": "promjena",
+            "maxPoints": 1,
+            "description": "Spremljen je promijenjeni program ili pravilo."
+          },
+          {
+            "id": "pokus-b",
+            "maxPoints": 1,
+            "description": "B i neovisni slučaj ponavljaju se s predanom izmjenom."
+          },
+          {
+            "id": "par",
+            "maxPoints": 1,
+            "description": "Usporedba navodi oba stvarna očitanja."
+          },
+          {
+            "id": "dokaz",
+            "maxPoints": 1,
+            "description": "Odabran je odgovarajući redak traga."
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {

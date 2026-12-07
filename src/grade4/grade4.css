@@ -365,3 +365,11 @@ body:has(.g4) {
 .g4-touch-mark {position:absolute;transform:translate(-50%,-50%);pointer-events:none;color:white;font:700 16px/1 system-ui}
 .g4-touch-mark::before {content:'×'}
 .g4-touch-mark[data-inside="true"]::before {content:'●';color:#ffda74}
+
+.iot-plot { margin: 1rem 0; max-width: 32rem; }
+.iot-plot svg { display: block; width: 100%; background: #fff; border-radius: .4rem; }
+.iot-plot text { font: 11px system-ui, sans-serif; fill: #253e48; }
+.iot-plot figcaption { font-weight: 650; margin-bottom: .35rem; }
+.iot-touch { touch-action: none; user-select: none; min-height: 3.2rem; }
+.g4-scroll td, .scene-work { overflow-wrap: anywhere; min-width: 0; }
+.scene-work audio { max-width: 100%; }

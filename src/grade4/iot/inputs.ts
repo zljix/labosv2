@@ -1,0 +1,27 @@
+import type {WorkshopId} from './definitions';
+
+export const inputDescription:Record<WorkshopId,string>={
+  'Z1.5':'Prvo drži tipku četiri uzorka pa je otpusti u zoni. Zatim pritisni, povuci van i otpusti. Posljednja su dva kratka dodira odvojena.',
+  'Z2.4':'Zajednički impulsi na P1 su u 2 i 18 s, a na P2 u 7 i 23 s. Temperaturni vrhovi na vlastitim satovima su u 9 s na P1 i u 12 s na P2.',
+  'Z2.5':'Vrijeme (s) / temperatura (°C) · 0 / 20, 2 / 32, 8 / 20, 10 / 20. Prag je 30 °C.',
+  'Z3.3':'Prijepis / pouzdanost / namjera · uključi / 0,65 / isključi, isključi / 0,80 / isključi, upit / 0,98 / nepoznato, uključi / 0,76 / uključi, isključi / 0,49 / isključi, uključi / 0,93 / uključi.',
+  'Z3.4':'Naredba stiže na početku. Senzor javlja stanje u 0 ms, zatim u zasebnoj probi u 1200 ms, a u trećoj povratno očitanje izostaje.',
+  'Z4.3':'Ruta prolazi točkama na 10, 20, 60 i 90 m. U svakoj je jedan pokušaj. Pristupnik i mreža dostupni su cijelo vrijeme.',
+  'Z5.5':'Čvor P1 šalje U1 (27 %), U2 (30 %), ponovno U1 pa novi U3 (27 %). P2 zatim šalje svoj U1 (27 %). Prva potvrda od P1 izgubljena je nakon upisa.',
+  'Z5.6':'Oba preglednika drže inačicu 1. Prvi dobiva inačicu 2. Drugi dvaput čita isti resurs bez daljnje izmjene.',
+  'Z6.5':'Mokra referenca · 1010, 1000, 1900. Suha referenca · 3010, 3000, 3020. Kontrolni kod 2000 predstavlja 50 %. Model računa 100 × (suho − kod) / (suho − mokro).',
+  'I2.4':'Početna baza ima dva aktivna uređaja. P1 ima tri mjerenja, P2 jedno. Pokušaj povući P1 iz aktivne uporabe.',
+  'I3.5':'Upit čita P1 po dvije stavke. Polazni parovi vrijeme/ID su 0/1, 60000/2, 60000/3, a dodatni 60000/5, 60000/6 i 80000/7. P2 dijeli istu bazu.',
+  'I4.3':'Stari izvještaj traži P1 u rasponu 0–4 000 000 ms. Karta navodi samo P1 → Sjever. Tri mjerenja imaju strani ključ P1, jedno P2.',
+  'I5.4':'Vrijednosti zapisa 1 i 2 su 38 i 27. Obje treba povećati za 1. Prvi pokus prekida program neposredno nakon prvog spremanja.',
+  'I6.3':'Odredišta „pokusno” i „radno” počinju s četiri zapisa. U prvome je izmijenjena početna vrijednost. Šalješ valjani P1 i zatim nedovršen JSON.',
+  'I7.5':'Oba klijenta čitaju inačicu 1 istoga ID-a. Prvi upisuje 31, drugi pokušava upisati 34 sa starom oznakom. Zatim osvježava i pokušava ponovno.',
+  'I8.5':'Tri usluge primaju 21 °C i 85 °C. Prva poštuje ugovor, druga odbija samu gornju granicu, treća vraća vrijednost kao tekst.',
+  'I9.4':'P1 šalje 100000 Pa, P2 šalje 1000 hPa. Treći paket nosi psi. Zaseban klijent čita postojeću temperaturu broj 3.',
+  'I9.5':'Klijenti v1 i v2 čitaju najprije ID 1 (38 %), zatim ID 3 (20,5 °C). Jedan očekuje broj, drugi objekt s brojem i jedinicom.',
+  'I10.3':'Dva su koraka za svaki primljeni uzorak. Pokus prekida proces odmah nakon potvrde, zatim neposredno prije pohrane. Treći prolaz završava uredno.',
+  'I11.4':'Spremljen je 12. listopada 2028. u 08:12 UTC. Klijenti koriste pomake +1 i +2 sata. U oba čitaj isti pojedinačni zapis i popis.',
+  'I12.4':'Izvještaj za P1 zatvara se s najvećim ID-em 4. Nakon zaključivanja stiže još jedan P1 u 30000 ms, unutar ranijeg intervala.',
+  'I13.4':'Pošiljka sadrži 27, 110 i 30 °C. Radni raspon je od −40 do 85 °C. Druga provjera šalje redom 110, 30 i 27 °C.',
+  'I14.3':'U 09:12 UTC P1 šalje 29 % i P2 šalje 19,25 °C. Nakon toga P1 pokušava poslati 110 %. Druga smjena počinje s praznom bazom.',
+};

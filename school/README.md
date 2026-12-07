@@ -16,9 +16,9 @@ Preuzmi pojedinačni JSON zapis. U odjeljku za pregled odaberi sve datoteke koje
 
 Arhiva obuhvaća 63 ranije dodjele s 50 jedinstvenih oznaka. Nastavnik i dalje može pregledati izvorne predaje, priloge i bodove.
 
-## Etapa 29C · Školske dodjele četvrtog razreda
+## Školske dodjele četvrtog razreda
 
-Odaberi godišnji dvosat po oznaci. IoT 2 obuhvaća 57 simuliranih dvosata. US 2 obuhvaća 36 simuliranih dvosata i šest redovnih PLC vježbi (01, 02, 03, 04, 05 i 10). Na zajedničkim Z vježbama svaka putanja ima vlastitu predaju. Pokusi i bodovi vode se zasebno.
+Odaberi godišnji dvosat po oznaci. IoT 2 obuhvaća 84 simulirana dvosata u pet cjelina (15, 15, 18, 18 i 18), a US 2 obuhvaća 58 dvosata. U godišnjem pregledu IoT-a 2 otvori „Cjeline, završni projekti i izvorni zadaci IoT 2” za vezu između izvora i vježbe. U odabranoj vježbi učenik može izvesti pripadnu inačicu i izvesti tragove u Word i JSON. Na zajedničkim Z vježbama svaka putanja ima vlastitu predaju. Pokusi i bodovi vode se zasebno.
 
 Za nastavak I5.3 u I6.1 učenik najprije zaključava I5.3 s pripremljenom bazom. U I6.1 otvara „Nastavi projekt iz I5.3” i odabire „Preuzmi moju školsku predaju iz I5.3”. Prijava na drugom računalu daje pristup istoj predaji. Za samostalan početak učenik odabire „Učitaj početni primjer s dva mjerenja”. Preuzimanje otvara kopiju modela, programa API-ja, pokusa ORM-a i baze.
 

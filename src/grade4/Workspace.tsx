@@ -1,3 +1,6 @@
+import {isWorkshop} from './iot/definitions';
+import {Workshop} from './iot/Workshop';
+import {BookSources} from './iot/BookSources';
 import {ExtensionLab} from './ExtensionLab';
 import {isExtension} from './extensionScenarios';
 import {isPlanPilot} from './planPilots';
@@ -276,7 +279,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
     }
   };
   if (!d) return <p role="status">Učitavanje spremljenog rada…</p>;
-  const lesson=simulatorYear(path).find(l=>l.id===unit.id),special=d.unit==='Z5.3'||isStation(d.unit)||isExtension(d.unit)||isPlanPilot(d.unit);
+  const lesson=simulatorYear(path).find(l=>l.id===unit.id),special=isWorkshop(d.unit)||d.unit==='Z5.3'||isStation(d.unit)||isExtension(d.unit)||isPlanPilot(d.unit);
   const rubricVersion = schoolState?.rubric?.checkerVersion ?? context?.rubricVersion;
   const graphLesson = isTemperatureGraphLesson(unit.id);
   const temperatureLesson = graphLesson || (unit.id === 'Z2.2' && rubricVersion !== '29C.1');
@@ -410,7 +413,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         </p>
       </section>
       {(!lesson?simulatorYear(path).filter(child=>child.first===unit.id||child.second===unit.id):[]).map(child=><p key={child.id}><a href={fourthUrl(path,child)}>Otvori dvosat {child.id} · {child.title} (90 min)</a></p>)}
-      {previous && (!context || schoolState) && !readOnly && <ContinueProject draft={d} previous={previous}
+      {previous && !isWorkshop(d.unit) && (!context || schoolState) && !readOnly && <ContinueProject draft={d} previous={previous}
         attemptId={schoolState?.attemptId} userId={schoolState?.userId} run={run} busy={busy} replace={async (next) => {
           if (blocked.current) throw Error('Najprije izvezi rad ili učitaj zadnju spremljenu reviziju.');
           const hasSavedWork = revision.current > 0 || (context && jsonDraft(context.initial) !== jsonDraft(fresh(path, unit.id)));
@@ -429,7 +432,8 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
        await adopt({...next,prediction:d.prediction,note:d.note,experiments:undefined,previousSubmission:undefined,importedStart:undefined});setProjectLoad(n=>n+1);
       })}>Učitaj početni primjer s dva mjerenja</button></section>}
       <LessonScene.Provider value={lesson && sceneHost ? {id:unit.id,host:sceneHost} : null}>
-      {isExtension(d.unit) ? <ExtensionLab id={d.unit} d={d} change={change} disabled={busy || readOnly}/> :
+      {isWorkshop(d.unit) ? <Workshop id={d.unit} d={d} change={change} disabled={busy || readOnly} run={run}/> :
+       isExtension(d.unit) ? <ExtensionLab id={d.unit} d={d} change={change} disabled={busy || readOnly}/> :
        isPlanPilot(d.unit) ? <PlanPilotLab d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z1.4' ? (
         <TouchCalibrationLab d={d} change={change} disabled={busy || readOnly}/>
       ) : d.unit==='Z1.3' ? <TouchBusLab d={d} change={change} disabled={busy || readOnly}/> : isStation(d.unit) ? <StationPanel d={d} change={change} disabled={busy || readOnly}/> : d.unit === 'Z5.3' ? <HumidityLab draft={d} change={change} disabled={busy || readOnly}/> : d.unit.startsWith('I') ? (
@@ -438,6 +442,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         <ScenarioLab key={reload} draft={engine} change={change} busy={busy || readOnly} run={run} />
       )}
       </LessonScene.Provider>
+      {lesson && path==='iot2' && <BookSources d={d} change={change} disabled={busy || readOnly} run={run}/>}
       {busy && <p role="status">Izvođenje pokusa…</p>}
       {message && (
         <p className="g4-alert" role="alert">

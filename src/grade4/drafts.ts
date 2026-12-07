@@ -1,3 +1,6 @@
+import {readBook,canBook,type BookWork} from './iot/book';
+import {isWorkshop} from './iot/definitions';
+import {emptyWork,readWork,type WorkshopWork} from './iot/work';
 import {readDoor,type DoorWork} from './doorTimer';
 import {isMicroLesson,readMicro,type MicroWork} from './microComparison';
 import {planRows,usLessons,usScenario} from './usPracticum';
@@ -54,6 +57,8 @@ import {readP1Work,type P1Work} from './p1Workshop';
 import {readLockAudit, type LockAuditWork} from './lockAudit';
 
 export interface Draft {
+  iotWork?: WorkshopWork;
+  bookWork?: BookWork;
   lockAudit?: LockAuditWork;
   traceWorksheet?: ExtensionWork;
   p1Work?: P1Work;
@@ -123,6 +128,7 @@ export function fresh(path: PathId, id: string): Draft {
     unit: id,
     ...(lesson?.kind==='postaja'?{bench:emptyBench()}:{}),
     ...(isTemperatureLesson(id) ? {temperatureB: [], prediction: ''} : {}),
+    ...(isWorkshop(id) ? {iotWork:emptyWork(id)} : {}),
     ...(isExtension(id) ? {traceWorksheet:newExtensionWork(id,path)} : {}),
     ...(id === 'Z5.3' ? {trials: [], interpretation: ''} : {}),
     ...(isStation(id) ? {station: emptyStation()} : {}),
@@ -148,7 +154,8 @@ export function previousProjectUnit(path: PathId, unit: string) {
   if (path !== 'iot2') return undefined;
   const row=fourthLesson(path,unit);
   if(row?.kind==='simulator'&&row.first.startsWith('I')){
-    const prior=fourthYear(path).filter(l=>l.kind==='simulator'&&l.first.startsWith('I')&&l.iot2<row.iot2);
+    if (unit==='I6.1') return 'I5.3';
+    const prior=fourthYear(path).filter(l=>!isWorkshop(l.id)&&l.kind==='simulator'&&l.first.startsWith('I')&&l.iot2<row.iot2);
     return prior.at(-1)?.id;
   }
   const web = courses.iot2.filter(u => u.id.startsWith('I'));
@@ -283,6 +290,8 @@ export function importDraft(text: string, path: PathId, id: string): Draft {
       }
     }
   }
+  if (v.bookWork!==undefined && path==='iot2' && canBook(id)) empty.bookWork=readBook(id,v.bookWork);
+  if (isWorkshop(id)) empty.iotWork=readWork(id,v.iotWork);
   if (isExtension(id)) empty.traceWorksheet = readExtensionWork(id,path,v.traceWorksheet);
   if ((id==='Z6.3'||id==='Z6.4') && v.p1Work !== undefined) empty.p1Work = readP1Work(v.p1Work);
   // Imported client assertions are always recomputed from the restored source.

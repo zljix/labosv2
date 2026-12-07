@@ -1,3 +1,8 @@
+import {isWorkshop} from '../../src/grade4/iot/definitions';
+import {readWork,assessWork} from '../../src/grade4/iot/work';
+import {runShared} from '../../src/grade4/iot/shared';
+import {runData} from '../../src/grade4/iot/dataTrials';
+import {webRealm} from './grade4-realm.mjs';
 import {isExtension} from '../../src/grade4/extensionScenarios';
 import {readExtensionWork,extensionResults} from '../../src/grade4/extensionWork';
 import {isPlanPilot,assessPilot} from '../../src/grade4/planPilots';
@@ -29,6 +34,20 @@ async function assess() {
     w.unit !== unit
   )
     return { status: 'program_error', message: 'Predana postaja ne odgovara putanji i vježbi.' };
+  if (isWorkshop(unit)) {
+    try {
+      const work=readWork(unit,w.iotWork);
+      const flags=await assessWork(unit,path,work,async(id,source,variant)=>{
+        if (id.startsWith('Z')) return runShared(id,source,variant);
+        const realm=webRealm();
+        return runData(id,source,variant,async job=>realm('execute',job));
+      },4+(parseInt(seed.slice(0,8),16)%9));
+      return {status:'evaluated',observations:flags.map(pass=>({pass,explanation:pass?'Potvrđeno ponovnim izvođenjem.':'Usporedi svoj program, očitanja i označeni redak s kriterijem.'}))};
+    } catch(e) {
+      if(e instanceof LimitError)return {status:'execution_limit',message:'Dosegnuto je ograničenje izvođenja.'};
+      return {status:'program_error',message:String(e instanceof Error?e.message:e).slice(0,280)};
+    }
+  }
   if (isExtension(unit) || isPlanPilot(unit)) {
     try {
       const flags = isExtension(unit)

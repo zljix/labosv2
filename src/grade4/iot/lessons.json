@@ -1,0 +1,186 @@
+{
+  "Z1.5": {
+    "scene": "Na virtualnoj tipki rasvjete mogu se držati prst, pomicati pokazivač i otpustiti ga. Vremenska crta odvojeno prikazuje dodir i naredbu.",
+    "a": "Pokreni neprekinuti pritisak kroz četiri uzorka, zatim povuci izvan zone i otpusti. Prebroji naredbe početnog programa koji reagira na svaki uzorak u zoni.",
+    "b": "Dovrši pravilo za jednu naredbu tek nakon otpuštanja unutar iste tipke. Ponovi držanje, povlačenje i dva odvojena kratka dodira.",
+    "proof": "Uz iste geste usporedi broj nenamjernih promjena releja i označi trenutak valjane naredbe.",
+    "check1": "Držanje s valjanim otpuštanjem daje jednu naredbu, dva dodira dvije.",
+    "check2": "Povlačenje s otpuštanjem izvan tipke otkazuje naredbu."
+  },
+  "Z2.4": {
+    "scene": "Dvije virtualne mjerne postaje bilježe zajednički svjetlosni impuls i temperaturni događaj. Na zaslonu se mogu preklopiti njihove vremenske crte.",
+    "a": "Prikaži oba niza s izvornim oznakama. Iz zajedničkog impulsa izmjeri stalni pomak sata drugog čvora i predvidi redoslijed dvaju vrhova.",
+    "b": "U prikaz ugradi korekciju vremena drugog čvora. Ponovi isti događaj te na sljedećem zajedničkom impulsu provjeri poravnanje.",
+    "proof": "Predaj pomak u sekundama i dva para vremena koji dokazuju ispravan slijed temperaturnih vrhova.",
+    "check1": "Oba impulsa poravnana su na zajedničkom satu.",
+    "check2": "Izvorna vremena i redoslijed vrhova ostaju provjerljivi."
+  },
+  "Z2.5": {
+    "scene": "Na grafu se mogu širiti vremenski intervali između mjerenja. Model drži zadnju vrijednost do sljedećeg mjerenja.",
+    "a": "Učitaj 20, 32, 20 i 20 °C pri 0, 2, 8 i 10 s. Sučelje broji uzorke iznad 30 °C. Predvidi koliki udio vremena predstavlja taj podatak.",
+    "b": "Prebaci izračun na trajanje vremenskih intervala. Zasjeni razdoblje iznad praga pa testiraj i niz s jednakim razmacima.",
+    "proof": "Usporedi udio uzoraka iznad praga (25 %) s udjelom vremena iznad praga (60 %). Objasni pretpostavku da očitanje vrijedi do idućeg uzorka.",
+    "check1": "Za zadani niz prekoračenje traje 6 od 10 s.",
+    "check2": "Na novom nizu rezultat odgovara zbroju označenih intervala."
+  },
+  "Z3.3": {
+    "scene": "Reproduktor ima snimljene naredbe, titlove i unaprijed zadane prijepise s pouzdanošću od 0 do 1. Učenik poznaje stvarnu namjeru svakog primjera.",
+    "a": "Pusti označeni niz s jasnim i dvojbenim prijepisima. Uz početna pravila koja razlikuju nepoznatu naredbu i nisku pouzdanost te prag 0,60 prebroji pogrešno izvršene naredbe i dobre naredbe vraćene na ponavljanje.",
+    "b": "Zadrži ista pravila za poznatu i nepoznatu naredbu te promijeni samo prag na 0,80. Ponovi isti i drugi označeni niz, uključujući uzorak s pouzdanošću točno 0,80.",
+    "proof": "Uz oba praga predaj oba broja pogrešaka i redak koji objašnjava cijenu strožeg praga.",
+    "check1": "Ispod praga izlaz zadržava stanje i traži ponavljanje.",
+    "check2": "Pri pouzdanosti jednakoj ili većoj od praga poznata naredba pokreće odgovarajući izlaz."
+  },
+  "Z3.4": {
+    "scene": "Na zaslonu su odvojeni naredba, govorna potvrda i senzor stanja svjetiljke. Učenik bira uredan, odgođen ili izostao odziv.",
+    "a": "Pokreni sva tri odziva. Početno sučelje odmah potvrđuje izvršenje. Označi kada se poruka i opaženo svjetlo razilaze.",
+    "b": "Promijeni pravilo poruke. Prikaži primitak odmah, izvršenje nakon potvrde stanja, a nakon 2 s bez potvrde dojavi istek. Ponovi ista tri odziva.",
+    "proof": "Predaj vrijeme poruke i odziva za sva tri slučaja te broj pogrešnih potvrda u A i B.",
+    "check1": "Potvrda izvršenja slijedi tek nakon opaženog uključenja.",
+    "check2": "Istek daje zasebnu poruku i čuva zadnje potvrđeno stanje."
+  },
+  "Z4.3": {
+    "scene": "Čvor na karti šalje četiri poruke na 10, 20, 60 i 90 m. Pristupnik i mreža su uključeni. Brojilo koristi energiju pokušaja iz nastavnog profila.",
+    "a": "Pošalji četiri poruke Wi-Fi vezom. Zabilježi potrošnju svih pokušaja, broj uspjeha i energiju po uspješno dostavljenoj poruci.",
+    "b": "Odaberi između BLE-a i NB-IoT-a tako da isporučiš sva četiri paketa unutar 40 mJ. Zadrži rutu, veličinu poruke i dostupnost mreže.",
+    "proof": "Usporedi Wi-Fi (3/4, 72 mJ) s odabranim profilom i provjeri vrijedi li odluka na novoj ruti.",
+    "check1": "Isporučuje četiri poruke duž cijele rute.",
+    "check2": "U proračunu od 40 mJ broji sve pokušaje."
+  },
+  "Z5.5": {
+    "scene": "Na putu čvor–poslužitelj–preglednik učenik može izostaviti povratnu potvrdu nakon što je zahtjev već obrađen. Svaki uzorak nosi stalnu oznaku.",
+    "a": "Pošalji dva različita uzorka i izgubi potvrdu prvog. Ponovi slanje prvog s istom oznakom. Usporedi broj pokušaja i broj pohranjenih redaka.",
+    "b": "U simuliranoj usluzi uvedi prepoznavanje para čvor i oznaka uzorka. Ponovi isti slijed te pošalji novu oznaku s jednakom vrijednošću.",
+    "proof": "Predaj vezu između oznaka i ID-ova te razliku broja redaka prije i poslije obrade ponavljanja.",
+    "check1": "Ponovljeni zahtjev vraća raniji identifikator bez dodatnog retka.",
+    "check2": "Nova oznaka s jednakom vrijednošću stvara zaseban zapis."
+  },
+  "Z5.6": {
+    "scene": "Dva simulirana preglednika drže vlastitu kopiju istog mjerenja. Poslužitelj izlaže ETag, oznaku inačice zapisa koju klijent može poslati pri ponovnom čitanju.",
+    "a": "Otvori oba klijenta, promijeni podatak u usluzi i dva puta učitaj isti resurs običnim dohvatom. Prati prikaz, inačicu i tijelo odgovora.",
+    "b": "Programiraj uvjetni dohvat pomoću zaglavlja If-None-Match. Ponovi slijed s istom početnom kopijom u svakom klijentu.",
+    "proof": "Uz odgovore upiši koja je inačica vidljiva na svakom zaslonu i koliko je puta preuzeto tijelo poruke.",
+    "check1": "Nova inačica vraća 200 i ažurira podatke odgovarajućeg klijenta.",
+    "check2": "Ista inačica vraća 304 bez tijela i zadržava zadnji prikaz."
+  },
+  "Z6.5": {
+    "scene": "Pomična sonda prikazuje tri ponavljanja za mokro i suho tlo. Jedno mokro očitanje namjerno odstupa. Treća poznata vlažnost služi samo provjeri.",
+    "a": "Odredi reference aritmetičkom sredinom nizova 1010, 1000, 1900 i 3010, 3000, 3020. Za kontrolni kod 2000 usporedi očitanje s referentnih 50 %.",
+    "b": "Promijeni samo procjenu referenci na medijan, središnji član svakoga od dvaju poredanih nizova. Ponovi račun i proslijedi rezultat u virtualni preglednik.",
+    "proof": "Priloži obje pogreške u postotnim bodovima i označi očitanje s najvećim utjecajem na sredinu.",
+    "check1": "Kontrolna točka u B odstupa najviše 2 postotna boda.",
+    "check2": "Preglednik prikazuje upravo izračunanu vrijednost s oznakom istog mjerenja."
+  },
+  "I2.4": {
+    "scene": "Na shemi su uređaji P1 i P2 s mjerenjima. Za drugi pokus pripremljen je stupac aktivan. Učenik povezuje svojstvo klase i taj stupac.",
+    "a": "Pokušaj ukloniti P1 koji ima tri očitanja. Predvidi učinak veze koja zabranjuje brisanje roditelja s povezanim recima i provjeri je li brisanje odbijeno.",
+    "b": "Dodaj i mapiraj svojstvo aktivan. Povuci P1 iz uporabe promjenom svojstva, zatim zadaj upit za aktivne uređaje i za staru povijest.",
+    "proof": "Predaj shemu i par rezultata koji pokazuju razliku između uklanjanja uređaja i njegova povlačenja iz uporabe.",
+    "check1": "P1 nestaje iz popisa aktivnih, a njegova tri retka čuvaju isti strani ključ.",
+    "check2": "P2 ostaje aktivan s prijašnjim mjerenjima."
+  },
+  "I3.5": {
+    "scene": "Nadzorna ploča učitava po dva retka. Nekoliko zapisa istog čvora ima jednako vrijeme i različite ID-ove. Učenik mijenja uvjet nastavka upita.",
+    "a": "Dohvati dvije stranice koristeći samo vrijeme posljednjeg retka. Usporedi njihove ID-ove s neprekinutim popisom istog uređaja.",
+    "b": "Dovrši poredak i nastavak upita po paru vrijeme i ID. Ponovi obilazak svih stranica i otvori još jednu nakon zadnjeg retka.",
+    "proof": "Priloži popis preskočenih i dvostrukih ID-ova u A i B te ključ s kojega započinje druga stranica.",
+    "check1": "Svaki očekivani ID pojavljuje se točno jednom, uključujući vezane vremenske oznake.",
+    "check2": "Završna stranica je prazna, a slijed je ponovljiv."
+  },
+  "I4.3": {
+    "scene": "Učenik dobiva kopiju baze plastenika, stari izvještaj po uređaju i nacrt novog izvještaja po zoni. Retci nastali prije promjene nemaju podatak o zoni.",
+    "a": "Spremi ID-ove starog vremenskog upita. Dodaj svojstvo zona s početnom vrijednošću „nepoznato”, primijeni migraciju u kopiji i pokreni oba izvještaja.",
+    "b": "U migraciju dodaj popunjavanje zone iz zadane tablice uređaja. Ponovi na istoj početnoj kopiji. Nepopisani uređaj zadržava „nepoznato”.",
+    "proof": "Predaj rezultate obaju upita i kontrolni uređaj. Poveži promjenu objektnog svojstva s promjenom relacijske sheme.",
+    "check1": "Stari vremenski upit prije i poslije daje iste ID-ove.",
+    "check2": "Upit po zoni uključuje sve pripadne stare zapise i izostavlja uređaj bez poznate zone."
+  },
+  "I5.4": {
+    "scene": "Uređivač ispravlja dva povezana mjerenja. Prekidač pokusa izaziva prekid između spremanja. Transakcija omogućuje da obje promjene zajedno postanu trajne.",
+    "a": "Ispravi oba zapisa u odvojenim pozivima spremanja. Izazovi prekid nakon prvoga i iz nove sesije očitaj oba retka.",
+    "b": "Obuhvati oba spremanja jednom transakcijom. Ponovi prekid iz iste početne baze, zatim izvedi ispravan prolaz do kraja.",
+    "proof": "Predaj oba para vrijednosti poslije prekida i poslije urednog završetka uz iste ID-ove.",
+    "check1": "Nakon prekinute transakcije oba retka imaju početne vrijednosti.",
+    "check2": "U potpunom prolazu obje promjene ostaju nakon ponovnog otvaranja."
+  },
+  "I6.3": {
+    "scene": "U istom pregledniku rade dvije simulirane usluge, pokusna i radna. Obje poznaju isti broj zapisa, ali svaka vraća vlastitu oznaku okruženja i svoju vrijednost.",
+    "a": "Pošalji valjani JSON iz klijenta koji je pogrešno usmjeren na pokusnu uslugu. Pretraži oba dnevnika prema oznaci uzorka. Zabilježi okruženje i pripadni ID te objasni zašto status 201 nije dovoljan.",
+    "b": "Promijeni samo odredište klijenta na radnu uslugu. Ponovi valjani paket pa provjeri odgovor na nevaljan JSON i stanje obiju baza.",
+    "proof": "Priloži odredište, status, oznaku okruženja i promjenu broja redaka za oba slanja.",
+    "check1": "Valjani paket može se dohvatiti u odabranom okruženju s ispravnim tijelom.",
+    "check2": "Nevaljan JSON vraća 400 i ne dodaje redak ni u jednoj bazi."
+  },
+  "I7.5": {
+    "scene": "Dva virtualna klijenta otvaraju istu inačicu mjerenja. Zaglavlje If-Match traži da poslužitelj prihvati izmjenu samo ako inačica još odgovara.",
+    "a": "Oba klijenta pročitaju zapis. Ažuriraj ga iz prvog pa pošalji stariju izmjenu iz drugog. Prikaži koji je podatak prepisan.",
+    "b": "Dodaj provjeru inačice pri PUT-u. Ponovi redoslijed, osvježi drugi klijent i tek tada ponovi njegovu izmjenu.",
+    "proof": "Usporedi konačne vrijednosti, inačice i odgovor na prvi pokušaj drugog klijenta.",
+    "check1": "Zastarjeli PUT vraća 412 i čuva izmjenu prvog klijenta.",
+    "check2": "Nakon novog dohvata PUT s aktualnom inačicom uspijeva."
+  },
+  "I8.5": {
+    "scene": "U alatu za provjeru učenik šalje isti skup zahtjeva trima lokalnim inačicama API-ja. Jedna je ispravna, jedna isključuje dopuštenu granicu, jedna vraća broj kao tekst.",
+    "a": "Ispitaj samo srednju vrijednost i HTTP status. Zabilježi koje inačice takva provjera proglašava ispravnima.",
+    "b": "Dodaj dva neovisna uvjeta, jedan za uključivu granicu i jedan za tip vrijednosti u primljenom JSON-u. Pokreni sva tri servisa nad jednakim početnim bazama.",
+    "proof": "Predaj matricu test × inačica i identificiraj test koji prvi razdvaja svaki neispravan servis od ispravnog.",
+    "check1": "Svaka od dviju ciljanih pogrešaka izaziva pad odgovarajućeg testa.",
+    "check2": "Ispravna inačica prolazi cijeli učenikov skup."
+  },
+  "I9.4": {
+    "scene": "Dva čvora šalju tlak u Pa i hPa. Učenik dopunjuje lokalnu rutu /tlak. U sučelju su sirova poruka i prikaz u zajedničkoj jedinici.",
+    "a": "Pošalji 100000 Pa i 1000 hPa. Uz početni program koji samo prepisuje broj, usporedi očitanja ta dva čvora te odgovor stare temperaturne rute.",
+    "b": "Implementiraj pretvorbu u hPa prije pohrane. Ponovi ista dva uzorka i pošalji nedopuštenu jedinicu prema istoj ruti.",
+    "proof": "Priloži dvije izvorne poruke, dvije jednake kanonske vrijednosti i status za neprihvatljivu jedinicu.",
+    "check1": "Oba ulaza vraćaju 1000 hPa uz ispravnu pripadnost čvoru.",
+    "check2": "Nedopuštena jedinica ne stvara zapis, a temperaturna ruta prolazi kontrolu."
+  },
+  "I9.5": {
+    "scene": "Stari klijent čita broj iz polja vrijednost. Novi čita objekt s brojem i jedinicom. Učenik može preusmjeriti dva klijenta na dvije inačice iste usluge.",
+    "a": "Na jedinoj ruti zamijeni broj objektom i pokreni oba gotova klijenta nad istim zapisom. Pronađi koji gubi prikaz i na kojem polju.",
+    "b": "Očuvaj izlaz starog ugovora i dodaj izričito odabranu novu inačicu. Pokreni oba klijenta na poznatom i skrivenom zapisu.",
+    "proof": "Predaj četiri rezultata provjere za dva klijenta i dva zapisa, s opisom jedne promjene koja bi prekinula stari ugovor.",
+    "check1": "Stari klijent čita broj u ranijem obliku.",
+    "check2": "Novi klijent čita istu vrijednost i jedinicu, a oba prikaza upućuju na isti ID."
+  },
+  "I10.3": {
+    "scene": "Na crti događaja učenik bira trenutak prekida između primitka, trajnog spremanja i slanja odgovora. Drugi klijent čita bazu nakon simuliranog ponovnog pokretanja.",
+    "a": "U predlošku se ID potvrđuje prije dovršetka upisa. Prekini uslugu odmah nakon potvrde i provjeri može li drugi klijent dohvatiti navodno spremljeni zapis.",
+    "b": "Premjesti potvrdu iza dovršenoga ORM spremanja. Ponovi prekid odmah nakon potvrde i ispitaj i prekid prije dovršetka spremanja.",
+    "proof": "Predaj redoslijed upisa i odgovora te broj potvrđenih, a nedostupnih ID-ova u A i B.",
+    "check1": "Svaki potvrđeni ID postoji nakon ponovnog pokretanja.",
+    "check2": "Prekid prije trajnog spremanja ne daje potvrdu uspjeha."
+  },
+  "I11.4": {
+    "scene": "Baza čuva vrijeme u milisekundama od dogovorene epohe. Dva klijenta imaju zadane pomake +1 i +2 sata. DTO je objekt kojim se prenose javni podaci.",
+    "a": "Pošalji datum i vrijeme bez oznake vremenske zone. Neka oba klijenta protumače tekst kao svoje lokalno vrijeme. Usporedi rekonstruirane trenutke.",
+    "b": "Uredi izlazni DTO tako da prenosi UTC s oznakom Z. Ponovi isti dohvat za jedan zapis i popis, uključujući mjerenje blizu ponoći.",
+    "proof": "Predaj par lokalnih prikaza i njihov zajednički UTC trenutak te razliku pogreške u A i B.",
+    "check1": "Oba klijenta rekonstruiraju iste milisekunde kao u bazi.",
+    "check2": "Pojedinačni i skupni odgovor koriste jednak dogovoreni format vremena."
+  },
+  "I12.4": {
+    "scene": "Nakon zaključivanja izvještaja stiže mjerenje kojemu vrijeme pripada starom intervalu. Učenik raspolaže vremenom mjerenja i najvećim ID-om u trenutku izvještaja.",
+    "a": "Izvezi popis ID-ova za jedan čvor i interval. Dodaj zakašnjeli redak u taj interval, ponovno pokreni virtualnu uslugu i ponovi isti vremenski filtar.",
+    "b": "U modelu se redci samo dodaju i svaki novi dobiva veći ID. Uz izvještaj spremi i tadašnji najveći ID. Uvjet dodaj vremenskom filtru. Usporedi sa svježim izvještajem koji obuhvaća i naknadni redak.",
+    "proof": "Priloži tri popisa ID-ova i objasni zašto isti vremenski interval dopušta dva ispravna odgovora.",
+    "check1": "Ponovljeni zaključeni izvještaj daje izvorne ID-ove u istom poretku.",
+    "check2": "Aktualni izvještaj dodaje upravo zakašnjeli redak pravog čvora."
+  },
+  "I13.4": {
+    "scene": "Tri poruke stižu u jednoj pošiljci. Ugovor ove usluge traži pojedinačni rezultat po stavci. Učenik prati ulazni DTO, indeks stavke i nastali redak.",
+    "a": "Pošalji redom valjani, nevaljani i valjani uzorak. Početna obrada staje pri srednjem. Usporedi popis rezultata s tablicom.",
+    "b": "Implementiraj provjeru i mapiranje svake stavke zasebno. Ponovi isti paket, zatim zamijeni mjesta dvjema stavkama.",
+    "proof": "Predaj tablicu indeks–rezultat–ID i broj redaka za oba poretka. Dokaži što se dogodilo nakon prve pogreške.",
+    "check1": "Sprema obje valjane stavke i nastavlja nakon odbijanja.",
+    "check2": "Čuva povezanost indeksa, odluke i stvarnog ID-a pri promjeni poretka."
+  },
+  "I14.3": {
+    "scene": "Dvije odvojene virtualne sesije predstavljaju prethodnu i novu smjenu. Nova počinje iz praznog radnog prostora. Učenik uređuje paket za primopredaju.",
+    "a": "Izvezi samo programski izvor. U čistoj sesiji pokušaj ponoviti prihvat dvaju čvorova. Zabilježi gdje nedostaje shema, početni podatak ili korak provjere.",
+    "b": "Isporuči inačicu sheme, početni skup, program i izvršiv slijed zahtjeva. U novoj sesiji obradi i dodatni nepoznati ulaz pa ponovi dohvat iz DTO-a.",
+    "proof": "Predaj paket i usporedbu izvršenja u dvije sesije prema čvoru, vremenu, jedinici i vrijednosti. ID-ove prati iz vraćenih odgovora.",
+    "check1": "Druga smjena dohvaća oba zapisa prema vraćenim ID-ovima.",
+    "check2": "Odbijeni upis čuva povijest, a starost uzorka je ispravna."
+  }
+}

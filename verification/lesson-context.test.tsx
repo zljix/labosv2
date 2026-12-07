@@ -1,3 +1,5 @@
+import {Workshop} from '../src/grade4/iot/Workshop';
+import {isWorkshop} from '../src/grade4/iot/definitions';
 import React from 'react';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -58,7 +60,7 @@ test('Every annual slot opens its illustrated, actionable scene on the correct w
       } else {
         const draft = fresh(path, l.id),
           props = { draft, change: idle, run: idle, busy: false };
-        const lab = isPlanPilot(l.id) ? <PlanPilotLab d={draft} change={idle} disabled={false}/> :
+        const lab = isWorkshop(l.id) ? <Workshop id={l.id} d={draft} change={idle} disabled={false} run={idle}/> : isPlanPilot(l.id) ? <PlanPilotLab d={draft} change={idle} disabled={false}/> :
           isExtension(l.id) ? <ExtensionLab id={l.id} d={draft} change={idle} disabled={false}/> : l.id === 'Z1.4'  ? <TouchCalibrationLab d={draft} change={idle} disabled={false}/> : l.id==='Z1.3' ? <TouchBusLab d={draft} change={idle} disabled={false}/> : isStation(l.id) ? (
           <StationPanel d={draft} change={idle} disabled={false} />
         ) : l.id === 'Z5.3' ? (
@@ -83,7 +85,7 @@ test('Every annual slot opens its illustrated, actionable scene on the correct w
       seen.add(l.id);
     }
   }
-  assert.equal(seen.size, 139);
+  assert.equal(seen.size, 162);
 });
 
 test('Artwork follows the actual program output, even when it differs from the starter', () => {

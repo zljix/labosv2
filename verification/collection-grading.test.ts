@@ -63,7 +63,7 @@ test('OLED text recognises adjacent rows printed at the worksheet line spacing',
 test('every published collection/target has its own current executable rubric and sums to ten', () => {
   const matrix = gradingCoverage('test');
   // Active catalogue excludes the 63 archived path/target combinations.
-  assert.deepEqual(matrix.totals, { exercises: 380, combinations: 744, supported: 744 });
+  assert.deepEqual(matrix.totals, { exercises: 412, combinations: 776, supported: 776 });
   const archived = registry.profiles.filter(p => p.kind === 'physical-bench');
   assert(archived.length > 0, 'Historical physical rubrics must remain available');
   const archivedKeys = new Set(archived.map(p => p.taskKey));

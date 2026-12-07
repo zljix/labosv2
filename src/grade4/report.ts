@@ -1,3 +1,6 @@
+import {bookReport} from './iot/book';
+import {isWorkshop} from './iot/definitions';
+import {exportWork,emptyWork} from './iot/work';
 import {precheckRows,touchHeadings} from './voicePrecheck';
 import {doorNotes,doorTables} from './doorTimer';
 import { classroomEvidence, lightTraceHeadings, resultText, traceCells } from '../dvosati/classroomLight';
@@ -54,8 +57,10 @@ import {p1WordRows} from './p1Workshop';
 import {auditCells, auditHeadings, auditMetrics, auditRows, lockProbes, recheckRoot} from './lockAudit';
 
 export function report(d: Draft, u: Unit) {
+  function withBook(body:string,images?:Uint8Array[]) {return wordDocument(body+wordParagraphs(bookReport(d)),images);}
+  if(isWorkshop(d.unit)) return withBook(wordParagraphs([u.id+' · '+u.title,pathNames[d.path],...exportWork(d.unit,d.iotWork??emptyWork(d.unit)),'Zaključak učenika',d.note || '—']));
   if(isPlanPilot(d.unit))
-    return wordDocument(wordParagraphs([u.id+' · '+u.title,pathNames[d.path],...pilotExport(d),'Zaključak učenika',d.note || '—']));
+    return withBook(wordParagraphs([u.id+' · '+u.title,pathNames[d.path],...pilotExport(d),'Zaključak učenika',d.note || '—']));
   if(isExtension(d.unit)) {
     const work=d.traceWorksheet ?? newExtensionWork(d.unit,d.path), config=extensionConfig(d.unit,d.path);
     let body=wordParagraphs([u.id+' · '+u.title,pathNames[d.path],u.task,'Predviđanje',work.prediction || '—']);
@@ -75,7 +80,7 @@ export function report(d: Draft, u: Unit) {
       const {columns,rows}=runExtension(d.unit,slot,saved,d.path);
       body+=wordTable([['Redak',...columns],...rows.map((r,i)=>[String(i+1)+(work.selected[slot]===i?' ✓':''),...r])]);
     }
-    return wordDocument(body+wordParagraphs([config.questions[0],work.one||'—',config.questions[1],work.two||'—',
+    return withBook(body+wordParagraphs([config.questions[0],work.one||'—',config.questions[1],work.two||'—',
       config.compareQuestion,work.comparison||'—','Zaključak učenika',d.note||'—']));
   }
   const physical=fourthLesson(d.path,d.unit)?.kind==='postaja';
@@ -91,7 +96,7 @@ export function report(d: Draft, u: Unit) {
         'HTTP '+row.status+' · '+JSON.stringify(message.response)]);
     }
     const checks=stationAssess(d.unit,d.station);
-    return wordDocument(body+wordParagraphs(['Samostalna provjera',d.station.answer||'—',
+    return withBook(body+wordParagraphs(['Samostalna provjera',d.station.answer||'—',
       ...criteriaFor(d.unit).map((c,i)=>c.description+' · '+(checks[i].pass?c.maxPoints:0)+' b.'),
       'Opažanja i zaključak',d.note||'—']));
   }
@@ -118,7 +123,7 @@ export function report(d: Draft, u: Unit) {
       body += wordParagraphs(['Prvi razlaz R-A/R-B prema učeničkoj oznaci · '+(workshop.marked === 'isti' ? 'oba traga su jednaka' : workshop.marked ? workshop.marked+' s' : '—'),
         'Učionica, skladište i prodavaonica',workshop.conclusion||'—']);
     }
-    return wordDocument(body+wordParagraphs(['Samostalna provjera',d.station.answer||'—','Opažanja i zaključak',d.note||'—',...stationAssess(d.unit,d.station).map((v,i)=>criteriaFor(d.unit)[i].description+' · '+(v.pass?'prolazi':'doradi'))]));
+    return withBook(body+wordParagraphs(['Samostalna provjera',d.station.answer||'—','Opažanja i zaključak',d.note||'—',...stationAssess(d.unit,d.station).map((v,i)=>criteriaFor(d.unit)[i].description+' · '+(v.pass?'prolazi':'doradi'))]));
   }
   const lines = [
     pathNames[d.path] + ' · 4. razred',
@@ -276,7 +281,7 @@ export function report(d: Draft, u: Unit) {
         'Kontrolna točka najvećeg odstupanja u A · ' + (d.inputs.maxPoint || '—'),
         'Najveće odstupanje po jednoj osi u B (px) · ' + (d.inputs.maxB || '—')]);
     }
-    return wordDocument(body+wordParagraphs(['Opažanja i zaključak',d.note || '—',
+    return withBook(body+wordParagraphs(['Opažanja i zaključak',d.note || '—',
       ...(!calibration || d.checks.length ? ['Lokalna samoprovjera',...d.checks.map(c=>c.label+' · '+(c.pass?'prolazi':'doradi'))] : []),
       ...sources,calibration?'Završno preslikavanje':'Predani program',...d.source.split('\n')]), images);
   }
@@ -308,10 +313,10 @@ export function report(d: Draft, u: Unit) {
       const trial = d.experiments?.[slot];
       return trial?.kind === 'koraci' ? ['Pokus '+slot, JSON.stringify(trial.inputs), ...trial.source.split('\n')] : ['Pokus '+slot+' · nije zabilježen'];
     });
-    return wordDocument(body + wordParagraphs([...records, 'Lokalna samoprovjera',
+    return withBook(body + wordParagraphs([...records, 'Lokalna samoprovjera',
       ...d.checks.map(c => c.label + ' · ' + (c.pass ? 'prolazi' : 'doradi')), 'Predani program', ...d.source.split('\n')]), images);
   }
-  return wordLines(lines);
+  return withBook(wordParagraphs(lines));
 }
 export function wordLines(lines:string[]){
   return wordDocument(wordParagraphs(lines));

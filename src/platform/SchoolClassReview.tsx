@@ -1,3 +1,7 @@
+import {isWorkshop} from '../grade4/iot/definitions';
+import {Workshop} from '../grade4/iot/Workshop';
+import {BookSources} from '../grade4/iot/BookSources';
+import type {Draft} from '../grade4/drafts';
 import {DoorTimerLab} from '../grade4/DoorTimerLab';
 import {MicroComparison} from '../grade4/MicroComparisonPanel';
 import {isMicroLesson} from '../grade4/microComparison';
@@ -182,6 +186,11 @@ function CompareBench({id}:{id:number}){
 }
 function Grade4Snapshot({value}:{value:unknown}){
   const d=schoolDraft(parseDocument(value));
+  return <><Grade4Evidence d={d}/>{d.bookWork && <BookSources d={d} disabled change={()=>{}} run={()=>{}}/>}</>;
+}
+function Grade4Evidence({d}:{d:Draft}) {
+  if(isWorkshop(d.unit))return <section><h4>{d.unit} · zapis učenika</h4>
+    <Workshop id={d.unit} d={d} disabled change={()=>{}} run={()=>{}}/><p>{d.note}</p></section>;
   if(isPlanPilot(d.unit)) return <section><h4>{d.unit} · zapis učenika</h4>
     <details><summary>Postavke i vremenski tragovi</summary><pre>{pilotExport(d).join('\n')}</pre></details>
     <p>{d.note||'Čeka zaključak učenika.'}</p></section>;

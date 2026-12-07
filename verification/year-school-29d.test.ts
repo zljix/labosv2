@@ -11,7 +11,7 @@ import registry from '../school/grader/profiles.json';
 const entries=JSON.parse(readFileSync('.build/school-catalog/catalog.json','utf8')).entries;
 test('all 63 archived physical slots are excluded from new assignments but keep their frozen rubric and draft format',()=>{
   const annual=schoolYearCoverage(entries);
-  assert.equal(annual.length,186);assert(annual.every(r=>r[10]==='Zasebna dodjela'));
+  assert.equal(annual.length,218);assert(annual.every(r=>r[10]==='Zasebna dodjela'));
   for(const path of ['iot2','us2'] as const){
     const lessons=fourthYear(path).filter(l=>l.kind==='postaja');
     assert.equal(lessons.length,path==='iot2'?27:36);

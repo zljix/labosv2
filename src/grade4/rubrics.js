@@ -1,3 +1,4 @@
+import workshopCards from './iot/lessons.json' with {type:'json'};
 import {stationCriteria} from '../dvosati/stationRules.js';
 // The descriptions below are frozen into each published school assignment.
 const checks = {
@@ -182,6 +183,18 @@ const traceOutcomes = {
 };
 /** @returns {{id:string,description:string,maxPoints:number}[]} */
 export function criteriaFor(unit, version = '') {
+  if(Object.hasOwn(workshopCards,unit)){
+    const card=workshopCards[unit];
+    return [
+      ['predvidi',1,'Predviđena vrijednost prvog opažanja odgovara početnim uvjetima.'],
+      ['pokus-a',1,'Početni se pokus može ponovno izvesti.'],
+      ['ishod-1',2,card.check1],['ishod-2',2,card.check2],
+      ['promjena',1,'Spremljen je promijenjeni program ili pravilo.'],
+      ['pokus-b',1,'B i neovisni slučaj ponavljaju se s predanom izmjenom.'],
+      ['par',1,'Usporedba navodi oba stvarna očitanja.'],
+      ['dokaz',1,'Odabran je odgovarajući redak traga.'],
+    ].map(([id,maxPoints,description])=>({id:String(id),maxPoints:Number(maxPoints),description:String(description)}));
+  }
   if(Object.hasOwn(traceOutcomes,unit)) {
     const descriptions=['Pokus A može se ponoviti iz zadanog početnog stanja.',...traceOutcomes[unit],
       'Pokus B ponavlja traženi niz uz jednu kontroliranu promjenu.','Usporedba izdvaja prvi razlaz i potvrđuje ga tragom.'];
@@ -246,6 +259,11 @@ export function criteriaFor(unit, version = '') {
   }));
 }
 export function schoolProfile(path, unit, title, version = '') {
+  if(Object.hasOwn(workshopCards,unit)) return {
+    id:'IoT2-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'IoT2.1',
+    title:unit+' · '+title,targets:['postaja4'],instructions:'Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.',
+    criteria:criteriaFor(unit),contract:{version:1,station:'postaja4',path,unit,suite:'IoT2.1',
+      scenario:{cleanStart:true,independentCase:true},limits:{projectBytes:2097152,outputBytes:65536,runMs:35000}}};
   if(Object.hasOwn(traceOutcomes,unit)) return {
     id:'US2-R1-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'US2-R1.1',
     title:unit+' · '+title,targets:['postaja4'],

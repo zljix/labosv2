@@ -6,7 +6,7 @@ if(!/^\d+\.\d+\.\d+-beta\.\d+$/.test(release.version)||!/^\d{2}[A-Z]{1,2}\d*$/.t
 writeFileSync('school/release.json',JSON.stringify(release,null,2)+'\n');
 const profile=JSON.parse(readFileSync('school/profile.json','utf8'));profile.stage=release.stage;profile.sourceVersion=release.version;
 const registry=JSON.parse(readFileSync('school/grader/profiles.json','utf8'));
-for(const p of registry.profiles.filter(p=>['28B.1','28D.1','28E.1','29C.1','30A.1','US2-R1.1'].includes(p.checkerVersion))){
+for(const p of registry.profiles.filter(p=>['28B.1','28D.1','28E.1','29C.1','30A.1','US2-R1.1','IoT2.1'].includes(p.checkerVersion))){
   const [track,unit]=p.taskKey.split('/');
   const expected=schoolProfile(track,unit,p.title.slice(unit.length+3),p.checkerVersion);
   if(JSON.stringify(expected)!==JSON.stringify(p))throw Error('Objavljena rubrika '+p.id+' mora ostati vezana uz istu inačicu.');

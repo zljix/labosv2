@@ -18,7 +18,7 @@ test('all regular simulated lessons open the matching school starter and rubric'
   const rows=schoolYearCoverage(entries);
   for(const path of ['iot2','us2'] as const){
     const lessons=fourthYear(path).filter(l=>l.kind!=='postaja');
-    assert.equal(lessons.length,path==='iot2'?61:49);
+    assert.equal(lessons.length,path==='iot2'?84:58);
     assert.deepEqual(lessons.filter(l=>l.kind==='plc').map(l=>l.id),path==='iot2'?[]:[...plcRequired,'PLC12']);
     for(const l of lessons){
       const key=(l.kind==='plc'&&l.id!=='PLC12'?'plc-r4':path)+'/'+l.id;

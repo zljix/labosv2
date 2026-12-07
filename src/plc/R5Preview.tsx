@@ -3,44 +3,24 @@ import { useOffline } from '../platform/offline';
 import { download } from '../project/archive';
 import { PlcContext } from '../grade4/context/PlcScene';
 import { course, diagnostics } from './legacy/r4/course';
-import { starterProgram } from './legacy/r4/exercises';
+import { createR5Project as createProject, r5Lessons as lessons } from './profiles/course-r5';
 import { compile } from './legacy/r4/program';
 import { BlockEditor, LadderEditor } from './Diagrams';
 import PanelDrawingR5, { isR5Momentary, r5Momentary, r5PressEvents, type R5Switch, type R5Momentary, type R5Press } from './PanelDrawingR5';
 import Ktp700 from './Ktp700';
 import { initialR5Controls, r5Addresses, type R5Controls } from './profiles/r5';
 import { initialR5Scan, replayR5, stepR5, traceR5, type R5Event, type R5Scan } from './profiles/runtime-r5';
-import { r5ReferenceProgram, r5ReferenceWires } from './profiles/packing-r5';
+
 import { gradeR5, r5Scenarios } from './profiles/grade-r5';
 import { parseR5Project, readVersionedPlcProject, r5ExerciseIds, type R5ExerciseId, type R5Project } from './adapters/versioned-project';
 import { captureR5Experiment, experimentTrace, firstR5Difference } from './adapters/experiments-r5';
 import { readStandaloneR5 } from './adapters/standalone-r5';
 import './plc.css';
 
-const lessons:Record<R5ExerciseId,{A:string;B:string;extra:string}>={
-  PLC01:{A:'Pritisni, zadrži i otpusti START. Očitaj I1, Q1 i H1.',B:'Isključi S0, prekini povrat H1 i ponovi isti niz.',extra:'Vrati povrat i provjeri drugi pritisak.'},
-  PLC02:{A:'Pokreni, otpusti START i zaustavi. Prati samodržanje.',B:'Drži START, pritisni i otpusti STOP. Provjeri da nema ponovnog starta.',extra:'Odvojeno provjeri pogrešnu adresu START-a i otvoren povrat H1.'},
-  PLC03:{A:'Ispitaj sva četiri para S1/S2 uz AND, OR i NOT.',B:'Promijeni samo OR u AND i ponovi iste ulaze.',extra:'Na ispravnom programu odspoji povrat H2.'},
-  PLC04:{A:'Uz TON 3000 ms i TOF 2000 ms zadrži S1 najmanje četiri sekunde.',B:'Ponovi s kratkim pritiskom; zatim ispitaj TON 1500 ms.',extra:'Ispitaj ponovno uključivanje za vrijeme odgode TOF-a.'},
-  PLC05:{A:'Ispitaj tri odvojena pritiska S1 i RESET na S2.',B:'Usporedi jedan dugi pritisak i tri kratka pritiska.',extra:'Promijeni PV na 4 i provjeri prekid reseta.'},
-  PLC10:{A:'Nakon potvrde kutije 2 s pokreni i izbroji tri komada.',B:'Zaustavi nakon drugog komada, zadrži B1 i nastavi novim START-om.',extra:'Ispitaj gubitak kutije, ACK, RESET i ručni JOG.'},
-};
 type Row=ReturnType<typeof traceR5>;
 interface Session{project:R5Project;controls:R5Controls;scan:R5Scan;trace:Row[]}
 function released(c:R5Controls):R5Controls{
   const result={...c};for(const k of r5Momentary)delete result[k];return result;
-}
-function createProject(exercise:R5ExerciseId,language:R5Project['language'],example=false):R5Project{
-  const program=example||exercise==='PLC10'?r5ReferenceProgram(exercise):starterProgram(exercise);
-  let wires=example?r5ReferenceWires(exercise):[];
-  if(!example&&exercise==='PLC10'){
-    const decisions=new Set(['M6','Q1','Q2']);
-    for(const r of program.lad)if(r.action==='OUT'&&decisions.has(r.target))r.groups=[];
-    for(const b of program.fbd)if(b.kind==='OUT'&&decisions.has(b.tag))b.inputs=[null];
-    wires=r5ReferenceWires(exercise).filter(([a])=>!/^Q[1-4]\.2$/.test(a));
-  }
-  return {format:'labos-plc-panel',version:2,model:'PLC-700-R5',rubric:2,engineVersion:'2.0.0',scanMs:100,
-    exercise,language,program,wires,prediction:{output:'',lamp:'',terminal:''},events:[]};
 }
 function restore(p:R5Project):Session{
   if(!p.events.length)return {project:p,controls:initialR5Controls(),scan:initialR5Scan(),trace:[]};

@@ -31827,6 +31827,486 @@
           "runMs": 35000
         }
       }
+    },
+    {
+      "id": "R5-PLC01@2",
+      "taskKey": "plc-r5/PLC01",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC01 · Panel i ciklus",
+      "instructions": "Spoji START na I1 (%I0.0), H1 preko Q1 (%Q0.0). Usporedi I1, Q1 i H1 prije, tijekom i nakon pritiska. Ponovi uz prekinuti povrat H1.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · H1+",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1-",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "Pritisak uključuje Q1",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Otpuštanje gasi Q1",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "Zadržavanje START-a",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "Drugi pritisak",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Gubitak napajanja ulaza",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q1 i H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "R5-PLC02@2",
+      "taskKey": "plc-r5/PLC02",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC02 · Samodržanje START–STOP",
+      "instructions": "Izvedi E-06 sa sedam vodova. STOP ima prednost. Nakon STOP-a zadržani START ne smije pokrenuti pogon; otpusti i ponovno pritisni START. Izvedi u LAD-u ili FBD-u.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · I2",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "START uključuje",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Samodržanje nakon otpuštanja",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "STOP prekida rad",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "STOP ima prednost; zadržan START ne pokreće ponovno",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Otpuštanje i novi START",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q1 i H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "R5-PLC03@2",
+      "taskKey": "plc-r5/PLC03",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC03 · Logički uvjeti",
+      "instructions": "Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Ispitaj četiri kombinacije te zamijeni OR uvjetom AND.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · I2",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1, H2, H3",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "Ulazi 00",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Ulazi 01",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "Ulazi 10",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "Ulazi 11",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Promjena već aktivnog uvjeta",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q2 i H2",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "R5-PLC04@2",
+      "taskKey": "plc-r5/PLC04",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC04 · Vremenski članovi",
+      "instructions": "Poveži S1 na I1, H1 na Q1 i H2 na Q2. TON 3000 ms, TOF 2000 ms. Ispitaj dugi i kratki pritisak, rubove odgoda i ponovni uvjet.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · H2",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "TON neposredno prije i na pragu",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Prekid prije isteka",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "TOF odmah uključuje",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "TOF traje točno 2 s",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Ponovni uvjet prekida odgodu isključenja",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q2 i H2",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "R5-PLC05@2",
+      "taskKey": "plc-r5/PLC05",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC05 · Brojanje događaja",
+      "instructions": "Spoji S1 na I1, S2 na I2 i H1 preko Q1. CTU s PV=3; usporedi tri brida s jednim dugim pritiskom i resetom.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · I2",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "Prvi događaj i zadržavanje",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Drugi događaj",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "Prag od tri",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "Reset i novi niz",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Reset ima prednost nad impulsom",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q1 i H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "R5-PLC10@2",
+      "taskKey": "plc-r5/PLC10",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC10 · Pakiranje serije",
+      "instructions": "B1 je na I8 (%I0.7). SW1 bira AUTO. Kutija mora biti prisutna 2 s prije novog START-a. STOP zaustavlja bez brisanja CV; novi START nastavlja seriju bez dvostrukog brojanja B1. Gubitak kutije uzrokuje alarm. HMI ACK utišava BZ, RESET priprema novu seriju. U ručnom načinu S1 daje jedan pomak po bridu, bez aktivnog alarma ili reseta.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1, I2, I4",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · I8, I5, I6",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1, H2, H3, BZ",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "Kutija mora biti prisutna 2 s i traži novi START",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Treći novi predmet završava seriju u istom ciklusu",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "STOP čuva broj; zadržani B1 nije novi predmet",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "Gubitak kutije, ACK, RESET i novi START",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Ručni JOG: jedan pomak po novom pritisku",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q4 i BZ",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
     }
   ]
 }

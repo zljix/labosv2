@@ -19,6 +19,9 @@ import {resolve} from 'node:path';
 import {parseProject} from '../../src/project/model';
 import {readProjectText} from '../../src/plc/project';
 import {grade as gradePanel} from '../../src/plc/check';
+import {readVersionedPlcProject} from '../../src/plc/adapters/versioned-project';
+import {gradeR5} from '../../src/plc/profiles/grade-r5';
+import {experimentTrace,firstR5Difference} from '../../src/plc/adapters/experiments-r5';
 import {compileCircuit} from '../../src/circuit/compile';
 import {UNO,NANO,S3} from '../../src/boards/profiles';
 import {inputHash,validateArtifact,buildInput} from '../../public/avr-contract.mjs';
@@ -75,6 +78,25 @@ export async function gradeJob(job:any,options:{root:string;compile?:boolean;cli
     }catch{return failProgram('Provjeri mjernu tablicu i priloge postaje.');}
   }
   if(profile.kind==='grade4-station') return {...base,...await gradeStation(job,profile,root,options.timeoutMs),durationMs:Math.round(performance.now()-started)};
+  if(profile.kind==='plc-panel-r5'){
+    try {
+      const p=readVersionedPlcProject(job.projectJson);
+      if(p.model!=='PLC-700-R5'||profile.taskKey!=='plc-r5/'+p.exercise||
+          (job.target!=='plc-choice'&&job.target!=='plc-'+p.language.toLowerCase()))
+        return failProgram('Vježba, model ili predani jezik ne odgovara R5 dodjeli.');
+      const report=gradeR5(p);
+      if(report.points.length!==profile.criteria.length||!profile.criteria.every((c,i)=>c.description===report.points[i].label))
+        return {...base,status:'technical_error',message:'R5 kriteriji ne odgovaraju zamrznutoj rubrici.'};
+      const criteria=profile.criteria.map((c,i)=>({...c,points:Number(report.points[i].passed),passed:report.points[i].passed,explanation:report.points[i].detail}));
+      const a=p.experiments?.A?experimentTrace(p.experiments.A):undefined;
+      const b=p.experiments?.B?experimentTrace(p.experiments.B):undefined;
+      const difference=a&&b?firstR5Difference(a,b):undefined;
+      return {...base,status:'evaluated',points:report.score,maxPoints:10,criteria,message:'Panel R5 · '+p.language,
+        provenance:{model:p.model,rubric:p.rubric,language:p.language,engineVersion:p.engineVersion,scanMs:p.scanMs,
+          experimentCycles:{A:a?.length??0,B:b?.length??0},firstDifferentCycle:difference?difference.index+1:null},
+        durationMs:Math.round(performance.now()-started)};
+    } catch(e) {return failProgram((e as Error).message);}
+  }
   if(profile.kind==='plc-panel'){
     try {
       const p=readProjectText(job.projectJson);

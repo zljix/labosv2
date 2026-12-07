@@ -1,7 +1,7 @@
 import { DoorTimerLab } from './DoorTimerLab';
 import {T1Samples} from './T1Samples';
-import {P1Workshop} from './P1Workshop';
-import { MicroComparison } from './MicroComparison';
+import {P1Workshop} from './P1WorkshopPanel';
+import { MicroComparison } from './MicroComparisonPanel';
 import { isMicroLesson } from './microComparison';
 import { FrameScene } from './context/FrameScene';
 import { useLessonScene } from './context/Scene';

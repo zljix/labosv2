@@ -1,10 +1,10 @@
 import {DoorTimerLab} from '../grade4/DoorTimerLab';
-import {MicroComparison} from '../grade4/MicroComparison';
+import {MicroComparison} from '../grade4/MicroComparisonPanel';
 import {isMicroLesson} from '../grade4/microComparison';
 import {ExtensionLab} from '../grade4/ExtensionLab';
 import {isExtension} from '../grade4/extensionScenarios';
 import {isPlanPilot,pilotExport} from '../grade4/planPilots';
-import {P1Workshop} from '../grade4/P1Workshop';
+import {P1Workshop} from '../grade4/P1WorkshopPanel';
 import { ClassroomLightLab } from '../dvosati/ClassroomLightLab';
 import {LightComparison} from '../dvosati/LightComparison';
 import {planRows} from '../grade4/usPracticum';

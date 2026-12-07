@@ -23,6 +23,8 @@ import { compile, type Language } from './program';
 import { initialScan, replay, scanMs, step, traceRow, type Event, type Scan, type Trace } from './runtime';
 import { BlockEditor, LadderEditor } from './Diagrams';
 import PanelDrawing from './PanelDrawing';
+import R5Preview from './R5Preview';
+import { r5ExerciseIds } from './adapters/versioned-project';
 import Pilot, { pilotUrl } from './PilotWorkspace';
 import { loadDraft, saveDraft } from './drafts';
 import { grade } from './check';
@@ -46,6 +48,14 @@ function restore(p: Project): Session {
   return { ...restored, controls: released(p.events.at(-1)!.controls), events: structuredClone(p.events) };
 }
 export default function PlcEntry() {
+  const params = new URLSearchParams(location.search);
+  const previewId = r5ExerciseIds.find(id => id === params.get('plc'));
+  if (params.get('r5Preview') === '1' && previewId && !params.has('schoolAssignment') &&
+      !params.has('plcTde') && !params.has('pilot') && !params.has('plcSnimka'))
+    return <R5Preview initial={previewId} language={params.get('jezik') === 'FBD' ? 'FBD' : 'LAD'} />;
+  return <LegacyPlcEntry />;
+}
+function LegacyPlcEntry() {
   useOffline();
   const params = new URLSearchParams(location.search),
     id = exerciseById(params.get('plc'))?.id ?? 'PLC01';

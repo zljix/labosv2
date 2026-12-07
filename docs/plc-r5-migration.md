@@ -31,3 +31,7 @@ Aktivni Labos UI, dodjele i ocjenjivanje još ne koriste R5; adapter samostalnog
 ## R5.2b – referentni programi i rubrika 2 (još bez aktivacije u školi)
 
 PLC10 dobiva B1 na I8, zaseban STOP bez brisanja CV ili alarma, 2 s potvrde kutije, uzlazne bridove B1/START/JOG, alarm pri gubitku kutije, ACK za zvuk i RESET za novu seriju. Ručni JOG blokiran je dok je alarm aktivan ili RESET pritisnut; ovo je eksplicitno novo pravilo R5. Učenik ne može biti prebačen na ovu rubriku bez dodjele v2. Izvršavanje i automatsko bodovanje šest referenci pokrivaju zasebni testovi za oba jezika. Ostaje ugraditi panel, stvarni radni list, predaje i izvanmrežne pakete.
+
+## R5.3 – tehnički pregled na razvojnoj grani
+
+Na lokalnoj izgradnji ove grane koristi `?plc=PLC01&r5Preview=1` (ili PLC02–PLC05/PLC10). Školske dodjele, TDE, stari pilot i snimke ne mogu ući kroz taj parametar. R5 ima izvorni SVG (76 priključnica), lokalni KTP700, odvojeno napajanje, S0 i F3, potenciometre i prikaz ulaza/izlaza, LAD/FBD uređivač, virtualni ciklus, snimke A/B, usporedbu i JSON. Nacrt se sprema ručno pod zasebnim lokalnim ključem, bez promjene R4 IndexedDB-a. Uvoz samostalnog PLC700-program ograničen je na dokazivo podržane digitalne mreže; odbija TP, analogne pseudokontakte, SET/RESET i ranije upisane Q kontakte. Ovo nije školska integracija niti potpuna migracija. Potrebna je nova CI i pregled u pregledniku prije aktivacije.

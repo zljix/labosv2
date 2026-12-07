@@ -127,14 +127,157 @@ function beginAttempt(\PDO $pdo, array $actor, array $body): array
     });
 }
 
+// R5 is an additive contract. Keep historical R4 scoring and execution unchanged.
+function plcR5List(mixed $v, int $max): bool
+{
+    return is_array($v) && array_is_list($v) && count($v) <= $max;
+}
+
+function plcR5Jack(mixed $tag): bool
+{
+    return is_string($tag) && preg_match('/^(?:L(?:[1-9]|1[0-6])|M[1-8]|I[1-8]|Q[1-4]\.[12]|(?:START|STOP|S[12]|SW[12])-[AB]|(?:H[1-3]|BZ)[+-]|LS-(?:C|NO|NC)|B1[+-]|B1-S|R[12]-(?:A[12]|11|12|14))$/D',$tag)===1;
+}
+
+function plcR5Contact(mixed $tag, string $exercise): bool
+{
+    return is_string($tag) && (preg_match('/^(?:I[1-8]|Q[1-4]|M(?:[1-9]|1[0-6]))$/D',$tag)===1 ||
+        ($exercise==='PLC10' && in_array($tag,['F1','F2'],true)));
+}
+
+function plcR5Destination(mixed $tag): bool
+{
+    return is_string($tag) && preg_match('/^(?:Q[1-4]|M(?:[1-9]|1[0-6]))$/D',$tag)===1;
+}
+
+function validatePlcR5Wires(mixed $wires): void
+{
+    if (!plcR5List($wires,150)) fail(422,'plc_wire','Previše vodova R5.');
+    $seen=[];
+    foreach ($wires as $wire) {
+        if (!plcR5List($wire,2) || count($wire)!==2 || !plcR5Jack($wire[0]) || !plcR5Jack($wire[1]) || $wire[0]===$wire[1])
+            fail(422,'plc_wire','Provjeri priključnice R5.');
+        sort($wire,SORT_STRING); $key=implode('|',$wire);
+        if (isset($seen[$key])) fail(422,'plc_wire','Isti vod je zapisan dvaput.');
+        $seen[$key]=true;
+    }
+}
+
+function validatePlcR5Program(mixed $program, string $exercise): void
+{
+    if (!$program instanceof \stdClass || !plcR5List($program->lad??null,48) || !plcR5List($program->fbd??null,160))
+        fail(422,'plc_project','Provjeri LAD i FBD strukturu R5.');
+    foreach ([$program->lad,$program->fbd] as $graph) {
+        $ids=[];
+        foreach ($graph as $part) {
+            if (!$part instanceof \stdClass || !is_string($part->id??null) || !preg_match('/^[A-Za-z][A-Za-z0-9_-]{0,31}$/D',$part->id) ||
+                in_array($part->id,['constructor','prototype','__proto__'],true) || isset($ids[$part->id]))
+                fail(422,'plc_element','Oznake elemenata R5 moraju biti valjane i jedinstvene.');
+            $ids[$part->id]=true;
+        }
+    }
+    $contact=function(mixed $c) use ($exercise) {
+        if (!$c instanceof \stdClass || !plcR5Contact($c->tag??null,$exercise) || !is_bool($c->negated??null))
+            fail(422,'plc_rung','Nevaljan kontakt R5.');
+    };
+    $parameter=function($part,string $kind) {
+        if (in_array($kind,['TON','TOF','CTU'],true) &&
+            (!is_int($part->preset??null) || $part->preset<($kind==='CTU'?1:0) || $part->preset>600000))
+            fail(422,'plc_element','Nevaljan parametar vremena ili brojila R5.');
+        if (!is_string($part->message??null) || preg_match_all('/./us',$part->message)>80)
+            fail(422,'plc_element','Nevaljana HMI poruka R5.');
+    };
+    foreach ($program->lad as $rung) {
+        $kind=$rung->action??null;
+        if (!in_array($kind,['OUT','RS','TON','TOF','CTU','EDGE','MSG'],true) || !plcR5Destination($rung->target??null) ||
+            !plcR5List($rung->groups??null,24)) fail(422,'plc_rung','Neispravna LAD mreža R5.');
+        foreach ($rung->groups as $group) {
+            if (!plcR5List($group,12)) fail(422,'plc_rung','Previše paralelnih kontakata.');
+            foreach ($group as $c) $contact($c);
+        }
+        $contact($rung->reset??null); $parameter($rung,$kind);
+    }
+    $ports=['IN'=>0,'AND'=>2,'OR'=>2,'NOT'=>1,'RS'=>2,'TON'=>1,'TOF'=>1,'CTU'=>2,'EDGE'=>1,'OUT'=>1,'MSG'=>1];
+    $ids=array_map(fn($part)=>$part->id,$program->fbd);
+    foreach ($program->fbd as $node) {
+        $kind=$node->kind??null;
+        if (!is_string($kind) || !array_key_exists($kind,$ports) || !plcR5List($node->inputs??null,2) ||
+            count($node->inputs)!==$ports[$kind]) fail(422,'plc_block','Neispravan FBD blok R5.');
+        if (($kind==='IN' && !plcR5Contact($node->tag??null,$exercise)) ||
+            ($kind==='OUT' && !plcR5Destination($node->tag??null))) fail(422,'plc_block','Nevaljana adresa R5.');
+        foreach ($node->inputs as $input) if ($input!==null && (!is_string($input)||!in_array($input,$ids,true)))
+            fail(422,'plc_block','Nevaljana veza FBD bloka.');
+        foreach (['x','y'] as $k) if ((!is_int($node->$k??null)&&!is_float($node->$k??null)) || $node->$k<0 || $node->$k>5000)
+            fail(422,'plc_block','Položaj bloka je izvan radne površine.');
+        $parameter($node,$kind);
+    }
+}
+
+function validatePlcR5Events(mixed $events, bool $nonempty=false): void
+{
+    if (!plcR5List($events,2400) || ($nonempty && !$events)) fail(422,'plc_events','Nevaljan ili predug R5 trag.');
+    $sum=0; $allowed=['START','STOP','S1','S2','SW1','SW2','LS','B1','main','s0','p1','p2','hmiAck','hmiReset'];
+    foreach ($events as $event) {
+        if (!$event instanceof \stdClass || array_diff(array_keys(get_object_vars($event)),['controls','cycles','resetProtection']) ||
+            !is_int($event->cycles??null) || $event->cycles<1 || $event->cycles>3600 || !($event->controls??null) instanceof \stdClass)
+            fail(422,'plc_events','Nevaljan R5 događaj.');
+        $c=$event->controls;
+        if (!is_bool($c->main??null) || !is_bool($c->s0??null) ||
+            !property_exists($c,'p1') || !property_exists($c,'p2') ||
+            array_diff(array_keys(get_object_vars($c)),$allowed)) fail(422,'plc_events','Nevaljane radnje na panelu R5.');
+        foreach ($c as $key=>$value) {
+            if (in_array($key,['p1','p2'],true)) {
+                if ((!is_int($value)&&!is_float($value)) || !is_finite((float)$value) || $value<0 || $value>10)
+                    fail(422,'plc_events','Napon mora biti od 0 do 10 V.');
+            } elseif (!is_bool($value)) fail(422,'plc_events','Nevaljane radnje na panelu R5.');
+        }
+        if (property_exists($event,'resetProtection') && (!is_bool($event->resetProtection) || ($event->resetProtection && $c->s0)))
+            fail(422,'plc_events','Za poništavanje zaštite isključi S0.');
+        $sum+=$event->cycles; if ($sum>3600) fail(422,'plc_events','Najviše 3600 ciklusa po zapisu.');
+    }
+}
+
+function validatePlcR5Work(mixed $p,\stdClass $initial): void
+{
+    if (!$p instanceof \stdClass || strlen(canonicalJson($p))>524288) fail(422,'plc_project','Predaj R5 projekt do 512 KiB.');
+    foreach (['id','target','format','version','model','rubric','exercise','engineVersion','scanMs'] as $key)
+        if (!property_exists($p,$key) || !property_exists($initial,$key) || $p->$key!==$initial->$key)
+            fail(422,'project_target','Rad mora pripadati ovoj dodjeli, modelu i rubrici R5.');
+    if ($p->format!=='labos-plc-panel'||$p->model!=='PLC-700-R5'||$p->version!==2||$p->rubric!==2||
+        $p->engineVersion!=='2.0.0'||$p->scanMs!==100||!in_array($p->exercise,['PLC01','PLC02','PLC03','PLC04','PLC05','PLC10'],true)||
+        !in_array($p->language??null,['LAD','FBD'],true)||($initial->target!=='plc-choice'&&$initial->target!=='plc-'.strtolower($p->language)))
+        fail(422,'project_target','Nevaljan R5 profil ili jezik dodjele.');
+    if (array_diff(array_keys(get_object_vars($p)),['id','target','format','version','model','rubric','exercise','engineVersion','scanMs','language','wires','program','prediction','events','series','experiments']))
+        fail(422,'plc_project','R5 snimka sadrži nepoznata polja.');
+    validatePlcR5Wires($p->wires??null); validatePlcR5Program($p->program??null,$p->exercise);
+    validatePlcR5Events($p->events??null);
+    if (!in_array($p->prediction->output??null,['','0','1'],true)||!in_array($p->prediction->lamp??null,['','0','1'],true)||
+        !(($p->prediction->terminal??null)===''||plcR5Jack($p->prediction->terminal??null))) fail(422,'plc_project','Nevaljan odgovor za R5 dijagnostiku.');
+    if (property_exists($p,'series')) {
+        if ($p->exercise!=='PLC10'||!$p->series instanceof \stdClass||array_diff(array_keys(get_object_vars($p->series)),['normal','interrupted']))
+            fail(422,'plc_events','Neispravne R5 serije.');
+        foreach ($p->series as $record) validatePlcR5Events($record);
+    }
+    if (property_exists($p,'experiments')) {
+        if (!$p->experiments instanceof \stdClass||array_diff(array_keys(get_object_vars($p->experiments)),['A','B']))
+            fail(422,'plc_events','Nevaljane oznake pokusa R5.');
+        foreach ($p->experiments as $x) {
+            if (!$x instanceof \stdClass||array_diff(array_keys(get_object_vars($x)),['language','wires','program','events'])||
+                !in_array($x->language??null,['LAD','FBD'],true)) fail(422,'plc_events','Nevaljana snimka pokusa R5.');
+            validatePlcR5Wires($x->wires??null); validatePlcR5Program($x->program??null,$p->exercise);
+            validatePlcR5Events($x->events??null,true);
+        }
+    }
+}
+
 function validatePlcWork(mixed $p, \stdClass $initial): void
 {
+    if (($initial->model ?? null)==='PLC-700-R5') { validatePlcR5Work($p,$initial); return; }
     if (!$p instanceof \stdClass || strlen(canonicalJson($p)) > 524288) fail(422,'plc_project','Predaj PLC projekt do 512 KiB.');
     foreach (['id','target','format','version','model','rubric','exercise'] as $key) {
         if (($p->{$key} ?? null) !== $initial->{$key}) fail(422,'project_target','Rad mora pripadati ovoj dodjeli i modelu panela.');
     }
     if (!in_array($p->language ?? null,['LAD','FBD'],true) || ($initial->target !== 'plc-choice' && $initial->target !== 'plc-' . strtolower($p->language))) fail(422,'project_target','Odaberi jezik ove dodjele.');
-    $allowed = ['id','target','format','version','model','rubric','exercise','language','wires','program','prediction','events','series'];
+    $allowed = ['id','target','format','version','model','rubric','exercise','language','wires','program','prediction','events','series','packing'];
     if (array_diff(array_keys(get_object_vars($p)),$allowed)) fail(422,'plc_project','Snimka sadrži nepoznata polja.');
     $list = fn($v, int $n) => is_array($v) && array_is_list($v) && count($v) <= $n;
     if (!$list($p->wires ?? null,150) || !$list($p->program->lad ?? null,48) || !$list($p->program->fbd ?? null,160) || !$list($p->events ?? null,2400)) fail(422,'plc_project','Previše vodova, mreža, blokova ili radnji.');
@@ -153,6 +296,16 @@ function validatePlcWork(mixed $p, \stdClass $initial): void
         foreach ($rung->groups as $group) if (!$list($group,12)) fail(422,'plc_rung','Previše paralelnih kontakata.');
     }
     foreach ($p->program->fbd as $node) if (!$list($node->inputs ?? null,2)) fail(422,'plc_block','Provjeri priključke FBD bloka.');
+    if (property_exists($p,'packing')) {
+        $w=$p->packing;
+        if ($p->exercise!=='PLC10'||!$w instanceof \stdClass||($w->version??null)!==1||
+            !in_array($w->trial??null,['A','B','RESET'],true)||!is_int($w->cycle??null)||$w->cycle<0||$w->cycle>=11||
+            !is_bool($w->motorConnected??null)||!is_string($w->prediction??null)||preg_match_all('/./us',$w->prediction)>500||
+            !is_string($w->conclusion??null)||preg_match_all('/./us',$w->conclusion)>1500||
+            !($w->runs??null) instanceof \stdClass||array_diff(array_keys(get_object_vars($w->runs)),['A','B','RESET']))
+            fail(422,'plc_project','Nevaljan R4 radni list pakiranja.');
+        foreach ($w->runs as $done) if (!is_bool($done)) fail(422,'plc_project','Nevaljan R4 radni list pakiranja.');
+    }
     $records=[$p->events];
     if (isset($p->series)) {
         if ($p->exercise!=='PLC10' || !$p->series instanceof \stdClass || array_diff(array_keys(get_object_vars($p->series)), ['normal','interrupted'])) fail(422,'plc_events','Neispravne spremljene serije.');

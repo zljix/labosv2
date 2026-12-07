@@ -279,7 +279,7 @@ self.addEventListener('fetch', event => {
     const panel = query.has('plc') || query.has('plcTde');
     const grade4 = ['iot2','us2'].includes(query.get('putanja'));
     const paths = query.get('izbornik') === 'putanje';
-    const allowed = panel ? ['plc','jezik','plcTde','plcSnimka','plcOgled','schoolAssignment','pilot','povratak']
+    const allowed = panel ? ['plc','jezik','plcTde','plcSnimka','plcOgled','schoolAssignment','pilot','povratak','r5Preview']
       : grade4 ? ['putanja','vjezba','schoolAssignment','snimka4'] : paths ? ['izbornik'] : [];
     if (request.mode !== 'navigate' || !shell || !allowed.length || [...query.keys()].some(k => !allowed.includes(k))) return;
   }

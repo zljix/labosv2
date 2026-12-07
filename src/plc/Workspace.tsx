@@ -23,6 +23,8 @@ import { compile, type Language } from './program';
 import { initialScan, replay, scanMs, step, traceRow, type Event, type Scan, type Trace } from './runtime';
 import { BlockEditor, LadderEditor } from './Diagrams';
 import PanelDrawing from './PanelDrawing';
+import R5Preview from './R5Preview';
+import { r5ExerciseIds, readVersionedPlcProject } from './adapters/versioned-project';
 import Pilot, { pilotUrl } from './PilotWorkspace';
 import { loadDraft, saveDraft } from './drafts';
 import { grade } from './check';
@@ -46,6 +48,23 @@ function restore(p: Project): Session {
   return { ...restored, controls: released(p.events.at(-1)!.controls), events: structuredClone(p.events) };
 }
 export default function PlcEntry() {
+  const params = new URLSearchParams(location.search);
+  const previewId = r5ExerciseIds.find(id => id === params.get('plc'));
+  if (params.get('r5Preview') === '1' && previewId && !params.has('schoolAssignment') &&
+      !params.has('plcTde') && !params.has('pilot')) {
+    const copy=params.get('plcSnimka');
+    if(copy) {
+      try {
+        const p=readVersionedPlcProject(sessionStorage.getItem('plc-r5-snimka/'+copy)??'null');
+        if(p.model!=='PLC-700-R5'||p.exercise!==previewId)throw Error('Snimka ne pripada R5 panelu.');
+        return <R5Preview initial={p.exercise} language={p.language} starting={p} detachedCopy/>;
+      } catch(e) { return <main className="plc-loading"><h1>R5 snimka</h1><p role="alert">{(e as Error).message}</p></main>; }
+    }
+    return <R5Preview initial={previewId} language={params.get('jezik') === 'FBD' ? 'FBD' : 'LAD'} />;
+  }
+  return <LegacyPlcEntry />;
+}
+function LegacyPlcEntry() {
   useOffline();
   const params = new URLSearchParams(location.search),
     id = exerciseById(params.get('plc'))?.id ?? 'PLC01';

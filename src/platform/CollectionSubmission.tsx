@@ -6,7 +6,7 @@ import type {Project} from '../project/model';
 import {cleanCollectionSources} from './collectionPrivacy';
 import type {SchoolWorkState} from './schoolSync';
 
-export const isCollectionTask=(definition:any)=>['iot','us','urs-lv','izborni','plc-r4'].includes(definition?.set);
+export const isCollectionTask=(definition:any)=>['iot','us','urs-lv','izborni','plc-r4','plc-r5'].includes(definition?.set);
 
 export function WordReceipt({work}:{work:SchoolWorkState}){
   const submitted=work.submission;

@@ -70,7 +70,7 @@ export function createSchoolPortal({request,getUser,run,message,reloadUsers}) {
       card.append(node('p',enabled?'Službena provjera uključena · najviše '+a.task.rubric.maxPoints+' bodova':'Službeno bodovanje za ovu dodjelu nije uključeno.','account-note'));
       const details=node('details');details.append(node('summary','Pročitaj upute i kriterije'));const contents=node('div');describe(contents,a.task.definition,a.task.rubric);details.append(contents);card.append(details);
       if(!a.task.definition.bench && (a.available || staff())){
-        const link=node('a',staff()?'Otvori početnu kopiju':'Otvori / nastavi vježbu u laboratoriju','button');link.href='./?schoolAssignment='+a.id+(a.task.definition.set==='plc-r4'?'&plc='+encodeURIComponent(a.task.definition.lessonId):['iot2','us2'].includes(a.task.definition.set)?'&putanja='+a.task.definition.set+'&vjezba='+encodeURIComponent(a.task.definition.lessonId):'');
+        const link=node('a',staff()?'Otvori početnu kopiju':'Otvori / nastavi vježbu u laboratoriju','button');link.href='./?schoolAssignment='+a.id+(['plc-r4','plc-r5'].includes(a.task.definition.set)?'&plc='+encodeURIComponent(a.task.definition.lessonId):['iot2','us2'].includes(a.task.definition.set)?'&putanja='+a.task.definition.set+'&vjezba='+encodeURIComponent(a.task.definition.lessonId):'');
         if(staff())card.append(link);else card.querySelector('h3').after(link);
       }
       if(staff()&&!a.task.definition.bench){
@@ -125,7 +125,7 @@ export function createSchoolPortal({request,getUser,run,message,reloadUsers}) {
     if(staff()){
       const selected=$('#class-select').value;
       if(!catalog)catalog=(await request('catalog')).catalog;if(tick!==epoch)return;
-      options($('#task-key'),catalog.entries.map(e=>[e.key,e.code+' · '+e.title+' · '+e.variantTitle+(e.minutes===90?' · 90 min':'')]),'Odaberi vježbu',$('#task-key').value);
+      options($('#task-key'),catalog.entries.map(e=>[e.key,e.code+' · '+(e.set==='plc-r4'?'R4 · ':e.set==='plc-r5'?'R5 · ':'')+e.title+' · '+e.variantTitle+(e.minutes===90?' · 90 min':'')]),'Odaberi vježbu',$('#task-key').value);
       versions=(await request('task-versions')).versions;if(tick!==epoch)return;
       options($('#assignment-version'),versions.filter(v=>!v.definition.bench).map(v=>[v.id,v.definition.code+' · '+v.definition.variantTitle+' · v'+v.version]),'Odaberi objavljenu inačicu',$('#assignment-version').value);
       options($('#class-select'),classes.map(c=>[c.id,c.name+' · '+c.schoolYear]),'Odaberi razred',selected||classes[0]?.id);

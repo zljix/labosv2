@@ -75,6 +75,12 @@ export const success: CheckResult = {
   passed: true,
   explanation: 'Potvrđeno ponovnim izvođenjem spremljenog pokusa.'
 };
+// Published criteria are part of the signed school assignment, even after worksheet edits.
+const originalFirstTask: Partial<Record<LabId, string>> = {
+  LV01: 'Promijeni PAUSE_MS s 500 na 200, ponovno prenesi program i zapiši kako se promijenilo treperenje.',
+  LV15B: 'Postavi broj impulsa za četvrtinu okretaja prema stvarnom motoru. Ako broj nije cijeli, navedi zaokruživanje i očekivani kut.',
+};
+
 export function collectionProfile(key: string, version = currentCollectionVersion(key)) {
   const [track, id] = key.split('/');
   const lab = track === 'urs-lv',
@@ -143,7 +149,7 @@ export function collectionProfile(key: string, version = currentCollectionVersio
     ? sheets[lv].tasks.map((text, i) => ({
         id: 'P' + (i + 1),
         maxPoints: [3, 3, 4][i],
-        description: 'P' + (i + 1) + ' · ' + text
+        description: 'P' + (i + 1) + ' · ' + (version === 1 && i === 0 ? originalFirstTask[lv] ?? text : text)
       }))
     : [
         practiceCriteria[lesson].baseline,

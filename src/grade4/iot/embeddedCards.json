@@ -1,0 +1,262 @@
+{
+  "U1.3": {
+    "choices": [
+      "Zajednička referenca 3,3 V",
+      "Referenca svakog kanala"
+    ],
+    "scene": "Dva 12-bitna pretvornika mjere isti signal uz reference 3,3 i 5 V.",
+    "example": "Za kod 2048 uz referencu 5 V izračun je 2048 × 5 / 4095 ≈ 2,50 V.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Zajednička referenca 3,3 V”.",
+    "b": "Na istim ulazima ispitaj pravilo „Referenca svakog kanala”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Pogreška oba kanala u milivoltima.",
+    "check1": "Pogreška oba kanala u milivoltima.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U1.4": {
+    "choices": [
+      "Trenutačni skok",
+      "Korak do 32"
+    ],
+    "scene": "Pogon prima naredbu 0–255–0. Očitaj izlaz nakon svakog takta.",
+    "example": "Ako je izlaz 64 i cilj 200, ograničenje od 32 daje sljedeći izlaz 96.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Trenutačni skok”.",
+    "b": "Na istim ulazima ispitaj pravilo „Korak do 32”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Izlaz pri porastu i obratu.",
+    "check1": "Izlaz pri porastu i obratu.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U2.3": {
+    "choices": [
+      "Kratka naredba odmah",
+      "Jedna odluka na otpuštanju"
+    ],
+    "scene": "Tipka upravlja dvjema naredbama. Pritisak od najmanje 600 ms je dug.",
+    "example": "Ako se tipka otpusti u 599 ms, tek tada se izdaje kratka naredba.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Kratka naredba odmah”.",
+    "b": "Na istim ulazima ispitaj pravilo „Jedna odluka na otpuštanju”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Naredbe na obje granice i tijekom držanja.",
+    "check1": "Naredbe na obje granice i tijekom držanja.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U3.3": {
+    "choices": [
+      "Potvrda iz naredbe",
+      "Kontakt i rok od 500 ms"
+    ],
+    "scene": "Servo dobiva 90°. Kontakt zasebno javlja da su se vrata otvorila.",
+    "example": "Kontakt u 250 ms potvrđuje otvaranje. Bez kontakta na 500 ms prijavi zastoj.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Potvrda iz naredbe”.",
+    "b": "Na istim ulazima ispitaj pravilo „Kontakt i rok od 500 ms”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Naredba, kontakt i poruka pri zastoju.",
+    "check1": "Naredba, kontakt i poruka pri zastoju.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U3.4": {
+    "choices": [
+      "Obnovi pri svakom čitanju",
+      "Obnovi nakon novog dolaska"
+    ],
+    "scene": "Čitač kartice daje dozvolu na 800 ms. Kartica može ostati uz čitač.",
+    "example": "Dolazak u 100 ms daje dozvolu do 900 ms. Držanje kartice i novi dolazak različiti su događaji.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Obnovi pri svakom čitanju”.",
+    "b": "Na istim ulazima ispitaj pravilo „Obnovi nakon novog dolaska”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Istek dozvole i drugi dolazak.",
+    "check1": "Istek dozvole i drugi dolazak.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U5.3": {
+    "choices": [
+      "Stalna uloga",
+      "Uloga u smjeni"
+    ],
+    "scene": "Upravljač vrata odobrava operateru pristup od 08:00 do 16:00.",
+    "example": "Minuta 480 pripada smjeni, a minuta 960 pripada sljedećoj.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Stalna uloga”.",
+    "b": "Na istim ulazima ispitaj pravilo „Uloga u smjeni”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Odluke prije, na početku i na kraju smjene.",
+    "check1": "Odluke prije, na početku i na kraju smjene.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U6.4": {
+    "choices": [
+      "Odbij svako upravljanje",
+      "Provjeri vezu i ulogu"
+    ],
+    "scene": "Upravitelj i čitatelj smiju čitati na potvrđenoj vezi. Samo upravitelj smije uključiti izlaz.",
+    "example": "Za potvrđenu vezu provjeri što ista naredba znači za dvije uloge.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Odbij svako upravljanje”.",
+    "b": "Na istim ulazima ispitaj pravilo „Provjeri vezu i ulogu”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Dopuštene i odbijene radnje.",
+    "check1": "Dopuštene i odbijene radnje.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U6.5": {
+    "choices": [
+      "Samo vrijeme",
+      "ID, razlog i promjena stanja"
+    ],
+    "scene": "Dva zahtjeva za uključenje imaju istu vremensku oznaku. Čitatelju se upravljanje odbija.",
+    "example": "Ako je izlaz već uključen, odbijeni zahtjev mora sačuvati to stanje.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Samo vrijeme”.",
+    "b": "Na istim ulazima ispitaj pravilo „ID, razlog i promjena stanja”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Trag zahtjeva pri zamjeni redoslijeda.",
+    "check1": "Trag zahtjeva pri zamjeni redoslijeda.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U7.2": {
+    "choices": [
+      "Uz prozor",
+      "Uz radnu plohu"
+    ],
+    "scene": "Regulator treba osvjetljenje radne plohe. Model kraj prozora dodaje 120 lx.",
+    "example": "Ako je na plohi 150 lx, a senzor pokazuje 270 lx, pogreška je +120 lx.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Uz prozor”.",
+    "b": "Na istim ulazima ispitaj pravilo „Uz radnu plohu”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Odstupanje za tri osvjetljenja.",
+    "check1": "Odstupanje za tri osvjetljenja.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U7.3": {
+    "choices": [
+      "Uzorkovanje 500 ms",
+      "Uzorkovanje 100 ms"
+    ],
+    "scene": "Senzor u hodniku otkriva dolazak na prvom uzorku nakon ulaska. Rok je 100 ms.",
+    "example": "Za dolazak u 101 ms i očitanje u 200 ms kašnjenje je 99 ms.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Uzorkovanje 500 ms”.",
+    "b": "Na istim ulazima ispitaj pravilo „Uzorkovanje 100 ms”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Najveće kašnjenje nakon pomaka vremena dolaska.",
+    "check1": "Najveće kašnjenje nakon pomaka vremena dolaska.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U8.4": {
+    "choices": [
+      "Izloženi senzor",
+      "Zaklonjen senzor"
+    ],
+    "scene": "Svjetiljka u modelu dodaje senzoru 180 lx. Relej se uključuje ispod 200 lx.",
+    "example": "Uz 80 lx danjeg svjetla senzor nakon uključivanja može izmjeriti 260 lx i izazvati gašenje.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Izloženi senzor”.",
+    "b": "Na istim ulazima ispitaj pravilo „Zaklonjen senzor”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Izlaz u tami i nakon porasta danjeg svjetla.",
+    "check1": "Izlaz u tami i nakon porasta danjeg svjetla.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U8.5": {
+    "choices": [
+      "Rok od prvog impulsa",
+      "Rok od posljednjeg impulsa"
+    ],
+    "scene": "Detektor pokreta drži svjetlo još 1000 ms od valjanog impulsa.",
+    "example": "Dva impulsa u 0 i 600 ms pomiču rok gašenja na 1600 ms.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Rok od prvog impulsa”.",
+    "b": "Na istim ulazima ispitaj pravilo „Rok od posljednjeg impulsa”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Izlaz pri obnovi i točno na isteku.",
+    "check1": "Izlaz pri obnovi i točno na isteku.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U8.7": {
+    "choices": [
+      "Zadrži ručni izlaz",
+      "Ponovno izračunaj AUTO"
+    ],
+    "scene": "Ručna naredba pali svjetlo do isteka. Tada automatika ponovno očitava prisutnost i osvjetljenje.",
+    "example": "U tamnoj praznoj sobi prvi automatski izlaz nakon isteka mora biti ugašen.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Zadrži ručni izlaz”.",
+    "b": "Na istim ulazima ispitaj pravilo „Ponovno izračunaj AUTO”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Prvi automatski izlaz za zauzet i prazan prostor.",
+    "check1": "Prvi automatski izlaz za zauzet i prazan prostor.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U9.4": {
+    "choices": [
+      "Odgoda 60 s",
+      "Odgoda 10 s"
+    ],
+    "scene": "Uspoređuješ zasebne posjete prostoru sa svjetiljkom snage 36 W. Uključuje se pri dolasku.",
+    "example": "Za 20 s boravka i 10 s odgode troši 36 × 30 / 3600 = 0,30 Wh.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Odgoda 60 s”.",
+    "b": "Na istim ulazima ispitaj pravilo „Odgoda 10 s”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Energija i sekunde boravka bez svjetla.",
+    "check1": "Energija i sekunde boravka bez svjetla.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U9.5": {
+    "choices": [
+      "Jedan prag 200 lx",
+      "Pragovi 180 i 230 lx"
+    ],
+    "scene": "Na ulazu u prostor osvjetljenje koleba oko praga. Provjeri istu postavku na novom jutarnjem nizu.",
+    "example": "Kad je uključena, svjetiljka čeka 230 lx za gašenje. Ugašena se pali ispod 180 lx.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Jedan prag 200 lx”.",
+    "b": "Na istim ulazima ispitaj pravilo „Pragovi 180 i 230 lx”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Broj preklapanja kroz neovisni niz.",
+    "check1": "Broj preklapanja kroz neovisni niz.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "U9.6": {
+    "choices": [
+      "Profil radionice",
+      "Profil prodavaonice"
+    ],
+    "scene": "Druga smjena učitava izvezeni profil u prazno stanje regulatora. Za prodavaonicu treba prag 300 lx.",
+    "example": "Na 250 lx radionica s pragom 180 lx gasi, a prodavaonica s pragom 300 lx pali.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Profil radionice”.",
+    "b": "Na istim ulazima ispitaj pravilo „Profil prodavaonice”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Uvezeni profil i izlaz u objema smjenama.",
+    "check1": "Uvezeni profil i izlaz u objema smjenama.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "PLC11": {
+    "choices": [
+      "Prekid ulaza",
+      "Prekid povrata H1"
+    ],
+    "scene": "Tipka START napaja ulaz I. Izlaz Q napaja lampicu čiji je drugi priključak povratni vod.",
+    "example": "Ako je pritisnuta tipka i I je 1, Q može biti 1 i uz ugašenu lampicu.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Prekid ulaza”.",
+    "b": "Na istim ulazima ispitaj pravilo „Prekid povrata H1”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Stanja na ulaznoj i izlaznoj sondi.",
+    "check1": "Stanja na ulaznoj i izlaznoj sondi.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "PLC13": {
+    "choices": [
+      "Broji svaki brid",
+      "Potvrdi prisutnost 300 ms"
+    ],
+    "scene": "Optički detektor vidi i smetnje kraće od predmeta. Jedan neprekidni boravak daje najviše jedan predmet.",
+    "example": "Impuls od 299 ms preskače se, a predmet od 300 ms broji jednom.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Broji svaki brid”.",
+    "b": "Na istim ulazima ispitaj pravilo „Potvrdi prisutnost 300 ms”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Broj predmeta pri kratkom i dugom zadržavanju.",
+    "check1": "Broj predmeta pri kratkom i dugom zadržavanju.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "PLC14": {
+    "choices": [
+      "Odmah promijeni smjer",
+      "Neutralni ciklus"
+    ],
+    "scene": "Preusmjerivač prima naredbe za naprijed, natrag i STOP. Pri obratu oba izlaza moraju mirovati jedan ciklus.",
+    "example": "Nakon naredbe naprijed prva suprotna naredba daje izlaze 0 i 0.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „Odmah promijeni smjer”.",
+    "b": "Na istim ulazima ispitaj pravilo „Neutralni ciklus”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Trag oba izlaza pri obratu i zaustavljanju.",
+    "check1": "Trag oba izlaza pri obratu i zaustavljanju.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  },
+  "PLC15": {
+    "choices": [
+      "FBD s prvenstvom START",
+      "FBD s prvenstvom STOP"
+    ],
+    "scene": "Dvije izvedbe memorije pogona primaju iste ulaze u svakom ciklusu. LAD daje prednost zaustavljanju.",
+    "example": "Za START i STOP u istom ciklusu izlaz treba biti nula čak i kada je pogon radio.",
+    "a": "Predvidi broj odstupanja i ispitaj pravilo „FBD s prvenstvom START”.",
+    "b": "Na istim ulazima ispitaj pravilo „FBD s prvenstvom STOP”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Prvi razlaz i ponovljeni usporedni trag.",
+    "check1": "Prvi razlaz i ponovljeni usporedni trag.",
+    "check2": "Ispravan odziv i na novom skupu ulaza."
+  }
+}

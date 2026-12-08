@@ -18,13 +18,13 @@ test('all regular simulated lessons open the matching school starter and rubric'
   const rows=schoolYearCoverage(entries);
   for(const path of ['iot2','us2'] as const){
     const lessons=fourthYear(path).filter(l=>l.kind!=='postaja');
-    assert.equal(lessons.length,path==='iot2'?84:58);
-    assert.deepEqual(lessons.filter(l=>l.kind==='plc').map(l=>l.id),path==='iot2'?[]:[...plcRequired,'PLC12']);
+    assert.equal(lessons.length,path==='iot2'?84:78);
+    assert.deepEqual(lessons.filter(l=>l.kind==='plc').map(l=>l.id),path==='iot2'?[]:[...plcRequired,'PLC11','PLC12','PLC13','PLC14','PLC15']);
     for(const l of lessons){
-      const key=(l.kind==='plc'&&l.id!=='PLC12'?'plc-r4':path)+'/'+l.id;
+      const key=(l.kind==='plc'&&plcRequired.includes(l.id)?'plc-r4':path)+'/'+l.id;
       const entry=entries.find((e:any)=>e.key===key);
       assert(rows.some(r=>r[11]===key&&r[10]==='Zasebna dodjela'));
-      if(l.kind==='plc'&&l.id!=='PLC12'){assert(entry.targets.includes('plc-choice'));continue;}
+      if(l.kind==='plc'&&plcRequired.includes(l.id)){assert(entry.targets.includes('plc-choice'));continue;}
       assert.equal(entry.minutes,90);
       const d=schoolDraft(JSON.parse(readFileSync('.build/school-catalog/'+entry.templates.postaja4,'utf8')));
       assert.equal(d.path,path);assert.equal(d.unit,l.id);

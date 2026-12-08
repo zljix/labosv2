@@ -27,7 +27,7 @@ export function parts(track: ThirdTrack, l: ThirdLesson): { track: ThirdTrack; e
 export const kindName = (code: string) =>
   ({ P: 'samostalna provjera', V: 'vođeni uvod', R: 'praktični rad' })[code] ?? code;
 export function fourthUrl(path: PathId, l: FourthLesson) {
-  return l.kind === 'plc' && l.id !== 'PLC12'
+  return l.kind === 'plc' && !/^PLC1[1-5]$/.test(l.id)
     ? '?' + new URLSearchParams({ plc: l.id, povratak: path })
     : '?' + new URLSearchParams({ putanja: path, vjezba: l.id });
 }

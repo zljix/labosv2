@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {parseProject} from '../src/project/model.ts';
+import {parseR5Project} from '../src/plc/adapters/versioned-project.ts';
 import {parsePlcProject} from '../src/plc/project.ts';
 import {parseDocument as parseStationDocument} from '../src/grade4/school.ts';
 import {schoolFixture} from './school-http-fixture.mjs';
@@ -102,12 +103,12 @@ test('23D actual PHP/MySQL attempts, revisions, permissions and concurrency',{ti
         const item=(await ok(teacher.client.call('create-assignment',{classId:c.id,taskVersionId:version.id,target}),201)).assignment;
         const start=await ok(a.client.call('begin-attempt',{assignmentId:item.id}));
         const project=start.snapshot.project;
-        if(entry.set==='plc-r4'){
+        if(entry.set==='plc-r4'||entry.set==='plc-r5'){
           const {id,target:assignedTarget,...panel}=project;
           assert.match(id,/^[a-f0-9]{32}$/);
           assert.equal(assignedTarget,target);
           assert.equal(panel.language,target==='plc-fbd'?'FBD':'LAD');
-          assert.deepEqual(parsePlcProject(panel),panel,entry.key+' '+target);
+          assert.deepEqual((entry.set==='plc-r5'?parseR5Project:parsePlcProject)(panel),panel,entry.key+' '+target);
         }else if(target==='postaja4'){
           const station=parseStationDocument(project);
           assert.match(station.id,/^[a-f0-9]{32}$/);

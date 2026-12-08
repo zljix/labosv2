@@ -503,7 +503,7 @@ export function HttpInstructions({
         <p>
           Tri obrađene naredbe donose tri boda. Oba ručna cilja s pripadajućim izlazima i povratak na
           automatsko upravljanje donose još po bod. Odaberi „Spremi pokus”. Isječak zalijepi u Word i dopiši
-          opažanje s fizičke postaje.
+          stanje simuliranog izlaza prije i nakon potvrde.
         </p>
       </section>
       <section>

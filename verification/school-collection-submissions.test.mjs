@@ -16,12 +16,12 @@ test('collection assignment, locked Word, incomplete hand-in, rework and exact t
   await ok(teacher.client.call('import-students',{classId:group.id,csv,previewToken:preview.previewToken,linkExisting:true}));
   const outsider=await f.make('collection.other');
   for(const [key,target,folder,edition] of [['iot/V1.4','micropython','V1_4','MicroPython'],['us/V3.1','s3-cpp','V3_1','Arduino'],['izborni/OP-17','micropython','OP-17','MicroPython']]){
-    const task=(await ok(teacher.client.call('publish-task',{taskKey:key,criteria:[{description:'Objašnjeni fizički dokazi',maxPoints:5}]}),201)).task;
+    const task=(await ok(teacher.client.call('publish-task',{taskKey:key,criteria:[{description:'Objašnjena opažanja iz simulacije',maxPoints:5}]}),201)).task;
     const a=(await ok(teacher.client.call('create-assignment',{classId:group.id,taskVersionId:task.id,target}),201)).assignment;
     const attempt=await ok(student.client.call('begin-attempt',{assignmentId:a.id}));
     assert.equal(attempt.assignment.task.taskKey,key);
-    const original=key.startsWith('izborni/')?Buffer.from(unzipSync(readFileSync('public/pokusi/Radni_listovi_90_min.zip'))['Izborni/OP-17.docx']):readFileSync('public/zbirke/'+folder+'/LV_'+folder+'_'+edition+'_v14.docx');
-    const parts=unzipSync(original);parts['word/document.xml']=strToU8(strFromU8(parts['word/document.xml']).replace('</w:body>','<w:p><w:r><w:t>Moje opažanje na postaji.</w:t></w:r></w:p></w:body>'));
+    const original=key.startsWith('izborni/')?Buffer.from(unzipSync(readFileSync('public/pokusi/Radni_listovi_90_min.zip'))['Izborni/OP-17.docx']):readFileSync('public/zbirke/simulacije/'+key+'/'+target+'/30S/List.docx');
+    const parts=unzipSync(original);parts['word/document.xml']=strToU8(strFromU8(parts['word/document.xml']).replace('</w:body>','<w:p><w:r><w:t>Moje opažanje u simulatoru.</w:t></w:r></w:p></w:body>'));
     const word=Buffer.from(zipSync(parts)),file={name:'Moja vježba.docx',base64:word.toString('base64')};
     const base={attemptId:attempt.attempt.id,expectedRevision:1,requestKey:randomUUID()};
     await ok(student.client.call('finish-attempt',{...base,word:{...file,base64:original.toString('base64')}}),422);
@@ -47,7 +47,7 @@ test('collection assignment, locked Word, incomplete hand-in, rework and exact t
     assert.equal((await teacher.client.download('submission-word&id='+base.attemptId+'&revision=1')).status,404);
     assert.equal((await outsider.client.download(dl)).status,403);
     const third=await ok(teacher.client.call('reopen-attempt',{attemptId,submissionId:sealed.submission.id,reason:'Dodaj drugo mjerenje.',requestKey:randomUUID()}));
-    parts['word/document.xml']=strToU8(strFromU8(parts['word/document.xml']).replace('Moje opažanje na postaji.','Ponovljeno mjerenje na postaji.'));
+    parts['word/document.xml']=strToU8(strFromU8(parts['word/document.xml']).replace('Moje opažanje u simulatoru.','Ponovljeno mjerenje u simulatoru.'));
     const amended=Buffer.from(zipSync(parts));
     await ok(student.client.call('finish-attempt',{attemptId:third.attempt.id,expectedRevision:1,requestKey:randomUUID(),word:{...file,base64:amended.toString('base64')}}));
     assert.deepEqual((await teacher.client.download('submission-word&id='+third.attempt.id+'&revision=1')).bytes,amended);

@@ -16,7 +16,8 @@ export function sourceBuild(root, base = '/', extra = []) {
   const paths = ['src', 'boards', 'public', 'scripts', ...extra].flatMap(name => filesUnder(resolve(root, name)));
   paths.push(...['package.json', 'package-lock.json', 'vite.config.ts', 'index.html'].map(name => resolve(root, name)));
   const hash = createHash('sha256');
-  for (const path of paths.sort()) hash.update(relative(root, path)).update('\0').update(readFileSync(path)).update('\0');
+  const names = paths.map(path => relative(root, path).split('\\').join('/')).sort();
+  for (const name of names) hash.update(name).update('\0').update(readFileSync(resolve(root, name))).update('\0');
   if (base !== '/') hash.update('base\0').update(base);
   return hash.digest('hex').slice(0, 16);
 }
@@ -61,7 +62,7 @@ export function offlinePlugin(root, build, version, base = '/', offlinePrototype
         if (original && original.sha256 === file.sha256 && original.bytes === file.bytes) file.cacheUrl = original.url;
       }
       const optionalS3 = files.filter(file => file.url.startsWith(base + 'app/' + build + '/offline-s3/'));
-      const config = { build, version, base, files: files.filter(file => !optionalS3.includes(file)), ...(optionalS3.length ? {optionalS3} : {}) };
+      const config = { build, version, base, sourceHash: sourceBuild(root), files: files.filter(file => !optionalS3.includes(file)), ...(optionalS3.length ? {optionalS3} : {}) };
       writeFileSync(resolve(dist, 'offline-package.json'), JSON.stringify(config, null, 2) + '\n');
       const template = readFileSync(resolve(root, 'scripts/service-worker.js'), 'utf8');
       writeFileSync(resolve(dist, 'sw.js'), template.replace('/* LAB_PACKAGE */', JSON.stringify(config)));

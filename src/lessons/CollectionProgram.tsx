@@ -50,7 +50,7 @@ export function CollectionProgram({id,edit,catalog,choose,run,entry}:{id:ExtraPr
       <div className="lesson-inline-actions"><button onClick={()=>edit('program_a.py')}>Uredi A</button><button onClick={()=>edit('program_b.py')}>Uredi B</button></div>
     </>:<>
       <p>U simulaciji GPIO21 upravlja LED-om kroz otpornik od 1 kΩ. Otvori main.py i predvidi što ćeš vidjeti u načinu BLINK. Pokreni program i promatraj LED na sklopu.</p>
-      <p>{id==='V1.2'?'Isprobaj ON, OFF i BLINK. Napon s multimetra i fotografiju spoja upiši u Word na školskoj postaji.':'Promijeni BLINK_PERIOD_MS i usporedi trajanje cijelog ciklusa. Kontinuitet kontakata ispituješ multimetrom na nenapajanoj školskoj ploči.'}</p>
+      <p>{id==='V1.2'?'Isprobaj ON, OFF i BLINK. U Word upiši stanje izlaza i opaženi ritam virtualne LED.':'Promijeni BLINK_PERIOD_MS i usporedi trajanje cijelog ciklusa. Na virtualnoj shemi prati signal od priključka do LED.'}</p>
       <button onClick={()=>edit('main.py')}>Otvori main.py</button>
     </>}
     <button className="primary" onClick={run}>Pokreni odabrani program</button>

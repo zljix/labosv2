@@ -141,9 +141,9 @@ test(
     assert.match(u9xml,/Podražaji i vremena oba pokusa su isti/);
     assert.match(u9xml,/Bez odziva u promatranom intervalu/);
     await go('?putanja=us2');
-    await expect(p.locator('.year-list li')).toHaveCount(58);
+    await expect(p.locator('.year-list li')).toHaveCount(78);
     await p.getByText('Izvorne teme i izborni PLC pokusi').click();
-    await expect(p.locator('.g4-list a')).toHaveCount(33);
+    await expect(p.locator('.g4-list a')).toHaveCount(37);
     await expect(p.getByRole('link', { name: /Z5\.3.*90 min/ })).toHaveAttribute('href', '?putanja=us2&vjezba=Z5.3');
     await p.locator('.year-list').getByRole('link', { name: /PLC01.*Panel i ciklus/ }).click();
     await expect(p.getByRole('heading', { name: 'Panel i ciklus' })).toBeVisible();

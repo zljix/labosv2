@@ -1,3 +1,4 @@
+import {hasNetworkEvidence,evidenceInstructions} from './collectionEvidence';
 import type { Project } from '../project/model';
 import { answerChoices } from '../grading/collections';
 import { responseFile, trialFile } from '../grading/snapshot';
@@ -114,7 +115,8 @@ export function MqttInstructions({ project, open, catalog, edit, switchMode, sav
           </ol>
         </details>
       </section>
-      <StationEvidence id={id} edition={edition} guide="v16" />
+      {hasNetworkEvidence(id)&&<p>{evidenceInstructions(id)}</p>}
+      <StationEvidence track={JSON.parse(project.files['zbirka.json']).track} id={id} edition={edition} guide="v16" />
     </article>
   );
 }

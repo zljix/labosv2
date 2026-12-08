@@ -21,7 +21,6 @@ function Materials({id, edition}: {id: PilotId; edition: Edition}) {
   return <p className="lesson-inline-actions">
     <CollectionDownload href={programUrl(id,edition)}>{programs[id]}{edition === 'Arduino' ? '.ino' : '.py'}</CollectionDownload>
     <CollectionDownload href={wordUrl(id,edition)}>Učenički Word · {edition}</CollectionDownload>
-    {edition==='Arduino' && id!=='V3.1' && <CollectionDownload href={appAsset('zbirke/Arduino_biblioteke_pilot.zip')}>Biblioteke za pripremu postaje (ZIP)</CollectionDownload>}
   </p>;
 }
 
@@ -43,7 +42,7 @@ function HttpExercise({edition}: {edition: Edition}) {
     {device:'u08',boot:'000000000000001a',seq:12,temp:24.5},
   ];
   return <>
-    <p>3 sata UTR-a. Prije rada pripremi provjereni model iz C1. Uređaj šalje mjerenje HTTP zahtjevom, a usluga ga prikazuje u aplikaciji.</p>
+    <p>Otvori simulaciju HTTP uređaja, poslužitelja i klijenta. Uređaj šalje mjerenje HTTP zahtjevom, a usluga ga prikazuje u aplikaciji.</p>
     <h4>Priprema bez mreže · ogledni zapisi</h4>
     <p>U lokalnom ispisu čitaš tri oznake. <code>device</code> označuje uređaj, <code>{boot}</code> jedno pokretanje, a <code>seq</code> uzorak unutar tog pokretanja.</p>
     <p><b>Lokalni zapis</b><br/><code>device=u07 · {boot}=000000000000001a · seq=12 · {temp}=24.5</code></p>
@@ -54,39 +53,33 @@ function HttpExercise({edition}: {edition: Edition}) {
     {choice && <p role="status">{choice==='2' ? 'Točno. Podudaraju se uređaj, pokretanje i redni broj uzorka.' : choice==='1' ? 'Usporedi zadnju znamenku oznake pokretanja. Broj uzorka može se ponoviti nakon RESET-a.' : 'Provjeri oznaku uređaja. Dvije pločice mogu prikazati istu temperaturu.'}</p>}
     <p>Za drugi ogledni primjer usluga je zaprimila naredbu OPEN s brojem 7. Potvrda (ACK) je odgovor uređaja na tu naredbu.</p>
     <p><code>{mp ? 'queued=7 → ack_id=7, ack_command=OPEN, ack_result=PRIHVACENO' : 'command.cmd_id=7, command.command=OPEN → ack.cmd_id=7, ack.accepted=true, ack.reason=OK'}</code></p>
-    <p>Iz potvrde možeš zaključiti da je uređaj prihvatio naredbu. Fizički položaj na školskoj postaji opažaš zasebno.</p>
-    <h4>Pokus na školskoj mreži</h4>
-    <ol><li>Na računalu pokrenite HTTP uslugu za {edition}. U postavke programa pločice upiši dodijeljeni ID, mrežne podatke i {mp ? 'LAN adresu računala u HTTP_POSLUZITELJ te 8080 u HTTP_PORT' : 'punu adresu http://IP_RACUNALA:8080 u HTTP_POSLUZITELJ'}. Prati korak 1 iz Worda.</li>
+    <p>Iz potvrde možeš zaključiti da je uređaj prihvatio naredbu. Položaj provjeri zasebno na prikazu simuliranog aktuatora.</p>
+    <h4>Pokus u simuliranoj mreži</h4>
+    <ol><li>Pokreni virtualni uređaj i otvori klijentski preglednik u vježbi. Prati dolazne zahtjeve na simuliranom poslužitelju.</li>
       <li>U aplikaciji odaberi svoj uređaj. Usporedi tri nova valjana uzorka i u Word nacrtaj put mjerenja od uređaja do korisnika.</li>
       <li>Predvidi cilj, zatim redom pošalji OPEN, CLOSE i AUTO. Za svaku naredbu zabilježi njezin broj, potvrdu i opažanje. Prije predaje ukloni zaporke i ključeve iz ispisa.</li></ol>
     <Wiring id="V2.1"/><Materials id="V2.1" edition={edition}/>
-    <details><summary>Priprema nastavničkog računala</summary>
-      <p>Raspakiraj paket u jednu mapu. Na odobrenoj školskoj mreži pokreni sljedeću naredbu u toj mapi uz Python 3.10 ili noviji. U Windowsima možeš upotrijebiti <code>py -3</code> umjesto <code>python3</code>.</p>
-      <p><code>{mp ? 'python3 http_server.py --host 0.0.0.0 --port 8080' : 'python3 http_posluzitelj.py --port 8080'}</code></p>
-      <p>Na tom računalu otvori <code>http://127.0.0.1:8080/</code>. Pločica se povezuje na LAN adresu računala. Odaberi jednu izvedbu za port 8080.{!mp && ' Upravljački ključ iz konzole unosi se u nadzornu ploču. HTML i Python datoteka moraju ostati zajedno.'}</p>
-      {!mp && <p>U Arduino IDE-u koristi jezgru ESP32 3.3.12 i biblioteke OneWire 2.3.8, DallasTemperature 4.0.5 i ArduinoJson 7.4.3. Raspakiraj paket biblioteka i u IDE redom uvezi tri pojedinačna ZIP-a.</p>}
-      <CollectionDownload href={pilotAsset('V2.1','HTTP_'+edition+'.zip')}>HTTP poslužitelj za {edition} (ZIP)</CollectionDownload>
-    </details>
+
   </>;
 }
 
 function Documentation({edition}: {edition: Edition}) {
   const mp = edition === 'MicroPython';
   return <>
-    <p>2 sata UTR-a. Pripremi nenapajanu pločicu, DS18B20 i dodijeljeni servo. Otvori izvorni program radi čitanja oznaka. Tijekom vježbe oprema ostaje bez napajanja.</p>
+    <p>Otvori shemu virtualne pločice, senzora DS18B20 i serva. U izvornom programu pronađi oznake kojima se pristupa pojedinim priključcima.</p>
     <p><b>{mp ? 'ESP32-S3 DevKitC-1 N16R8 · 44 priključka' : 'ESP32-S3-CAM N16R8 · 40 priključaka'}</b></p>
-    <p>GPIO je oznaka signala. Položaj kontakta pronađi na crtežu za točnu reviziju pločice, a zatim ga označi na vlastitoj fotografiji.</p>
+    <p>GPIO je oznaka signala. Položaj kontakta pronađi na crtežu za točnu reviziju pločice, a zatim ga označi na snimci sheme.</p>
     <table><thead><tr><th>Veza u modelu</th><th>Oznaka</th>{mp && <th>DevKitC-1 v1.1</th>}</tr></thead><tbody>
       {([['Podatkovni vod DS18B20','GPIO4','J1/4'],['Signal serva','GPIO14','J1/20'],['Upravljanje LED-om','GPIO21','J3/18'],['Napajanje senzora','3V3','J1/1 ili J1/2'],['Zajednička masa','GND','npr. J1/22']]).map(([role,pin,header])=><tr key={pin}><td>{role}</td><td>{pin}</td>{mp && <td>{header}</td>}</tr>)}</tbody></table>
-    {!mp && <p>Za fizičke položaje koristi karticu svojeg CAM modula i oznake njegove revizije. Ako ih ne možeš povezati, zabilježi koji podatak nastavnik treba potvrditi.</p>}
+    {!mp && <p>Za raspored kontakata usporedi shemu modela s rasporedom priključaka iste revizije. Ako ih ne možeš povezati, zabilježi koji podatak nastavnik treba potvrditi.</p>}
     <p>U prvi obrazac u Wordu upiši oznake pločice, kućište senzora, radni raspon i vrijeme pretvorbe. Uz svaki podatak navedi dokument, reviziju i stranicu. Apsolutna granica označuje krajnje dopušteno opterećenje komponente. Za projekt odaberi vrijednost iz radnog raspona.</p>
-    <p>U drugi obrazac upiši podatke za stvarni model serva i odobrene impulse s kartice postaje. Nacrtaj tok signala od senzora prema izlazima, zatim dodaj izvore napajanja i zajedničku masu.</p>
+    <p>U drugi obrazac upiši podatke za model serva i upravljačke impulse navedene u njegovoj dokumentaciji. Nacrtaj tok signala od senzora prema izlazima, zatim dodaj izvore napajanja i zajedničku masu.</p>
     <Materials id="V3.1" edition={edition}/>
     <details><summary>Dokumentacija komponenti</summary><ul>
       {mp && <li><a target="_blank" rel="noreferrer" href="https://docs.espressif.com/projects/esp-idf/en/v5.2/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html">Espressif · DevKitC-1 v1.1, tablice J1 i J3</a></li>}
       <li><a target="_blank" rel="noreferrer" href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf">Analog Devices · DS18B20, kućišta i električne karakteristike (PDF)</a></li>
-      <li><a target="_blank" rel="noreferrer" href="https://www.pololu.com/product/2818">FEETECH FS90 · specifikacija za postaje s tim modelom</a></li>
-    </ul><p>Za drugi model serva ili pločice koristi dokumentaciju s pripadajuće školske postaje.</p></details>
+      <li><a target="_blank" rel="noreferrer" href="https://www.pololu.com/product/2818">FEETECH FS90 · specifikacija servomotora</a></li>
+    </ul><p>Za drugi model serva ili pločice koristi dokumentaciju odabranog modela.</p></details>
   </>;
 }
 
@@ -95,10 +88,10 @@ export function PilotCard({id,edition,busy,open}: {id: Exclude<PilotId,'P0'>;edi
   if (id==='V3.1') return <Documentation edition={edition}/>;
   return <>
     <p>1 sat UTR-a. Nakon uvoda u priključke i mjerenje prikupi pet novih očitanja, odredi raspon temperatura i ispitaj kako REQUEST_MS utječe na razmak uzoraka.</p>
-    <p>Pripremi DS18B20, otpornik 4,7 kΩ i vodiče. VDD spoji na 3V3, GND na GND, DQ na GPIO4, a otpornik između DQ i 3V3. Prije spajanja provjeri raspored izvoda svojeg kućišta prema kartici postaje.</p>
+    <p>U virtualnom sklopu pronađi VDD na 3V3, GND i DQ na GPIO4. Prati otpornik 4,7 kΩ između DQ i 3V3.</p>
     <Wiring id="V1.4"/>
     {edition==='MicroPython' ? <button className="primary" disabled={busy} onClick={open}>Otvori ili nastavi V1.4 · MicroPython</button>
-      : <p>Na školskoj ESP32-S3-CAM koristi označeni GPIO4, uz odspojenu kameru. Izvor za ovu vježbu predviđa izravan spoj. Za postaju s adapterom najprije potvrdi odgovarajući kontakt. U Arduino IDE-u koristi OneWire 2.3.8 i DallasTemperature 4.0.5. Otvori Serial Monitor na 115200.</p>}
+      : <p>Otvori pojedinačnu vježbu u izvedbi Arduino. U konzoli prati redni broj uzorka i vrijeme mjerenja.</p>}
     <Materials id="V1.4" edition={edition}/>
   </>;
 }
@@ -128,7 +121,7 @@ export function TemperatureWork({project,output,saveNotes,run,edit,catalog}: {pr
     <label className="lesson-answer">Bilješke iz simulacije · pet temperatura, raspon i dva nova razmaka
       <textarea rows={3} maxLength={2000} value={project.files['mjerenje.txt'] ?? ''} onChange={e=>saveNotes(e.target.value)}/>
     </label><p className="lesson-small">Bilješke se spremaju uz projekt i ulaze u izvoz njegova ZIP-a.</p>
-    <h3>4 · Dovrši na školskoj postaji</h3><p>Slijedi korake u Wordu i priloži fotografiju stvarnog spoja, pet stvarnih očitanja te opažanja prije i nakon promjene uvjeta. U Thonnyju na uređaj prenesi samo glavni program kao main.py.</p>
+    <h3>4 · Predaj trag simulatora</h3><p>U Word upiši pet različitih početnih uzoraka, raspon temperatura i dva razmaka iz tri nova uzorka nakon promjene intervala. Priloži kod koji si izvršio.</p>
     <Wiring id="V1.4"/><Materials id="V1.4" edition="MicroPython"/>
     <button onClick={()=>download('main.py',project.files[project.entryFile],'text/plain')}>Preuzmi moj main.py</button>
   </article>;

@@ -38,9 +38,9 @@ export function PracticePanel({lesson,project,run,circuit,edit,save,catalog,tria
       {observed&&<details><summary>Spremljeni ispis početnog pokusa</summary><pre>{observed}</pre></details>}
     </section>
     <section><h3 tabIndex={-1} id="collection-step-2">2 · Promijeni i ponovi</h3>{!libraryChange&&<p>{plan.change}</p>}
-      {exercise==='P0'&&<p>Simulator kreće od 1000 ms. Promijeni PORUKA i INTERVAL_MS. Na postaji u programu iz Worda promijeni MESSAGE, zadrži REPORT_MS na 2000 ms i ispitaj RESET.</p>}
-      {exercise==='V1.4'&&<p>Simulator traži pet novih redaka. Na postaji zabilježi tri. Za vremena 0, 3 i 6 s oba razmaka traju 3 s. Za temperature 21, 23 i 22 °C raspon je 23 − 21 = 2 °C.</p>}
-      {exercise==='V2.1'&&<p>Usporedi identifikator iste naredbe u zahtjevu i potvrdi. Redni broj uzorka prati mjerenje. U Wordu usporedi i identifikatore uređaja i pokretanja iz zapisa postaje.</p>}
+      {exercise==='P0'&&<p>Simulator kreće od 1000 ms. Promijeni PORUKA i INTERVAL_MS. Spremi početni i promijenjeni ispis te usporedi vremenske oznake.</p>}
+      {exercise==='V1.4'&&<p>Simulator traži pet novih redaka. Nakon izmjene pričekaj pet novih uzoraka i iz njihovih vremenskih oznaka izračunaj četiri razmaka. Za vremena 0, 3 i 6 s oba razmaka traju 3 s. Za temperature 21, 23 i 22 °C raspon je 23 − 21 = 2 °C.</p>}
+      {exercise==='V2.1'&&<p>Usporedi identifikator iste naredbe u zahtjevu i potvrdi. Redni broj uzorka prati mjerenje. U Wordu usporedi i identifikatore uređaja i pokretanja iz simuliranog mrežnog prometa.</p>}
       <p><b>Za {goals?3:5} {goals?'boda':'bodova'}.</b> {libraryChange??criteria.change}</p>
       {goals && <p><b>Za 2 boda na mjernoj postaji.</b> {goals[1]}</p>}
       {edition==='Arduino'&&<p>Nakon promjene programa ili biblioteke ponovno prevedi kod za simulaciju.</p>}
@@ -57,6 +57,6 @@ export function PracticePanel({lesson,project,run,circuit,edit,save,catalog,tria
         </select></label>
     </section>
     <MeasurementBench graded={Boolean(goals)} exercise={exercise} project={project} save={save} remove={removeWire}/>
-    <StationEvidence guide="v14" id={exercise} edition={edition}/>
+    <StationEvidence track={lesson.track} guide="v14" id={exercise} edition={edition}/>
   </article>;
 }

@@ -16,17 +16,18 @@ import {simulatorYear} from '../src/putanje/plan';
 
 for(const id of Object.keys(answers) as WorkshopId[]){
   test(id+' · pokusi A/B, neovisan ulaz, rubrika i obnova rada',async()=>{
+    const path=/^(U|PLC)/.test(id)?'us2':'iot2';
     const initial=definitions[id].initial, solution=answers[id],a=await replay(id,initial,0),b=await replay(id,solution,0),n=await replay(id,solution,1);
     const first=firstEvidenceRow(a,b);
     assert.ok(first>=0,'A i B trebaju dati različit trag');
     for(const rows of [b,n])for(const g of [1,2])assert.ok(rows.some(r=>r.group===g)&&rows.filter(r=>r.group===g).every(r=>r.pass),JSON.stringify(rows.filter(r=>r.group===g&&!r.pass)));
     const work=emptyWork(id);Object.assign(work,{source:solution,prediction:a[0].value,pairA:a[0].value,pairB:b[0].value,selected:first});
     work.captures={A:{source:initial,rows:a},B:{source:solution,rows:b},N:{source:solution,rows:n}};
-    const draft=fresh('iot2',id);draft.iotWork=work;
-    const restored=importDraft(jsonDraft(draft),'iot2',id);
-    assert.deepEqual(await assessWork(id,'iot2',restored.iotWork!,replay),Array(8).fill(true));
-    assert.deepEqual(await assessWork(id,'iot2',emptyWork(id),replay),Array(8).fill(false));
-    const xml=strFromU8(unzipSync(report(restored,pathUnit('iot2',id)!))['word/document.xml']);
+    const draft=fresh(path,id);draft.iotWork=work;
+    const restored=importDraft(jsonDraft(draft),path,id);
+    assert.deepEqual(await assessWork(id,path,restored.iotWork!,replay),Array(path==='us2'?5:8).fill(true));
+    assert.deepEqual(await assessWork(id,path,emptyWork(id),replay),Array(path==='us2'?5:8).fill(false));
+    const xml=strFromU8(unzipSync(report(restored,pathUnit(path,id)!))['word/document.xml']);
     for(const s of ['Pokus A','Pokus B','Neovisna provjera',a[0].label])assert.ok(xml.includes(s));
     if(id.startsWith('Z'))assert.throws(()=>importDraft(jsonDraft(draft),'us2',id));
   });

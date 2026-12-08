@@ -139,7 +139,7 @@ test('separate lesson and network views use the same open exercise', {timeout:18
     const pending = view.waitForEvent('download');
     await view.getByRole('link',{name:/Učenički Word/}).click();
     const download = await pending;
-    assert.match(download.suggestedFilename(), /LV02.*_v9\.docx$/);
+    assert.match(download.suggestedFilename(), /LV02.*_v10\.docx$/);
     assert.equal((await readFile(await download.path())).subarray(0,2).toString(),'PK');
     await view.close();
   });

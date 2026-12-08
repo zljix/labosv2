@@ -1,11 +1,11 @@
 {
   "format": "labosv2-grading-coverage",
   "version": 1,
-  "sourceVersion": "0.19.0-beta.19",
+  "sourceVersion": "0.19.0-beta.26",
   "totals": {
-    "exercises": 412,
-    "combinations": 776,
-    "supported": 776
+    "exercises": 438,
+    "combinations": 808,
+    "supported": 808
   },
   "collections": [
     {
@@ -21093,6 +21093,118 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U1.3",
+      "variantTitle": "Zašto dva pretvornika drukčije očitaju isti napon?",
+      "taskKey": "us2/U1.3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U1.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Pogreška oba kanala u milivoltima.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U1.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U1.3 · Zašto dva pretvornika drukčije očitaju isti napon?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Pogreška oba kanala u milivoltima.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U1.4",
+      "variantTitle": "Može li pogon postupno dosegnuti puni izlaz?",
+      "taskKey": "us2/U1.4",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U1.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Izlaz pri porastu i obratu.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U1.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U1.4 · Može li pogon postupno dosegnuti puni izlaz?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Izlaz pri porastu i obratu.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
       "code": "U2.1",
       "variantTitle": "Koliko ima stvarnih pritisaka?",
       "taskKey": "us2/U2.1",
@@ -21188,6 +21300,62 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U2.3",
+      "variantTitle": "Hoće li dugi pritisak proizvesti i kratku naredbu?",
+      "taskKey": "us2/U2.3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U2.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Naredbe na obje granice i tijekom držanja.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U2.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U2.3 · Hoće li dugi pritisak proizvesti i kratku naredbu?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Naredbe na obje granice i tijekom držanja.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -21293,6 +21461,174 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U3.3",
+      "variantTitle": "Znači li pomak serva da su vrata otvorena?",
+      "taskKey": "us2/U3.3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U3.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Naredba, kontakt i poruka pri zastoju.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U3.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U3.3 · Znači li pomak serva da su vrata otvorena?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Naredba, kontakt i poruka pri zastoju.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U3.4",
+      "variantTitle": "Produžuje li kartica na čitaču dozvolu unedogled?",
+      "taskKey": "us2/U3.4",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U3.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Istek dozvole i drugi dolazak.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U3.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U3.4 · Produžuje li kartica na čitaču dozvolu unedogled?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Istek dozvole i drugi dolazak.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "PLC11",
+      "variantTitle": "Dva prekida, ista ugašena lampica",
+      "taskKey": "us2/PLC11",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/PLC11/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Stanja na ulaznoj i izlaznoj sondi.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-PLC11@1",
+        "checkerVersion": "IoT2.1",
+        "title": "PLC11 · Dva prekida, ista ugašena lampica",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Stanja na ulaznoj i izlaznoj sondi.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
       "code": "PLC12",
       "variantTitle": "Koji impuls PLC uopće vidi?",
       "taskKey": "us2/PLC12",
@@ -21344,6 +21680,174 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/us2-workshop-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "PLC13",
+      "variantTitle": "Broj samo predmete koji ostaju u mjernoj zoni",
+      "taskKey": "us2/PLC13",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/PLC13/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Broj predmeta pri kratkom i dugom zadržavanju.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-PLC13@1",
+        "checkerVersion": "IoT2.1",
+        "title": "PLC13 · Broj samo predmete koji ostaju u mjernoj zoni",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Broj predmeta pri kratkom i dugom zadržavanju.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "PLC14",
+      "variantTitle": "Preusmjerivač između ručnog i automatskog rada",
+      "taskKey": "us2/PLC14",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/PLC14/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Trag oba izlaza pri obratu i zaustavljanju.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-PLC14@1",
+        "checkerVersion": "IoT2.1",
+        "title": "PLC14 · Preusmjerivač između ručnog i automatskog rada",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Trag oba izlaza pri obratu i zaustavljanju.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "PLC15",
+      "variantTitle": "Daju li LAD i FBD jednak odziv pri primopredaji?",
+      "taskKey": "us2/PLC15",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/PLC15/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Prvi razlaz i ponovljeni usporedni trag.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-PLC15@1",
+        "checkerVersion": "IoT2.1",
+        "title": "PLC15 · Daju li LAD i FBD jednak odziv pri primopredaji?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Prvi razlaz i ponovljeni usporedni trag.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -23075,6 +23579,62 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U5.3",
+      "variantTitle": "Privremeno dopuštenje za rad u zadanoj smjeni",
+      "taskKey": "us2/U5.3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U5.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Odluke prije, na početku i na kraju smjene.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U5.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U5.3 · Privremeno dopuštenje za rad u zadanoj smjeni",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Odluke prije, na početku i na kraju smjene.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
       "code": "U5.4",
       "variantTitle": "Kojemu se poslužitelju smije vjerovati?",
       "taskKey": "us2/U5.4",
@@ -23281,6 +23841,118 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U6.4",
+      "variantTitle": "Je li politika postala prestroga?",
+      "taskKey": "us2/U6.4",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U6.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Dopuštene i odbijene radnje.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U6.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U6.4 · Je li politika postala prestroga?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Dopuštene i odbijene radnje.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U6.5",
+      "variantTitle": "Može li se odluka dokazati iz dnevnika?",
+      "taskKey": "us2/U6.5",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U6.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Trag zahtjeva pri zamjeni redoslijeda.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U6.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U6.5 · Može li se odluka dokazati iz dnevnika?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Trag zahtjeva pri zamjeni redoslijeda.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
       "code": "U7.1",
       "variantTitle": "Specifikacija automatske rasvjete",
       "taskKey": "us2/U7.1",
@@ -23326,6 +23998,118 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/year-school-29c.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U7.2",
+      "variantTitle": "Gdje smjestiti senzor za radnu plohu?",
+      "taskKey": "us2/U7.2",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U7.2/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Odstupanje za tri osvjetljenja.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U7.2@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U7.2 · Gdje smjestiti senzor za radnu plohu?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Odstupanje za tri osvjetljenja.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U7.3",
+      "variantTitle": "Možemo li dokazati traženo vrijeme odziva?",
+      "taskKey": "us2/U7.3",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U7.3/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Najveće kašnjenje nakon pomaka vremena dolaska.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U7.3@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U7.3 · Možemo li dokazati traženo vrijeme odziva?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Najveće kašnjenje nakon pomaka vremena dolaska.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -23481,6 +24265,118 @@
     {
       "family": "us2",
       "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U8.4",
+      "variantTitle": "Kad svjetiljka obasja vlastiti senzor",
+      "taskKey": "us2/U8.4",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U8.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Izlaz u tami i nakon porasta danjeg svjetla.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U8.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U8.4 · Kad svjetiljka obasja vlastiti senzor",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Izlaz u tami i nakon porasta danjeg svjetla.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U8.5",
+      "variantTitle": "Ostaje li osoba prisutna nakon drugog pokreta?",
+      "taskKey": "us2/U8.5",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U8.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Izlaz pri obnovi i točno na isteku.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U8.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U8.5 · Ostaje li osoba prisutna nakon drugog pokreta?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Izlaz pri obnovi i točno na isteku.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
       "code": "U8.6",
       "variantTitle": "Zašto rasvjeta bljesne pri dvjema istodobnim promjenama?",
       "taskKey": "us2/U8.6",
@@ -23532,6 +24428,230 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
         "evidence": "verification/us2-workshop-grading.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U8.7",
+      "variantTitle": "Tko upravlja kada istekne ručno preuzimanje?",
+      "taskKey": "us2/U8.7",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U8.7/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Prvi automatski izlaz za zauzet i prazan prostor.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U8.7@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U8.7 · Tko upravlja kada istekne ručno preuzimanje?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Prvi automatski izlaz za zauzet i prazan prostor.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U9.4",
+      "variantTitle": "Koliko energije košta odgođeno gašenje?",
+      "taskKey": "us2/U9.4",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U9.4/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Energija i sekunde boravka bez svjetla.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U9.4@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U9.4 · Koliko energije košta odgođeno gašenje?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Energija i sekunde boravka bez svjetla.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U9.5",
+      "variantTitle": "Vrijedi li odabrana postavka i za drugo jutro?",
+      "taskKey": "us2/U9.5",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U9.5/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Broj preklapanja kroz neovisni niz.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U9.5@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U9.5 · Vrijedi li odabrana postavka i za drugo jutro?",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Broj preklapanja kroz neovisni niz.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
+      }
+    },
+    {
+      "family": "us2",
+      "familyTitle": "Ugradbeni sustavi 2",
+      "code": "U9.6",
+      "variantTitle": "Primopredaja rasvjete iz radionice u prodavaonicu",
+      "taskKey": "us2/U9.6",
+      "target": "postaja4",
+      "lessonTitle": "Ugradbeni sustavi 2",
+      "id": "us2/U9.6/postaja4",
+      "targetTitle": "Simulirana postaja · 4. razred",
+      "preparationCriteria": [
+        "Predviđanje i ponovljiv početni pokus.",
+        "Uvezeni profil i izlaz u objema smjenama.",
+        "Ispravan odziv i na novom skupu ulaza.",
+        "Promijenjeno pravilo u B i neovisnoj provjeri.",
+        "Oba očitanja i prvi različiti redak traga."
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "IoT2-us2-U9.6@1",
+        "checkerVersion": "IoT2.1",
+        "title": "U9.6 · Primopredaja rasvjete iz radionice u prodavaonicu",
+        "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+        "criteria": [
+          {
+            "id": "k1",
+            "description": "Predviđanje i ponovljiv početni pokus.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k2",
+            "description": "Uvezeni profil i izlaz u objema smjenama.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k3",
+            "description": "Ispravan odziv i na novom skupu ulaza.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k4",
+            "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+            "maxPoints": 2
+          },
+          {
+            "id": "k5",
+            "description": "Oba očitanja i prvi različiti redak traga.",
+            "maxPoints": 2
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Školski Linux provjeravač izvršava izvor i pokuse A i B u izoliranoj postaji.",
+        "evidence": "verification/iot-workshops.test.ts"
       }
     },
     {
@@ -27162,6 +28282,1038 @@
         "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
         "requirement": "Izvodi se predani dijagram uz model R4 i virtualni sat.",
         "evidence": "verification/plc-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC01",
+      "variantTitle": "Panel i ciklus",
+      "taskKey": "plc-r5/PLC01",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC01/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · H1+",
+        "Spoj · H1-",
+        "Pritisak uključuje Q1",
+        "Otpuštanje gasi Q1",
+        "Zadržavanje START-a",
+        "Drugi pritisak",
+        "Gubitak napajanja ulaza",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC01@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC01 · Panel i ciklus",
+        "instructions": "Spoji START na I1 (%I0.0), H1 preko Q1 (%Q0.0). Usporedi I1, Q1 i H1 prije, tijekom i nakon pritiska. Ponovi uz prekinuti povrat H1.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · H1+",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1-",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Pritisak uključuje Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Otpuštanje gasi Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Zadržavanje START-a",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Drugi pritisak",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Gubitak napajanja ulaza",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC01",
+      "variantTitle": "Panel i ciklus",
+      "taskKey": "plc-r5/PLC01",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC01/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · H1+",
+        "Spoj · H1-",
+        "Pritisak uključuje Q1",
+        "Otpuštanje gasi Q1",
+        "Zadržavanje START-a",
+        "Drugi pritisak",
+        "Gubitak napajanja ulaza",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC01@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC01 · Panel i ciklus",
+        "instructions": "Spoji START na I1 (%I0.0), H1 preko Q1 (%Q0.0). Usporedi I1, Q1 i H1 prije, tijekom i nakon pritiska. Ponovi uz prekinuti povrat H1.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · H1+",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1-",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Pritisak uključuje Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Otpuštanje gasi Q1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Zadržavanje START-a",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Drugi pritisak",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Gubitak napajanja ulaza",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC02",
+      "variantTitle": "Samodržanje START–STOP",
+      "taskKey": "plc-r5/PLC02",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC02/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1",
+        "START uključuje",
+        "Samodržanje nakon otpuštanja",
+        "STOP prekida rad",
+        "STOP ima prednost; zadržan START ne pokreće ponovno",
+        "Otpuštanje i novi START",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC02@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC02 · Samodržanje START–STOP",
+        "instructions": "Izvedi E-06 sa sedam vodova. STOP ima prednost. Nakon STOP-a zadržani START ne smije pokrenuti pogon; otpusti i ponovno pritisni START. Izvedi u LAD-u ili FBD-u.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "START uključuje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Samodržanje nakon otpuštanja",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "STOP prekida rad",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "STOP ima prednost; zadržan START ne pokreće ponovno",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Otpuštanje i novi START",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC02",
+      "variantTitle": "Samodržanje START–STOP",
+      "taskKey": "plc-r5/PLC02",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC02/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1",
+        "START uključuje",
+        "Samodržanje nakon otpuštanja",
+        "STOP prekida rad",
+        "STOP ima prednost; zadržan START ne pokreće ponovno",
+        "Otpuštanje i novi START",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC02@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC02 · Samodržanje START–STOP",
+        "instructions": "Izvedi E-06 sa sedam vodova. STOP ima prednost. Nakon STOP-a zadržani START ne smije pokrenuti pogon; otpusti i ponovno pritisni START. Izvedi u LAD-u ili FBD-u.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "START uključuje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Samodržanje nakon otpuštanja",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "STOP prekida rad",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "STOP ima prednost; zadržan START ne pokreće ponovno",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Otpuštanje i novi START",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC03",
+      "variantTitle": "Logički uvjeti",
+      "taskKey": "plc-r5/PLC03",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC03/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1, H2, H3",
+        "Ulazi 00",
+        "Ulazi 01",
+        "Ulazi 10",
+        "Ulazi 11",
+        "Promjena već aktivnog uvjeta",
+        "Predviđanje stanja Q2 i H2",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC03@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC03 · Logički uvjeti",
+        "instructions": "Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Ispitaj četiri kombinacije te zamijeni OR uvjetom AND.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2, H3",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Ulazi 00",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Ulazi 01",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Ulazi 10",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Ulazi 11",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Promjena već aktivnog uvjeta",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q2 i H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC03",
+      "variantTitle": "Logički uvjeti",
+      "taskKey": "plc-r5/PLC03",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC03/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1, H2, H3",
+        "Ulazi 00",
+        "Ulazi 01",
+        "Ulazi 10",
+        "Ulazi 11",
+        "Promjena već aktivnog uvjeta",
+        "Predviđanje stanja Q2 i H2",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC03@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC03 · Logički uvjeti",
+        "instructions": "Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Ispitaj četiri kombinacije te zamijeni OR uvjetom AND.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2, H3",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Ulazi 00",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Ulazi 01",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Ulazi 10",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Ulazi 11",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Promjena već aktivnog uvjeta",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q2 i H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC04",
+      "variantTitle": "Vremenski članovi",
+      "taskKey": "plc-r5/PLC04",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC04/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · H2",
+        "Spoj · H1",
+        "TON neposredno prije i na pragu",
+        "Prekid prije isteka",
+        "TOF odmah uključuje",
+        "TOF traje točno 2 s",
+        "Ponovni uvjet prekida odgodu isključenja",
+        "Predviđanje stanja Q2 i H2",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC04@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC04 · Vremenski članovi",
+        "instructions": "Poveži S1 na I1, H1 na Q1 i H2 na Q2. TON 3000 ms, TOF 2000 ms. Ispitaj dugi i kratki pritisak, rubove odgoda i ponovni uvjet.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "TON neposredno prije i na pragu",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Prekid prije isteka",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "TOF odmah uključuje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "TOF traje točno 2 s",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Ponovni uvjet prekida odgodu isključenja",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q2 i H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC04",
+      "variantTitle": "Vremenski članovi",
+      "taskKey": "plc-r5/PLC04",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC04/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · H2",
+        "Spoj · H1",
+        "TON neposredno prije i na pragu",
+        "Prekid prije isteka",
+        "TOF odmah uključuje",
+        "TOF traje točno 2 s",
+        "Ponovni uvjet prekida odgodu isključenja",
+        "Predviđanje stanja Q2 i H2",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC04@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC04 · Vremenski članovi",
+        "instructions": "Poveži S1 na I1, H1 na Q1 i H2 na Q2. TON 3000 ms, TOF 2000 ms. Ispitaj dugi i kratki pritisak, rubove odgoda i ponovni uvjet.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "TON neposredno prije i na pragu",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Prekid prije isteka",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "TOF odmah uključuje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "TOF traje točno 2 s",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Ponovni uvjet prekida odgodu isključenja",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q2 i H2",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC05",
+      "variantTitle": "Brojanje događaja",
+      "taskKey": "plc-r5/PLC05",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC05/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1",
+        "Prvi događaj i zadržavanje",
+        "Drugi događaj",
+        "Prag od tri",
+        "Reset i novi niz",
+        "Reset ima prednost nad impulsom",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC05@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC05 · Brojanje događaja",
+        "instructions": "Spoji S1 na I1, S2 na I2 i H1 preko Q1. CTU s PV=3; usporedi tri brida s jednim dugim pritiskom i resetom.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Prvi događaj i zadržavanje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Drugi događaj",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Prag od tri",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Reset i novi niz",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Reset ima prednost nad impulsom",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC05",
+      "variantTitle": "Brojanje događaja",
+      "taskKey": "plc-r5/PLC05",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC05/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1",
+        "Spoj · I2",
+        "Spoj · H1",
+        "Prvi događaj i zadržavanje",
+        "Drugi događaj",
+        "Prag od tri",
+        "Reset i novi niz",
+        "Reset ima prednost nad impulsom",
+        "Predviđanje stanja Q1 i H1",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC05@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC05 · Brojanje događaja",
+        "instructions": "Spoji S1 na I1, S2 na I2 i H1 preko Q1. CTU s PV=3; usporedi tri brida s jednim dugim pritiskom i resetom.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I2",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Prvi događaj i zadržavanje",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Drugi događaj",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "Prag od tri",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Reset i novi niz",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Reset ima prednost nad impulsom",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q1 i H1",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC10",
+      "variantTitle": "Pakiranje serije",
+      "taskKey": "plc-r5/PLC10",
+      "target": "plc-lad",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC10/plc-lad",
+      "targetTitle": "PLC · LAD",
+      "preparationCriteria": [
+        "Spoj · I1, I2, I4",
+        "Spoj · I8, I5, I6",
+        "Spoj · H1, H2, H3, BZ",
+        "Kutija mora biti prisutna 2 s i traži novi START",
+        "Treći novi predmet završava seriju u istom ciklusu",
+        "STOP čuva broj; zadržani B1 nije novi predmet",
+        "Gubitak kutije, ACK, RESET i novi START",
+        "Ručni JOG: jedan pomak po novom pritisku",
+        "Predviđanje stanja Q4 i BZ",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC10@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC10 · Pakiranje serije",
+        "instructions": "B1 je na I8 (%I0.7). SW1 bira AUTO. Kutija mora biti prisutna 2 s prije novog START-a. STOP zaustavlja bez brisanja CV; novi START nastavlja seriju bez dvostrukog brojanja B1. Gubitak kutije uzrokuje alarm. HMI ACK utišava BZ, RESET priprema novu seriju. U ručnom načinu S1 daje jedan pomak po bridu, bez aktivnog alarma ili reseta.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1, I2, I4",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I8, I5, I6",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2, H3, BZ",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Kutija mora biti prisutna 2 s i traži novi START",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Treći novi predmet završava seriju u istom ciklusu",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "STOP čuva broj; zadržani B1 nije novi predmet",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Gubitak kutije, ACK, RESET i novi START",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Ručni JOG: jedan pomak po novom pritisku",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q4 i BZ",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
+      }
+    },
+    {
+      "family": "plc-r5",
+      "familyTitle": "PLC panel R5",
+      "code": "PLC10",
+      "variantTitle": "Pakiranje serije",
+      "taskKey": "plc-r5/PLC10",
+      "target": "plc-fbd",
+      "lessonTitle": "PLC panel R5",
+      "id": "plc-r5/PLC10/plc-fbd",
+      "targetTitle": "PLC · FBD",
+      "preparationCriteria": [
+        "Spoj · I1, I2, I4",
+        "Spoj · I8, I5, I6",
+        "Spoj · H1, H2, H3, BZ",
+        "Kutija mora biti prisutna 2 s i traži novi START",
+        "Treći novi predmet završava seriju u istom ciklusu",
+        "STOP čuva broj; zadržani B1 nije novi predmet",
+        "Gubitak kutije, ACK, RESET i novi START",
+        "Ručni JOG: jedan pomak po novom pritisku",
+        "Predviđanje stanja Q4 i BZ",
+        "Prepoznavanje prekinutog priključka"
+      ],
+      "grading": {
+        "status": "supported",
+        "profileId": "R5-PLC10@2",
+        "checkerVersion": "PLC-R5.1",
+        "title": "R5 · PLC10 · Pakiranje serije",
+        "instructions": "B1 je na I8 (%I0.7). SW1 bira AUTO. Kutija mora biti prisutna 2 s prije novog START-a. STOP zaustavlja bez brisanja CV; novi START nastavlja seriju bez dvostrukog brojanja B1. Gubitak kutije uzrokuje alarm. HMI ACK utišava BZ, RESET priprema novu seriju. U ručnom načinu S1 daje jedan pomak po bridu, bez aktivnog alarma ili reseta.",
+        "criteria": [
+          {
+            "id": "wire1",
+            "description": "Spoj · I1, I2, I4",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire2",
+            "description": "Spoj · I8, I5, I6",
+            "maxPoints": 1
+          },
+          {
+            "id": "wire3",
+            "description": "Spoj · H1, H2, H3, BZ",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic1",
+            "description": "Kutija mora biti prisutna 2 s i traži novi START",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic2",
+            "description": "Treći novi predmet završava seriju u istom ciklusu",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic3",
+            "description": "STOP čuva broj; zadržani B1 nije novi predmet",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic4",
+            "description": "Gubitak kutije, ACK, RESET i novi START",
+            "maxPoints": 1
+          },
+          {
+            "id": "logic5",
+            "description": "Ručni JOG: jedan pomak po novom pritisku",
+            "maxPoints": 1
+          },
+          {
+            "id": "prediction",
+            "description": "Predviđanje stanja Q4 i BZ",
+            "maxPoints": 1
+          },
+          {
+            "id": "terminal",
+            "description": "Prepoznavanje prekinutog priključka",
+            "maxPoints": 1
+          }
+        ],
+        "maxPoints": 10,
+        "reason": "Dostupna je verzionirana poslužiteljska provjera za ovaj cilj.",
+        "requirement": "Izvodi se predani LAD/FBD uz model R5, 100 ms i zasebne tragove A/B.",
+        "evidence": "verification/plc-r5-school.test.ts"
       }
     }
   ],

@@ -37,7 +37,9 @@ import {GradingReport,gradingLabel} from './SchoolGrading';
 import SchoolAttemptHistory from './SchoolAttemptHistory';
 import SchoolFeedback from './SchoolFeedback';
 import SchoolReports from './SchoolReportsView';
-import {parsePlcProject,plcUrl} from '../plc/project';
+import {plcUrl} from '../plc/project';
+import {parseVersionedPlcProject} from '../plc/adapters/versioned-project';
+const isPlc=(set:unknown)=>set==='plc-r4'||set==='plc-r5';
 
 const statuses:Record<string,string>={not_started:'Nije započeto',in_progress:'U radu',locked:'Zaključano',reopened:'Dorada dopuštena'};
 export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void>}){
@@ -99,7 +101,7 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
     const tick=++selection.current;setBusy(true);setError('');
     try{
       const s=await api.current.request('attempt&id='+id+(revision?'&revision='+revision:''));
-      if(isGrade4(s.assignment?.task?.definition?.set))parseDocument(s.snapshot.project);else if(s.assignment?.task?.definition?.set==='plc-r4')parsePlcProject(s.snapshot.project);else parseProject(s.snapshot.project);
+      if(isGrade4(s.assignment?.task?.definition?.set))parseDocument(s.snapshot.project);else if(isPlc(s.assignment?.task?.definition?.set))parseVersionedPlcProject(s.snapshot.project);else parseProject(s.snapshot.project);
       const history=await api.current.request('attempt-revisions&id='+id);
       if(tick!==selection.current)return;setDetail(s);setRevisions(history.revisions);setReason('');setSelectionReason('');setReopenMessage('');
     }catch(e){if(tick===selection.current)setError((e as Error).message);}finally{if(tick===selection.current)setBusy(false);}
@@ -141,7 +143,7 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
         <button onClick={closeDetail}>Zatvori snimku</button>
         <WordReceipt work={detail}/>
         {definition?.bench&&detail.reopening&&<CompareBench key={detail.attempt.id} id={detail.reopening.previousAttemptId}/>}
-        {!isGrade4(detail.assignment.task.definition.set)&&detail.assignment.task.definition.set!=='plc-r4'&&<><SchoolNetworkEvidence work={detail}/>
+        {!isGrade4(detail.assignment.task.definition.set)&&!isPlc(detail.assignment.task.definition.set)&&<><SchoolNetworkEvidence work={detail}/>
         <AssignedStationEvidence work={detail}/></>}
         {definition?.set==='urs-lv'&&Object.hasOwn(labSheets,definition.lessonId)&&<LabStationEvidence id={definition.lessonId as LabId}/>}
         <p>Ovo je snimka odabrane revizije. Otvaranje pregleda ne pokreće učenikov program; popis učenika nastavlja se osvježavati.</p>
@@ -149,7 +151,7 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
         <details><summary>Objavljene upute i kriteriji ove dodjele</summary><p>{detail.assignment.task.definition.goal}</p><p>{detail.assignment.task.definition.teacherNotes}</p><ul>{detail.assignment.task.rubric.criteria.map((c:any)=><li key={c.id}>{c.description}{c.maxPoints===null?'':' · najviše '+c.maxPoints+' bodova'}</li>)}</ul></details>
         <GradingReport grading={detail.snapshot.grading}/>
         <SchoolFeedback key={detail.attempt.id+':'+detail.snapshot.revision} attemptId={detail.attempt.id} revision={detail.snapshot.revision} staff station={detail.assignment.task.rubric?.checkerVersion==='29D.1'} archived={detail.assignment.archived} changed={()=>{void inspect(detail.attempt.id,detail.snapshot.revision);}}/>
-        {isGrade4(detail.assignment.task.definition.set)?<Grade4Snapshot value={detail.snapshot.project}/>:detail.assignment.task.definition.set==='plc-r4'?<PanelSnapshot value={detail.snapshot.project}/>:<SchoolSnapshot project={parseProject(detail.snapshot.project)} label="Posljednja odabrana snimka"/>}
+        {isGrade4(detail.assignment.task.definition.set)?<Grade4Snapshot value={detail.snapshot.project}/>:isPlc(detail.assignment.task.definition.set)?<PanelSnapshot value={detail.snapshot.project}/>:<SchoolSnapshot project={parseProject(detail.snapshot.project)} label="Posljednja odabrana snimka"/>}
         {detail.submission&&!detail.assignment.archived&&<div className="school-reopen"><label>Razlog dopuštanja dorade<textarea value={reason} maxLength={1000} onInput={e=>setReason(e.currentTarget.value)}/></label>
           <button disabled={busy||!reason.trim()||!!reopenMessage} onClick={()=>void reopen()}>Dopusti doradu kao novi pokušaj</button>{reopenMessage&&<p role="status">{reopenMessage}</p>}</div>}
         {detail.submission&&!detail.assignment.archived&&<details><summary>Odabir predaje za izvještaje</summary><p>Zadano se koristi posljednja zaključana predaja. Drugu možeš odabrati uz razlog; raniji odabir ostaje u evidenciji.</p><label>Razlog odabira<textarea value={selectionReason} maxLength={1000} onChange={e=>setSelectionReason(e.target.value)}/></label><button disabled={busy||!selectionReason.trim()} onClick={()=>void selectAssessment()}>Koristi ovu zaključanu predaju</button><button disabled={busy||!selectionReason.trim()} onClick={()=>void selectAssessment(true)}>Vrati posljednju zaključanu predaju</button></details>}
@@ -160,9 +162,11 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
               sessionStorage.setItem('putanje4-pregled/'+token,JSON.stringify(p));location.assign(pathUrl(d.path,d.unit)+'&snimka4='+token);}
             catch(e){setError((e as Error).message);}return;
           }
-          if(detail.assignment.task.definition.set==='plc-r4'){
-            try{const p=parsePlcProject(detail.snapshot.project),token=crypto.randomUUID(),url=plcUrl(p.exercise);
-              sessionStorage.setItem('plc-snimka/'+token,JSON.stringify(p));url.searchParams.set('plcSnimka',token);location.assign(url);}
+          if(isPlc(detail.assignment.task.definition.set)){
+            try{const p=parseVersionedPlcProject(detail.snapshot.project),token=crypto.randomUUID(),url=plcUrl(p.exercise);
+              if(p.model==='PLC-700-R5'){sessionStorage.setItem('plc-r5-snimka/'+token,JSON.stringify(p));url.searchParams.set('r5Preview','1');}
+              else sessionStorage.setItem('plc-snimka/'+token,JSON.stringify(p));
+              url.searchParams.set('plcSnimka',token);location.assign(url);}
             catch(e){setError((e as Error).message);}return;
           }
           setBusy(true);void open(detachedSchoolProject(parseProject(detail.snapshot.project))).catch(e=>setError(e.message)).finally(()=>setBusy(false));}}>Otvori zasebnu kopiju za pokus</button></div>
@@ -243,8 +247,9 @@ function Grade4Evidence({d}:{d:Draft}) {
     <details><summary>Izvor učeničkog programa</summary><pre>{[d.source,d.model,d.api,d.orm].filter(Boolean).join('\n\n')}</pre></details></section>;
 }
 function PanelSnapshot({value}:{value:unknown}){
-  const p=parsePlcProject(value);
-  return <details><summary>{p.exercise} · {p.language} · snimka panela R4</summary>
+  const p=parseVersionedPlcProject(value);
+  return <details><summary>{p.exercise} · {p.language} · snimka {p.model}</summary>
     <p>{p.wires.length} vodova · {p.language==='LAD'?p.program.lad.length+' mreža':p.program.fbd.length+' blokova'} · {p.events.reduce((n,e)=>n+e.cycles,0)} ciklusa</p>
+    {p.model==='PLC-700-R5'&&<p>Pokus A: {p.experiments?.A?.events.reduce((n,e)=>n+e.cycles,0)??0} ciklusa · Pokus B: {p.experiments?.B?.events.reduce((n,e)=>n+e.cycles,0)??0} ciklusa · rubrika {p.rubric}</p>}
     <ul>{p.wires.map(([a,b])=><li key={a+'|'+b}>{a} → {b}</li>)}</ul><p>Odabrana priključnica u dijagnostici · {p.prediction.terminal||'bez odgovora'}</p></details>;
 }

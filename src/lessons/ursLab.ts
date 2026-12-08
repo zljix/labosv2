@@ -19,25 +19,28 @@ export const plcFiles = ['deklaracije.txt', 'program.txt'];
 export const labAsset = (path:string) => appAsset('zbirke/urs-lv/' + path);
 const revisedSheets:LabId[]=['LV01','LV05','LV14'];
 export function labGuideVersion(id:LabId,project?:Project) {
+  if (!project) return 'v10';
+  try { if (JSON.parse(project.files['zbirka.json']).instructions === 'v10') return 'v10'; } catch {}
   const partial = partialLab('urs-lv/'+id);
-  if (partial && !project) return 'v9';
+
   if (partial && project) {
     try { if (JSON.parse(project.files['zbirka.json']).instructions === 'v9') return 'v9'; } catch {}
   }
   if(!revisedSheets.includes(id))return 'v7';
-  if(!project)return 'v8';
+
   try { return JSON.parse(project.files['zbirka.json']).instructions==='v8'?'v8':'v7'; }
   catch { return 'v7'; }
 }
 export function labWord(id:LabId,version:string) {
   const name=sheets[id].word;
+  if(version==='v10') return name.replace(/\.docx$/, '_v10.docx');
   if (version === 'v9' && partialLab('urs-lv/'+id)) return name.replace(/\.docx$/, '_v9.docx');
   return version==='v8'&&revisedSheets.includes(id)?name.replace(/\.docx$/,'_v8.docx'):name;
 }
 export function labForProject(p: Project): LabId | undefined {
   try {
     const k = JSON.parse(p.files['zbirka.json']);
-    if (k.track === 'urs-lv' && (k.instructions === 'v7' || k.instructions === 'v9' && partialLab('urs-lv/'+k.exercise) || k.instructions === 'v8' && revisedSheets.includes(k.exercise)) && Object.hasOwn(sheets, k.exercise) &&
+    if (k.track === 'urs-lv' && (k.instructions === 'v10' || k.instructions === 'v7' || k.instructions === 'v9' && partialLab('urs-lv/'+k.exercise) || k.instructions === 'v8' && revisedSheets.includes(k.exercise)) && Object.hasOwn(sheets, k.exercise) &&
         (k.exercise === 'LV16' ? p.language === 'micropython' && p.board.id === S3 : p.language === 'arduino-cpp' && p.board.id === NANO)) return k.exercise;
   } catch { /* Ordinary projects have no worksheet. */ }
 }

@@ -5,22 +5,30 @@ import { encodeWord } from '../platform/CollectionSubmission';
 import { download } from '../project/archive';
 import { loadDraft } from './drafts';
 import type { Project } from './project';
+import type { R5Project, VersionedPlcProject } from './adapters/versioned-project';
+import type { ExperimentState } from '../platform/experimentSchool';
+import { loadR5Draft } from './drafts-r5';
+import R5Preview from './R5Preview';
 import {
   deliverSchoolProject,
   openSchoolPanel,
   queueSchoolProject,
   refreshSchoolPanel,
   schoolRecord,
+  sameSchoolModel,
+  matchesSchoolPanel,
   type SchoolPanelState,
+  type R5SchoolPanelState,
+  type VersionedSchoolPanelState,
 } from './school';
 import { Workspace } from './Workspace';
 
 export function SchoolEntry({ id }: { id: number }) {
   const [opening, setOpening] = useState<{
-      project: Project;
+      project: VersionedPlcProject;
       key: string;
       revision: number;
-      school?: SchoolPanelState;
+      school?: VersionedSchoolPanelState;
     }>(),
     [error, setError] = useState('');
   useEffect(() => {
@@ -30,10 +38,15 @@ export function SchoolEntry({ id }: { id: number }) {
       const { state, staff, staffKey } = await openSchoolPanel(id);
       const key = state?.key ?? staffKey!,
         base = state?.baseline ?? staff!;
-      const draft = await loadDraft(key);
+      // A locked submission must open from its immutable baseline even if a local draft is damaged.
+      const draft = state?.locked ? undefined : base.model==='PLC-700-R5' ? await loadR5Draft(key) : await loadDraft(key);
+      // A stale local draft from another assignment/model never replaces the
+      // trusted school baseline. Keep it on disk for recovery, not submission.
+      if(draft && !matchesSchoolPanel(draft.project,base,state?.target??'plc-choice'))
+        throw Error('Lokalna kopija ne odgovara dodijeljenom panelu ili jeziku.');
       if (live)
         setOpening({
-          project: state?.locked ? base : (draft?.project ?? base),
+          project: state?.locked || state?.pending?.finish ? base : (draft?.project ?? base),
           key,
           revision: draft?.revision ?? 0,
           school: state,
@@ -53,26 +66,31 @@ export function SchoolEntry({ id }: { id: number }) {
         {error && <a href={appAsset('school.html#school-work')}>Školski račun i vježbe</a>}
       </main>
     );
+  if(opening.project.model==='PLC-700-R5') return (
+    <R5Preview key={opening.key} initial={opening.project.exercise} language={opening.project.language}
+      starting={opening.project} schoolDraftKey={opening.key} revision={opening.revision}
+      school={opening.school as R5SchoolPanelState|undefined}/>
+  );
   return (
     <Workspace
       starting={opening.project}
       draftKey={opening.key}
       revision={opening.revision}
-      school={opening.school}
+      school={opening.school as SchoolPanelState|undefined}
     />
   );
 }
 
-export function SchoolDelivery({
+export function SchoolDelivery<P extends VersionedPlcProject>({
   state,
   update,
   snapshot,
   accept,
 }: {
-  state: SchoolPanelState;
-  update: (s: SchoolPanelState) => void;
-  snapshot: () => Project;
-  accept: (p: Project) => void;
+  state: ExperimentState<P>;
+  update: (s: ExperimentState<P>) => void;
+  snapshot: () => P;
+  accept: (p: P) => void;
 }) {
   const [file, setFile] = useState<File>(),
     [later, setLater] = useState(false),
@@ -88,7 +106,7 @@ export function SchoolDelivery({
         const word = action === 'finish' && file ? await encodeWord(file) : undefined;
         if (action === 'finish' && !word && !later)
           throw Error('Priloži popunjeni Word ili označi dopunu dokaza.');
-        update(await queueSchoolProject(state, snapshot(), action === 'finish', word));
+        update(sameSchoolModel(await queueSchoolProject(state, snapshot(), action === 'finish', word),state));
       }
       if (!navigator.onLine) {
         setMessage('Zahtjev je spremljen na uređaju. Poslat će se po povratku mreže dok je pokušaj otvoren.');
@@ -96,7 +114,7 @@ export function SchoolDelivery({
       }
       const confirmed = await deliverSchoolProject(state.key);
       if (confirmed) {
-        update(confirmed);
+        update(sameSchoolModel(confirmed,state));
         setMessage(
           confirmed.locked
             ? 'Predaja je zaključana.'
@@ -105,7 +123,7 @@ export function SchoolDelivery({
       }
     } catch (e) {
       const record = await schoolRecord(state.key);
-      if (record) update(record);
+      if (record) update(sameSchoolModel(record,state));
       setMessage((e as Error).message);
     } finally {
       inFlight.current = false;
@@ -132,7 +150,7 @@ export function SchoolDelivery({
     inFlight.current = true;
     setBusy(true);
     try {
-      const remote = await refreshSchoolPanel(state);
+      const remote = sameSchoolModel(await refreshSchoolPanel(state),state);
       accept(remote.baseline);
       update(remote);
       setMessage('Učitana je školska revizija ' + remote.revision + '.');
@@ -155,7 +173,7 @@ export function SchoolDelivery({
       {state.locked ? (
         <>
           <p>
-            {state.baseline.exercise} · predani jezik {state.baseline.language} · predaja #{state.submissionId}
+            {state.baseline.model==='PLC-700-R5'?'PLC-700 R5 · ':''}{state.baseline.exercise} · predani jezik {state.baseline.language} · predaja #{state.submissionId}
           </p>
           {state.word ? (
             <a
@@ -184,6 +202,7 @@ export function SchoolDelivery({
       ) : (
         <fieldset disabled={busy || !!state.pending}>
           <legend>Predaja</legend>
+          {state.baseline.model==='PLC-700-R5'&&<p>Prije zaključavanja spremi oba pokusa A i B; Word možeš priložiti ili označiti dopunu kao i dosad.</p>}
           <button onClick={() => void send('save')}>Spremi školsku reviziju</button>
           <label>
             Popunjeni Word

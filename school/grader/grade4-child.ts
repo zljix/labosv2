@@ -1,3 +1,4 @@
+import {isEmbeddedTrial,embeddedTrial} from '../../src/grade4/iot/embeddedTrials';
 import {isWorkshop} from '../../src/grade4/iot/definitions';
 import {readWork,assessWork} from '../../src/grade4/iot/work';
 import {runShared} from '../../src/grade4/iot/shared';
@@ -38,7 +39,8 @@ async function assess() {
     try {
       const work=readWork(unit,w.iotWork);
       const flags=await assessWork(unit,path,work,async(id,source,variant)=>{
-        if (id.startsWith('Z')) return runShared(id,source,variant);
+        if(isEmbeddedTrial(id))return embeddedTrial(id,source,variant);
+  if(id.startsWith('Z')) return runShared(id,source,variant);
         const realm=webRealm();
         return runData(id,source,variant,async job=>realm('execute',job));
       },4+(parseInt(seed.slice(0,8),16)%9));

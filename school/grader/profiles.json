@@ -34035,6 +34035,1566 @@
           "runMs": 35000
         }
       }
+    },
+    {
+      "id": "R5-PLC01@2",
+      "taskKey": "plc-r5/PLC01",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC01 · Panel i ciklus",
+      "instructions": "Spoji START na I1 (%I0.0), H1 preko Q1 (%Q0.0). Usporedi I1, Q1 i H1 prije, tijekom i nakon pritiska. Ponovi uz prekinuti povrat H1.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · H1+",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1-",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "Pritisak uključuje Q1",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Otpuštanje gasi Q1",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "Zadržavanje START-a",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "Drugi pritisak",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Gubitak napajanja ulaza",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q1 i H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "R5-PLC02@2",
+      "taskKey": "plc-r5/PLC02",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC02 · Samodržanje START–STOP",
+      "instructions": "Izvedi E-06 sa sedam vodova. STOP ima prednost. Nakon STOP-a zadržani START ne smije pokrenuti pogon; otpusti i ponovno pritisni START. Izvedi u LAD-u ili FBD-u.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · I2",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "START uključuje",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Samodržanje nakon otpuštanja",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "STOP prekida rad",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "STOP ima prednost; zadržan START ne pokreće ponovno",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Otpuštanje i novi START",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q1 i H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "R5-PLC03@2",
+      "taskKey": "plc-r5/PLC03",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC03 · Logički uvjeti",
+      "instructions": "Spoji S1 na I1 i S2 na I2. Za H1 primijeni AND, za H2 OR, a za H3 negaciju I1. Ispitaj četiri kombinacije te zamijeni OR uvjetom AND.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · I2",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1, H2, H3",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "Ulazi 00",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Ulazi 01",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "Ulazi 10",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "Ulazi 11",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Promjena već aktivnog uvjeta",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q2 i H2",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "R5-PLC04@2",
+      "taskKey": "plc-r5/PLC04",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC04 · Vremenski članovi",
+      "instructions": "Poveži S1 na I1, H1 na Q1 i H2 na Q2. TON 3000 ms, TOF 2000 ms. Ispitaj dugi i kratki pritisak, rubove odgoda i ponovni uvjet.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · H2",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "TON neposredno prije i na pragu",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Prekid prije isteka",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "TOF odmah uključuje",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "TOF traje točno 2 s",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Ponovni uvjet prekida odgodu isključenja",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q2 i H2",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "R5-PLC05@2",
+      "taskKey": "plc-r5/PLC05",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC05 · Brojanje događaja",
+      "instructions": "Spoji S1 na I1, S2 na I2 i H1 preko Q1. CTU s PV=3; usporedi tri brida s jednim dugim pritiskom i resetom.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · I2",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "Prvi događaj i zadržavanje",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Drugi događaj",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "Prag od tri",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "Reset i novi niz",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Reset ima prednost nad impulsom",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q1 i H1",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "R5-PLC10@2",
+      "taskKey": "plc-r5/PLC10",
+      "kind": "plc-panel-r5",
+      "targets": [
+        "plc-lad",
+        "plc-fbd",
+        "plc-choice"
+      ],
+      "title": "R5 · PLC10 · Pakiranje serije",
+      "instructions": "B1 je na I8 (%I0.7). SW1 bira AUTO. Kutija mora biti prisutna 2 s prije novog START-a. STOP zaustavlja bez brisanja CV; novi START nastavlja seriju bez dvostrukog brojanja B1. Gubitak kutije uzrokuje alarm. HMI ACK utišava BZ, RESET priprema novu seriju. U ručnom načinu S1 daje jedan pomak po bridu, bez aktivnog alarma ili reseta.",
+      "criteria": [
+        {
+          "id": "wire1",
+          "description": "Spoj · I1, I2, I4",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire2",
+          "description": "Spoj · I8, I5, I6",
+          "maxPoints": 1
+        },
+        {
+          "id": "wire3",
+          "description": "Spoj · H1, H2, H3, BZ",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic1",
+          "description": "Kutija mora biti prisutna 2 s i traži novi START",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic2",
+          "description": "Treći novi predmet završava seriju u istom ciklusu",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic3",
+          "description": "STOP čuva broj; zadržani B1 nije novi predmet",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic4",
+          "description": "Gubitak kutije, ACK, RESET i novi START",
+          "maxPoints": 1
+        },
+        {
+          "id": "logic5",
+          "description": "Ručni JOG: jedan pomak po novom pritisku",
+          "maxPoints": 1
+        },
+        {
+          "id": "prediction",
+          "description": "Predviđanje stanja Q4 i BZ",
+          "maxPoints": 1
+        },
+        {
+          "id": "terminal",
+          "description": "Prepoznavanje prekinutog priključka",
+          "maxPoints": 1
+        }
+      ],
+      "checkerVersion": "PLC-R5.1",
+      "contract": {
+        "version": 2,
+        "model": "PLC-700-R5",
+        "rubric": 2,
+        "engineVersion": "2.0.0",
+        "scenario": {
+          "scanMs": 100,
+          "programTests": 5
+        },
+        "limits": {
+          "projectBytes": 524288,
+          "recordedCycles": 3600,
+          "outputBytes": 65536
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U1.3@1",
+      "taskKey": "us2/U1.3",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U1.3 · Zašto dva pretvornika drukčije očitaju isti napon?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Pogreška oba kanala u milivoltima.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U1.3",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U1.4@1",
+      "taskKey": "us2/U1.4",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U1.4 · Može li pogon postupno dosegnuti puni izlaz?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Izlaz pri porastu i obratu.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U1.4",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U2.3@1",
+      "taskKey": "us2/U2.3",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U2.3 · Hoće li dugi pritisak proizvesti i kratku naredbu?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Naredbe na obje granice i tijekom držanja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U2.3",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U3.3@1",
+      "taskKey": "us2/U3.3",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U3.3 · Znači li pomak serva da su vrata otvorena?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Naredba, kontakt i poruka pri zastoju.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U3.3",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U3.4@1",
+      "taskKey": "us2/U3.4",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U3.4 · Produžuje li kartica na čitaču dozvolu unedogled?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Istek dozvole i drugi dolazak.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U3.4",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U5.3@1",
+      "taskKey": "us2/U5.3",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U5.3 · Privremeno dopuštenje za rad u zadanoj smjeni",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Odluke prije, na početku i na kraju smjene.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U5.3",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U6.4@1",
+      "taskKey": "us2/U6.4",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U6.4 · Je li politika postala prestroga?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Dopuštene i odbijene radnje.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U6.4",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U6.5@1",
+      "taskKey": "us2/U6.5",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U6.5 · Može li se odluka dokazati iz dnevnika?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Trag zahtjeva pri zamjeni redoslijeda.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U6.5",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U7.2@1",
+      "taskKey": "us2/U7.2",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U7.2 · Gdje smjestiti senzor za radnu plohu?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Odstupanje za tri osvjetljenja.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U7.2",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U7.3@1",
+      "taskKey": "us2/U7.3",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U7.3 · Možemo li dokazati traženo vrijeme odziva?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Najveće kašnjenje nakon pomaka vremena dolaska.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U7.3",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U8.4@1",
+      "taskKey": "us2/U8.4",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U8.4 · Kad svjetiljka obasja vlastiti senzor",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Izlaz u tami i nakon porasta danjeg svjetla.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U8.4",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U8.5@1",
+      "taskKey": "us2/U8.5",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U8.5 · Ostaje li osoba prisutna nakon drugog pokreta?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Izlaz pri obnovi i točno na isteku.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U8.5",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U8.7@1",
+      "taskKey": "us2/U8.7",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U8.7 · Tko upravlja kada istekne ručno preuzimanje?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Prvi automatski izlaz za zauzet i prazan prostor.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U8.7",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U9.4@1",
+      "taskKey": "us2/U9.4",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U9.4 · Koliko energije košta odgođeno gašenje?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Energija i sekunde boravka bez svjetla.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U9.4",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U9.5@1",
+      "taskKey": "us2/U9.5",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U9.5 · Vrijedi li odabrana postavka i za drugo jutro?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Broj preklapanja kroz neovisni niz.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U9.5",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-U9.6@1",
+      "taskKey": "us2/U9.6",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "U9.6 · Primopredaja rasvjete iz radionice u prodavaonicu",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Uvezeni profil i izlaz u objema smjenama.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "U9.6",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-PLC11@1",
+      "taskKey": "us2/PLC11",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "PLC11 · Dva prekida, ista ugašena lampica",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Stanja na ulaznoj i izlaznoj sondi.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "PLC11",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-PLC13@1",
+      "taskKey": "us2/PLC13",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "PLC13 · Broj samo predmete koji ostaju u mjernoj zoni",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Broj predmeta pri kratkom i dugom zadržavanju.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "PLC13",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-PLC14@1",
+      "taskKey": "us2/PLC14",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "PLC14 · Preusmjerivač između ručnog i automatskog rada",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Trag oba izlaza pri obratu i zaustavljanju.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "PLC14",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
+    },
+    {
+      "id": "IoT2-us2-PLC15@1",
+      "taskKey": "us2/PLC15",
+      "kind": "grade4-station",
+      "checkerVersion": "IoT2.1",
+      "title": "PLC15 · Daju li LAD i FBD jednak odziv pri primopredaji?",
+      "targets": [
+        "postaja4"
+      ],
+      "instructions": "Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.",
+      "criteria": [
+        {
+          "id": "k1",
+          "description": "Predviđanje i ponovljiv početni pokus.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k2",
+          "description": "Prvi razlaz i ponovljeni usporedni trag.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k3",
+          "description": "Ispravan odziv i na novom skupu ulaza.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k4",
+          "description": "Promijenjeno pravilo u B i neovisnoj provjeri.",
+          "maxPoints": 2
+        },
+        {
+          "id": "k5",
+          "description": "Oba očitanja i prvi različiti redak traga.",
+          "maxPoints": 2
+        }
+      ],
+      "contract": {
+        "version": 1,
+        "station": "postaja4",
+        "path": "us2",
+        "unit": "PLC15",
+        "suite": "IoT2.1",
+        "scenario": {
+          "cleanStart": true,
+          "independentCase": true
+        },
+        "limits": {
+          "projectBytes": 2097152,
+          "outputBytes": 65536,
+          "runMs": 35000
+        }
+      }
     }
   ]
 }

@@ -2,6 +2,13 @@
 
 Sve aktivne vježbe rade se u virtualnom laboratoriju; stvarna školska oprema i fotografiranje fizičkih sklopova nisu potrebni. Školsko izdanje služi prijavi, dodjelama, predaji i ocjenjivanju simulacija. Ranije fizičke dodjele ostaju samo u povijesnoj evidenciji; ne objavljuju se nove inačice takvih zadataka.
 
+## Prva dodjela
+
+1. Instaliraj školski paket prema uputama za sustav. Za školski ZIP slijedi postupak migracije i jednokratne inicijalizacije administratora u nastavku ovog dokumenta. Prijavi se kao administrator i izradi prvi nastavnički račun.
+2. Prijavi se kao nastavnik, dodaj razred i učenika te dodijeli C1-01 u odabranom predmetu.
+3. Učeničkim računom otvori dodjelu, spremi promjenu i predaj rad. Nastavničkim računom otvori zaključanu reviziju i usporedi njezine bodove s prikazom učenika.
+4. U godišnjem pregledu provjeri 38, 38, 84 i 78 dvosata te odvojene dodjele obaju predmeta za Z1.5.
+
 ## Mjerenje u učionici
 
 Na školskoj stranici otvori **Izmjeri trajanje dvosata** (pilot.html). U uzorak ulaze C1-01, V2.1, V4.2, I6.1, URS LV03, PLC01 i Z2.2 u predmetima IoT 2 i US 2. Za svaki pokušaj odaberi dvosat i vrstu **Stvarni učenički pilot**. Upiši šifru učenika bez imena te stvarni uređaj i preglednik.
@@ -18,7 +25,7 @@ Arhiva obuhvaća 63 ranije dodjele s 50 jedinstvenih oznaka. Nastavnik i dalje m
 
 ## Školske dodjele četvrtog razreda
 
-Odaberi godišnji dvosat po oznaci. IoT 2 obuhvaća 84 simulirana dvosata u pet cjelina (15, 15, 18, 18 i 18), a US 2 obuhvaća 58 dvosata. U godišnjem pregledu IoT-a 2 otvori „Cjeline, završni projekti i izvorni zadaci IoT 2” za vezu između izvora i vježbe. U odabranoj vježbi učenik može izvesti pripadnu inačicu i izvesti tragove u Word i JSON. Na zajedničkim Z vježbama svaka putanja ima vlastitu predaju. Pokusi i bodovi vode se zasebno.
+Odaberi godišnji dvosat po oznaci. IoT 2 obuhvaća 84 simulirana dvosata u pet cjelina (15, 15, 18, 18 i 18), a US 2 obuhvaća 78 dvosata. U godišnjem pregledu IoT-a 2 otvori „Cjeline, završni projekti i izvorni zadaci IoT 2” za vezu između izvora i vježbe. U odabranoj vježbi učenik može izvesti pripadnu inačicu i izvesti tragove u Word i JSON. Na zajedničkim Z vježbama svaka putanja ima vlastitu predaju. Pokusi i bodovi vode se zasebno.
 
 Za nastavak I5.3 u I6.1 učenik najprije zaključava I5.3 s pripremljenom bazom. U I6.1 otvara „Nastavi projekt iz I5.3” i odabire „Preuzmi moju školsku predaju iz I5.3”. Prijava na drugom računalu daje pristup istoj predaji. Za samostalan početak učenik odabire „Učitaj početni primjer s dva mjerenja”. Preuzimanje otvara kopiju modela, programa API-ja, pokusa ORM-a i baze.
 

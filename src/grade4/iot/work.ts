@@ -44,6 +44,7 @@ export async function assessWork(id:WorkshopId,path:PathId,w:WorkshopWork,run:Re
   const independent=probe && n.length ? await run(id,N!.source,probe):n;
   const allPass=(g:number)=>[b,n,independent].every(rows=>rows.some(r=>r.group===g)&&rows.filter(r=>r.group===g).every(r=>r.pass));
   const first=firstEvidenceRow(a,b);
+  if (/^(U|PLC)/.test(id)) return [!!a.length && sameAnswer(w.prediction,a[0].value), allPass(1), allPass(2), changed && !!b.length && !!n.length, first>=0 && w.selected===first && sameAnswer(w.pairA,a[0].value) && sameAnswer(w.pairB,b[0].value)];
   return [!!a.length && sameAnswer(w.prediction,a[0].value),!!a.length,allPass(1),allPass(2),
     changed,!!a.length && !!b.length && !!n.length,!!a.length && !!b.length && sameAnswer(w.pairA,a[0].value)&&sameAnswer(w.pairB,b[0].value),
     first>=0 && w.selected===first];

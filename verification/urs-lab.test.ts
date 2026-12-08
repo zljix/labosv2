@@ -24,7 +24,7 @@ test('17 independent lab worksheets retain the three original tasks, Word, sourc
     const sheet = ursLabSheets[id];
     assert.equal(labForProject(project), id);
     const edition=labGuideVersion(id,project);
-    assert.equal(edition,id==='LV01'?'v8':'v9');
+    assert.equal(edition,'v10');
     assert.equal(read('/zbirke/urs-lv/'+id+'/'+labWord(id,edition)).subarray(0,2).toString(),'PK');
     const older={...project,files:{...project.files,'zbirka.json':JSON.stringify({track:'urs-lv',exercise:id,instructions:'v7'})}};
     assert.equal(labForProject(older),id);assert.equal(labWord(id,labGuideVersion(id,older)),sheet.word);

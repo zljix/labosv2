@@ -1,3 +1,4 @@
+import {hasNetworkEvidence,evidenceInstructions} from './collectionEvidence';
 import type { Project } from '../project/model';
 import { answerChoices } from '../grading/collections';
 import { responseFile, trialFile } from '../grading/snapshot';
@@ -108,7 +109,8 @@ export function StationInstructions({
           ))}
         </ol>
       </details>
-      <StationEvidence id={id} edition={mp ? 'MicroPython' : 'Arduino'} guide="v17" />
+      {hasNetworkEvidence(id)&&<p>{evidenceInstructions(id)}</p>}
+      <StationEvidence track={JSON.parse(project.files['zbirka.json']).track} id={id} edition={mp ? 'MicroPython' : 'Arduino'} guide="v17" />
     </article>
   );
 }

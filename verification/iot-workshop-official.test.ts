@@ -11,13 +11,14 @@ import registry from '../school/grader/profiles.json';
 
 for(const id of Object.keys(answers) as WorkshopId[]){
   test(id+' · službena školska rubrika ponavlja predani program i drukčiji kontrolni ulaz',async()=>{
-    const d=fresh('iot2',id);
+    const path=/^(U|PLC)/.test(id)?'us2':'iot2';
+    const d=fresh(path,id);
     const w=d.iotWork!,initial=definitions[id].initial, solution=answers[id];
     const a=await replay(id,initial,0),b=await replay(id,solution,0);
     Object.assign(w,{source:solution,prediction:a[0].value,pairA:a[0].value,pairB:b[0].value,selected:firstEvidenceRow(a,b)});
     // The server derives every row from the submitted program. Local output is immaterial.
     w.captures={A:{source:initial,rows:[]},B:{source:solution,rows:[]},N:{source:solution,rows:[]}};
-    const profile=registry.profiles.find(p=>p.taskKey==='iot2/'+id)!;
+    const profile=registry.profiles.find(p=>p.taskKey===path+'/'+id)!;
     const rubric=publishedRubric(profile),projectJson=JSON.stringify(documentOf(d,'iot2-test'));
     const result=await gradeJob({format:'labosv2-grading-job',version:2,jobId:3,attemptId:4,revision:2,
       profileId:profile.id,checkerVersion:profile.checkerVersion,target:'postaja4',taskKey:profile.taskKey,seed:'a3'.repeat(32),

@@ -150,7 +150,7 @@ export function StudentLibraryPanel({
           />
         </label>
       </section>
-      <StationEvidence guide="v14" id={lesson.exercise} edition={lesson.edition} />
+      <StationEvidence track={lesson.track} guide="v14" id={lesson.exercise} edition={lesson.edition} />
     </article>
   );
 }

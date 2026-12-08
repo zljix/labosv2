@@ -12,7 +12,7 @@ import type {SimulationFrame} from '../circuit/compile';
 import type {Project} from '../project/model';
 
 const trial: Record<LabId,string> = {
-  LV01:'Prati pokaznik D13 i poruke u konzoli. D13 je ugrađena LED na Nanu. Dodatna LED i otpornik na crtežu prikazuju isti izlaz u simulatoru. Na postaji za ovaj pokus uzmi Nano i USB kabel. Izmjeri razmak između dvaju uključenja.',
+  LV01:'Prati pokaznik D13 i poruke u konzoli. D13 je ugrađena LED na Nanu. Dodatna LED i otpornik na crtežu prikazuju isti izlaz u simulatoru. Zabilježi vremena dvaju uzastopnih uključenja D13 i izračunaj trajanje ciklusa.',
   LV02:'U prikazu zaslona pronađi poruku i broj sekundi. Za P2 prati isti kut zaslona nekoliko sekundi.',
   LV03:'U živim ulazima zadaj dvije različite temperature za LM35 i DS18B20. Usporedi očitanja u istom ciklusu.',
   LV04:'Promijeni temperaturu i vlagu svakog senzora zasebno. Pričekaj novi ciklus i usporedi dva retka ispisa.',
@@ -26,7 +26,7 @@ const trial: Record<LabId,string> = {
   LV12:'Pritisni i otpusti tipku. Prati četiri znamenke i relej do kraja ciklusa. Za P3 vrati spremljeni program P1.',
   LV13:'Promijeni zadanu temperaturu potenciometrom i očitanje DS18B20 u živim ulazima. Usporedi pragove i relej.',
   LV14:'Kreni s potenciometrom na 0 %, zatim ga povisi. Prati radni omjer i aktiviraj STOP na D2. Otpusti STOP, vrati potenciometar na 0 % pa ga povisi. Izlaz D5 ostaje isključen. Za novi pokus vrati potenciometar na nulu, odaberi „Resetiraj program” i zatim povisi vrijednost.',
-  LV15:'Pritisni START i prati četverofaznu pobudu na pokaznicima IN1–IN4. Konzola javlja kraj pomaka. Na postaji izmjeri kut osovine 28BYJ-48 i usporedi ga s predviđanjem.',
+  LV15:'Pritisni START i prati četverofaznu pobudu na pokaznicima IN1–IN4. Konzola javlja kraj pomaka. Zapiši slijed IN1–IN4 i broj polukoraka. Za model od 4096 polukoraka po okretaju izračunaj kut kao broj polukoraka × 360° / 4096.',
   LV15B:'Na A4988 prati broj impulsa, smjer i modelirani kut. Za novi pomak otpusti START pa ga ponovno pritisni.',
   LV16:'U prikazu sklopa pritisni i otpusti Start pa aktiviraj STOP. Ponovi s prekidom zaštite. U konzoli usporedi ulaze s izlazom MOTOR.'
 };
@@ -36,10 +36,8 @@ function Materials({id,project}:{id:LabId;project?:Project}) {
   return <div className="lesson-inline-actions">
     <CollectionDownload href={labAsset(id + '/' + labWord(id,labGuideVersion(id,project)))}>Učenički Word · {id}</CollectionDownload>
     {sheet.files.map(file => <CollectionDownload key={file} href={labAsset(id + '/' + file)}>
-      {id === 'LV16' ? file.includes('deklaracije') ? 'PLC deklaracije' : 'ST program za CODESYS' : 'Početni program za Arduino IDE'}
+      {id === 'LV16' ? file.includes('deklaracije') ? 'PLC deklaracije' : 'ST program za CODESYS' : 'Početni program · Arduino C++'}
     </CollectionDownload>)}
-    {id !== 'LV16' && <CollectionDownload href={labAsset('00_Upute_za_programe.md')}>Upute za programe na postaji</CollectionDownload>}
-    {id === 'LV05' && <CollectionDownload href={labAsset('AHTxx_1.2.0.zip')}>Knjižnica AHTxx za postaju</CollectionDownload>}
   </div>;
 }
 
@@ -64,7 +62,7 @@ export function UrsLabCatalog({initial, busy, open}:{initial?:LabId; busy:boolea
     <h4>{id} · {sheet.title}</h4>
     <ul>{sheet.goals.map(g=><li key={g}>{g}</li>)}</ul>
     <button className="primary" disabled={busy} onClick={() => open(id)}>Otvori vježbu i simulaciju</button>
-    <p className="lesson-small">{id === 'LV16' ? 'PLC · Structured Text · simulator u Labosu ili CODESYS na postaji' : 'Arduino Nano classic · Arduino C++'}</p>
+    <p className="lesson-small">{id === 'LV16' ? 'PLC · Structured Text · simulator u Labosu' : 'Arduino Nano classic · Arduino C++'}</p>
     <details><summary>Tri podzadatka</summary>
       <ol>{sheet.tasks.map((task,i) => <li key={i}><b>P{i + 1} · {levelNames[i]}.</b> {task}</li>)}</ol>
     </details>

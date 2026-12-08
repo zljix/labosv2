@@ -124,8 +124,7 @@ export function CourseInstructions({
           <>
             <p>
               Drugi program je postojeći lokalni model MQTT-a. Program čita pripremljene poruke. Pokreni ga, u
-              Izlazu pronađi PUBLISH, naziv teme i potvrdu OPEN pa zabilježi pokus. Na školskoj postaji isti
-              postupak izvedi s brokerom i nadzornom stranicom na portu 8081.
+              Izlazu pronađi PUBLISH, naziv teme i potvrdu OPEN pa zabilježi pokus. Usporedi oznaku poslane naredbe i njezine potvrde.
             </p>
             {mqtt ? (
               <>

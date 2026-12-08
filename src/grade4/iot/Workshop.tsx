@@ -1,3 +1,5 @@
+import {LightingHandover} from './LightingHandover';
+import {isEmbeddedTrial,embeddedTrial} from './embeddedTrials';
 import {Trace} from './TrialTrace';
 import {HandoverPanel} from './HandoverPanel';
 import {Instruments} from './Instruments';
@@ -11,6 +13,7 @@ import {definitions,workshopLesson,type WorkshopId,type Slot,type Row,type RowVi
 import {emptyWork,titles,slots,seedFor,assessWork,type Replay,type WorkshopWork} from './work';
 
 const browserReplay:Replay=async(id,source,seed)=>{
+  if(isEmbeddedTrial(id))return embeddedTrial(id,source,seed);
   if(id.startsWith('Z'))return runShared(id,source,seed);
   const [{inSandbox},{default:worker}]=await Promise.all([import('../sandbox'),import('virtual:labos-grade4-runtime')]);
   return inSandbox<Row[]>(worker,{workshop:id,source,seed},28000);
@@ -67,6 +70,7 @@ export function Workshop({id,d,change,disabled,run}:{id:WorkshopId;d:Draft;chang
         <button disabled={disabled||!w.captures.B||w.source!==w.captures.B.source} onClick={()=>record('N')}>Pokreni neovisnu provjeru</button>
       </div>
     </section>
+    {id==='U9.6' && <LightingHandover rule={w.source} disabled={disabled}/>}
     {id==='I14.3' && <HandoverPanel source={w.source} disabled={disabled} run={run}/>}
     <section className="g4-panel"><h2 id="g4-rezultat" tabIndex={-1}>Trag i usporedba</h2>
       <label>Prikaži trag<select value={view} onChange={e=>{setView(e.target.value as Slot);setPosition(0);}}>{slots.map(s=><option value={s} key={s}>{titles[s]}</option>)}</select></label>

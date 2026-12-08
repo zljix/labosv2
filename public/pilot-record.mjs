@@ -24,6 +24,7 @@ export const pilotSamples=[
  {key:'iot2/I4.3',label:'IoT 2 · I4.3 · Migracija i stari izvještaj',targets:['web-project'],plan:iot2Plan},
  {key:'iot2/I7.5',label:'IoT 2 · I7.5 · Dva klijenta i inačica zapisa',targets:['web-project'],plan:iot2Plan},
  {key:'iot2/I14.3',label:'IoT 2 · I14.3 · Primopredaja dvjema smjenama',targets:['web-project'],plan:iot2Plan},
+ {key:'us2/U8.5',label:'US 2 · U8.5 · Obnavljanje roka rasvjete',targets:['lighting'],plan:iot2Plan},
  {key:'urs-lv/LV03',label:'URS LV03 · LM35 i DS18B20, promjene P1–P3',targets:['nano']},
  {key:'plc-r4/PLC01',label:'PLC01 · Panel i ciklus',targets:['plc-lad','plc-fbd']},
 ];

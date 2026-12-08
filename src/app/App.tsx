@@ -77,7 +77,7 @@ import {createPractice,readPractice,type PracticeKey} from '../lessons/collectio
 import {P0Instructions, collectionWork, tracks, workFile, type Collection, type Track} from '../lessons/IotUsCatalog';
 import {CollectionProgram, extraProjects, ledCircuit, libraryFiles, type ExtraProject} from '../lessons/CollectionProgram';
 import courseTitles from '../lessons/iotUsTitles.json';
-import {collectionAsset,CollectionMaterials,type ExerciseId} from '../lessons/CollectionMaterials';
+import {AssignedCollectionGuide,collectionAsset,CollectionMaterials,type ExerciseId} from '../lessons/CollectionMaterials';
 import {TemperatureWork, programUrl, type RunnableId} from '../lessons/IotUsPilot';
 import UrsPanel from '../lessons/UrsPanel';
 import {emptyReviewSession,type ReviewSession} from '../lessons/classReview';
@@ -1146,6 +1146,7 @@ export default function App() {
             circuit={()=>{setExpandedCircuit(false);setLabTab('circuit');setMobileTab('lab');}}
             compile={()=>openDialog('arduino')} edit={editCollectionProgram} catalog={()=>openDialog('lessons')}
             change={(label,files)=>ws.change(label,next=>{if(next.id===p.id)Object.assign(next.files,files);})}/>}
+          <AssignedCollectionGuide.Provider value={course && course.key===course.set+'/'+course.lessonId ? course.guideVersion : undefined}>
           {station && <StationInstructions project={p} open={openHttp} edit={()=>editCollectionProgram(p.language==='micropython'?'ucenik.py':'ucenik.h')} catalog={()=>openDialog('lessons')} save={files=>ws.change('Tumačenje pokusa',doc=>{if(doc.id===p.id)Object.assign(doc.files,files);})}/>}
           {mqttCourse && <MqttInstructions project={p} open={openHttp} edit={()=>editCollectionProgram(p.entryFile)} catalog={()=>openDialog('lessons')} switchMode={switchNetworkMode} save={files=>ws.change('Tumačenje MQTT pokusa',doc=>{if(doc.id===p.id)Object.assign(doc.files,files);})}/>}
           {advanced && !mqttCourse && <CourseInstructions id={networkExercise} project={p} open={openHttp} edit={()=>editCollectionProgram(p.entryFile)} catalog={()=>openDialog('lessons')}
@@ -1174,9 +1175,10 @@ export default function App() {
           {course && !annual && <article className="lesson-content"><h2>{course.lessonId} · {course.variantTitle}</h2>
             <p>Školska dodjela · {p.language==='micropython'?'MicroPython':'Arduino/C++'}. Sve pokuse izvodi u simulatoru. Uredi Word, a u izborniku Moj rad priloži ga pri zaključavanju.</p>
             {!practice&&<button onClick={()=>void selectPractice({track:course.set,exercise:course.lessonId,edition:p.language==='micropython'?'MicroPython':'Arduino'})}>Otvori zasebnu simulaciju ove vježbe</button>}
-            <CollectionMaterials key={course.key+p.language} id={course.lessonId as ExerciseId} edition={p.language==='micropython'?'MicroPython':'Arduino'} pilot={false} usPreparation={course.set==='us'&&course.lessonId==='V3.7'}/>
-            <StationSources key={p.id} project={p} replace={(name,code)=>{runtime.stop();ws.change('Učitan izvor sa školske postaje',next=>{if(next.id===p.id)next.files[name]=code;});}}/>
+            <CollectionMaterials key={course.key+p.language} id={course.lessonId as ExerciseId} edition={p.language==='micropython'?'MicroPython':'Arduino'} track={course.set==='us'?'us':'iot'}/>
+            <StationSources key={p.id} project={p} replace={(name,code)=>{runtime.stop();ws.change('Učitan izvorni kod',next=>{if(next.id===p.id)next.files[name]=code;});}}/>
             <LocalEvidence project={p}/></article>}
+          </AssignedCollectionGuide.Provider>
           {!standaloneKey && !lab && !course && !practice && !collection && !p.files[URS_WORK] && <LessonPanel project={p}
             change={work=>ws.change("Odgovori vježbe",n=>{n.files[WORK_FILE]=JSON.stringify(work,null,2);})}
             busy={lessonCheck.busy} progress={lessonCheck.progress} run={()=>{runtime.stop();void lessonCheck.run();}} cancel={lessonCheck.cancel}

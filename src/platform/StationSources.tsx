@@ -11,8 +11,8 @@ export function StationSources({project,replace}:{project:Project;replace:(path:
     return parts.map(part=>part.replace(/^p(?=\d)/,'')).join('/').replace(/\.txt$/,'.'+ext);
   }
   const extension=original(selected).split('.').pop();
-  return <details><summary>Unesi svoj program sa školske postaje</summary>
-    <p>Odaberi koju datoteku u pokušaju zamjenjuješ. Zatim učitaj svoju spremljenu datoteku iz Thonnyja ili Arduino IDE-a. Za biblioteku i višedatotečne zadatke ponovi za svaki izmijenjeni izvor.</p>
+  return <details><summary>{station.length?'Uvezi izvor u arhivirani projekt':'Uvezi izmijenjeni program u simulator'}</summary>
+    <p>Odaberi koju datoteku u pokušaju zamjenjuješ. Zatim učitaj svoju spremljenu datoteku s izvornim kodom. Za biblioteku i višedatotečne zadatke ponovi za svaki izmijenjeni izvor.</p>
     <label>Datoteka u pokušaju <select value={selected} onChange={e=>setSelected(e.target.value)}>{files.map(name=><option key={name} value={name}>{original(name)}</option>)}</select></label>
     <label>Učitaj izmijenjeni izvor <input type="file" accept={'.'+extension} onChange={async e=>{
       const file=e.target.files?.[0];e.target.value='';if(!file)return;

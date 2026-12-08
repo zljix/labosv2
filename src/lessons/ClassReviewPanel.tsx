@@ -1,3 +1,4 @@
+import {AnnualReview} from '../putanje/AnnualReview';
 import SchoolClassReview from '../platform/SchoolClassReview';
 import {useState} from 'react';
 import type {Project} from '../project/model';
@@ -45,7 +46,7 @@ export default function ClassReviewPanel({session,change,busy,setBusy,current,op
  function update(fn:()=>ReviewSession){try{change(fn());setMessage('');}catch(e){setMessage((e as Error).message);}}
  const downloadReport=()=>{try{download('URS_evidencija_razreda.json',exportReviewReport(session,APP_VERSION),'application/json');change({...session,dirty:false});setMessage('Evidencija je pripremljena za preuzimanje. Sačuvaj JSON i izvorne predaje za nastavak pregleda.');}catch(e){setMessage((e as Error).message);}};
  return <section className="class-review" aria-label="Pregled URS predaja razreda">
-  <SchoolClassReview open={open}/><details className="school-local-review"><summary>Lokalni uvoz i ručna evidencija predaja</summary><p className="review-intro">Učitaj URS ZIP-ove ili JSON projekte i pregledaj odgovore, opažanja i sklopove. Evidencija ostaje u ovoj otvorenoj aplikaciji. Za nastavak preuzmi JSON evidencije, zatim pri novom otvaranju ponovno učitaj evidenciju i izvorne predaje.</p>
+  <SchoolClassReview open={open}/><AnnualReview/><details className="school-local-review"><summary>Lokalni uvoz i ručna evidencija predaja</summary><p className="review-intro">Učitaj URS ZIP-ove ili JSON projekte i pregledaj odgovore, opažanja i sklopove. Evidencija ostaje u ovoj otvorenoj aplikaciji. Za nastavak preuzmi JSON evidencije, zatim pri novom otvaranju ponovno učitaj evidenciju i izvorne predaje.</p>
   <p className="lesson-small">Učitavanje provjerava format, popunjenost i podudaranje sadržaja. Nastavnički status upisuješ nakon vlastitog pregleda i pokusa. Hash i uvezeni zapis ne potvrđuju ispravnost programa ili autorstvo. Početne V1–V5 pregledavaju se pojedinačno.</p>
   <fieldset disabled={busy} className="review-imports"><legend>1 · Učitaj radove</legend>
    <label>Predaje ZIP / JSON · do 30 odjednom<input type="file" multiple accept=".zip,.json,application/zip,application/json" onChange={e=>{const files=Array.from(e.currentTarget.files??[]);e.currentTarget.value='';void addFiles(files);}}/></label>

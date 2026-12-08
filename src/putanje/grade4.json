@@ -1008,6 +1008,582 @@
     "proof": "Slijed triju komada, prekida i povratka uz praćenje brojila i stanja."
   },
   {
+    "id": "Z1.5",
+    "iot2": 5,
+    "us2": 27,
+    "first": "Z1",
+    "second": "Z1",
+    "outcomes": "K2",
+    "kind": "simulator",
+    "title": "Jedna gesta, jedna naredba",
+    "task": "Pokreni neprekinuti pritisak kroz četiri uzorka, zatim povuci izvan zone i otpusti. Prebroji naredbe početnog programa koji reagira na svaki uzorak u zoni. Dovrši pravilo za jednu naredbu tek nakon otpuštanja unutar iste tipke. Ponovi držanje, povlačenje i dva odvojena kratka dodira.",
+    "proof": "Uz iste geste usporedi broj nenamjernih promjena releja i označi trenutak valjane naredbe."
+  },
+  {
+    "id": "Z2.4",
+    "iot2": 9,
+    "us2": 31,
+    "first": "Z2",
+    "second": "Z2",
+    "outcomes": "K2, K3",
+    "kind": "simulator",
+    "title": "Čiji sat pomiče vrh na grafu?",
+    "task": "Prikaži oba niza s izvornim oznakama. Iz zajedničkog impulsa izmjeri stalni pomak sata drugog čvora i predvidi redoslijed dvaju vrhova. U prikaz ugradi korekciju vremena drugog čvora. Ponovi isti događaj te na sljedećem zajedničkom impulsu provjeri poravnanje.",
+    "proof": "Predaj pomak u sekundama i dva para vremena koji dokazuju ispravan slijed temperaturnih vrhova."
+  },
+  {
+    "id": "Z2.5",
+    "iot2": 10,
+    "us2": 32,
+    "first": "Z2",
+    "second": "Z2",
+    "outcomes": "K2, K3",
+    "kind": "simulator",
+    "title": "Koliko je dugo bilo prevruće?",
+    "task": "Učitaj 20, 32, 20 i 20 °C pri 0, 2, 8 i 10 s. Sučelje broji uzorke iznad 30 °C. Predvidi koliki udio vremena predstavlja taj podatak. Prebaci izračun na trajanje vremenskih intervala. Zasjeni razdoblje iznad praga pa testiraj i niz s jednakim razmacima.",
+    "proof": "Usporedi 1 od 4 uzorka (25 %) sa 6 od 10 s (60 %) i navedi pretpostavku između dvaju očitanja."
+  },
+  {
+    "id": "Z3.3",
+    "iot2": 13,
+    "us2": 35,
+    "first": "Z3",
+    "second": "Z3",
+    "outcomes": "K2, K4",
+    "kind": "simulator",
+    "title": "Koliko pogrešnih uključenja prihvaćamo?",
+    "task": "Pusti označeni niz s jasnim i dvojbenim prijepisima. Uz početna pravila koja razlikuju nepoznatu naredbu i nisku pouzdanost te prag 0,60 prebroji pogrešno izvršene naredbe i dobre naredbe vraćene na ponavljanje. Zadrži ista pravila za poznatu i nepoznatu naredbu te promijeni samo prag na 0,80. Ponovi isti i drugi označeni niz, uključujući uzorak s pouzdanošću točno 0,80.",
+    "proof": "Uz oba praga predaj oba broja pogrešaka i redak koji objašnjava cijenu strožeg praga."
+  },
+  {
+    "id": "Z3.4",
+    "iot2": 14,
+    "us2": 36,
+    "first": "Z3",
+    "second": "Z3",
+    "outcomes": "K2, K4",
+    "kind": "simulator",
+    "title": "Smije li sučelje reći da svjetlo gori?",
+    "task": "Pokreni sva tri odziva. Početno sučelje odmah potvrđuje izvršenje. Označi kada se poruka i opaženo svjetlo razilaze. Promijeni pravilo poruke. Prikaži primitak odmah, izvršenje nakon potvrde stanja, a nakon 2 s bez potvrde dojavi istek. Ponovi ista tri odziva.",
+    "proof": "Predaj vrijeme poruke i odziva za sva tri slučaja te broj pogrešnih potvrda u A i B."
+  },
+  {
+    "id": "Z3.5",
+    "iot2": 15,
+    "us2": 37,
+    "first": "Z3",
+    "second": "Z3",
+    "outcomes": "K2, K4",
+    "kind": "simulator",
+    "title": "Koji krug rasvjete treba uključiti?",
+    "task": "Dopuni rječnik naredbi za dvije zone. Ispitaj potpunu i nepotpunu naredbu, pojašnjenje i odustajanje.",
+    "proof": "Rječnik, prijepisi, odgovor sustava i stanja obaju izlaza prije i poslije odluke."
+  },
+  {
+    "id": "Z4.3",
+    "iot2": 18,
+    "us2": 40,
+    "first": "Z4",
+    "second": "Z4",
+    "outcomes": "C1, C2, C3",
+    "kind": "simulator",
+    "title": "Koja veza isporuči cijelu rutu s 40 mJ?",
+    "task": "Pošalji četiri poruke Wi-Fi vezom. Zabilježi potrošnju svih pokušaja, broj uspjeha i energiju po uspješno dostavljenoj poruci. Odaberi između BLE-a i NB-IoT-a tako da isporučiš sva četiri paketa unutar 40 mJ. Zadrži rutu, veličinu poruke i dostupnost mreže.",
+    "proof": "Usporedi Wi-Fi (3/4, 72 mJ) s odabranim profilom i provjeri vrijedi li odluka na novoj ruti."
+  },
+  {
+    "id": "Z5.5",
+    "iot2": 23,
+    "us2": 45,
+    "first": "Z5",
+    "second": "Z5",
+    "outcomes": "C2, C3",
+    "kind": "simulator",
+    "title": "Jedan uzorak poslan dvaput",
+    "task": "Pošalji dva različita uzorka i izgubi potvrdu prvog. Ponovi slanje prvog s istom oznakom. Usporedi broj pokušaja i broj pohranjenih redaka. U simuliranoj usluzi uvedi prepoznavanje para čvor i oznaka uzorka. Ponovi isti slijed te pošalji novu oznaku s jednakom vrijednošću.",
+    "proof": "Predaj vezu između oznaka i ID-ova te razliku broja redaka prije i poslije obrade ponavljanja."
+  },
+  {
+    "id": "Z5.6",
+    "iot2": 24,
+    "us2": 46,
+    "first": "Z5",
+    "second": "Z5",
+    "outcomes": "C2, C3",
+    "kind": "simulator",
+    "title": "Kada drugi preglednik mora osvježiti prikaz?",
+    "task": "Otvori oba klijenta, promijeni podatak u usluzi i dva puta učitaj isti resurs običnim dohvatom. Prati prikaz, inačicu i tijelo odgovora. Programiraj uvjetni dohvat pomoću zaglavlja If-None-Match. Ponovi slijed s istom početnom kopijom u svakom klijentu.",
+    "proof": "Uz odgovore upiši koja je inačica vidljiva na svakom zaslonu i koliko je puta preuzeto tijelo poruke."
+  },
+  {
+    "id": "Z6.5",
+    "iot2": 29,
+    "us2": 51,
+    "first": "Z6",
+    "second": "Z6",
+    "outcomes": "K3, C3",
+    "kind": "simulator",
+    "title": "Kojoj skupini referentnih očitanja vjerovati?",
+    "task": "Odredi reference aritmetičkom sredinom nizova 1010, 1000, 1900 i 3010, 3000, 3020. Za kontrolni kod 2000 usporedi očitanje s referentnih 50 %. Promijeni samo procjenu referenci na medijan, središnji član svakoga od dvaju poredanih nizova. Ponovi račun i proslijedi rezultat u virtualni preglednik.",
+    "proof": "Priloži obje pogreške u postotnim bodovima i označi očitanje s najvećim utjecajem na sredinu."
+  },
+  {
+    "id": "Z6.6",
+    "iot2": 30,
+    "us2": 52,
+    "first": "Z6",
+    "second": "Z6",
+    "outcomes": "C2, C3",
+    "kind": "simulator",
+    "title": "Smije li zakašnjeli paket poništiti svježi prikaz?",
+    "task": "Isporuči noviji pa stariji uzorak istog čvora. Isti niz ponovi uz odabir zapisa prema vremenu mjerenja.",
+    "proof": "Označeni prvi razlaz, identifikatori i vremena mjerenja i dostave, lokalni alarm i povijest."
+  },
+  {
+    "id": "I2.4",
+    "iot2": 36,
+    "us2": 0,
+    "first": "I2",
+    "second": "I2",
+    "outcomes": "O1, O2",
+    "kind": "simulator",
+    "title": "Kako zamijeniti čvor s postojećom poviješću?",
+    "task": "Pokušaj ukloniti P1 koji ima tri očitanja. Predvidi učinak veze koja zabranjuje brisanje roditelja s povezanim recima i provjeri je li brisanje odbijeno. Dodaj i mapiraj svojstvo aktivan. Povuci P1 iz uporabe promjenom svojstva, zatim zadaj upit za aktivne uređaje i za staru povijest.",
+    "proof": "Predaj shemu i par rezultata koji pokazuju razliku između uklanjanja uređaja i njegova povlačenja iz uporabe."
+  },
+  {
+    "id": "I3.5",
+    "iot2": 41,
+    "us2": 0,
+    "first": "I3",
+    "second": "I3",
+    "outcomes": "O3",
+    "kind": "simulator",
+    "title": "Zašto druga stranica popisa preskoči mjerenje?",
+    "task": "Dohvati dvije stranice koristeći samo vrijeme posljednjeg retka. Usporedi njihove ID-ove s neprekinutim popisom istog uređaja. Dovrši poredak i nastavak upita po paru vrijeme i ID. Ponovi obilazak svih stranica i otvori još jednu nakon zadnjeg retka.",
+    "proof": "Priloži popis preskočenih i dvostrukih ID-ova u A i B te ključ s kojega započinje druga stranica."
+  },
+  {
+    "id": "I4.3",
+    "iot2": 44,
+    "us2": 0,
+    "first": "I4",
+    "second": "I4",
+    "outcomes": "O1, O3, O4",
+    "kind": "simulator",
+    "title": "Preživljava li izvještaj dodavanje zone?",
+    "task": "Spremi ID-ove starog vremenskog upita. Dodaj svojstvo zona s početnom vrijednošću „nepoznato”, primijeni migraciju u kopiji i pokreni oba izvještaja. U migraciju dodaj popunjavanje zone iz zadane tablice uređaja. Ponovi na istoj početnoj kopiji. Nepopisani uređaj zadržava „nepoznato”.",
+    "proof": "Predaj rezultate obaju upita i kontrolni uređaj. Poveži promjenu objektnog svojstva s promjenom relacijske sheme."
+  },
+  {
+    "id": "I5.4",
+    "iot2": 48,
+    "us2": 0,
+    "first": "I5",
+    "second": "I5",
+    "outcomes": "O3, O5",
+    "kind": "simulator",
+    "title": "Jedna korekcija mora obuhvatiti dva objekta",
+    "task": "Ispravi oba zapisa u odvojenim pozivima spremanja. Izazovi prekid nakon prvoga i iz nove sesije očitaj oba retka. Obuhvati oba spremanja jednom transakcijom. Ponovi prekid iz iste početne baze, zatim izvedi ispravan prolaz do kraja.",
+    "proof": "Predaj oba para vrijednosti poslije prekida i poslije urednog završetka uz iste ID-ove."
+  },
+  {
+    "id": "I6.3",
+    "iot2": 51,
+    "us2": 0,
+    "first": "I6",
+    "second": "I6",
+    "outcomes": "A1, A2",
+    "kind": "simulator",
+    "title": "Odgovara li pravi virtualni poslužitelj?",
+    "task": "Pošalji valjani JSON iz klijenta koji je pogrešno usmjeren na pokusnu uslugu. Pretraži oba dnevnika prema oznaci uzorka. Zabilježi okruženje i pripadni ID te objasni zašto status 201 nije dovoljan. Promijeni samo odredište klijenta na radnu uslugu. Ponovi valjani paket pa provjeri odgovor na nevaljan JSON i stanje obiju baza.",
+    "proof": "Priloži odredište, status, oznaku okruženja i promjenu broja redaka za oba slanja."
+  },
+  {
+    "id": "I7.5",
+    "iot2": 56,
+    "us2": 0,
+    "first": "I7",
+    "second": "I7",
+    "outcomes": "A1, A4",
+    "kind": "simulator",
+    "title": "Dva klijenta uređuju isti zapis",
+    "task": "Oba klijenta pročitaju zapis. Ažuriraj ga iz prvog pa pošalji stariju izmjenu iz drugog. Prikaži koji je podatak prepisan. Dodaj provjeru inačice pri PUT-u. Ponovi redoslijed, osvježi drugi klijent i tek tada ponovi njegovu izmjenu.",
+    "proof": "Usporedi konačne vrijednosti, inačice i odgovor na prvi pokušaj drugog klijenta."
+  },
+  {
+    "id": "I8.5",
+    "iot2": 61,
+    "us2": 0,
+    "first": "I8",
+    "second": "I8",
+    "outcomes": "A2, A3",
+    "kind": "simulator",
+    "title": "Otkriva li moj ispitni skup neispravnu uslugu?",
+    "task": "Ispitaj samo srednju vrijednost i HTTP status. Zabilježi koje inačice takva provjera proglašava ispravnima. Dodaj dva neovisna uvjeta, jedan za uključivu granicu i jedan za tip vrijednosti u primljenom JSON-u. Pokreni sva tri servisa nad jednakim početnim bazama.",
+    "proof": "Predaj matricu test × inačica i identificiraj test koji prvi razdvaja svaki neispravan servis od ispravnog."
+  },
+  {
+    "id": "I9.4",
+    "iot2": 65,
+    "us2": 0,
+    "first": "I9",
+    "second": "I9",
+    "outcomes": "A1, A2, A4",
+    "kind": "simulator",
+    "title": "Jedna ruta za tlak iz dvaju tipova senzora",
+    "task": "Pošalji 100000 Pa i 1000 hPa. Uz početni program koji samo prepisuje broj, usporedi očitanja ta dva čvora te odgovor stare temperaturne rute. Implementiraj pretvorbu u hPa prije pohrane. Ponovi ista dva uzorka i pošalji nedopuštenu jedinicu prema istoj ruti.",
+    "proof": "Priloži dvije izvorne poruke, dvije jednake kanonske vrijednosti i status za neprihvatljivu jedinicu."
+  },
+  {
+    "id": "I9.5",
+    "iot2": 66,
+    "us2": 0,
+    "first": "I9",
+    "second": "I9",
+    "outcomes": "A3, A4",
+    "kind": "simulator",
+    "title": "Mogu li stari i novi preglednik dobiti svoj ugovor?",
+    "task": "Na jedinoj ruti zamijeni broj objektom i pokreni oba gotova klijenta nad istim zapisom. Pronađi koji gubi prikaz i na kojem polju. Očuvaj izlaz starog ugovora i dodaj izričito odabranu novu inačicu. Pokreni oba klijenta na poznatom i skrivenom zapisu.",
+    "proof": "Predaj četiri rezultata provjere za dva klijenta i dva zapisa, s opisom jedne promjene koja bi prekinula stari ugovor."
+  },
+  {
+    "id": "I10.3",
+    "iot2": 69,
+    "us2": 0,
+    "first": "I10",
+    "second": "I10",
+    "outcomes": "B1",
+    "kind": "simulator",
+    "title": "Može li izdana potvrda nadživjeti prekid usluge?",
+    "task": "U predlošku se ID potvrđuje prije dovršetka upisa. Prekini uslugu odmah nakon potvrde i provjeri može li drugi klijent dohvatiti navodno spremljeni zapis. Premjesti potvrdu iza dovršenoga ORM spremanja. Ponovi prekid odmah nakon potvrde i ispitaj i prekid prije dovršetka spremanja.",
+    "proof": "Predaj redoslijed upisa i odgovora te broj potvrđenih, a nedostupnih ID-ova u A i B."
+  },
+  {
+    "id": "I11.4",
+    "iot2": 73,
+    "us2": 0,
+    "first": "I11",
+    "second": "I11",
+    "outcomes": "B2, B3",
+    "kind": "simulator",
+    "title": "Jedan trenutak mjerenja na dvama satovima",
+    "task": "Pošalji datum i vrijeme bez oznake vremenske zone. Neka oba klijenta protumače tekst kao svoje lokalno vrijeme. Usporedi rekonstruirane trenutke. Uredi izlazni DTO tako da prenosi UTC s oznakom Z. Ponovi isti dohvat za jedan zapis i popis, uključujući mjerenje blizu ponoći.",
+    "proof": "Predaj par lokalnih prikaza i njihov zajednički UTC trenutak te razliku pogreške u A i B."
+  },
+  {
+    "id": "I12.4",
+    "iot2": 77,
+    "us2": 0,
+    "first": "I12",
+    "second": "I12",
+    "outcomes": "B1, B3",
+    "kind": "simulator",
+    "title": "Kako ponoviti jučerašnji izvještaj nakon kasnog upisa?",
+    "task": "Izvezi popis ID-ova za jedan čvor i interval. Dodaj zakašnjeli redak u taj interval, ponovno pokreni virtualnu uslugu i ponovi isti vremenski filtar. U modelu se redci samo dodaju i svaki novi dobiva veći ID. Uz izvještaj spremi i tadašnji najveći ID. Uvjet dodaj vremenskom filtru. Usporedi sa svježim izvještajem koji obuhvaća i naknadni redak.",
+    "proof": "Priloži tri popisa ID-ova i objasni zašto isti vremenski interval dopušta dva ispravna odgovora."
+  },
+  {
+    "id": "I13.4",
+    "iot2": 81,
+    "us2": 0,
+    "first": "I13",
+    "second": "I13",
+    "outcomes": "B2, B4",
+    "kind": "simulator",
+    "title": "Koja je stavka serije stvarno spremljena?",
+    "task": "Pošalji redom valjani, nevaljani i valjani uzorak. Početna obrada staje pri srednjem. Usporedi popis rezultata s tablicom. Implementiraj provjeru i mapiranje svake stavke zasebno. Ponovi isti paket, zatim zamijeni mjesta dvjema stavkama.",
+    "proof": "Predaj tablicu indeks–rezultat–ID i broj redaka za oba poretka. Dokaži što se dogodilo nakon prve pogreške."
+  },
+  {
+    "id": "I14.3",
+    "iot2": 84,
+    "us2": 0,
+    "first": "I14",
+    "second": "I14",
+    "outcomes": "B1, B2, B3, B4",
+    "kind": "simulator",
+    "title": "Može li druga smjena samostalno preuzeti plastenik?",
+    "task": "Izvezi samo programski izvor. U čistoj sesiji pokušaj ponoviti prihvat dvaju čvorova. Zabilježi gdje nedostaje shema, početni podatak ili korak provjere. Isporuči inačicu sheme, početni skup, program i izvršiv slijed zahtjeva. U novoj sesiji obradi i dodatni nepoznati ulaz pa ponovi dohvat iz DTO-a.",
+    "proof": "Predaj paket i usporedbu izvršenja u dvije sesije prema čvoru, vremenu, jedinici i vrijednosti. ID-ove prati iz vraćenih odgovora."
+  },
+  {
+    "id": "PLC12",
+    "iot2": 0,
+    "us2": 19,
+    "first": "PLC",
+    "second": "PLC",
+    "outcomes": "L1, L3",
+    "kind": "plc",
+    "title": "Koji impuls PLC uopće vidi?",
+    "task": "Pomakni impuls trajanja 40 ms u odnosu na očitanja svakih 100 ms. Na istoj vremenskoj osi označi ulaz detektora i procesnu sliku.",
+    "proof": "Usporedi očitanja u 100. ms za A, B i impuls čiji rub pada točno na uzorkovanje."
+  },
+  {
+    "id": "U5.4",
+    "iot2": 0,
+    "us2": 57,
+    "first": "U5",
+    "second": "U5",
+    "outcomes": "S2, S4",
+    "kind": "simulator",
+    "title": "Kojemu se poslužitelju smije vjerovati?",
+    "task": "Na virtualnoj bravi usporedi ista dva zahtjeva kada se razlikuje samo ime usluge. Odvojeno ispitaj vrijeme valjanosti, korijen i ovlast čitatelja.",
+    "proof": "Prva odluka koja se razlikuje, stanje brave te odvojeni ishodi provjere identiteta i ovlasti."
+  },
+  {
+    "id": "U8.6",
+    "iot2": 0,
+    "us2": 71,
+    "first": "U8",
+    "second": "U8",
+    "outcomes": "A1, A2",
+    "kind": "simulator",
+    "title": "Zašto rasvjeta bljesne pri dvjema istodobnim promjenama?",
+    "task": "Postavi odlazak i smračenje u isti trenutak. Promijeni redoslijed i provjeri što se događa kada regulator obrađuje obje promjene u jednom ciklusu.",
+    "proof": "Broj prijelaza i prvi suvišan prijelaz u A, oba poretka u B te vremenski razmaknuta kontrola."
+  },
+  {
+    "id": "U1.3",
+    "iot2": 0,
+    "us2": 3,
+    "first": "U1",
+    "second": "U1",
+    "outcomes": "M1, M4",
+    "kind": "simulator",
+    "title": "Zašto dva pretvornika drukčije očitaju isti napon?",
+    "task": "Dva 12-bitna pretvornika mjere isti signal uz reference 3,3 i 5 V. Predvidi broj odstupanja i ispitaj pravilo „Zajednička referenca 3,3 V”. Na istim ulazima ispitaj pravilo „Referenca svakog kanala”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Pogreška oba kanala u milivoltima."
+  },
+  {
+    "id": "U1.4",
+    "iot2": 0,
+    "us2": 4,
+    "first": "U1",
+    "second": "U1",
+    "outcomes": "M1, M4",
+    "kind": "simulator",
+    "title": "Može li pogon postupno dosegnuti puni izlaz?",
+    "task": "Pogon prima naredbu 0–255–0. Očitaj izlaz nakon svakog takta. Predvidi broj odstupanja i ispitaj pravilo „Trenutačni skok”. Na istim ulazima ispitaj pravilo „Korak do 32”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Izlaz pri porastu i obratu."
+  },
+  {
+    "id": "U2.3",
+    "iot2": 0,
+    "us2": 7,
+    "first": "U2",
+    "second": "U2",
+    "outcomes": "M2, M3",
+    "kind": "simulator",
+    "title": "Hoće li dugi pritisak proizvesti i kratku naredbu?",
+    "task": "Tipka upravlja dvjema naredbama. Pritisak od najmanje 600 ms je dug. Predvidi broj odstupanja i ispitaj pravilo „Kratka naredba odmah”. Na istim ulazima ispitaj pravilo „Jedna odluka na otpuštanju”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Naredbe na obje granice i tijekom držanja."
+  },
+  {
+    "id": "U3.3",
+    "iot2": 0,
+    "us2": 10,
+    "first": "U3",
+    "second": "U3",
+    "outcomes": "M2, M4",
+    "kind": "simulator",
+    "title": "Znači li pomak serva da su vrata otvorena?",
+    "task": "Servo dobiva 90°. Kontakt zasebno javlja da su se vrata otvorila. Predvidi broj odstupanja i ispitaj pravilo „Potvrda iz naredbe”. Na istim ulazima ispitaj pravilo „Kontakt i rok od 500 ms”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Naredba, kontakt i poruka pri zastoju."
+  },
+  {
+    "id": "U3.4",
+    "iot2": 0,
+    "us2": 11,
+    "first": "U3",
+    "second": "U3",
+    "outcomes": "M2, M3",
+    "kind": "simulator",
+    "title": "Produžuje li kartica na čitaču dozvolu unedogled?",
+    "task": "Čitač kartice daje dozvolu na 800 ms. Kartica može ostati uz čitač. Predvidi broj odstupanja i ispitaj pravilo „Obnovi pri svakom čitanju”. Na istim ulazima ispitaj pravilo „Obnovi nakon novog dolaska”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Istek dozvole i drugi dolazak."
+  },
+  {
+    "id": "U5.3",
+    "iot2": 0,
+    "us2": 56,
+    "first": "U5",
+    "second": "U5",
+    "outcomes": "S1, S3, S4",
+    "kind": "simulator",
+    "title": "Privremeno dopuštenje za rad u zadanoj smjeni",
+    "task": "Upravljač vrata odobrava operateru pristup od 08:00 do 16:00. Predvidi broj odstupanja i ispitaj pravilo „Stalna uloga”. Na istim ulazima ispitaj pravilo „Uloga u smjeni”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Odluke prije, na početku i na kraju smjene."
+  },
+  {
+    "id": "U6.4",
+    "iot2": 0,
+    "us2": 61,
+    "first": "U6",
+    "second": "U6",
+    "outcomes": "S1, S4, S5",
+    "kind": "simulator",
+    "title": "Je li politika postala prestroga?",
+    "task": "Upravitelj i čitatelj smiju čitati na potvrđenoj vezi. Samo upravitelj smije uključiti izlaz. Predvidi broj odstupanja i ispitaj pravilo „Odbij svako upravljanje”. Na istim ulazima ispitaj pravilo „Provjeri vezu i ulogu”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Dopuštene i odbijene radnje."
+  },
+  {
+    "id": "U6.5",
+    "iot2": 0,
+    "us2": 62,
+    "first": "U6",
+    "second": "U6",
+    "outcomes": "S3, S5",
+    "kind": "simulator",
+    "title": "Može li se odluka dokazati iz dnevnika?",
+    "task": "Dva zahtjeva za uključenje imaju istu vremensku oznaku. Čitatelju se upravljanje odbija. Predvidi broj odstupanja i ispitaj pravilo „Samo vrijeme”. Na istim ulazima ispitaj pravilo „ID, razlog i promjena stanja”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Trag zahtjeva pri zamjeni redoslijeda."
+  },
+  {
+    "id": "U7.2",
+    "iot2": 0,
+    "us2": 64,
+    "first": "U7",
+    "second": "U7",
+    "outcomes": "A1, A4",
+    "kind": "simulator",
+    "title": "Gdje smjestiti senzor za radnu plohu?",
+    "task": "Regulator treba osvjetljenje radne plohe. Model kraj prozora dodaje 120 lx. Predvidi broj odstupanja i ispitaj pravilo „Uz prozor”. Na istim ulazima ispitaj pravilo „Uz radnu plohu”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Odstupanje za tri osvjetljenja."
+  },
+  {
+    "id": "U7.3",
+    "iot2": 0,
+    "us2": 65,
+    "first": "U7",
+    "second": "U7",
+    "outcomes": "A1, A4",
+    "kind": "simulator",
+    "title": "Možemo li dokazati traženo vrijeme odziva?",
+    "task": "Senzor u hodniku otkriva dolazak na prvom uzorku nakon ulaska. Rok je 100 ms. Predvidi broj odstupanja i ispitaj pravilo „Uzorkovanje 500 ms”. Na istim ulazima ispitaj pravilo „Uzorkovanje 100 ms”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Najveće kašnjenje nakon pomaka vremena dolaska."
+  },
+  {
+    "id": "U8.4",
+    "iot2": 0,
+    "us2": 69,
+    "first": "U8",
+    "second": "U8",
+    "outcomes": "A1, A2",
+    "kind": "simulator",
+    "title": "Kad svjetiljka obasja vlastiti senzor",
+    "task": "Svjetiljka u modelu dodaje senzoru 180 lx. Relej se uključuje ispod 200 lx. Predvidi broj odstupanja i ispitaj pravilo „Izloženi senzor”. Na istim ulazima ispitaj pravilo „Zaklonjen senzor”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Izlaz u tami i nakon porasta danjeg svjetla."
+  },
+  {
+    "id": "U8.5",
+    "iot2": 0,
+    "us2": 70,
+    "first": "U8",
+    "second": "U8",
+    "outcomes": "A2",
+    "kind": "simulator",
+    "title": "Ostaje li osoba prisutna nakon drugog pokreta?",
+    "task": "Detektor pokreta drži svjetlo još 1000 ms od valjanog impulsa. Predvidi broj odstupanja i ispitaj pravilo „Rok od prvog impulsa”. Na istim ulazima ispitaj pravilo „Rok od posljednjeg impulsa”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Izlaz pri obnovi i točno na isteku."
+  },
+  {
+    "id": "U8.7",
+    "iot2": 0,
+    "us2": 72,
+    "first": "U8",
+    "second": "U8",
+    "outcomes": "A1, A2",
+    "kind": "simulator",
+    "title": "Tko upravlja kada istekne ručno preuzimanje?",
+    "task": "Ručna naredba pali svjetlo do isteka. Tada automatika ponovno očitava prisutnost i osvjetljenje. Predvidi broj odstupanja i ispitaj pravilo „Zadrži ručni izlaz”. Na istim ulazima ispitaj pravilo „Ponovno izračunaj AUTO”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Prvi automatski izlaz za zauzet i prazan prostor."
+  },
+  {
+    "id": "U9.4",
+    "iot2": 0,
+    "us2": 76,
+    "first": "U9",
+    "second": "U9",
+    "outcomes": "A2, A3",
+    "kind": "simulator",
+    "title": "Koliko energije košta odgođeno gašenje?",
+    "task": "Uspoređuješ zasebne posjete prostoru sa svjetiljkom snage 36 W. Uključuje se pri dolasku. Predvidi broj odstupanja i ispitaj pravilo „Odgoda 60 s”. Na istim ulazima ispitaj pravilo „Odgoda 10 s”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Energija i sekunde boravka bez svjetla."
+  },
+  {
+    "id": "U9.5",
+    "iot2": 0,
+    "us2": 77,
+    "first": "U9",
+    "second": "U9",
+    "outcomes": "A3",
+    "kind": "simulator",
+    "title": "Vrijedi li odabrana postavka i za drugo jutro?",
+    "task": "Na ulazu u prostor osvjetljenje koleba oko praga. Provjeri istu postavku na novom jutarnjem nizu. Predvidi broj odstupanja i ispitaj pravilo „Jedan prag 200 lx”. Na istim ulazima ispitaj pravilo „Pragovi 180 i 230 lx”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Broj preklapanja kroz neovisni niz."
+  },
+  {
+    "id": "U9.6",
+    "iot2": 0,
+    "us2": 78,
+    "first": "U9",
+    "second": "U9",
+    "outcomes": "A1, A2, A3, A4",
+    "kind": "simulator",
+    "title": "Primopredaja rasvjete iz radionice u prodavaonicu",
+    "task": "Druga smjena učitava izvezeni profil u prazno stanje regulatora. Za prodavaonicu treba prag 300 lx. Predvidi broj odstupanja i ispitaj pravilo „Profil radionice”. Na istim ulazima ispitaj pravilo „Profil prodavaonice”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Uvezeni profil i izlaz u objema smjenama."
+  },
+  {
+    "id": "PLC11",
+    "iot2": 0,
+    "us2": 18,
+    "first": "PLC11",
+    "second": "PLC11",
+    "outcomes": "L1, L4",
+    "kind": "plc",
+    "title": "Dva prekida, ista ugašena lampica",
+    "task": "Tipka START napaja ulaz I. Izlaz Q napaja lampicu čiji je drugi priključak povratni vod. Predvidi broj odstupanja i ispitaj pravilo „Prekid ulaza”. Na istim ulazima ispitaj pravilo „Prekid povrata H1”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Stanja na ulaznoj i izlaznoj sondi."
+  },
+  {
+    "id": "PLC13",
+    "iot2": 0,
+    "us2": 20,
+    "first": "PLC13",
+    "second": "PLC13",
+    "outcomes": "L2, L3",
+    "kind": "plc",
+    "title": "Broj samo predmete koji ostaju u mjernoj zoni",
+    "task": "Optički detektor vidi i smetnje kraće od predmeta. Jedan neprekidni boravak daje najviše jedan predmet. Predvidi broj odstupanja i ispitaj pravilo „Broji svaki brid”. Na istim ulazima ispitaj pravilo „Potvrdi prisutnost 300 ms”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Broj predmeta pri kratkom i dugom zadržavanju."
+  },
+  {
+    "id": "PLC14",
+    "iot2": 0,
+    "us2": 21,
+    "first": "PLC14",
+    "second": "PLC14",
+    "outcomes": "L2, L3, L4",
+    "kind": "plc",
+    "title": "Preusmjerivač između ručnog i automatskog rada",
+    "task": "Preusmjerivač prima naredbe za naprijed, natrag i STOP. Pri obratu oba izlaza moraju mirovati jedan ciklus. Predvidi broj odstupanja i ispitaj pravilo „Odmah promijeni smjer”. Na istim ulazima ispitaj pravilo „Neutralni ciklus”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Trag oba izlaza pri obratu i zaustavljanju."
+  },
+  {
+    "id": "PLC15",
+    "iot2": 0,
+    "us2": 22,
+    "first": "PLC15",
+    "second": "PLC15",
+    "outcomes": "L1, L2, L3, L4",
+    "kind": "plc",
+    "title": "Daju li LAD i FBD jednak odziv pri primopredaji?",
+    "task": "Dvije izvedbe memorije pogona primaju iste ulaze u svakom ciklusu. LAD daje prednost zaustavljanju. Predvidi broj odstupanja i ispitaj pravilo „FBD s prvenstvom START”. Na istim ulazima ispitaj pravilo „FBD s prvenstvom STOP”. Ponovi ga na novom skupu i označi prvi različiti redak.",
+    "proof": "Prvi razlaz i ponovljeni usporedni trag."
+  },
+  {
     "id": "Š-Z1.1",
     "iot2": 3,
     "us2": 25,
@@ -1032,18 +1608,6 @@
     "proof": "Tablica očekivanih i izmjerenih položaja s najvećim odstupanjem."
   },
   {
-    "id": "Z1.5",
-    "iot2": 5,
-    "us2": 27,
-    "first": "Z1",
-    "second": "Z1",
-    "outcomes": "K2",
-    "kind": "simulator",
-    "title": "Jedna gesta, jedna naredba",
-    "task": "Pokreni neprekinuti pritisak kroz četiri uzorka, zatim povuci izvan zone i otpusti. Prebroji naredbe početnog programa koji reagira na svaki uzorak u zoni. Dovrši pravilo za jednu naredbu tek nakon otpuštanja unutar iste tipke. Ponovi držanje, povlačenje i dva odvojena kratka dodira.",
-    "proof": "Uz iste geste usporedi broj nenamjernih promjena releja i označi trenutak valjane naredbe."
-  },
-  {
     "id": "Š-Z1.3",
     "iot2": 5,
     "us2": 27,
@@ -1054,18 +1618,6 @@
     "title": "Prihvat upravljanja rasvjetom dodirom",
     "task": "Prenesi zonu na postaju i provjeri reakciju izlaza na rub, središte i dodir izvan tipke.",
     "proof": "Praktična demonstracija i tri opažanja potvrđena na postaji."
-  },
-  {
-    "id": "Z2.4",
-    "iot2": 9,
-    "us2": 31,
-    "first": "Z2",
-    "second": "Z2",
-    "outcomes": "K2, K3",
-    "kind": "simulator",
-    "title": "Čiji sat pomiče vrh na grafu?",
-    "task": "Prikaži oba niza s izvornim oznakama. Iz zajedničkog impulsa izmjeri stalni pomak sata drugog čvora i predvidi redoslijed dvaju vrhova. U prikaz ugradi korekciju vremena drugog čvora. Ponovi isti događaj te na sljedećem zajedničkom impulsu provjeri poravnanje.",
-    "proof": "Predaj pomak u sekundama i dva para vremena koji dokazuju ispravan slijed temperaturnih vrhova."
   },
   {
     "id": "Š-Z2.1",
@@ -1080,18 +1632,6 @@
     "proof": "Datoteka mjerenja s vremenima, jedinicama i intervalom."
   },
   {
-    "id": "Z2.5",
-    "iot2": 10,
-    "us2": 32,
-    "first": "Z2",
-    "second": "Z2",
-    "outcomes": "K2, K3",
-    "kind": "simulator",
-    "title": "Koliko je dugo bilo prevruće?",
-    "task": "Učitaj 20, 32, 20 i 20 °C pri 0, 2, 8 i 10 s. Sučelje broji uzorke iznad 30 °C. Predvidi koliki udio vremena predstavlja taj podatak. Prebaci izračun na trajanje vremenskih intervala. Zasjeni razdoblje iznad praga pa testiraj i niz s jednakim razmacima.",
-    "proof": "Usporedi 1 od 4 uzorka (25 %) sa 6 od 10 s (60 %) i navedi pretpostavku između dvaju očitanja."
-  },
-  {
     "id": "Š-Z2.2",
     "iot2": 10,
     "us2": 32,
@@ -1102,18 +1642,6 @@
     "title": "Provjera grafa na računalu",
     "task": "Na novom uzorku samostalno provjeri najveću vrijednost, prazninu i oznake osi.",
     "proof": "Označeni graf i zaključak koji se može provjeriti u izvornom nizu."
-  },
-  {
-    "id": "Z3.3",
-    "iot2": 13,
-    "us2": 35,
-    "first": "Z3",
-    "second": "Z3",
-    "outcomes": "K2, K4",
-    "kind": "simulator",
-    "title": "Koliko pogrešnih uključenja prihvaćamo?",
-    "task": "Pusti označeni niz s jasnim i dvojbenim prijepisima. Uz početna pravila koja razlikuju nepoznatu naredbu i nisku pouzdanost te prag 0,60 prebroji pogrešno izvršene naredbe i dobre naredbe vraćene na ponavljanje. Zadrži ista pravila za poznatu i nepoznatu naredbu te promijeni samo prag na 0,80. Ponovi isti i drugi označeni niz, uključujući uzorak s pouzdanošću točno 0,80.",
-    "proof": "Uz oba praga predaj oba broja pogrešaka i redak koji objašnjava cijenu strožeg praga."
   },
   {
     "id": "Š-Z3.1",
@@ -1128,18 +1656,6 @@
     "proof": "Tablica izgovorenih i prepoznatih riječi uz uvjete pokusa."
   },
   {
-    "id": "Z3.4",
-    "iot2": 14,
-    "us2": 36,
-    "first": "Z3",
-    "second": "Z3",
-    "outcomes": "K2, K4",
-    "kind": "simulator",
-    "title": "Smije li sučelje reći da svjetlo gori?",
-    "task": "Pokreni sva tri odziva. Početno sučelje odmah potvrđuje izvršenje. Označi kada se poruka i opaženo svjetlo razilaze. Promijeni pravilo poruke. Prikaži primitak odmah, izvršenje nakon potvrde stanja, a nakon 2 s bez potvrde dojavi istek. Ponovi ista tri odziva.",
-    "proof": "Predaj vrijeme poruke i odziva za sva tri slučaja te broj pogrešnih potvrda u A i B."
-  },
-  {
     "id": "Š-Z3.2",
     "iot2": 14,
     "us2": 36,
@@ -1150,18 +1666,6 @@
     "title": "Razumljiv odgovor govornog sučelja",
     "task": "Učitaj rječnik naredbi, ispitaj sinonim i nepoznatu naredbu te poslušaj povratnu poruku.",
     "proof": "Tri prijepisa i učinak svake odluke na izlaz i odgovor korisniku."
-  },
-  {
-    "id": "Z3.5",
-    "iot2": 15,
-    "us2": 37,
-    "first": "Z3",
-    "second": "Z3",
-    "outcomes": "K2, K4",
-    "kind": "simulator",
-    "title": "Koji krug rasvjete treba uključiti?",
-    "task": "Dopuni rječnik naredbi za dvije zone. Ispitaj potpunu i nepotpunu naredbu, pojašnjenje i odustajanje.",
-    "proof": "Rječnik, prijepisi, odgovor sustava i stanja obaju izlaza prije i poslije odluke."
   },
   {
     "id": "Š-Z3.3",
@@ -1176,18 +1680,6 @@
     "proof": "Nastavnička potvrda demonstracije i učenikovo objašnjenje ponovljenog pokušaja."
   },
   {
-    "id": "Z4.3",
-    "iot2": 18,
-    "us2": 40,
-    "first": "Z4",
-    "second": "Z4",
-    "outcomes": "C1, C2, C3",
-    "kind": "simulator",
-    "title": "Koja veza isporuči cijelu rutu s 40 mJ?",
-    "task": "Pošalji četiri poruke Wi-Fi vezom. Zabilježi potrošnju svih pokušaja, broj uspjeha i energiju po uspješno dostavljenoj poruci. Odaberi između BLE-a i NB-IoT-a tako da isporučiš sva četiri paketa unutar 40 mJ. Zadrži rutu, veličinu poruke i dostupnost mreže.",
-    "proof": "Usporedi Wi-Fi (3/4, 72 mJ) s odabranim profilom i provjeri vrijedi li odluka na novoj ruti."
-  },
-  {
     "id": "Š-Z4.1",
     "iot2": 18,
     "us2": 40,
@@ -1198,18 +1690,6 @@
     "title": "Provjera veze raspoloživom opremom",
     "task": "Na dostupnoj školskoj vezi usporedi isporuku poruke na dvije udaljenosti. Usporedi s pretpostavkom simulatora.",
     "proof": "Rezultati dvaju stvarnih pokusa prijenosa i označene tehnologije za koje postoji samo model."
-  },
-  {
-    "id": "Z5.5",
-    "iot2": 23,
-    "us2": 45,
-    "first": "Z5",
-    "second": "Z5",
-    "outcomes": "C2, C3",
-    "kind": "simulator",
-    "title": "Jedan uzorak poslan dvaput",
-    "task": "Pošalji dva različita uzorka i izgubi potvrdu prvog. Ponovi slanje prvog s istom oznakom. Usporedi broj pokušaja i broj pohranjenih redaka. U simuliranoj usluzi uvedi prepoznavanje para čvor i oznaka uzorka. Ponovi isti slijed te pošalji novu oznaku s jednakom vrijednošću.",
-    "proof": "Predaj vezu između oznaka i ID-ova te razliku broja redaka prije i poslije obrade ponavljanja."
   },
   {
     "id": "Š-Z5.1",
@@ -1224,18 +1704,6 @@
     "proof": "Zapis pristupa usluzi i pripadna dva retka senzora."
   },
   {
-    "id": "Z5.6",
-    "iot2": 24,
-    "us2": 46,
-    "first": "Z5",
-    "second": "Z5",
-    "outcomes": "C2, C3",
-    "kind": "simulator",
-    "title": "Kada drugi preglednik mora osvježiti prikaz?",
-    "task": "Otvori oba klijenta, promijeni podatak u usluzi i dva puta učitaj isti resurs običnim dohvatom. Prati prikaz, inačicu i tijelo odgovora. Programiraj uvjetni dohvat pomoću zaglavlja If-None-Match. Ponovi slijed s istom početnom kopijom u svakom klijentu.",
-    "proof": "Uz odgovore upiši koja je inačica vidljiva na svakom zaslonu i koliko je puta preuzeto tijelo poruke."
-  },
-  {
     "id": "Š-Z5.2",
     "iot2": 24,
     "us2": 46,
@@ -1246,18 +1714,6 @@
     "title": "Neovisni preglednik na lokalnoj mreži",
     "task": "S drugog računala ili mobitela pronađi traženo očitanje i provjeri postupanje s nevaljanom vlagom.",
     "proof": "Klijentski zahtjev i odgovor povezani sa stvarnim zapisom postaje."
-  },
-  {
-    "id": "Z6.5",
-    "iot2": 29,
-    "us2": 51,
-    "first": "Z6",
-    "second": "Z6",
-    "outcomes": "K3, C3",
-    "kind": "simulator",
-    "title": "Kojoj skupini referentnih očitanja vjerovati?",
-    "task": "Odredi reference aritmetičkom sredinom nizova 1010, 1000, 1900 i 3010, 3000, 3020. Za kontrolni kod 2000 usporedi očitanje s referentnih 50 %. Promijeni samo procjenu referenci na medijan, središnji član svakoga od dvaju poredanih nizova. Ponovi račun i proslijedi rezultat u virtualni preglednik.",
-    "proof": "Priloži obje pogreške u postotnim bodovima i označi očitanje s najvećim utjecajem na sredinu."
   },
   {
     "id": "Š-Z6.1",
@@ -1272,18 +1728,6 @@
     "proof": "Mjerna tablica i kalibracija dobivena iz vlastitih podataka."
   },
   {
-    "id": "Z6.6",
-    "iot2": 30,
-    "us2": 52,
-    "first": "Z6",
-    "second": "Z6",
-    "outcomes": "C2, C3",
-    "kind": "simulator",
-    "title": "Smije li zakašnjeli paket poništiti svježi prikaz?",
-    "task": "Isporuči noviji pa stariji uzorak istog čvora. Isti niz ponovi uz odabir zapisa prema vremenu mjerenja.",
-    "proof": "Označeni prvi razlaz, identifikatori i vremena mjerenja i dostave, lokalni alarm i povijest."
-  },
-  {
     "id": "Š-Z6.2",
     "iot2": 30,
     "us2": 52,
@@ -1294,18 +1738,6 @@
     "title": "Demonstracija lokalnog rada pri prekidu prijenosa",
     "task": "U kontroliranom školskom pokusu prekini samo komunikaciju i promijeni pobudu senzora. Nakon povratka provjeri prikaz.",
     "proof": "Potvrda nastavnika o lokalnom izlazu i identifikator prvog novog mjerenja."
-  },
-  {
-    "id": "I2.4",
-    "iot2": 36,
-    "us2": 0,
-    "first": "I2",
-    "second": "I2",
-    "outcomes": "O1, O2",
-    "kind": "simulator",
-    "title": "Kako zamijeniti čvor s postojećom poviješću?",
-    "task": "Pokušaj ukloniti P1 koji ima tri očitanja. Predvidi učinak veze koja zabranjuje brisanje roditelja s povezanim recima i provjeri je li brisanje odbijeno. Dodaj i mapiraj svojstvo aktivan. Povuci P1 iz uporabe promjenom svojstva, zatim zadaj upit za aktivne uređaje i za staru povijest.",
-    "proof": "Predaj shemu i par rezultata koji pokazuju razliku između uklanjanja uređaja i njegova povlačenja iz uporabe."
   },
   {
     "id": "Š-I2.1",
@@ -1320,18 +1752,6 @@
     "proof": "Projekt, prikaz sheme i rezultat valjanog i odbijenog upisa."
   },
   {
-    "id": "I3.5",
-    "iot2": 41,
-    "us2": 0,
-    "first": "I3",
-    "second": "I3",
-    "outcomes": "O3",
-    "kind": "simulator",
-    "title": "Zašto druga stranica popisa preskoči mjerenje?",
-    "task": "Dohvati dvije stranice koristeći samo vrijeme posljednjeg retka. Usporedi njihove ID-ove s neprekinutim popisom istog uređaja. Dovrši poredak i nastavak upita po paru vrijeme i ID. Ponovi obilazak svih stranica i otvori još jednu nakon zadnjeg retka.",
-    "proof": "Priloži popis preskočenih i dvostrukih ID-ova u A i B te ključ s kojega započinje druga stranica."
-  },
-  {
     "id": "Š-I3.1",
     "iot2": 41,
     "us2": 0,
@@ -1342,18 +1762,6 @@
     "title": "Ponovljivi upiti nad školskom bazom",
     "task": "Unesi vlastiti mali skup podataka i u zasebnoj sesiji provjeri vremenski upit i prazni rezultat.",
     "proof": "Podatkovni skup i dva ponovljiva upita s očekivanim ID-ovima."
-  },
-  {
-    "id": "I4.3",
-    "iot2": 44,
-    "us2": 0,
-    "first": "I4",
-    "second": "I4",
-    "outcomes": "O1, O3, O4",
-    "kind": "simulator",
-    "title": "Preživljava li izvještaj dodavanje zone?",
-    "task": "Spremi ID-ove starog vremenskog upita. Dodaj svojstvo zona s početnom vrijednošću „nepoznato”, primijeni migraciju u kopiji i pokreni oba izvještaja. U migraciju dodaj popunjavanje zone iz zadane tablice uređaja. Ponovi na istoj početnoj kopiji. Nepopisani uređaj zadržava „nepoznato”.",
-    "proof": "Predaj rezultate obaju upita i kontrolni uređaj. Poveži promjenu objektnog svojstva s promjenom relacijske sheme."
   },
   {
     "id": "Š-I4.1",
@@ -1368,18 +1776,6 @@
     "proof": "Zapis migracije i isti skup izvornih ID-ova prije i poslije promjene."
   },
   {
-    "id": "I5.4",
-    "iot2": 48,
-    "us2": 0,
-    "first": "I5",
-    "second": "I5",
-    "outcomes": "O3, O5",
-    "kind": "simulator",
-    "title": "Jedna korekcija mora obuhvatiti dva objekta",
-    "task": "Ispravi oba zapisa u odvojenim pozivima spremanja. Izazovi prekid nakon prvoga i iz nove sesije očitaj oba retka. Obuhvati oba spremanja jednom transakcijom. Ponovi prekid iz iste početne baze, zatim izvedi ispravan prolaz do kraja.",
-    "proof": "Predaj oba para vrijednosti poslije prekida i poslije urednog završetka uz iste ID-ove."
-  },
-  {
     "id": "Š-I5.1",
     "iot2": 48,
     "us2": 0,
@@ -1390,18 +1786,6 @@
     "title": "Praktični prihvat ORM projekta",
     "task": "Pojedinačno izmijeni jedan uređaj i dokaži trajnost nakon zatvaranja aplikacije.",
     "proof": "Predana baza i ponovljena provjera s očuvanim usporednim retkom."
-  },
-  {
-    "id": "I6.3",
-    "iot2": 51,
-    "us2": 0,
-    "first": "I6",
-    "second": "I6",
-    "outcomes": "A1, A2",
-    "kind": "simulator",
-    "title": "Odgovara li pravi virtualni poslužitelj?",
-    "task": "Pošalji valjani JSON iz klijenta koji je pogrešno usmjeren na pokusnu uslugu. Pretraži oba dnevnika prema oznaci uzorka. Zabilježi okruženje i pripadni ID te objasni zašto status 201 nije dovoljan. Promijeni samo odredište klijenta na radnu uslugu. Ponovi valjani paket pa provjeri odgovor na nevaljan JSON i stanje obiju baza.",
-    "proof": "Priloži odredište, status, oznaku okruženja i promjenu broja redaka za oba slanja."
   },
   {
     "id": "Š-I6.1",
@@ -1416,18 +1800,6 @@
     "proof": "Izvor i dva stvarna para zahtjev–odgovor iz školske usluge."
   },
   {
-    "id": "I7.5",
-    "iot2": 56,
-    "us2": 0,
-    "first": "I7",
-    "second": "I7",
-    "outcomes": "A1, A4",
-    "kind": "simulator",
-    "title": "Dva klijenta uređuju isti zapis",
-    "task": "Oba klijenta pročitaju zapis. Ažuriraj ga iz prvog pa pošalji stariju izmjenu iz drugog. Prikaži koji je podatak prepisan. Dodaj provjeru inačice pri PUT-u. Ponovi redoslijed, osvježi drugi klijent i tek tada ponovi njegovu izmjenu.",
-    "proof": "Usporedi konačne vrijednosti, inačice i odgovor na prvi pokušaj drugog klijenta."
-  },
-  {
     "id": "Š-I7.1",
     "iot2": 56,
     "us2": 0,
@@ -1438,18 +1810,6 @@
     "title": "Četiri metode iz vanjskog klijenta",
     "task": "Usporedi tijek rada s četiri HTTP metode u vlastitom servisu i evidentiraj što ostaje nakon brisanja.",
     "proof": "Zapis metoda i završni dohvat već obrisanog ID-a."
-  },
-  {
-    "id": "I8.5",
-    "iot2": 61,
-    "us2": 0,
-    "first": "I8",
-    "second": "I8",
-    "outcomes": "A2, A3",
-    "kind": "simulator",
-    "title": "Otkriva li moj ispitni skup neispravnu uslugu?",
-    "task": "Ispitaj samo srednju vrijednost i HTTP status. Zabilježi koje inačice takva provjera proglašava ispravnima. Dodaj dva neovisna uvjeta, jedan za uključivu granicu i jedan za tip vrijednosti u primljenom JSON-u. Pokreni sva tri servisa nad jednakim početnim bazama.",
-    "proof": "Predaj matricu test × inačica i identificiraj test koji prvi razdvaja svaki neispravan servis od ispravnog."
   },
   {
     "id": "Š-I8.1",
@@ -1464,18 +1824,6 @@
     "proof": "Popis početnih očekivanja i stvarnih statusa te broj upisanih redaka."
   },
   {
-    "id": "I9.4",
-    "iot2": 65,
-    "us2": 0,
-    "first": "I9",
-    "second": "I9",
-    "outcomes": "A1, A2, A4",
-    "kind": "simulator",
-    "title": "Jedna ruta za tlak iz dvaju tipova senzora",
-    "task": "Pošalji 100000 Pa i 1000 hPa. Uz početni program koji samo prepisuje broj, usporedi očitanja ta dva čvora te odgovor stare temperaturne rute. Implementiraj pretvorbu u hPa prije pohrane. Ponovi ista dva uzorka i pošalji nedopuštenu jedinicu prema istoj ruti.",
-    "proof": "Priloži dvije izvorne poruke, dvije jednake kanonske vrijednosti i status za neprihvatljivu jedinicu."
-  },
-  {
     "id": "Š-I9.1",
     "iot2": 65,
     "us2": 0,
@@ -1486,18 +1834,6 @@
     "title": "Novi resurs za drugi tip senzora",
     "task": "Na školskoj postaji izvedi samostalnu nadogradnju za vlagu i pristupi joj s drugog klijenta.",
     "proof": "Izvor izmjene i odvojeni dohvat temperature i vlage."
-  },
-  {
-    "id": "I9.5",
-    "iot2": 66,
-    "us2": 0,
-    "first": "I9",
-    "second": "I9",
-    "outcomes": "A3, A4",
-    "kind": "simulator",
-    "title": "Mogu li stari i novi preglednik dobiti svoj ugovor?",
-    "task": "Na jedinoj ruti zamijeni broj objektom i pokreni oba gotova klijenta nad istim zapisom. Pronađi koji gubi prikaz i na kojem polju. Očuvaj izlaz starog ugovora i dodaj izričito odabranu novu inačicu. Pokreni oba klijenta na poznatom i skrivenom zapisu.",
-    "proof": "Predaj četiri rezultata provjere za dva klijenta i dva zapisa, s opisom jedne promjene koja bi prekinula stari ugovor."
   },
   {
     "id": "Š-I9.2",
@@ -1512,18 +1848,6 @@
     "proof": "Individualna demonstracija i dva stara slučaja koja i dalje prolaze."
   },
   {
-    "id": "I10.3",
-    "iot2": 69,
-    "us2": 0,
-    "first": "I10",
-    "second": "I10",
-    "outcomes": "B1",
-    "kind": "simulator",
-    "title": "Može li izdana potvrda nadživjeti prekid usluge?",
-    "task": "U predlošku se ID potvrđuje prije dovršetka upisa. Prekini uslugu odmah nakon potvrde i provjeri može li drugi klijent dohvatiti navodno spremljeni zapis. Premjesti potvrdu iza dovršenoga ORM spremanja. Ponovi prekid odmah nakon potvrde i ispitaj i prekid prije dovršetka spremanja.",
-    "proof": "Predaj redoslijed upisa i odgovora te broj potvrđenih, a nedostupnih ID-ova u A i B."
-  },
-  {
     "id": "Š-I10.1",
     "iot2": 69,
     "us2": 0,
@@ -1534,18 +1858,6 @@
     "title": "Usluga s trajnom školskom bazom",
     "task": "Poveži svoj API sa stvarnim lokalnim spremištem. Zaustavi i ponovo pokreni servis te dohvati isti ID.",
     "proof": "Konfiguracija bez pristupnih tajni i potvrđeni zapis nakon pokretanja."
-  },
-  {
-    "id": "I11.4",
-    "iot2": 73,
-    "us2": 0,
-    "first": "I11",
-    "second": "I11",
-    "outcomes": "B2, B3",
-    "kind": "simulator",
-    "title": "Jedan trenutak mjerenja na dvama satovima",
-    "task": "Pošalji datum i vrijeme bez oznake vremenske zone. Neka oba klijenta protumače tekst kao svoje lokalno vrijeme. Usporedi rekonstruirane trenutke. Uredi izlazni DTO tako da prenosi UTC s oznakom Z. Ponovi isti dohvat za jedan zapis i popis, uključujući mjerenje blizu ponoći.",
-    "proof": "Predaj par lokalnih prikaza i njihov zajednički UTC trenutak te razliku pogreške u A i B."
   },
   {
     "id": "Š-I11.1",
@@ -1560,18 +1872,6 @@
     "proof": "Dva odgovora i prikaz pripadnog internog retka s izdvojenim javnim poljima."
   },
   {
-    "id": "I12.4",
-    "iot2": 77,
-    "us2": 0,
-    "first": "I12",
-    "second": "I12",
-    "outcomes": "B1, B3",
-    "kind": "simulator",
-    "title": "Kako ponoviti jučerašnji izvještaj nakon kasnog upisa?",
-    "task": "Izvezi popis ID-ova za jedan čvor i interval. Dodaj zakašnjeli redak u taj interval, ponovno pokreni virtualnu uslugu i ponovi isti vremenski filtar. U modelu se redci samo dodaju i svaki novi dobiva veći ID. Uz izvještaj spremi i tadašnji najveći ID. Uvjet dodaj vremenskom filtru. Usporedi sa svježim izvještajem koji obuhvaća i naknadni redak.",
-    "proof": "Priloži tri popisa ID-ova i objasni zašto isti vremenski interval dopušta dva ispravna odgovora."
-  },
-  {
     "id": "Š-I12.1",
     "iot2": 77,
     "us2": 0,
@@ -1584,18 +1884,6 @@
     "proof": "Trajni ID-ovi i jednak rezultat vremenskog filtra iz nove sesije."
   },
   {
-    "id": "I13.4",
-    "iot2": 81,
-    "us2": 0,
-    "first": "I13",
-    "second": "I13",
-    "outcomes": "B2, B4",
-    "kind": "simulator",
-    "title": "Koja je stavka serije stvarno spremljena?",
-    "task": "Pošalji redom valjani, nevaljani i valjani uzorak. Početna obrada staje pri srednjem. Usporedi popis rezultata s tablicom. Implementiraj provjeru i mapiranje svake stavke zasebno. Ponovi isti paket, zatim zamijeni mjesta dvjema stavkama.",
-    "proof": "Predaj tablicu indeks–rezultat–ID i broj redaka za oba poretka. Dokaži što se dogodilo nakon prve pogreške."
-  },
-  {
     "id": "Š-I13.1",
     "iot2": 81,
     "us2": 0,
@@ -1606,18 +1894,6 @@
     "title": "Provjera validacije uz stvarni upis",
     "task": "Na početno popunjenoj bazi provjeri dvije granice i jedan nevaljani zahtjev. Svaki put pročitaj stanje tablice.",
     "proof": "Zapis statusa i stvarni broj redaka uz svaki pokušaj."
-  },
-  {
-    "id": "I14.3",
-    "iot2": 84,
-    "us2": 0,
-    "first": "I14",
-    "second": "I14",
-    "outcomes": "B1, B2, B3, B4",
-    "kind": "simulator",
-    "title": "Može li druga smjena samostalno preuzeti plastenik?",
-    "task": "Izvezi samo programski izvor. U čistoj sesiji pokušaj ponoviti prihvat dvaju čvorova. Zabilježi gdje nedostaje shema, početni podatak ili korak provjere. Isporuči inačicu sheme, početni skup, program i izvršiv slijed zahtjeva. U novoj sesiji obradi i dodatni nepoznati ulaz pa ponovi dohvat iz DTO-a.",
-    "proof": "Predaj paket i usporedbu izvršenja u dvije sesije prema čvoru, vremenu, jedinici i vrijednosti. ID-ove prati iz vraćenih odgovora."
   },
   {
     "id": "Š-I14.1",
@@ -1704,18 +1980,6 @@
     "proof": "Označena shema panela i popis provjerenih spojeva."
   },
   {
-    "id": "PLC12",
-    "iot2": 0,
-    "us2": 19,
-    "first": "PLC",
-    "second": "PLC",
-    "outcomes": "L1, L3",
-    "kind": "plc",
-    "title": "Koji impuls PLC uopće vidi?",
-    "task": "Pomakni impuls trajanja 40 ms u odnosu na očitanja svakih 100 ms. Na istoj vremenskoj osi označi ulaz detektora i procesnu sliku.",
-    "proof": "Usporedi očitanja u 100. ms za A, B i impuls čiji rub pada točno na uzorkovanje."
-  },
-  {
     "id": "Š-PLC.2",
     "iot2": 0,
     "us2": 19,
@@ -1774,18 +2038,6 @@
     "title": "Od plana zaštite do konfiguracije",
     "task": "Za školsku uslugu prevedi plan identiteta, uloge i povjerenja u tri provjerljive konfiguracijske stavke.",
     "proof": "Tri mjere s očekivanim rezultatom provjere."
-  },
-  {
-    "id": "U5.4",
-    "iot2": 0,
-    "us2": 57,
-    "first": "U5",
-    "second": "U5",
-    "outcomes": "S2, S4",
-    "kind": "simulator",
-    "title": "Kojemu se poslužitelju smije vjerovati?",
-    "task": "Na virtualnoj bravi usporedi ista dva zahtjeva kada se razlikuje samo ime usluge. Odvojeno ispitaj vrijeme valjanosti, korijen i ovlast čitatelja.",
-    "proof": "Prva odluka koja se razlikuje, stanje brave te odvojeni ishodi provjere identiteta i ovlasti."
   },
   {
     "id": "Š-U5.2",
@@ -1870,18 +2122,6 @@
     "title": "Izvedba ulazne grane prisutnosti",
     "task": "Ispitaj detekciju i prestanak prisutnosti odvojeno od automatike rasvjete.",
     "proof": "Dnevnik promjena ulaza i vrijeme povratka u mirovanje."
-  },
-  {
-    "id": "U8.6",
-    "iot2": 0,
-    "us2": 71,
-    "first": "U8",
-    "second": "U8",
-    "outcomes": "A1, A2",
-    "kind": "simulator",
-    "title": "Zašto rasvjeta bljesne pri dvjema istodobnim promjenama?",
-    "task": "Postavi odlazak i smračenje u isti trenutak. Promijeni redoslijed i provjeri što se događa kada regulator obrađuje obje promjene u jednom ciklusu.",
-    "proof": "Broj prijelaza i prvi suvišan prijelaz u A, oba poretka u B te vremenski razmaknuta kontrola."
   },
   {
     "id": "Š-U8.3",

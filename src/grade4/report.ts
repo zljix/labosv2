@@ -318,8 +318,8 @@ export function report(d: Draft, u: Unit) {
   }
   return withBook(wordParagraphs(lines));
 }
-export function wordLines(lines:string[]){
-  return wordDocument(wordParagraphs(lines));
+export function wordLines(lines:string[],table?:string[][]){
+  return wordDocument(wordParagraphs(lines)+(table?wordTable(table):''));
 }
 function wordTable(rows:string[][]){
   const count=rows[0].length, width=Math.floor(9000/count);

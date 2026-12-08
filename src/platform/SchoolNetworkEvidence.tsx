@@ -4,7 +4,7 @@ import { FirstEvidence } from '../dvosati/FirstLessonPanel';
 import { nativeId } from '../dvosati/native';
 import { responseFile } from '../grading/snapshot';
 import { projectCollectionVersion } from '../grading/collections';
-import { StationEvidence, type ExerciseId } from '../lessons/CollectionMaterials';
+import { ArchivedStationEvidence, StationEvidence, type ExerciseId } from '../lessons/CollectionMaterials';
 import titles from '../lessons/iotUsTitles.json';
 import { evidenceStatus, networkSubmission, readEvidenceRows, type NetworkSubmission } from '../network/submissionEvidence';
 import type { SchoolWorkState } from './schoolSync';
@@ -17,8 +17,9 @@ export function AssignedStationEvidence({work}: {work: SchoolWorkState}) {
   const plan = networkSubmission(work);
   if (plan === 'unsupported' || (!plan && !projectCollectionVersion(d.set + '/' + d.lessonId, work.snapshot.project, task.rubric?.profileId)))
     return <p>Za inačicu rubrike ove dodjele učenički predložak nije dostupan.</p>;
+  if(d.guideVersion==='sim30P'||d.guideVersion==='sim30R'||d.guideVersion==='sim30S'||d.guideVersion==='sim30T')return <StationEvidence id={d.lessonId as ExerciseId} track={d.set} guide={d.guideVersion} edition={work.assignment.target==='micropython'?'MicroPython':'Arduino'}/>;
   const guide = plan?.guide ?? 'v14';
-  return <StationEvidence id={d.lessonId as ExerciseId} guide={guide} edition={work.assignment.target === 'micropython' ? 'MicroPython' : 'Arduino'}/>;
+  return <ArchivedStationEvidence id={d.lessonId as ExerciseId} guide={guide} edition={work.assignment.target === 'micropython' ? 'MicroPython' : 'Arduino'}/>;
 }
 
 export function SchoolNetworkEvidence({work, plan = networkSubmission(work)}: {work: SchoolWorkState; plan?: NetworkSubmission | 'unsupported'}) {

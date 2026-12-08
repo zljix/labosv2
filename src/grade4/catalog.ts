@@ -402,7 +402,7 @@ function annualUnit(path:PathId,l:FourthLesson):Unit {
 const schoolUnits = (path:PathId) => {
   const topics = topicUnits(path);
   const known = new Set(topics.map(u=>u.id));
-  return [...topics, ...fourthYear(path).filter(l=>(l.kind!=='plc'||l.id==='PLC12')&&!known.has(l.id)).map(l=>annualUnit(path,l))];
+  return [...topics, ...fourthYear(path).filter(l=>(l.kind!=='plc'||/^PLC1[1-5]$/.test(l.id))&&!known.has(l.id)).map(l=>annualUnit(path,l))];
 };
 const catalog = {iot2: schoolUnits('iot2'), us2: schoolUnits('us2')};
 // Archived definitions stay resolvable for frozen school documents and rubrics.

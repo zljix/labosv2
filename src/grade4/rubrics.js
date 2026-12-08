@@ -1,3 +1,4 @@
+import embedded from './iot/embeddedCards.json' with {type:'json'};
 import workshopCards from './iot/lessons.json' with {type:'json'};
 import {stationCriteria} from '../dvosati/stationRules.js';
 // The descriptions below are frozen into each published school assignment.
@@ -183,6 +184,10 @@ const traceOutcomes = {
 };
 /** @returns {{id:string,description:string,maxPoints:number}[]} */
 export function criteriaFor(unit, version = '') {
+  if(Object.hasOwn(embedded,unit)){
+    const c=embedded[unit];
+    return ['Predviđanje i ponovljiv početni pokus.',c.check1,c.check2,'Promijenjeno pravilo u B i neovisnoj provjeri.','Oba očitanja i prvi različiti redak traga.'].map((description,i)=>({id:'k'+(i+1),description,maxPoints:2}));
+  }
   if(Object.hasOwn(workshopCards,unit)){
     const card=workshopCards[unit];
     return [
@@ -259,7 +264,7 @@ export function criteriaFor(unit, version = '') {
   }));
 }
 export function schoolProfile(path, unit, title, version = '') {
-  if(Object.hasOwn(workshopCards,unit)) return {
+  if(Object.hasOwn(embedded,unit)||Object.hasOwn(workshopCards,unit)) return {
     id:'IoT2-'+path+'-'+unit+'@1',taskKey:path+'/'+unit,kind:'grade4-station',checkerVersion:'IoT2.1',
     title:unit+' · '+title,targets:['postaja4'],instructions:'Predvidi, izvedi A i B, provjeri novi ulaz i označi dokaz.',
     criteria:criteriaFor(unit),contract:{version:1,station:'postaja4',path,unit,suite:'IoT2.1',

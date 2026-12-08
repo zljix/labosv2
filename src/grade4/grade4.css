@@ -348,7 +348,9 @@ body:has(.g4) {
 @media (max-width: 540px) {
   .g4-plan-filters { grid-template-columns: 1fr; gap: 0; }
   .g4 .year-list a { flex-direction: column; align-items: start; gap: .05rem; }
-  .g4 .g4-shortcuts button { font-size: .875rem; }
+  .g4-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 .g4-shortcuts button { font-size: .875rem; white-space: nowrap; }
+  .g4 [id^="g4-"] { scroll-margin-block-start: 6rem; }
 }
 
 .g4-voice-state { display:flex; align-items:center; gap:.6rem; font-weight:650; }

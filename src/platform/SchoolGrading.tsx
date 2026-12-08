@@ -37,6 +37,12 @@ export function GradingReport({grading}:{grading:any}){
     {grading?.revision&&<p>Inačica rada za ovaj rezultat · revizija {grading.revision}.</p>}
     {review&&<p>{review.action==='correct'?`Izvorni automatski bodovi: ${grading.points??'nema potvrđenog rezultata'}${grading.points==null?'':' / '+grading.maxPoints}.`:'Vraćeno je automatsko bodovanje.'} {review.reason}<br/><small>{review.author.displayName} · {schoolTime(review.createdAt)}</small></p>}
     {(report?.message||grading?.message)&&<p>{report?.message??grading.message}</p>}
+    {report?.provenance?.model==='PLC-700-R5'&&report.provenance.rubric===2&&
+      Number.isSafeInteger(report.provenance.experimentCycles?.A)&&Number.isSafeInteger(report.provenance.experimentCycles?.B)&&
+      <p>Pokus A: {report.provenance.experimentCycles.A} ciklusa · Pokus B: {report.provenance.experimentCycles.B} ciklusa.
+        {Number.isSafeInteger(report.provenance.firstDifferentCycle)?' Prvi različiti ciklus: '+report.provenance.firstDifferentCycle+'.':
+          report.provenance.experimentCycles.A>0&&report.provenance.experimentCycles.B>0?' Nema razlike u uspoređenim signalima.':' Pokusi još nisu oba spremljena.'}
+      </p>}
     {!!groups.length && <div>
       {review?.action === 'correct' && <small>Automatski bodovi prije nastavničke korekcije</small>}
       <CollectionScoreLine groups={groups}/>

@@ -62,9 +62,9 @@ function PlcList() {
     <section className="g4-group">
       <h2>Programirljivi logički upravljači</h2>
       <p>
-        Šest pokusa izvodiš na virtualnom PLC panelu. U dvosatu PLC12 istražuješ uzorkovanje ulaznog signala. Svaki dvosat traje 90 minuta.
+        Šest pokusa izvodiš na virtualnom PLC panelu. U pet dodatnih simulacija ispituješ prekide vodova, uzorkovanje, brojanje predmeta, obrat pogona i jednakost LAD/FBD programa. Svaki dvosat traje 90 minuta.
       </p>
-      <div className="g4-list">{render(true)}<a href={pathUrl('us2','PLC12')}><b>PLC12</b><span>Koji impuls PLC uopće vidi?</span><small>90 min</small></a></div>
+      <div className="g4-list">{render(true)}{simulatorYear('us2').filter(l=>/^PLC1[1-5]$/.test(l.id)).map(l=><a key={l.id} href={pathUrl('us2',l.id)}><b>{l.id}</b><span>{l.title}</span><small>90 min</small></a>)}</div>
       <details>
         <summary>Četiri zamjenska PLC pokusa</summary>
         <div className="g4-list">{render(false)}</div>

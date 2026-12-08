@@ -1,4 +1,6 @@
-import lessons from './lessons.json';
+import original from './lessons.json';
+import embedded from './embeddedCards.json';
+const lessons={...original,...embedded};
 
 export type WorkshopId = keyof typeof lessons;
 export const isWorkshop = (id: string): id is WorkshopId => Object.hasOwn(lessons, id);
@@ -22,6 +24,26 @@ function code(example: string, question: string, initial: string, hint: string):
 }
 
 export const definitions: Record<WorkshopId,Definition> = {
+  'U1.3': field(embedded['U1.3'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U1.3'].choices, embedded['U1.3'].proof),
+  'U1.4': field(embedded['U1.4'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U1.4'].choices, embedded['U1.4'].proof),
+  'U2.3': field(embedded['U2.3'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U2.3'].choices, embedded['U2.3'].proof),
+  'U3.3': field(embedded['U3.3'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U3.3'].choices, embedded['U3.3'].proof),
+  'U3.4': field(embedded['U3.4'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U3.4'].choices, embedded['U3.4'].proof),
+  'U5.3': field(embedded['U5.3'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U5.3'].choices, embedded['U5.3'].proof),
+  'U6.4': field(embedded['U6.4'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U6.4'].choices, embedded['U6.4'].proof),
+  'U6.5': field(embedded['U6.5'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U6.5'].choices, embedded['U6.5'].proof),
+  'U7.2': field(embedded['U7.2'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U7.2'].choices, embedded['U7.2'].proof),
+  'U7.3': field(embedded['U7.3'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U7.3'].choices, embedded['U7.3'].proof),
+  'U8.4': field(embedded['U8.4'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U8.4'].choices, embedded['U8.4'].proof),
+  'U8.5': field(embedded['U8.5'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U8.5'].choices, embedded['U8.5'].proof),
+  'U8.7': field(embedded['U8.7'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U8.7'].choices, embedded['U8.7'].proof),
+  'U9.4': field(embedded['U9.4'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U9.4'].choices, embedded['U9.4'].proof),
+  'U9.5': field(embedded['U9.5'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U9.5'].choices, embedded['U9.5'].proof),
+  'U9.6': field(embedded['U9.6'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['U9.6'].choices, embedded['U9.6'].proof),
+  'PLC11': field(embedded['PLC11'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['PLC11'].choices, embedded['PLC11'].proof),
+  'PLC13': field(embedded['PLC13'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['PLC13'].choices, embedded['PLC13'].proof),
+  'PLC14': field(embedded['PLC14'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['PLC14'].choices, embedded['PLC14'].proof),
+  'PLC15': field(embedded['PLC15'].example, 'Koliko odstupanja od očekivanih izlaza nastaje u početnom pokusu?', embedded['PLC15'].choices, embedded['PLC15'].proof),
   'Z1.5': field('Ako prst ostane na tipki tri uzorka, upravljač koji reagira na svaki uzorak preklopit će relej tri puta. Valjana gesta počinje i završava unutar iste tipke.', 'Koliko naredbi nastaje pri prvom držanju?', ['Svaki uzorak u zoni','Početak pritiska','Otpuštanje u početnoj zoni'], 'Odaberi trenutak u kojem gesta smije postati naredba.'),
   'Z2.4': field('Zajednički impuls na satovima pokazuje 8 i 11 s. Drugi sat žuri 3 s. Njegov zapis u 15 s pripada zajedničkom trenutku 12 s.', 'Koliko sekundi razmaka ostaje između prvih impulsa na prikazu?', ['Bez korekcije','Dodaj izmjereni pomak','Oduzmi izmjereni pomak'], 'Promijeni preslikavanje drugoga sata. Izvorna vremena ostaju uz uzorke.'),
   'Z2.5': field('Između 3 i 7 s zadnja temperatura iznosi 35 °C, pa prekoračenje traje 4 s. Posljednjem uzorku ne pripisujemo trajanje izvan promatranog intervala.', 'Koji postotak prekoračenja pokazuje početno brojilo?', ['Udio uzoraka','Udio vremena'], 'Odaberi što je nazivnik udjela. Prag je strogo iznad 30 °C.'),

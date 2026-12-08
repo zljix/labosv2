@@ -1,6 +1,6 @@
 # Labos – virtualni laboratorij
 
-Sve aktivne vježbe izvode se isključivo u simulatorima. IoT 2 nudi 84, a US 2 58 simuliranih dvosata po 90 minuta. U putanji IoT 2 nastavni su izvori povezani s vježbama i završnim projektima pet cjelina. Fizičke postaje iz ranijih izdanja više se ne nude za novo izvođenje ni dodjelu. Njihovi prethodno spremljeni radovi i ocjene ostaju u arhivi. U nastavku je povijest ranijih izdanja.
+Sve aktivne vježbe izvode se isključivo u simulatorima. IoT 2 nudi 84, a US 2 78 simuliranih dvosata po 90 minuta. U putanji IoT 2 nastavni su izvori povezani s vježbama i završnim projektima pet cjelina. Fizičke postaje iz ranijih izdanja više se ne nude za novo izvođenje ni dodjelu. Njihovi prethodno spremljeni radovi i ocjene ostaju u arhivi. U nastavku je povijest ranijih izdanja.
 
 ## Labos 0.19.0-beta.5 · Trajanje dvosata u učionici
 
@@ -300,13 +300,15 @@ Središnje spremanje dodijeljenih vježbi i nastavnički pregled sada su dostupn
 
 ## Pokretanje i izgradnja
 
-Gotova korijenska aplikacija u `dist/` pokreće se uz Node.js 22+:
+U klonu koristi Node.js 24. Jednom izgradi lokalnu aplikaciju. Pokretač provjerava sadržaj paketa prije svakog otvaranja.
 
 ```sh
+npm ci
+npm run build
 node start-local.mjs
 ```
 
-Otvori http://127.0.0.1:4173/. Windows: `Pokreni.cmd`. Učenički projekti spremaju se u pregledniku; pri prelasku s labos na labosv2 prenesi rad ZIP/JSON izvozom.
+U raspakiranom lokalnom ZIP-u dovoljan je Node.js 22+ i pokretanje bez mreže. Otvori http://127.0.0.1:4173/. Windows: `Pokreni.cmd`. Učenički projekti spremaju se u pregledniku; pri prelasku s labos na labosv2 prenesi rad ZIP/JSON izvozom.
 
 Za razvoj i školski paket koristi Node.js 24 LTS:
 

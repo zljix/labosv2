@@ -80,7 +80,7 @@ copy('vendor/arduino', 'checker/vendor/arduino');
 copy('scripts/s3-compile.mjs', 'checker/scripts/s3-compile.mjs');
 copy('runtime/arduino-s3', 'checker/runtime/arduino-s3');
 copy('school/grader/s3-compile-child.mjs', 'checker/school/grader/s3-compile-child.mjs');
-const guide = readFileSync(resolve(target, 'README.md'), 'utf8').split('## Prethodno izdanje')[0];
+const guide = 'Labos '+version+' · izgradnja '+manifest.build+'\n\n'+readFileSync(resolve(target, 'README.md'), 'utf8').split('## Mjerenje u učionici')[0]+'\nDetaljne upute za instalaciju, konfiguraciju baze i probnu dodjelu nalaze se u README.md.\n';
 writeFileSync(resolve(target, 'POCNI_OVDJE.txt'), guide);
 const entries = {};
 function walk(directory) { for (const item of readdirSync(directory, {withFileTypes: true})) {

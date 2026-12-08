@@ -35,7 +35,7 @@ test('Every annual slot opens its illustrated, actionable scene on the correct w
   for (const path of ['iot2', 'us2'] as const) {
     for (const l of fourthYear(path)) {
       let element;
-      if (l.kind === 'plc' && !isPlanPilot(l.id)) {
+      if (l.kind === 'plc' && !isPlanPilot(l.id) && !isWorkshop(l.id)) {
         element = (
           <PlcContext
             id={exerciseById(l.id)!.id}
@@ -85,7 +85,7 @@ test('Every annual slot opens its illustrated, actionable scene on the correct w
       seen.add(l.id);
     }
   }
-  assert.equal(seen.size, 162);
+  assert.equal(seen.size, 182);
 });
 
 test('Artwork follows the actual program output, even when it differs from the starter', () => {

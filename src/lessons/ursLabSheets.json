@@ -2,16 +2,16 @@
   "LV01": {
     "title": "Upoznavanje kompleta i prvo pokretanje Arduino Nano pločice",
     "goals": [
-      "prepoznati Arduino Nano, USB priključak, digitalne priključke i ugrađenu LED diodu",
-      "odabrati ispravnu pločicu i serijski priključak u Arduino IDE-u",
-      "prenijeti program i provjeriti komunikaciju preko serijskog monitora"
+      "Pronaći izlaz D13 i ugrađenu LED na virtualnom Nanu.",
+      "Povezati ispis konzole s prijelazima D13.",
+      "Odrediti trajanje ciklusa iz dvaju uzastopnih uključenja."
     ],
     "theory": [
       "Mikroupravljač izvršava program spremljen u svojoj memoriji. Funkcija setup() izvodi se jednom nakon uključivanja, a loop() se zatim ponavlja sve dok pločica ima napajanje.",
       "Ugrađena LED dioda na Nano pločici najčešće je povezana s priključkom D13. Oznaka LED_BUILTIN u programu odabire taj priključak bez pamćenja njegova broja."
     ],
     "tasks": [
-      "Promijeni PAUSE_MS s 500 na 200, ponovno prenesi program i zapiši kako se promijenilo treperenje.",
+      "Promijeni PAUSE_MS s 500 na 200, ponovno prevedi i pokreni simulaciju i zapiši kako se promijenilo treperenje.",
       "Samostalno napiši loop() u kojem LED dvaput kratko zatreperi (200 ms uključena i 200 ms isključena), a zatim ostane isključena 1000 ms.",
       "Uvedi konstantu BROJ_TREPTAJA = 3. Napiši for-petlju koja LED uključi i isključi zadani broj puta, a nakon petlje napravi stanku od 1000 ms."
     ],
@@ -21,9 +21,9 @@
     ],
     "questions": [
       "Koja je uloga funkcije setup(), a koja funkcije loop()?",
-      "Zašto je prije prijenosa programa potrebno odabrati serijski priključak?",
+      "Kako u konzoli i na sklopu provjeravaš je li D13 uključen?",
       "Koliko približno traje jedan cijeli ciklus kada je PAUSE_MS jednak 500?",
-      "Što znači poruka o pogrešci pri prijenosu programa, a što pogreška pri prevođenju programa?"
+      "Kako nakon prevođenja provjeravaš izvodi li se posljednja izmjena programa?"
     ]
   },
   "LV02": {
@@ -419,10 +419,10 @@
     "theory": [
       "Svaki impuls STEP traži jedan korak ili mikrokorak, ovisno o MS1–MS3. U ovoj vježbi svi su MS ulazi na GND, pa je odabran puni korak. DIR određuje smjer. EN je aktivan na LOW; HIGH isključuje pogon zavojnica.",
       "Kut izračunavamo kao broj impulsa / broj punih koraka po okretaju · 360°. Broj koraka po okretaju uzima se iz dokumentacije stvarnog motora. Preskakanje koraka pri prevelikom opterećenju nije vidljivo iz samog broja impulsa.",
-      "Dostupni su NEMA 17 motori i A4988. NEMA 17 označuje mehanički format, a ne jedinstvenu struju, napon ili kut koraka. Nastavnik za konkretan motor određuje strujno ograničenje, označuje parove zavojnica i priprema napajanje. Učenik ne podešava struju tijekom rada."
+      "NEMA 17 označuje mehanički format. U modelu pročitaj broj punih koraka po okretaju i postavku mikrokoraka prije izračuna."
     ],
     "tasks": [
-      "Postavi broj impulsa za četvrtinu okretaja prema stvarnom motoru. Ako broj nije cijeli, navedi zaokruživanje i očekivani kut.",
+      "Postavi broj impulsa za četvrtinu okretaja prema postavci virtualnog motora. Ako broj nije cijeli, navedi zaokruživanje i očekivani kut.",
       "Između dvaju završenih pomaka promijeni DIR pa izvedi isti broj koraka unatrag. Smjer ne mijenjaj usred impulsa.",
       "Dodaj mogućnost prekida pokreta novim pritiskom tipke. Zapiši koliko je impulsa poslano do prekida; jasno razlikuj taj broj od izmjerenog položaja."
     ],

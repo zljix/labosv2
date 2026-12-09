@@ -2,9 +2,9 @@
 
 Sve aktivne vježbe izvode se isključivo u simulatorima. IoT 2 nudi 84, a US 2 78 simuliranih dvosata po 90 minuta. U putanji IoT 2 nastavni su izvori povezani s vježbama i završnim projektima pet cjelina. Fizičke postaje iz ranijih izdanja više se ne nude za novo izvođenje ni dodjelu. Njihovi prethodno spremljeni radovi i ocjene ostaju u arhivi. U nastavku je povijest ranijih izdanja.
 
-## Labos 0.19.0-beta.5 · Trajanje dvosata u učionici
+## Redovna nastava i održavanje
 
-Na školskoj stranici otvori **Izmjeri trajanje dvosata**. U obrascu nastavnik može zabilježiti četiri faze rada, mjesto na kojem je učeniku zatrebala pomoć i rezultat ponovljenog mjerenja nakon dorade upute. [Postupak za nastavnike](school/README.md)
+Vježbe se izvode izravno u redovnoj nastavi, bez zasebnog učeničkog ili školskog pilota kao uvjeta objave. Prije objave provode se automatizirane tehničke provjere. Uočene poteškoće prijavljuju se s oznakom vježbe, korakom, inačicom aplikacije i porukom pogreške; prema potrebi prilaže se anonimizirana kopija projekta. Ranije predaje i bodovi ostaju sačuvani.
 
 ## Labos 0.19.0-beta.4 · Fizičke školske postaje
 
@@ -230,7 +230,7 @@ Osam rubrika za puni ADC/PWM, NTC, TEMT6000, joystick, plamen, zvuk, LM35/NTC i 
 
 ## Sačuvano iz 23I
 
-- [Obrazac školskog pilota](https://zljix.github.io/labos/school-pilot.html): 14 provjera, mjerenja, JSON izvoz i siguran nastavak zapisa.
+- Povijesni obrazac školskog pilota povučen je iz aktivnog sučelja.
 - Razvojni pokus s 30 učenika i jednim nastavnikom: tri vala po 30 spremanja, pregled svakih 5 s, drugo računalo, zastarjela revizija i 30 zaključanih predaja.
 - Dva privatna provjeravača neovisno izvršavaju završne snimke; bodovi, izvori i hashovi uspoređuju se s nastavničkim pregledom i izvozom.
 - Usklađene oznake izdanja i ispravljena HTTPS provjera koja je još očekivala 23B.

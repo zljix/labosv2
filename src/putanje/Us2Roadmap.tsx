@@ -56,7 +56,7 @@ export function Us2Roadmap({ available }: { available: FourthLesson[] }) {
           <li>Provjeriti tragove tipkala u U2.2 i rasvjete u U9.2–3, zatim uzorkovanje impulsa u PLC12 i istodobne događaje u U8.6.</li>
           <li>Za zajedničke vježbe početi s upravljanjem dvjema zonama u Z3.5 i zakašnjelim uzorkom u Z6.6. Provjeriti odvojene evidencije za oba predmeta.</li>
           <li>Uključiti lokalnu provjeru certifikata u U5.4, zatim preostale senzorske, upravljačke i PLC vježbe.</li>
-          <li>U razredu izmjeriti trajanje novih vrsta radionica i zabilježiti gdje učenicima treba pomoć. Prije objave cijele putanje provjeriti svih 78 termina.</li>
+          <li>U redovnoj nastavi bilježiti konkretne poteškoće i prema potrebi doraditi upute. Automatske tehničke provjere obuhvaćaju sve termine.</li>
         </ol>
       </details>
       <details className="us2-roadmap-unit">

@@ -40,7 +40,12 @@ test('school ZIP verifies every inventory entry and keeps app, SQL and configura
   const profiles=JSON.parse(strFromU8(archive['grading/profiles.json']));assert.equal(profiles.profiles.filter(p=>p.id.startsWith('24H-')).length,8);
   assert(archive['docs/stage24g-steppers.md']);assert(archive['docs/stage24g-evidence/README.md']);
   assert(archive['docs/stage24d-sensors.md']);assert(archive['docs/stage24d-evidence/README.md']);
-  assert(archive['web/school-pilot.html']);assert(archive['web/school-pilot-record.mjs']);assert(archive['docs/stage23i-pilot.md']);
+  for(const path of ['web/pilot.html','web/school-pilot.html']){
+    assert(archive[path],path);
+    assert(!/<form\b|<script\b/.test(strFromU8(archive[path])),path);
+  }
+  assert(!Object.keys(archive).some(path=>/^web\//.test(path)&&/(?:^|\/)(?:school-)?pilot-(?:form|record)\.mjs$/.test(path)));
+  assert(archive['docs/stage23i-pilot.md']);
   assert(archive['web/school-grading.html']);assert(archive['web/school-grading-support.json']);assert(archive['web/school-grading-support.csv']);assert(archive['docs/stage23g-grading-matrix.md']);
   assert(archive['migrations/006_submissions.sql']);assert(archive['app/submissions.php']);assert(archive['docs/stage23f-submissions.md']);
   for(const path of ['migrations/007_reports_administration.sql','app/reports.php','app/administration.php','docs/stage23h-reports-administration.md'])assert(archive[path],path);

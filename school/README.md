@@ -9,15 +9,9 @@ Sve aktivne vježbe rade se u virtualnom laboratoriju; stvarna školska oprema i
 3. Učeničkim računom otvori dodjelu, spremi promjenu i predaj rad. Nastavničkim računom otvori zaključanu reviziju i usporedi njezine bodove s prikazom učenika.
 4. U godišnjem pregledu provjeri 38, 38, 84 i 78 dvosata te odvojene dodjele obaju predmeta za Z1.5.
 
-## Mjerenje u učionici
+## Redovna nastava i održavanje
 
-Na školskoj stranici otvori **Izmjeri trajanje dvosata** (pilot.html). U uzorak ulaze C1-01, V2.1, V4.2, I6.1, URS LV03, PLC01 i Z2.2 u predmetima IoT 2 i US 2. Za svaki pokušaj odaberi dvosat i vrstu **Stvarni učenički pilot**. Upiši šifru učenika bez imena te stvarni uređaj i preglednik.
-
-Za Z2.2 odaberi poveznicu svojeg predmeta. Planiraj 10 minuta za predviđanje i 20 za vođeni pokus A. Samostalni rad obuhvaća provjeru granica (15 min), pokus B (20 min) i tumačenje (15 min). Odmor dolazi nakon provjere granica. Za provjeru zapisnika i predaju predviđeno je završnih 10 minuta. Usporedi opažene minute s planom po fazama i kad je cijeli rad trajao manje od 90 minuta.
-
-Mjeri minute čitanja upute, vođenog izvođenja, samostalnog rada i predaje. Zaustavi mjerenje tijekom odmora. Prijelaz u novu fazu ujedno završava prethodnu. Ako faza nije započela, upiši 0. Kada je učeniku trebala pomoć, navedi korak i što mu je pomoglo. Ako je rad prekinut, zabilježi prepreku i odaberi taj ishod.
-
-Preuzmi pojedinačni JSON zapis. U odjeljku za pregled odaberi sve datoteke koje želiš usporediti. Za dvosat dulji od 90 minuta pronađi korak na kojem se trošilo vrijeme, doradi uputu i izvedi novo mjerenje. U novom zapisu odaberi ponovljeno mjerenje i opiši promjenu. Sačuvaj oba zapisa. Učenička mjerenja počinju prvim stvarnim izvođenjem u razredu.
+Vježbe se izvode izravno u redovnoj nastavi, bez zasebnog učeničkog ili školskog pilota kao uvjeta objave. Prije objave provode se automatizirane tehničke provjere. Uočene poteškoće prijavljuju se s oznakom vježbe, korakom, inačicom aplikacije i porukom pogreške; prema potrebi prilaže se anonimizirana kopija projekta. Ranije predaje i bodovi ostaju sačuvani.
 
 ## Arhiva ranijih fizičkih vježbi (29D)
 
@@ -89,11 +83,11 @@ U Nastavnim putanjama IoT 1 i US 1 izaberi redni broj dvosata i programsku izved
 
 Za dvosate I1–I14 možeš otvoriti početni primjer s dva mjerenja ili prenijeti vlastiti projekt iz prethodnog simuliranog dvosata. Pri prijenosu se kopiraju izvori i baza. Novi pokus ima vlastiti dnevnik. Gumb „Spremi inačicu za predaju” sprema na uređaj novu kopiju s Word zapisnikom koju učenik može preuzeti za nastavnika. Zasebne školske dodjele i automatske rubrike iz 28E dostupne su kroz postojeći školski katalog.
 
-## Labos 0.18.0-beta.5 · Pilot-vježbe od 90 minuta
+## Labos 0.18.0-beta.5 · Vježbe od 90 minuta
 
 U katalogu odaberi IO1-11–15 za IoT 1, C4-03–07 za IoT 1 ili US 1, Z5.1–4 za IoT 2 ili US 2, odnosno U9.1–3 za US 2. Uvodna vježba LED i vrijeme i varijanta Zbirka → Pretvornici razina → levelInput imaju proširen radni list. Dvosati su dio satnice izvorne teme. Za treći razred odaberi i programsku izvedbu. Svaka dodjela ima svoj rad i vlastiti Word zapisnik. Za Arduino s izmijenjenim izvorom potreban je školski prevoditelj.
 
-Na školskoj stranici u odjeljku Školski pilot preuzmi CSV za 19 dvosata. Pri prvom izvođenju svakog dvosata zabilježi minute utrošene na predviđanje, primjer, samostalni pokus, provjeru i predaju. Zapiši gdje je učeniku zatrebala pomoć. Planirano trajanje iznosi 90 minuta.
+Planirano trajanje svakog dvosata iznosi 90 minuta. Poteškoće i potrebne dorade uputa utvrđuju se tijekom redovnog rada.
 
 ## Labos 0.18.0-beta.4 · Z5.3 u putanjama IoT 2 i US 2
 
@@ -618,7 +612,7 @@ Povrat odbija nepraznu bazu, neodgovarajuće migracije ili ključ, postojeće se
 
 Nadogradnja s 23H ne dodaje migraciju. Sačuvaj privatnu konfiguraciju i sesije, zamijeni paket, ponovi postojeći migrate i ponovno pokreni provjeravač.
 
-Na stranici **Školski račun → Školski pilot** otvori obrazac opažanja. Prati upute za mali pilot pa rad razreda; preuzmi JSON zapis za svaki cilj i okruženje. Prazna mjerenja ostaju prazna. Razvojni/sintetski pokus ima vlastitu oznaku i ne potvrđuje stvarni školski prihvat.
+Povijesni postupak zasebnog školskog pilota više nije aktivan. Nastavnik koristi redovne dodjele i predaje. Sintetski testovi opterećenja ostaju tehničke provjere.
 
 Razvojni izvor sadrži test:school-load. Koristi PHP CLI i zasebnu praznu MySQL bazu labosv2_test_* s ograničenim testnim računom, iste testne varijable kao ostale integracije te Linux izolaciju. Ne usmjerava se na školsku adresu ni evidenciju. Actions pokreće pokus za 30 sintetskih učenika, 90 spremanja i 30 neovisno ocijenjenih predaja; rezultat i obnovljeni ZIP čuva kao artefakte 23I.
 
@@ -635,7 +629,7 @@ S3 C++ koristi funkcionalni simulator, a WASM nije firmware za fizičku pločicu
 
 Bez prevoditelja prihvaća se samo identičan izvor iz instaliranog pouzdanog kataloga. Izmijenjeni izvor ostaje bez bodova uz objašnjenje. Učenikov `s3-build.json` nikad nije izvor službenog rezultata. Pogreška programa razlikuje se od nedostupnog alata i prekoračenja izvršnih ograničenja.
 
-[Potpuni opseg, provjere i otvorene etape](docs/stage24ab-contract.md). Stvarni školski pilot, Windows posrednik i skupno memorijsko ograničenje ostaju zasebni uvjeti prihvata.
+[Potpuni opseg, provjere i otvorene etape](docs/stage24ab-contract.md). Windows posrednik i skupno memorijsko ograničenje nisu potvrđeni ovom povijesnom etapom; posebni učenički pilot nije uvjet objave.
 
 ## 24C Analogni ulazi i ADC PWM
 

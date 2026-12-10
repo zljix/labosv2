@@ -1545,7 +1545,7 @@ export default function App() {
               </p>
               <p><b>ESP32-S3 / Arduino C/C++:</b> 19 primjera izvršava stvarno prevedeni WASM. GPIO, ADC, LEDC po priključku, Serial, Wire/Wire1 i SPI koriste postojeće modele sklopa. Novi izvor zahtijeva lokalni Clang 19.1.7 + Binaryen 120; pripremljeni primjeri već nose rezultat. DHT11/DHT22, više DS18B20 i U8g2 OLED 128×64/32 imaju stvarne upravljačke biblioteke i provjere nevaljanih podataka. DS1302 i RTC → TM1637 koriste vidljive GPIO drivere, kalendar, CH/WP i RAM. Opseg je naveden u matrici. Ovo je funkcionalni profil; nije Espressif core ni firmware za fizičku pločicu.</p>
               <p>
-                <b>Granice ESP32 modela:</b> funkcionalni modeli bez emulacije procesora i analogne dinamike. AHT10 koristi zasebnu sabirnicu; podržani su repeated-start i memorijski I2C pozivi. Pet nastavnih vježbi i predaja dostupni su na kartici Vježba. Stvarni učenički pilot još treba provesti; offline paket dostupan je kroz Status i offline. Uno/Nano izvršavaju stvarni prevedeni AVR program: osnovni GPIO, ADC, timer PWM, vanjske prekide i UART. Novi izvor prevodi se lokalnim razvojnim mostom. TWI i software I2C podržavaju AHT10, BMP180, BMP280, AM2320, OLED SSD1306 obiju visina i LCD1602/PCF8574, a Servo koristi Timer1 impulse. SPI podržava ST7735, ILI9341, zaseban BMP280 i XPT2046 kroz vidljive Lab drivere. XPT2046 daje sirove X/Y/Z1/Z2; program kalibrira, rotira i obrađuje dodir. Fizička pločica i Safari/iOS još nisu potvrđeni provjerom.
+                <b>Granice ESP32 modela:</b> funkcionalni modeli bez emulacije procesora i analogne dinamike. AHT10 koristi zasebnu sabirnicu; podržani su repeated-start i memorijski I2C pozivi. Pet nastavnih vježbi i predaja dostupni su na kartici Vježba. Offline paket dostupan je kroz Status i offline. Uočene poteškoće otklanjamo tijekom redovne nastave. Uno/Nano izvršavaju stvarni prevedeni AVR program: osnovni GPIO, ADC, timer PWM, vanjske prekide i UART. Novi izvor prevodi se lokalnim razvojnim mostom. TWI i software I2C podržavaju AHT10, BMP180, BMP280, AM2320, OLED SSD1306 obiju visina i LCD1602/PCF8574, a Servo koristi Timer1 impulse. SPI podržava ST7735, ILI9341, zaseban BMP280 i XPT2046 kroz vidljive Lab drivere. XPT2046 daje sirove X/Y/Z1/Z2; program kalibrira, rotira i obrađuje dodir. Fizička pločica i Safari/iOS još nisu potvrđeni provjerom.
               </p>
               <a href={appAsset('diagnostics.html')} target="_blank" rel="noreferrer">
                 Otvori 10 provjera jezgre ↗
@@ -1831,7 +1831,6 @@ export default function App() {
               <div className="help-links">
                 <a href={appAsset('guide.html')} target="_blank" rel="noreferrer">Upute i oporavak ↗</a>
                 <button onClick={() => setDialog('system')}>Status i offline rad</button>
-                <a href={appAsset('pilot.html')} target="_blank" rel="noreferrer">Obrazac stvarnog pilota ↗</a>
                 <a href={appAsset('diagnostics.html')} target="_blank" rel="noreferrer">
                   Provjere jezgre ↗
                 </a>

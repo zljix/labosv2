@@ -4,7 +4,6 @@ import FinishGuidance from './FinishGuidance';
 import {readSchoolBinding} from '../platform/schoolSync';
 import IdentityInput from '../platform/IdentityInput';
 import {STUDENT_NAME_LIMIT,CLASS_NAME_LIMIT} from '../project/identity';
-import {appAsset} from '../platform/assets';
 import { useEffect, useState } from 'react';
 import type { Project } from '../project/model';
 import { getLesson, lessons, readWork, type LessonWork } from './catalog';
@@ -55,7 +54,7 @@ export function LessonCatalog({open,busy,openUrs,openStandalone,initialTarget,in
     <div className="lesson-cards">{lessons.map(l=><button className="lesson-card" key={l.id} onClick={()=>open(l.id)} disabled={busy}>
       <span className="lesson-number">{String(l.number).padStart(2,'0')}</span><span><strong>{l.title}</strong><small>{l.goal}</small><em>UV{l.number} · {l.minutes} · upute, zadatak i provjera</em></span><span aria-hidden="true">›</span>
     </button>)}</div>
-    <details className="teacher-reference"><summary>Nastavnički uzorci i priprema pilota</summary><p>Uzorci otvaraju zaseban riješeni projekt za pripremu nastave. Učenički projekt ostaje sačuvan. Riješeni uzorci javno su dostupni za vježbanje. Funkcionalni prolaz preuzetog rješenja ne potvrđuje samostalnost ni razumijevanje. Pri samostalnoj provjeri nastavnik traži dodatno obrazloženje ili demonstraciju.</p><div className="lesson-inline-actions">{lessons.map(l=><button key={l.id} disabled={busy} onClick={()=>open(l.id,true)}>V{l.number} · uzorak</button>)}</div><a href={appAsset('pilot.html')} target="_blank" rel="noreferrer">Otvori obrazac za stvarni pilot ↗</a></details></>}
+    <details className="teacher-reference"><summary>Nastavnički uzorci i priprema nastave</summary><p>Uzorci otvaraju zaseban riješeni projekt za pripremu nastave. Učenički projekt ostaje sačuvan. Riješeni uzorci javno su dostupni za vježbanje. Funkcionalni prolaz preuzetog rješenja ne potvrđuje samostalnost ni razumijevanje. Pri samostalnoj provjeri nastavnik traži dodatno obrazloženje ili demonstraciju.</p><div className="lesson-inline-actions">{lessons.map(l=><button key={l.id} disabled={busy} onClick={()=>open(l.id,true)}>V{l.number} · uzorak</button>)}</div></details></>}
   </div>;
 }
 interface Props {

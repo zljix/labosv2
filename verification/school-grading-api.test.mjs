@@ -38,8 +38,10 @@ test('23E actual PHP/MySQL queue, isolated results, immutable binding, permissio
   const profiles=(await ok(teacher.client.call('catalog'))).catalog.gradingProfiles;
   const storedProfiles=JSON.parse(readFileSync('school/grader/profiles.json','utf8')).profiles;
   assert(storedProfiles.some(p=>p.kind==='physical-bench'), 'Historical rubrics must not be deleted');
-  assert.deepEqual(profiles,storedProfiles.filter(p=>p.kind!=='physical-bench'));
-  assert(profiles.every(p=>p.kind!=='physical-bench'));
+  const archivedKinds = new Set(['physical-bench', 'plc-panel-r5']);
+  assert.equal(storedProfiles.filter(p=>p.kind==='plc-panel-r5').length, 6, 'Frozen R5 rubrics stay available for historical records');
+  assert.deepEqual(profiles, storedProfiles.filter(p=>!archivedKinds.has(p.kind)));
+  assert(profiles.every(p=>!archivedKinds.has(p.kind)));
   const publish=async(i=0)=> (await ok(teacher.client.call('publish-task',{taskKey:profiles[i].taskKey,gradingProfile:profiles[i].id}),201)).task;
   const task=await publish(),assignment=(await ok(teacher.client.call('create-assignment',{classId:c.id,taskVersionId:task.id,target:'micropython'}),201)).assignment;
   const privateCall=(action,body)=>{const r=f.gradingCommand(action,body);assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);};

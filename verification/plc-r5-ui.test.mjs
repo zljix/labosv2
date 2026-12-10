@@ -9,7 +9,7 @@ const require=createRequire(import.meta.url);
 const { chromium }=require('../prototypes/avr-offline/ci/node_modules/playwright');
 const { expect }=require('../prototypes/avr-offline/ci/node_modules/playwright/test');
 
-test('R5 preview replays A/B, persists separately and runs without the local server', {timeout:150000},async t=>{
+test('regular and retired preview URLs open R4 online and offline; old local R5 data can only be exported', {timeout:150000},async t=>{
   const server=spawn(process.execPath,['start-local.mjs'],{env:{...process.env,LAB_LOCAL_PORT:'0'}});
   t.after(()=>server.kill());
   const [startup]=await once(server.stdout,'data');
@@ -19,52 +19,33 @@ test('R5 preview replays A/B, persists separately and runs without the local ser
   const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
   const page=await context.newPage();
   const address=url+'?plc=PLC01&r5Preview=1';
+  async function expectR4(){
+    await expect(page.locator('.plc-app')).toBeVisible();
+    await expect(page.getByText('R4',{exact:true})).toBeVisible();
+    await expect(page.locator('.plc-r5-preview')).toHaveCount(0);
+    await expect(page.getByRole('button',{name:'Uvoz R5 / PLC700-program'})).toHaveCount(0);
+  }
+  await page.goto(url+'?plc=PLC01');
+  await expectR4();
   await page.goto(address);
-  await expect(page.getByRole('heading',{name:'PLC-700 R5 · razvojni pregled'})).toBeVisible();
-  await expect(page.locator('g[aria-label^="R5 priključnica "]')).toHaveCount(76);
-  const asset=await page.locator('.plc-r5-preview .plc-panel-svg image').getAttribute('href');
-  assert.ok(asset);
-  const svg=await page.evaluate(async path=>new DOMParser().parseFromString(await (await fetch(path)).text(),'image/svg+xml').querySelectorAll('[data-jack]').length,asset);
-  assert.equal(svg,76);
-  const button=(name)=>page.getByRole('button',{name,exact:true});
-  const power=async()=>{await button('Glavno napajanje · 0').click();await button('S0 · 0').click();};
-  const tick=()=>button('Jedan ciklus · 100 ms').click();
-  const run=async()=>{await power();await tick();await button('START · 0').click();await tick();await button('START · 1').click();await tick();};
-  await button('Učitaj ogledni spoj i program').click();
-  await run();
-  await button('Pokusi i dokazi').click();
-  await button('Spremi A (0)').click();
-  await expect(button('Spremi A (3)')).toBeVisible();
-  await button('Panel').click();
-  await button('S0 · I').click();
-  await page.getByText('Spojeni vodovi (5)',{exact:true}).click();
-  const returned=page.locator('.plc-wires li').filter({hasText:'H1- → M7'});
-  await returned.getByRole('button',{name:'Ukloni'}).click();
-  await run();
-  await button('Pokusi i dokazi').click();
-  await button('Spremi B (0)').click();
-  await expect(page.getByText('Prvi različiti redak: 2 · 200 ms.',{exact:true})).toBeVisible();
-  await button('Spremi lokalno').click();
-  const download=page.waitForEvent('download');await button('Izvezi JSON').click();
-  const file=await download;
-  const exported=JSON.parse(await readFile(await file.path(),'utf8'));
-  assert.equal(exported.model,'PLC-700-R5');
-  assert.equal(exported.experiments.A.wires.length,5);
-  assert.equal(exported.experiments.B.wires.length,4);
-  await button('Panel').click();
-  await button('Povećaj KTP700').click();
-  await expect(page.getByRole('region',{name:'KTP700 Basic PN, lokalni nastavni HMI'})).toBeVisible();
+  await expectR4();
+  await expect(page.getByRole('button',{name:'Preuzmi arhivski JSON'})).toHaveCount(0);
+
+  const old=JSON.stringify({model:'PLC-700-R5',exercise:'PLC01',oldRecord:'User data must stay byte-for-byte unchanged.'},null,2);
+  const oldKey='labos-plc-r5-preview://PLC01';
+  await page.evaluate(([key,raw])=>localStorage.setItem(key,raw),[oldKey,old]);
+  await page.reload();
+  await expectR4();
+  const download=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Preuzmi arhivski JSON'}).click();
+  assert.equal(await readFile(await (await download).path(),'utf8'),old);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),old);
+
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,undefined,{timeout:90000});
   const stopped=once(server,'exit');server.kill();await stopped;
   await assert.rejects(fetch(url));
   await page.reload();
-  await expect(page.getByRole('heading',{name:'PLC-700 R5 · razvojni pregled'})).toBeVisible();
-  await button('Pokusi i dokazi').click();
-  await expect(button('Spremi A (3)')).toBeVisible();
-  await expect(button('Spremi B (3)')).toBeVisible();
-  await expect(page.getByText('Prvi različiti redak: 2 · 200 ms.',{exact:true})).toBeVisible();
-  // Same offline application, legacy route and storage stay available.
-  await page.goto(url+'?plc=PLC01');
-  await expect(page.locator('.plc-r5-preview')).toHaveCount(0);
-  await expect(page.locator('.plc-app')).toBeVisible();
+  await expectR4();
+  await expect(page.getByRole('button',{name:'Preuzmi arhivski JSON'})).toBeVisible();
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),old);
 });

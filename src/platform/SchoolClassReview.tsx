@@ -152,11 +152,11 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
         <GradingReport grading={detail.snapshot.grading}/>
         <SchoolFeedback key={detail.attempt.id+':'+detail.snapshot.revision} attemptId={detail.attempt.id} revision={detail.snapshot.revision} staff station={detail.assignment.task.rubric?.checkerVersion==='29D.1'} archived={detail.assignment.archived} changed={()=>{void inspect(detail.attempt.id,detail.snapshot.revision);}}/>
         {isGrade4(detail.assignment.task.definition.set)?<Grade4Snapshot value={detail.snapshot.project}/>:isPlc(detail.assignment.task.definition.set)?<PanelSnapshot value={detail.snapshot.project}/>:<SchoolSnapshot project={parseProject(detail.snapshot.project)} label="Posljednja odabrana snimka"/>}
-        {detail.submission&&!detail.assignment.archived&&<div className="school-reopen"><label>Razlog dopuštanja dorade<textarea value={reason} maxLength={1000} onInput={e=>setReason(e.currentTarget.value)}/></label>
+        {detail.submission&&!detail.assignment.archived&&definition?.set!=='plc-r5'&&<div className="school-reopen"><label>Razlog dopuštanja dorade<textarea value={reason} maxLength={1000} onInput={e=>setReason(e.currentTarget.value)}/></label>
           <button disabled={busy||!reason.trim()||!!reopenMessage} onClick={()=>void reopen()}>Dopusti doradu kao novi pokušaj</button>{reopenMessage&&<p role="status">{reopenMessage}</p>}</div>}
         {detail.submission&&!detail.assignment.archived&&<details><summary>Odabir predaje za izvještaje</summary><p>Zadano se koristi posljednja zaključana predaja. Drugu možeš odabrati uz razlog; raniji odabir ostaje u evidenciji.</p><label>Razlog odabira<textarea value={selectionReason} maxLength={1000} onChange={e=>setSelectionReason(e.target.value)}/></label><button disabled={busy||!selectionReason.trim()} onClick={()=>void selectAssessment()}>Koristi ovu zaključanu predaju</button><button disabled={busy||!selectionReason.trim()} onClick={()=>void selectAssessment(true)}>Vrati posljednju zaključanu predaju</button></details>}
         <SchoolAttemptHistory key={detail.attempt.id} api={api.current} attemptId={detail.attempt.id} select={async id=>{await inspect(id);}}/>
-        <div className="school-sync-actions"><button onClick={()=>void inspect(detail.attempt.id)}>Učitaj najnoviju snimku</button><button onClick={exportSnapshot}>Preuzmi ovu reviziju kao JSON</button><button disabled={busy} onClick={()=>{
+        <div className="school-sync-actions"><button onClick={()=>void inspect(detail.attempt.id)}>Učitaj najnoviju snimku</button><button onClick={exportSnapshot}>Preuzmi ovu reviziju kao JSON</button><button disabled={busy||definition?.set==='plc-r5'} onClick={()=>{
           if(isGrade4(detail.assignment.task.definition.set)){
             try{const p=parseDocument(detail.snapshot.project),d=schoolDraft(p),token=crypto.randomUUID();
               sessionStorage.setItem('putanje4-pregled/'+token,JSON.stringify(p));location.assign(pathUrl(d.path,d.unit)+'&snimka4='+token);}
@@ -164,8 +164,8 @@ export default function SchoolClassReview({open}:{open:(p:Project)=>Promise<void
           }
           if(isPlc(detail.assignment.task.definition.set)){
             try{const p=parseVersionedPlcProject(detail.snapshot.project),token=crypto.randomUUID(),url=plcUrl(p.exercise);
-              if(p.model==='PLC-700-R5'){sessionStorage.setItem('plc-r5-snimka/'+token,JSON.stringify(p));url.searchParams.set('r5Preview','1');}
-              else sessionStorage.setItem('plc-snimka/'+token,JSON.stringify(p));
+              if(p.model!=='PLC-700-R4')return;
+              sessionStorage.setItem('plc-snimka/'+token,JSON.stringify(p));
               url.searchParams.set('plcSnimka',token);location.assign(url);}
             catch(e){setError((e as Error).message);}return;
           }

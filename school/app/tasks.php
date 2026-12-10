@@ -12,8 +12,9 @@ function schoolCatalog(): array
 function publicCatalog(array $actor): array
 {
     requireStaff($actor); $catalog = schoolCatalog();
+    $catalog['entries'] = array_values(array_filter($catalog['entries'], fn($entry) => ($entry['set'] ?? '') !== 'plc-r5'));
     foreach ($catalog['entries'] as &$entry) unset($entry['templates'], $entry['templatesByProfile']);
-    $catalog['gradingProfiles'] = array_values(array_filter(gradingRegistry()['profiles'], fn($profile) => ($profile['kind'] ?? '') !== 'physical-bench'));
+    $catalog['gradingProfiles'] = array_values(array_filter(gradingRegistry()['profiles'], fn($profile) => !in_array($profile['kind'] ?? '', ['physical-bench','plc-panel-r5'], true)));
     return $catalog;
 }
 
@@ -51,7 +52,7 @@ function publishTask(\PDO $pdo, array $actor, array $body): array
 {
     requireStaff($actor); $key = $body['taskKey'] ?? null; $catalog = schoolCatalog();
     $entry = null; foreach ($catalog['entries'] as $item) if ($item['key'] === $key) { $entry = $item; break; }
-    if (!$entry || isset($entry['bench'])) fail(422, 'task_key', 'Odaberi aktivnu simulacijsku vježbu iz školskog kataloga.');
+    if (!$entry || isset($entry['bench']) || ($entry['set'] ?? '') === 'plc-r5') fail(422, 'task_key', 'Odaberi aktivnu simulacijsku vježbu iz školskog kataloga.');
     $notes = textField($body['teacherNotes'] ?? '', 6000, 'Nastavnička uputa', true);
     $profileId = $body['gradingProfile'] ?? null;
     if ($profileId !== null && (!is_string($profileId) || ($body['criteria'] ?? null) !== null)) fail(422, 'grading_profile', 'Za automatsku provjeru koristi njezine objavljene kriterije.');
@@ -100,6 +101,14 @@ function deadline(mixed $value): ?string
     return $date->format('Y-m-d H:i:s.u');
 }
 
+// Retired installations can still read frozen R5 records. That does not
+// make them a valid choice for a new assignment, attempt or new revision.
+function requireActivePlcTask(array $definition): void
+{
+    if (($definition['set'] ?? '') === 'plc-r5')
+        fail(422, 'task_archived', 'R5 je arhiviran. Postojeći rad možeš pregledati, ali novi rad nije dostupan.');
+}
+
 function createAssignment(\PDO $pdo, array $actor, array $body): array
 {
     requireStaff($actor); $versionId = targetId($body['taskVersionId'] ?? null); $target = $body['target'] ?? '';
@@ -111,6 +120,7 @@ function createAssignment(\PDO $pdo, array $actor, array $body): array
         $version = query($pdo, 'SELECT definition FROM task_versions WHERE id=?', [$versionId])->fetchColumn();
         $definition = $version ? json_decode($version, true, 64, JSON_THROW_ON_ERROR) : null;
         if (!$definition || !in_array($target, $definition['targets'], true)) fail(422, 'task_target', 'Inačica zadatka ne podržava taj cilj.');
+        requireActivePlcTask($definition);
         if (isset($definition['bench'])) fail(422, 'task_archived', 'Fizička postaja je arhivirana i nije dostupna za novu dodjelu.');
         query($pdo, 'INSERT INTO class_assignments (class_id, task_version_id, target, available, due_at, created_by) VALUES (?, ?, ?, ?, ?, ?)', [$class['id'], $versionId, $target, (int)($body['available'] ?? true), $due, $actor['id']]);
         $id = (int)$pdo->lastInsertId(); audit($pdo, (int)$actor['id'], null, 'assignment.created', ['classId' => $class['id'], 'assignmentId' => $id, 'taskVersionId' => $versionId]);
@@ -163,6 +173,7 @@ function setAssignmentAvailability(\PDO $pdo, array $actor, array $body): void
         $row = query($pdo, 'SELECT class_id FROM class_assignments WHERE id=?', [$id])->fetch();
         if (!$row) fail(403, 'forbidden', 'Nemaš pristup toj dodijeljenoj vježbi.');
         $class = schoolClass($pdo, $actor, $row['class_id'], true, true);
+        if ($body['available']) requireActivePlcTask(readAssignment($pdo, $actor, $id)['task']['definition']);
         query($pdo, 'UPDATE class_assignments SET available=? WHERE id=?', [(int)$body['available'], $id]);
         audit($pdo, (int)$actor['id'], null, 'assignment.availability', ['classId' => $class['id'], 'assignmentId' => $id, 'available' => $body['available']]);
     });

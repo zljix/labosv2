@@ -6,6 +6,13 @@ Sve aktivne vježbe izvode se isključivo u simulatorima. IoT 2 nudi 84, a US 2 
 
 Vježbe se izvode izravno u redovnoj nastavi, bez zasebnog učeničkog ili školskog pilota kao uvjeta objave. Prije objave provode se automatizirane tehničke provjere. Uočene poteškoće prijavljuju se s oznakom vježbe, korakom, inačicom aplikacije i porukom pogreške; prema potrebi prilaže se anonimizirana kopija projekta. Ranije predaje i bodovi ostaju sačuvani.
 
+## Labos 0.19.0-beta.27 · PLC panel R4
+
+U Labosu i školskom katalogu dostupan je samo panel R4. PLC-700 R5 ostaje u
+[zasebnom PLC simulatoru](https://zljix.github.io/plcsimulator/). Raniji lokalni
+R5 zapis možeš izvesti kao JSON otvaranjem stare poveznice na istom uređaju, a
+spremljeni školski radovi ostaju u evidenciji bez novih R5 dodjela i predaja.
+
 ## Labos 0.19.0-beta.4 · Fizičke školske postaje
 
 Etapa 29D dodaje školske dodjele za 27 dvosata na postaji iz Interneta stvari 2 i 36 iz Ugradbenih sustava 2. Uz mjernu tablicu učenik predaje izračun, obrazloženje i dokaze iz konkretne vježbe. Postupak pregleda i dopune nalazi se u [školskom priručniku](school/README.md).

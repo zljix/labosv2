@@ -1,5 +1,10 @@
 # Školska predaja i automatsko ocjenjivanje
 
+Izdanje 30V nudi samo PLC panel R4 za izvođenje i nove školske dodjele.
+Ranije spremljeni R5 radovi i ocjene ostaju dostupni za pregled i izvoz; nije
+moguće započeti novi R5 pokušaj ili spremiti novu reviziju. Zasebni PLC-700 R5
+simulator nije dio ovog paketa.
+
 Sve aktivne vježbe rade se u virtualnom laboratoriju; stvarna školska oprema i fotografiranje fizičkih sklopova nisu potrebni. Školsko izdanje služi prijavi, dodjelama, predaji i ocjenjivanju simulacija. Ranije fizičke dodjele ostaju samo u povijesnoj evidenciji; ne objavljuju se nove inačice takvih zadataka.
 
 ## Prva dodjela

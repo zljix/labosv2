@@ -8,7 +8,6 @@ import type { Project } from './project';
 import type { R5Project, VersionedPlcProject } from './adapters/versioned-project';
 import type { ExperimentState } from '../platform/experimentSchool';
 import { loadR5Draft } from './drafts-r5';
-import R5Preview from './R5Preview';
 import {
   deliverSchoolProject,
   openSchoolPanel,
@@ -18,7 +17,6 @@ import {
   sameSchoolModel,
   matchesSchoolPanel,
   type SchoolPanelState,
-  type R5SchoolPanelState,
   type VersionedSchoolPanelState,
 } from './school';
 import { Workspace } from './Workspace';
@@ -39,16 +37,18 @@ export function SchoolEntry({ id }: { id: number }) {
       const key = state?.key ?? staffKey!,
         base = state?.baseline ?? staff!;
       // A locked submission must open from its immutable baseline even if a local draft is damaged.
-      const draft = state?.locked ? undefined : base.model==='PLC-700-R5' ? await loadR5Draft(key) : await loadDraft(key);
+      const retired = base.model==='PLC-700-R5';
+      const draft = retired ? await loadR5Draft(key).catch(()=>undefined) : state?.locked ? undefined : await loadDraft(key);
       // A stale local draft from another assignment/model never replaces the
       // trusted school baseline. Keep it on disk for recovery, not submission.
-      if(draft && !matchesSchoolPanel(draft.project,base,state?.target??'plc-choice'))
+      const validDraft=draft&&matchesSchoolPanel(draft.project,base,state?.target??'plc-choice')?draft:undefined;
+      if(draft && !validDraft && !retired)
         throw Error('Lokalna kopija ne odgovara dodijeljenom panelu ili jeziku.');
       if (live)
         setOpening({
-          project: state?.locked || state?.pending?.finish ? base : (draft?.project ?? base),
+          project: !retired && (state?.locked || state?.pending?.finish) ? base : (validDraft?.project ?? base),
           key,
-          revision: draft?.revision ?? 0,
+          revision: validDraft?.revision ?? 0,
           school: state,
         });
     })().catch((e) => {
@@ -66,11 +66,28 @@ export function SchoolEntry({ id }: { id: number }) {
         {error && <a href={appAsset('school.html#school-work')}>Školski račun i vježbe</a>}
       </main>
     );
-  if(opening.project.model==='PLC-700-R5') return (
-    <R5Preview key={opening.key} initial={opening.project.exercise} language={opening.project.language}
-      starting={opening.project} schoolDraftKey={opening.key} revision={opening.revision}
-      school={opening.school as R5SchoolPanelState|undefined}/>
-  );
+  if(opening.project.model==='PLC-700-R5') {
+    const archived=opening.project;
+    return <main className="plc-loading">
+      <h1>Arhivirani PLC rad</h1>
+      <p>R5 više nije dostupan za rad u Labosu. Spremljeni zapis nije promijenjen.</p>
+      {opening.school && <>
+        <GradingReport grading={opening.school.report}/>
+        {opening.school.word && <a download href={appAsset(
+          'api/index.php?action=submission-word&id='+opening.school.attemptId+'&revision='+opening.school.revision)}>
+          Preuzmi predani Word · {opening.school.word}
+        </a>}
+        <button onClick={()=>download(archived.exercise+'-arhiva.json',JSON.stringify(archived,null,2),'application/json')}>
+          Preuzmi sačuvani JSON
+        </button>
+        {archived!==opening.school.baseline && <button onClick={()=>download(archived.exercise+'-skolska-arhiva.json',
+          JSON.stringify(opening.school!.baseline,null,2),'application/json')}>Preuzmi potvrđenu školsku reviziju</button>}
+        {opening.school.pending && <button onClick={()=>download(archived.exercise+'-lokalni-zahtjev.json',
+          JSON.stringify(opening.school!.pending!.project,null,2),'application/json')}>Preuzmi neposlanu lokalnu reviziju</button>}
+      </>}
+      <a href={appAsset('school.html#school-work')}>Školski račun i vježbe</a>
+    </main>;
+  }
   return (
     <Workspace
       starting={opening.project}

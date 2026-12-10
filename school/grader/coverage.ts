@@ -11,7 +11,6 @@ import {ursLessons,ursTargets,variantAvailable,type UrsTarget} from '../../src/l
 import {lessons} from '../../src/lessons/catalog';
 import registry from './profiles.json';
 import {course} from '../../src/plc/course';
-import {r5Course} from '../../src/plc/profiles/course-r5';
 import {sequence,tracks,type Track} from '../../src/lessons/IotUsCatalog';
 import titles from '../../src/lessons/iotUsTitles.json';
 import {labIds,ursLabSheets} from '../../src/lessons/ursLab';
@@ -71,8 +70,7 @@ export function gradingCoverage(sourceVersion:string){
     ...(['iot2','us2'] as const).flatMap(path=>activeAssignableUnits(path).map(u=>({family:path,familyTitle:pathNames[path],code:u.id,variantTitle:u.title,targets:['postaja4']}))),
     ...projects.filter(p=>starterCodes[p.key]?.startsWith('OP-')).map(p=>({family:'izborni',familyTitle:'Izborni pokusi',code:starterCodes[p.key],
       variantTitle:worksheetFor(p.key)!.title,targets:p.targets})),
-    ...course.map(l=>({family:'plc-r4',familyTitle:'PLC panel R4',code:l.id,variantTitle:l.title,targets:['plc-lad','plc-fbd']})),
-    ...r5Course.map(l=>({family:'plc-r5',familyTitle:'PLC panel R5',code:l.id,variantTitle:l.title,targets:['plc-lad','plc-fbd']}))
+    ...course.map(l=>({family:'plc-r4',familyTitle:'PLC panel R4',code:l.id,variantTitle:l.title,targets:['plc-lad','plc-fbd']}))
   ].flatMap(({targets,...lesson})=>targets.map(target=>{
     const taskKey=stationKey(lesson.family,lesson.code),grading=gradingSupport(taskKey,target);
     return {...lesson,taskKey,target,lessonTitle:lesson.familyTitle,id:taskKey+'/'+target,

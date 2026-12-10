@@ -23,8 +23,6 @@ import { compile, type Language } from './program';
 import { initialScan, replay, scanMs, step, traceRow, type Event, type Scan, type Trace } from './runtime';
 import { BlockEditor, LadderEditor } from './Diagrams';
 import PanelDrawing from './PanelDrawing';
-import R5Preview from './R5Preview';
-import { r5ExerciseIds, readVersionedPlcProject } from './adapters/versioned-project';
 import Pilot, { pilotUrl } from './PilotWorkspace';
 import { loadDraft, saveDraft } from './drafts';
 import { grade } from './check';
@@ -48,23 +46,6 @@ function restore(p: Project): Session {
   return { ...restored, controls: released(p.events.at(-1)!.controls), events: structuredClone(p.events) };
 }
 export default function PlcEntry() {
-  const params = new URLSearchParams(location.search);
-  const previewId = r5ExerciseIds.find(id => id === params.get('plc'));
-  if (params.get('r5Preview') === '1' && previewId && !params.has('schoolAssignment') &&
-      !params.has('plcTde') && !params.has('pilot')) {
-    const copy=params.get('plcSnimka');
-    if(copy) {
-      try {
-        const p=readVersionedPlcProject(sessionStorage.getItem('plc-r5-snimka/'+copy)??'null');
-        if(p.model!=='PLC-700-R5'||p.exercise!==previewId)throw Error('Snimka ne pripada R5 panelu.');
-        return <R5Preview initial={p.exercise} language={p.language} starting={p} detachedCopy/>;
-      } catch(e) { return <main className="plc-loading"><h1>R5 snimka</h1><p role="alert">{(e as Error).message}</p></main>; }
-    }
-    return <R5Preview initial={previewId} language={params.get('jezik') === 'FBD' ? 'FBD' : 'LAD'} />;
-  }
-  return <LegacyPlcEntry />;
-}
-function LegacyPlcEntry() {
   useOffline();
   const params = new URLSearchParams(location.search),
     id = exerciseById(params.get('plc'))?.id ?? 'PLC01';
@@ -74,7 +55,8 @@ function LegacyPlcEntry() {
   const pilot = params.get('pilot') === '1';
   const [opening, setOpening] = useState<{ p: Project; rev: number; error?: string }>(),
     [failed, setFailed] = useState('');
-  const copy = params.get('plcSnimka');
+  const legacyR5Copy = params.get('r5Preview')==='1' ? params.get('plcSnimka') : null;
+  const copy = legacyR5Copy ? null : params.get('plcSnimka');
   const example = params.get('plcOgled') === '1' && !copy;
   const key = copy ? 'pregled/snimka/' + copy : 'osobni/' + id;
   useEffect(() => {
@@ -124,9 +106,21 @@ function LegacyPlcEntry() {
         )}
       </main>
     );
-  return (
+  const archive = params.get('r5Preview') === '1' ? localR5Archive(id,legacyR5Copy) : null;
+  return <>
+    {archive && <section className="notice" role="status">Pronađen je sačuvani arhivski R5 zapis. Ne otvara se kao R4.
+      <button onClick={()=>download(id+'-R5-arhiva.json',archive,'application/json')}>Preuzmi arhivski JSON</button>
+    </section>}
     <Workspace draftKey={key} starting={opening.p} revision={opening.rev} initialError={opening.error} />
-  );
+  </>;
+}
+function localR5Archive(id:ExerciseId,copy:string|null):string|null {
+  try {
+    const raw=copy ? sessionStorage.getItem('plc-r5-snimka/'+copy) :
+      localStorage.getItem('labos-plc-r5-preview:'+location.pathname.replace(/index\.html$/,'')+'/'+id);
+    const p=raw&&JSON.parse(raw);
+    return p&&p.model==='PLC-700-R5'&&p.exercise===id?raw:null;
+  } catch { return null; }
 }
 export function Workspace({
   draftKey,

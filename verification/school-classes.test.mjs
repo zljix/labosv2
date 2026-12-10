@@ -115,8 +115,8 @@ test('23C classes, admission, immutable tasks and assignments against real PHP/M
     assert.deepEqual(catalog.entries.map(entry => entry.key).sort(), [...activeKeys].sort());
     const plcEntries=catalog.entries.filter(e=>e.set==='plc-r4');
     assert.equal(plcEntries.length,10);
-    const r5Entries=catalog.entries.filter(e=>e.set==='plc-r5');assert.equal(r5Entries.length,6);
-    for(const entry of r5Entries)assert.deepEqual(entry.targets,['plc-lad','plc-fbd','plc-choice']);
+    assert.equal(catalog.entries.filter(e=>e.set==='plc-r5').length,0);
+    assert(!catalog.gradingProfiles.some(p=>p.kind==='plc-panel-r5'));
     for(const entry of plcEntries)assert.deepEqual(entry.targets,['plc-lad','plc-fbd','plc-choice']);
     assert.equal(catalog.entries.filter(e=>e.set==='urs-lv').length,17);assert.equal(catalog.entries.filter(e=>e.set==='urs').reduce((n,e)=>n+e.targets.length,0),268);assert.equal(catalog.entries.filter(e=>e.set==='introductory').length,5);assert(catalog.entries.every(e=>!e.templates));
     await expect(student.client.call('catalog'),403);await expect(student.client.call('task-versions'),403);

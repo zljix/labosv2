@@ -114,6 +114,7 @@ function beginAttempt(\PDO $pdo, array $actor, array $body): array
         $assignment = readAssignment($pdo, $actor, $assignment['id'], true);
         $row = query($pdo, 'SELECT * FROM school_attempts WHERE assignment_id=? AND student_id=? ORDER BY attempt_number DESC LIMIT 1 FOR UPDATE', [$assignment['id'], $actor['id']])->fetch();
         if (!$row) {
+            requireActivePlcTask($assignment['task']['definition']);
             if (isset($assignment['task']['definition']['bench'])) fail(422, 'task_archived', 'Fizička postaja je arhivirana i nije dostupna za novi pokušaj.');
             $p = json_decode(json_encode($assignment['starter'], JSON_THROW_ON_ERROR), false, 64, JSON_THROW_ON_ERROR);
             $document = newAttemptDocument($p, $assignment, $actor['display_name']);
@@ -523,10 +524,11 @@ function saveAttempt(\PDO $pdo, array $actor, array $body): array
         $actor = lockActor($pdo, $actor); schoolClass($pdo, $actor, $prior['class_id'], false, true);
         $row = query($pdo, 'SELECT * FROM school_attempts WHERE id=? FOR UPDATE', [$prior['id']])->fetch();
         if ($actor['role'] !== 'student' || (int)$row['student_id'] !== (int)$actor['id']) fail(403, 'forbidden', 'Nemaš pristup tom radu.');
-        readAssignment($pdo, $actor, $row['assignment_id']);
+        $assignment = readAssignment($pdo, $actor, $row['assignment_id']);
         $same = query($pdo, 'SELECT revision, base_revision, content_hash, created_at FROM work_snapshots WHERE attempt_id=? AND request_key=?', [$row['id'], $key])->fetch();
         if ($same && ((int)$same['base_revision'] !== $expected || !hash_equals($same['content_hash'], $hash))) fail(409, 'request_reused', 'Oznaka spremanja već je korištena za drugi sadržaj.');
         if (!$same) {
+            requireActivePlcTask($assignment['task']['definition']);
             if ($row['status'] !== 'in_progress') fail(409, 'attempt_locked', 'Ovaj rad je zaključan. Lokalni rad sačuvaj izvozom.');
             if ((int)$row['current_revision'] !== $expected) fail(409, 'revision_conflict', 'Na poslužitelju postoji novija revizija. Pregledaj obje verzije prije nastavka.');
             $revision = $expected + 1;

@@ -49,3 +49,13 @@ test('Jedinstvene upute, zaseban prijenos u US 2 i očuvana povijest',()=>{
   assert.equal(studyFor('us2','PLC06'),undefined);
   assert.ok(profiles.has('29C-us2-Z2.2@1') && profiles.has('30A-us2-Z2.2@1'));
 });
+
+test('I10.1 · pri istom očitanju i vremenu razlikuje se samo oznaka čvora', async () => {
+  const {iotPracticum} = await import('../src/grade4/iotPracticum.ts');
+  const [a,b] = iotPracticum['I10.1'].setups.map(s=>s.request);
+  assert.equal(a.metoda,'POST');
+  assert.equal(b.metoda,'POST');
+  const first = JSON.parse(a.tekst), second = JSON.parse(b.tekst);
+  assert.equal(first.uredaj,'P1');
+  assert.deepEqual(second,{...first,uredaj:'P2'});
+});

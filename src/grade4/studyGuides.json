@@ -494,7 +494,7 @@
   "I7.1": {
     "before": "Kolekcija je skup mjerenja. Pojedinačni resurs je jedan zapis kojem pristupaš dodavanjem njegova ID-a na kraj putanje kolekcije.",
     "a": "Pošalji POST na /mjerenja i zabilježi odgovor s dodijeljenim ID-om.",
-    "b": "U putanju za GET upiši upravo vraćeni ID i zabilježi odgovor. Zatim provjeri i ID kojeg nema u bazi.",
+    "b": "Pošalji GET za upravo vraćeni ID i sačuvaj lokalni dnevnik kao dokaz. Za B zabilježi GET nepoznatog ID-a. Školska provjera pokreće B na početnoj bazi bez tvog upisa.",
     "check": "Usporedi ID i vrijednost iz upisa i čitanja. Što se mijenja u odgovoru kad istom metodom zatražiš nepoznati zapis?"
   },
   "I7.2": {
@@ -512,7 +512,7 @@
   "I7.4": {
     "before": "Životni ciklus prati stvaranje, čitanje, izmjenu i uklanjanje jednoga resursa. Metoda određuje radnju, a putanja odabire kolekciju ili zapis.",
     "a": "Na čistoj kopiji stvori mjerenje i zabilježi POST. Pomoću vraćenog ID-a izvedi prvi GET.",
-    "b": "Za isti ID izvedi PUT i provjeri izmjenu GET-om. Zabilježi DELETE pa ponovi GET i zapiši završni status.",
+    "b": "Za isti ID izvedi PUT i provjeri izmjenu GET-om. Izvedi DELETE pa zabilježi završni GET kao B. Sačuvaj lokalni dnevnik jer se pri školskoj provjeri B pokreće bez prethodnih koraka.",
     "check": "Pokaži u dnevniku za svaki korak metodu, putanju i status. Uz čitanja prije i poslije izmjene navedi stvarne vrijednosti.",
     "task": "Na čistoj kopiji samostalno izvedi POST, GET, PUT, GET, DELETE i završni GET. Prati novostvoreni ID kroz cijeli slijed."
   },
@@ -618,9 +618,9 @@
     "check": "Za oba ID-a provjeri oznaku uređaja, vrijednost, jedinicu i vrijeme. Usporedi prisutnost bilješke u tablici i javnom odgovoru."
   },
   "I11.3": {
-    "before": "Pojedinačni dohvat vraća jedan zapis, a skupni više zapisa. Za usporedbu prvo u oba odgovora pronađi isti ID.",
-    "a": "Pošalji mjerenje s dodatnim ID-om i bilješkom. Zabilježi GET za ID iz odgovora na upis i popiši javna polja.",
-    "b": "Zabilježi dohvat kolekcije pa usporedi odgovarajući element s pojedinačnim odgovorom. Ponovi usporedbu za drugi čvor.",
+    "before": "Uspješan pojedinačni dohvat vraća jedan zapis, a skupni dohvat vraća niz s nula, jednim ili više zapisa. Uspoređuj isti ID u oba odgovora.",
+    "a": "Za A zabilježi GET /mjerenja/1. U lokalnoj bazi zatim pošalji mjerenje s dodatnim ID-om i bilješkom te dohvati zapis prema ID-u iz odgovora na upis.",
+    "b": "Za B zabilježi GET /mjerenja. Usporedi javna polja zapisa 1 s odgovorom iz A. U lokalnom dnevniku ponovi usporedbu za novi ID i za mjerenje drugog čvora.",
     "check": "Provjeri polja primljena u DTO-u, spremljene vrijednosti i internu bilješku. Za isti ID pokaži slažu li se oba javna prikaza."
   },
   "I11.4": {

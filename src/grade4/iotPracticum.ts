@@ -123,7 +123,7 @@ export const iotPracticum:Record<string,Practicum>={
   'Zabilježi ID novog temperaturnog uzorka. U kopiji obriši samo taj ID i potvrdi da oba popisa sadrže preostale podatke.',post,all,humidity(65),humidList),
 'I10.1':lab('Povratni ID povezuje HTTP odgovor s retkom baze. Kako ćeš među dvama jednakim očitanjima pronaći baš novi zapis?',
   'Pošalji mjerenje s čvora, pronađi ID u odgovoru i odgovarajući redak u mjerenja. Provjeri vrijednost, uređaj i vrijeme.',
-  'Pošalji istu vrijednost s drugog čvora. Dohvati oba ID-a i iz svakog odgovora odredi čvor.',post,p2,one),
+  'Pošalji istu vrijednost s drugog čvora. Dohvati oba ID-a i iz svakog odgovora odredi čvor.',post,write('Drugi uređaj',body(24.5,'P2',1000)),one),
 'I10.2':lab('Trajno spremanje omogućuje čitanje nakon novog otvaranja. Koji podatak drugi klijent mora znati da pročita isti zapis?',
   'Pošalji mjerenje, zabilježi ID i vrijednost. Izvezi JSON. U drugoj kartici otvori istu vježbu, učitaj spremljeni projekt i pošalji GET za taj ID.',
   'Ponovno otvori bazu bez dodatnog POST-a. Usporedi ID, vrijednost, vrijeme i broj redaka s prvim čitanjem.',post,one,all),

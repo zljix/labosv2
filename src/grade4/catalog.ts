@@ -406,7 +406,7 @@ const schoolUnits = (path:PathId) => {
   return [...topics, ...fourthYear(path).filter(l=>(l.kind!=='plc'||/^PLC1[1-5]$/.test(l.id))&&!known.has(l.id)).map(l=>annualUnit(path,l))].map(unit => {
     const guide = studyFor(path, unit.id);
     // Keep published definitions and rubrics unchanged. New catalogues and reports use the same brief as the learner.
-    return guide ? {...unit, task: guide.task ?? unit.task, proof: guide.proof ?? unit.proof} : unit;
+    return guide && (guide.task || guide.proof) ? {...unit, task: guide.task ?? unit.task, proof: guide.proof ?? unit.proof} : unit;
   });
 };
 const catalog = {iot2: schoolUnits('iot2'), us2: schoolUnits('us2')};

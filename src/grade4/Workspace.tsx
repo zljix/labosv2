@@ -500,6 +500,10 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
         </>}
         <details>
           <summary>Kriteriji za 10 bodova u školskoj dodjeli</summary>
+          {unit.id==='I3.4' && <p><strong>Posebno pravilo za I3.4.</strong> U ovoj vježbi opći uvjet o različitim ulazima i ishodima ne vrijedi.
+            Nakon ponovnog otvaranja baze ponovi isti upit bez promjene podataka. Boduje se podudaranje rezultata A i B.</p>}
+          {unit.id==='Z6.2' && <p>Automatska provjera obuhvaća pretvorbu očitanja u postotak vlage.
+            Za nastavnikov pregled izdvoji i prvo uključenje alarma za svaki prag te objasni što se događa pri jednakosti.</p>}
           <ul>
             {criteriaFor(unit.id,rubricVersion).map((c) => (
               <li key={c.id}>

@@ -70,11 +70,11 @@ export function gradingCoverage(sourceVersion:string){
     ...(['iot2','us2'] as const).flatMap(path=>activeAssignableUnits(path).map(u=>({family:path,familyTitle:pathNames[path],code:u.id,variantTitle:u.title,targets:['postaja4']}))),
     ...projects.filter(p=>starterCodes[p.key]?.startsWith('OP-')).map(p=>({family:'izborni',familyTitle:'Izborni pokusi',code:starterCodes[p.key],
       variantTitle:worksheetFor(p.key)!.title,targets:p.targets})),
-    ...course.map(l=>({family:'plc-r4',familyTitle:'PLC panel R4',code:l.id,variantTitle:l.title,targets:['plc-lad','plc-fbd']}))
+    ...course.map(l=>({family:'plc-r4',familyTitle:'PLC panel R4',code:l.id,variantTitle:l.title,targets:['plc-lad','plc-fbd']})),
   ].flatMap(({targets,...lesson})=>targets.map(target=>{
     const taskKey=stationKey(lesson.family,lesson.code),grading=gradingSupport(taskKey,target);
     return {...lesson,taskKey,target,lessonTitle:lesson.familyTitle,id:taskKey+'/'+target,
-      targetTitle:target==='postaja4'?'Simulirana postaja · 4. razred':['plc-r4','plc-r5'].includes(lesson.family)?'PLC · '+target.slice(4).toUpperCase():lesson.code==='LV16'?'PLC · Structured Text':ursTargets[target as UrsTarget].label,
+      targetTitle:target==='postaja4'?'Simulirana postaja · 4. razred':lesson.family==='plc-r4'?'PLC · '+target.slice(4).toUpperCase():lesson.code==='LV16'?'PLC · Structured Text':ursTargets[target as UrsTarget].label,
       preparationCriteria:lesson.family==='izborni'?[worksheetByCode(lesson.code)!.proof]:grading.criteria.map(c=>c.description),grading};
   }));
   const all=[...rows,...collections,...introductory];
@@ -89,7 +89,7 @@ export function gradingCoverage(sourceVersion:string){
 export function gradingCoverageCSV(coverage:ReturnType<typeof gradingCoverage>){
   const quote=(v:unknown)=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
   const header=['Skup','Tema','Varijanta','Cilj','Status','Rubrika','Najviše bodova','Kriteriji','Uvjet / ograničenje'];
-  const rows=[...coverage.rows,...coverage.collections].map(r=>[['iot','us','urs-lv','plc-r4','plc-r5','iot2','us2','izborni'].includes(r.family)?r.familyTitle:'Zbirka URS',r.code+' · '+r.lessonTitle,r.variantTitle,r.targetTitle,
+  const rows=[...coverage.rows,...coverage.collections].map(r=>[['iot','us','urs-lv','plc-r4','iot2','us2','izborni'].includes(r.family)?r.familyTitle:'Zbirka URS',r.code+' · '+r.lessonTitle,r.variantTitle,r.targetTitle,
     r.grading.status==='supported'?'Podržano':'Nije podržano',r.grading.profileId,r.grading.maxPoints,
     r.grading.status==='supported'?r.grading.criteria.map(c=>c.description+' ('+c.maxPoints+')').join(' | '):
       r.preparationCriteria.join(' | '),r.grading.reason+' '+r.grading.requirement]);

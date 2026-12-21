@@ -101,7 +101,7 @@ function requestGrading(\PDO $pdo, array $actor, array $body): array
         $actor = lockActor($pdo, $actor); schoolClass($pdo, $actor, $prior['class_id'], false, true);
         $row = query($pdo, 'SELECT * FROM school_attempts WHERE id=? FOR UPDATE', [$prior['id']])->fetch();
         if ($actor['role'] !== 'student' || (int)$row['student_id'] !== (int)$actor['id']) fail(403, 'forbidden', 'Provjeri vlastiti rad.');
-        readAssignment($pdo, $actor, $row['assignment_id']);
+        requireActivePlcTask(readAssignment($pdo, $actor, $row['assignment_id'])['task']);
         if ((int)$row['current_revision'] !== $revision) fail(409, 'revision_conflict', 'Provjeri najnoviju spremljenu reviziju.');
         return enqueueGrading($pdo, (int)$row['id'], $revision, $key, true);
     });

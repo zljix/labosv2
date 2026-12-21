@@ -1,9 +1,14 @@
 {
   "name": "esp32-micropython-lab",
-  "version": "0.19.0-beta.27",
+  "version": "0.19.0-beta.28",
   "private": true,
   "type": "module",
   "scripts": {
+    "check:sync": "node scripts/check-shared-source.mjs",
+    "test:review": "node --test verification/shared-source.test.mjs verification/study-guides.test.mjs",
+    "check:release": "npm run test:review && node scripts/check-shared-source.mjs --ci",
+    "prebuild:school": "npm run check:release",
+    "prebuild:pages": "npm run check:release",
     "dev": "vite --host 0.0.0.0",
     "build": "node scripts/sync-release.mjs && node --import tsx scripts/build-school-coverage.ts && node --import tsx scripts/build-school-catalog.ts && node --import tsx scripts/build-urs-exports.ts && node --import tsx scripts/build-plc-pilot.ts && node --import tsx scripts/build-worksheets.ts && tsc --noEmit && vite build",
     "test": "node --import tsx --test verification/project.test.ts verification/circuit.test.ts verification/plc-panel.test.ts",
@@ -117,7 +122,7 @@
     "test:usability": "node --import tsx --test verification/teaching24q.test.ts && node scripts/test-usability.mjs",
     "test:school-compiler": "node --import tsx --test verification/school-compiler.test.ts",
     "test:school-compiler-api": "node --import tsx --test verification/school-compiler-api.test.mjs",
-    "test:compiler-ui": "node scripts/test-compiler-ui.mjs",
+    "test:compiler-ui": "node scripts/test-compiler-ui.mjs && node --test verification/plc-r5-ui.test.mjs",
     "test:workspace": "node --import tsx scripts/build-school-catalog.ts && node scripts/test-workspace.mjs",
     "test:offline-ui": "node scripts/test-offline-ui.mjs",
     "test:offline-storage": "node --test verification/offline-storage.test.mjs",
@@ -168,8 +173,8 @@
     "whatwg-url": "14.2.0"
   },
   "labosRelease": {
-    "stage": "30V",
-    "title": "PLC panel R4 · Labos bez R5",
+    "stage": "30W",
+    "title": "Metodičke upute za IoT 2 i US 2 · arhiva PLC-a",
     "acceptance": "technical-preview"
   }
 }

@@ -73,6 +73,7 @@ test('every published collection/target has its own current executable rubric an
   assert.equal(classic.length, 115);
   assert.equal(matrix.collections.filter(r=>r.family==='plc-r4').length,20);
   assert.equal(matrix.collections.filter(r=>r.family==='plc-r5').length,0);
+  assert.equal(registry.profiles.filter(p=>p.kind==='plc-panel-r5').length,6,'Keep historical R5 rubrics');
   for (const row of classic) {
     const profile = collectionProfile(row.taskKey);
     assert.deepEqual(

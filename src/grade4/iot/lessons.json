@@ -19,7 +19,7 @@
     "scene": "Na grafu se mogu širiti vremenski intervali između mjerenja. Model drži zadnju vrijednost do sljedećeg mjerenja.",
     "a": "Učitaj 20, 32, 20 i 20 °C pri 0, 2, 8 i 10 s. Sučelje broji uzorke iznad 30 °C. Predvidi koliki udio vremena predstavlja taj podatak.",
     "b": "Prebaci izračun na trajanje vremenskih intervala. Zasjeni razdoblje iznad praga pa testiraj i niz s jednakim razmacima.",
-    "proof": "Usporedi udio uzoraka iznad praga (25 %) s udjelom vremena iznad praga (60 %). Objasni pretpostavku da očitanje vrijedi do idućeg uzorka.",
+    "proof": "Usporedi udio uzoraka i udio vremena iznad praga. Za oba udjela prikaži račun i objasni pretpostavku između dvaju očitanja.",
     "check1": "Za zadani niz prekoračenje traje 6 od 10 s.",
     "check2": "Na novom nizu rezultat odgovara zbroju označenih intervala."
   },
@@ -43,7 +43,7 @@
     "scene": "Čvor na karti šalje četiri poruke na 10, 20, 60 i 90 m. Pristupnik i mreža su uključeni. Brojilo koristi energiju pokušaja iz nastavnog profila.",
     "a": "Pošalji četiri poruke Wi-Fi vezom. Zabilježi potrošnju svih pokušaja, broj uspjeha i energiju po uspješno dostavljenoj poruci.",
     "b": "Odaberi između BLE-a i NB-IoT-a tako da isporučiš sva četiri paketa unutar 40 mJ. Zadrži rutu, veličinu poruke i dostupnost mreže.",
-    "proof": "Usporedi Wi-Fi (3/4, 72 mJ) s odabranim profilom i provjeri vrijedi li odluka na novoj ruti.",
+    "proof": "Za obje veze prikaži broj isporuka, ukupnu energiju i energiju po isporuci. Obrazloži izbor i provjeri ga na novoj ruti.",
     "check1": "Isporučuje četiri poruke duž cijele rute.",
     "check2": "U proračunu od 40 mJ broji sve pokušaje."
   },
@@ -144,7 +144,7 @@
     "check2": "Novi klijent čita istu vrijednost i jedinicu, a oba prikaza upućuju na isti ID."
   },
   "I10.3": {
-    "scene": "Na crti događaja učenik bira trenutak prekida između primitka, trajnog spremanja i slanja odgovora. Drugi klijent čita bazu nakon simuliranog ponovnog pokretanja.",
+    "scene": "Simulator prekida uslugu u dvama zadanim trenucima i izvodi jedan neprekinuti prolaz. Uredi redoslijed koraka i prati može li drugi klijent pročitati zapis.",
     "a": "U predlošku se ID potvrđuje prije dovršetka upisa. Prekini uslugu odmah nakon potvrde i provjeri može li drugi klijent dohvatiti navodno spremljeni zapis.",
     "b": "Premjesti potvrdu iza dovršenoga ORM spremanja. Ponovi prekid odmah nakon potvrde i ispitaj i prekid prije dovršetka spremanja.",
     "proof": "Predaj redoslijed upisa i odgovora te broj potvrđenih, a nedostupnih ID-ova u A i B.",

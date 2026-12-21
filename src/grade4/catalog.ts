@@ -1,3 +1,4 @@
+import { studyFor } from './study';
 import {fourthLesson, fourthYear, type FourthLesson} from '../putanje/plan';
 import { lessons, isStation } from '../dvosati/guide';
 import { course as plcCourse } from '../plc/course';
@@ -241,7 +242,7 @@ export const webUnits = [
       6,
       8,
       '205–216',
-      'Ulazni DTO provjerava polja prije spremanja. Status 201 označava novostvoreni zapis.',
+      'Ulazni DTO okuplja primljena polja. Usluga ih provjerava prije spremanja. Status 201 označava novostvoreni zapis.',
       'Uredi validaciju temperature prema rasponu −40 do 85 °C. Ispitaj granične vrijednosti, krivu jedinicu i nepoznat uređaj.',
       'Valjani redak dohvati prema ID-u. Pri odbijenom upisu broj redaka mora ostati isti.',
     ],
@@ -402,7 +403,11 @@ function annualUnit(path:PathId,l:FourthLesson):Unit {
 const schoolUnits = (path:PathId) => {
   const topics = topicUnits(path);
   const known = new Set(topics.map(u=>u.id));
-  return [...topics, ...fourthYear(path).filter(l=>(l.kind!=='plc'||/^PLC1[1-5]$/.test(l.id))&&!known.has(l.id)).map(l=>annualUnit(path,l))];
+  return [...topics, ...fourthYear(path).filter(l=>(l.kind!=='plc'||/^PLC1[1-5]$/.test(l.id))&&!known.has(l.id)).map(l=>annualUnit(path,l))].map(unit => {
+    const guide = studyFor(path, unit.id);
+    // Keep published definitions and rubrics unchanged. New catalogues and reports use the same brief as the learner.
+    return guide && (guide.task || guide.proof) ? {...unit, task: guide.task ?? unit.task, proof: guide.proof ?? unit.proof} : unit;
+  });
 };
 const catalog = {iot2: schoolUnits('iot2'), us2: schoolUnits('us2')};
 // Archived definitions stay resolvable for frozen school documents and rubrics.

@@ -1,3 +1,5 @@
+import { StudyHelp } from '../grade4/StudyHelp';
+import { studyFor } from '../grade4/study';
 import { CycleReader, PackingLab } from './WorksheetTraces';
 import { PlcContext } from '../grade4/context/PlcScene';
 import {worksheetFor} from '../radni-listovi/catalog';
@@ -23,6 +25,7 @@ import { compile, type Language } from './program';
 import { initialScan, replay, scanMs, step, traceRow, type Event, type Scan, type Trace } from './runtime';
 import { BlockEditor, LadderEditor } from './Diagrams';
 import PanelDrawing from './PanelDrawing';
+import { RetiredR5Local, retiredR5Copy } from './RetiredR5';
 import Pilot, { pilotUrl } from './PilotWorkspace';
 import { loadDraft, saveDraft } from './drafts';
 import { grade } from './check';
@@ -46,6 +49,10 @@ function restore(p: Project): Session {
   return { ...restored, controls: released(p.events.at(-1)!.controls), events: structuredClone(p.events) };
 }
 export default function PlcEntry() {
+  const saved = retiredR5Copy(new URLSearchParams(location.search));
+  return saved ? <RetiredR5Local {...saved} /> : <LegacyPlcEntry />;
+}
+function LegacyPlcEntry() {
   useOffline();
   const params = new URLSearchParams(location.search),
     id = exerciseById(params.get('plc'))?.id ?? 'PLC01';
@@ -55,8 +62,7 @@ export default function PlcEntry() {
   const pilot = params.get('pilot') === '1';
   const [opening, setOpening] = useState<{ p: Project; rev: number; error?: string }>(),
     [failed, setFailed] = useState('');
-  const legacyR5Copy = params.get('r5Preview')==='1' ? params.get('plcSnimka') : null;
-  const copy = legacyR5Copy ? null : params.get('plcSnimka');
+  const copy = params.get('plcSnimka');
   const example = params.get('plcOgled') === '1' && !copy;
   const key = copy ? 'pregled/snimka/' + copy : 'osobni/' + id;
   useEffect(() => {
@@ -106,21 +112,9 @@ export default function PlcEntry() {
         )}
       </main>
     );
-  const archive = params.get('r5Preview') === '1' ? localR5Archive(id,legacyR5Copy) : null;
-  return <>
-    {archive && <section className="notice" role="status">Pronađen je sačuvani arhivski R5 zapis. Ne otvara se kao R4.
-      <button onClick={()=>download(id+'-R5-arhiva.json',archive,'application/json')}>Preuzmi arhivski JSON</button>
-    </section>}
+  return (
     <Workspace draftKey={key} starting={opening.p} revision={opening.rev} initialError={opening.error} />
-  </>;
-}
-function localR5Archive(id:ExerciseId,copy:string|null):string|null {
-  try {
-    const raw=copy ? sessionStorage.getItem('plc-r5-snimka/'+copy) :
-      localStorage.getItem('labos-plc-r5-preview:'+location.pathname.replace(/index\.html$/,'')+'/'+id);
-    const p=raw&&JSON.parse(raw);
-    return p&&p.model==='PLC-700-R5'&&p.exercise===id?raw:null;
-  } catch { return null; }
+  );
 }
 export function Workspace({
   draftKey,
@@ -407,6 +401,7 @@ export function Workspace({
       accept={(p) => replace(p)}
     />
   );
+  const study = studyFor('us2', project.exercise);
   if (schoolState?.locked || schoolState?.pending?.finish) return <main className="plc-app">{delivery}</main>;
   return (
     <main className="plc-app">
@@ -493,6 +488,7 @@ export function Workspace({
         <p className="plc-lesson-meta">Vježba {plan.number} · {plan.minutes} min (2 × 45 min)</p>
         <h1>{lesson.title}</h1>
         <p>{lesson.goal}</p>
+        {study && <StudyHelp key={project.exercise} guide={study} id={project.exercise} panel />}
         <details className="plc-work-plan">
           <summary>{plan.parts.length === 1 ? 'Plan rada · cjelovit zadatak' : 'Plan rada · ' + plan.parts.map((part) => part.label).join(' · ')}</summary>
           <ol aria-label="Plan rada">

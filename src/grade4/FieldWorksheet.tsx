@@ -15,8 +15,8 @@ const prompts:Record<FieldId,[string,string,string,string,string,string]>={
   'Započni novi trag. Ispitaj x = 275 i 276 pri y = 100. Zatim provjeri jedan dodir iznad zone. Objasni zašto pomicanje desnog ruba ne mijenja gornji rub.',
   'U zaključku potkrijepi skicu koordinatama i odlukama iz A i B.'],
  'Z6.1':[
-  'ADC je broj koji opisuje očitanje senzora. U modelu mokra referenca 1000 predstavlja 100 %, a suha 3000 predstavlja 0 %. Između njih vlaga se računa kao 100 × (suho − ADC) / (suho − mokro).',
-  'Predvidi vlagu pri 1000, 3000 i 2000. Objasni u kojem smjeru raste broj ADC kada se tlo suši.',
+  'ADC je analogno-digitalni pretvornik. Njegov brojčani izlaz zovemo ADC kod. U modelu mokra referenca 1000 predstavlja 100 %, a suha 3000 predstavlja 0 %. Između njih vlaga se računa kao 100 × (suho − ADC kod) / (suho − mokro).',
+  'Predvidi vlagu pri 1000, 3000 i 2000. Objasni u kojem smjeru raste ADC kod kada se tlo suši.',
   'Pokreni zadani niz i zabilježi A. Poveži krajnje točke s referencama i usporedi očitanje sredine s izračunom.',
   'Uz iste reference dopiši uzorak ADC 1500 tipkom „Izvedi korak”. Zabilježi B i provjeri četvrtu točku ručnim izračunom.',
   'Započni novi trag. Upiši mokru referencu 800, suhu 2800 i očitanje 1800. Izvedi korak i obrazloži zašto dvije različite kalibracije mogu pokazati isti postotak.',

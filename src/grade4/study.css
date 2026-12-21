@@ -1,0 +1,18 @@
+.lab-study {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: .75rem 0;
+  padding: .65rem .9rem;
+  color: #193c42;
+  background: #f0f8f6;
+  border-inline-start: .2rem solid #16716a;
+  border-radius: .2rem;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.lab-study > summary { cursor: pointer; font-weight: 650; color: #10584e; }
+.lab-study > summary:focus-visible { outline: 2px solid currentColor; outline-offset: .15rem; }
+.lab-study > ol { padding-inline-start: 1.5rem; margin-block: .6rem; }
+.lab-study li + li { margin-block-start: .5rem; }
+.lab-study > p { margin-block: .55rem; }
+.g4-prerequisite { line-height: 1.5; }

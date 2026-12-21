@@ -1,3 +1,4 @@
+import { iotPracticum } from '../src/grade4/iotPracticum';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import registry from '../school/grader/profiles.json';
@@ -166,4 +167,22 @@ test('fresh SQL data, rejected requests and frozen contracts determine official 
   const syntax = await gradeJob(job(limits), { root });
   assert.equal(syntax.status, 'program_error');
   assert.equal(syntax.points, 0);
+});
+
+test('I2.2 · dvije upute iz praktikuma donose punu provjeru stranoga ključa', async () => {
+  const d = fresh('iot2', 'I2.2');
+  const lesson = iotPracticum[d.unit];
+  const [valid, invalid] = lesson.setups;
+  assert.ok(lesson.investigate.includes(invalid.label) && lesson.investigate.includes(valid.label));
+  assert.ok(lesson.investigate.indexOf(invalid.label) < lesson.investigate.indexOf(valid.label));
+  assert.ok(invalid.orm && valid.orm);
+  d.orm = invalid.orm;
+  const A = capture(d);
+  d.orm = valid.orm;
+  d.experiments = { A, B: capture(d) };
+  const full = await gradeJob(job(d), {root});
+  assert.equal(full.points, 10, JSON.stringify(full.criteria));
+  d.experiments = { A };
+  const incomplete = await gradeJob(job(d), {root});
+  assert.ok(typeof incomplete.points === 'number' && incomplete.points < 10);
 });

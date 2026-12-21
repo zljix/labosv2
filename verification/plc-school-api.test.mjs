@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { strToU8, zipSync } from 'fflate';
 import { schoolFixture } from './school-http-fixture.mjs';
 import { referenceProgram, referenceWires } from '../src/plc/exercises.ts';
@@ -131,46 +132,108 @@ test(
     assert.equal((await ok(student.client.call('save-work',{attemptId:pw.attempt.id,expectedRevision:1,requestKey:randomUUID(),project:pp}))).saved.revision,2);
     assert.deepEqual((await ok(teacher.client.call('attempt&id='+pw.attempt.id))).snapshot.project.packing,pp.packing);
 
-    const catalogue=(await ok(teacher.client.call('catalog'))).catalog;
-    assert.equal(catalogue.entries.filter(e=>e.set==='plc-r4').length,10);
-    assert(!catalogue.entries.some(e=>e.set==='plc-r5'));
-    assert(!catalogue.gradingProfiles.some(p=>p.kind==='plc-panel-r5'));
-    for(const id of ['PLC01','PLC02','PLC03','PLC04','PLC05','PLC10']){
-      const refusal=await ok(teacher.client.call('publish-task',{taskKey:'plc-r5/'+id}),422);
-      assert.equal(refusal.error.code,'task_key');
+    const catalog = (await ok(teacher.client.call('catalog'))).catalog;
+    assert.equal(catalog.entries.filter(e => e.set === 'plc-r4').length, 10);
+    assert(!catalog.entries.some(e => e.set === 'plc-r5' || e.key.startsWith('plc-r5/')));
+    assert(!catalog.gradingProfiles.some(p => p.kind === 'plc-panel-r5' || p.taskKey.startsWith('plc-r5/')));
+    for (const id of ['PLC01', 'PLC02', 'PLC03', 'PLC04', 'PLC05', 'PLC10']) {
+      const refusal = await ok(teacher.client.call('publish-task', { taskKey: 'plc-r5/' + id }), 422);
+      assert.equal(refusal.error.code, 'task_key');
     }
 
-    // Emulate an upgraded installation with an earlier frozen R5 assignment.
-    // These are synthetic rows; the new endpoints must not recreate or rewrite them.
-    const r5key='plc-r5/PLC01';
-    const definition={...task.definition,set:'plc-r5',key:r5key,lessonId:'PLC01',code:'PLC01',targets:['plc-lad']};
-    const starter=createR5Project('PLC01','LAD');
-    f.sql('INSERT INTO school_tasks (task_key,last_version) VALUES (?,1)',[r5key]);
-    const oldTaskId=f.sql('SELECT id FROM school_tasks WHERE task_key=?',[r5key])[0].id;
-    const project={...starter,id:'archived-r5-fixture',target:'plc-lad'};
-    const raw=JSON.stringify(project), hash=createHash('sha256').update(raw).digest('hex');
-    f.sql('INSERT INTO task_versions (task_id,version,definition,rubric,starters,content_hash,published_by) VALUES (?,1,?,?,?,?,?)',
-      [oldTaskId,JSON.stringify(definition),JSON.stringify(task.rubric),JSON.stringify({'plc-lad':starter}),hash,teacher.user.id]);
-    const versionId=f.sql('SELECT id FROM task_versions WHERE task_id=?',[oldTaskId])[0].id;
-    const denied=await ok(teacher.client.call('create-assignment',{classId:c.id,taskVersionId:versionId,target:'plc-lad'}),422);
-    assert.equal(denied.error.code,'task_archived');
-    f.sql('INSERT INTO class_assignments (class_id,task_version_id,target,available,created_by) VALUES (?,?,?,TRUE,?)',
-      [c.id,versionId,'plc-lad',teacher.user.id]);
-    const assignmentId=f.sql('SELECT id FROM class_assignments WHERE task_version_id=?',[versionId])[0].id;
-    assert.equal((await ok(student.client.call('begin-attempt',{assignmentId}),422)).error.code,'task_archived');
-    f.sql('INSERT INTO school_attempts (assignment_id,student_id,current_revision) VALUES (?,?,1)',[assignmentId,student.user.id]);
-    const attemptId=f.sql('SELECT id FROM school_attempts WHERE assignment_id=? AND student_id=?',[assignmentId,student.user.id])[0].id;
-    f.sql('INSERT INTO work_snapshots (attempt_id,revision,base_revision,request_key,project,content_hash) VALUES (?,1,0,?,?,?)',
-      [attemptId,'initial-snapshot',raw,hash]);
-    assert.deepEqual((await ok(student.client.call('begin-attempt',{assignmentId}))).snapshot.project,project);
-    const newRevision=await ok(student.client.call('save-work',{attemptId,expectedRevision:1,requestKey:randomUUID(),project}),422);
-    assert.equal(newRevision.error.code,'task_archived');
-    assert.equal((await ok(student.client.call('finish-attempt',{attemptId,expectedRevision:1,requestKey:randomUUID(),word}),422)).error.code,'task_archived');
-    const archive=await ok(teacher.client.call('attempt&id='+attemptId));
-    assert.deepEqual(archive.snapshot.project,project);
-    assert.equal(archive.snapshot.contentHash,hash);
-    assert.equal(archive.snapshot.revision,1);
+    await t.test('R5 stays read-only across an upgrade, including receipts, grades and Word', async () => {
+      const denied = async request => assert.equal((await ok(request, 422)).error.code, 'task_archived');
+      const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+      const key = 'plc-r5/PLC01';
+      const profile = JSON.parse(readFileSync('school/grader/profiles.json', 'utf8')).profiles.find(p => p.taskKey === key);
+      const rubric = {
+        format: 'labosv2-rubric', version: 1, authority: 'server-verified', checkerVersion: profile.checkerVersion,
+        profileId: profile.id, targets: profile.targets, instructions: profile.instructions,
+        title: profile.title, criteria: profile.criteria, maxPoints: profile.criteria.reduce((n, x) => n + x.maxPoints, 0),
+        taskKey: key, contract: profile.contract,
+      };
+      const initial = { ...createR5Project('PLC01', 'LAD'), id: 'historical-plc-r5', target: 'plc-lad' };
+      const definition = {
+        ...task.definition, set: 'plc-r5', key, lessonId: 'PLC01', code: 'PLC01', variantId: 'PLC01', wordHashes: [],
+      };
+      // Seed only the isolated MySQL fixture. A missing starter must not prevent reading an existing snapshot.
+      f.sql('INSERT INTO school_tasks (task_key,last_version) VALUES (?,3)', [key]);
+      const taskId = f.sql('SELECT id FROM school_tasks WHERE task_key=?', [key])[0].id;
+      const addVersion = (number, frozen) => {
+        const fields = [JSON.stringify(frozen), JSON.stringify(rubric), '{}'];
+        const versionHash = sha(fields.join('\n'));
+        f.sql('INSERT INTO task_versions (task_id,version,definition,rubric,starters,content_hash,published_by) VALUES (?,?,?,?,?,?,?)',
+          [taskId, number, ...fields, versionHash, teacher.user.id]);
+        const versionId = f.sql('SELECT id FROM task_versions WHERE task_id=? AND version=?', [taskId, number])[0].id;
+        return { versionId, versionHash };
+      };
+      const { versionId, versionHash } = addVersion(1, definition);
+      for (const taskVersionId of [
+        versionId,
+        addVersion(2, { ...definition, set: undefined }).versionId,
+        addVersion(3, { ...definition, set: undefined, key: undefined }).versionId,
+      ]) {
+        await denied(teacher.client.call('create-assignment', { classId: c.id, taskVersionId, target: 'plc-lad' }));
+      }
+      f.sql('INSERT INTO class_assignments (class_id,task_version_id,target,created_by) VALUES (?,?,?,?)',
+        [c.id, versionId, 'plc-lad', teacher.user.id]);
+      const assignmentId = f.sql('SELECT id FROM class_assignments WHERE task_version_id=?', [versionId])[0].id;
+      await denied(student.client.call('begin-attempt', { assignmentId }));
+      assert.equal(f.sql('SELECT COUNT(*) AS n FROM school_attempts WHERE assignment_id=?', [assignmentId])[0].n, 0);
 
+      f.sql('INSERT INTO school_attempts (assignment_id,student_id,current_revision) VALUES (?,?,1)', [assignmentId, student.user.id]);
+      const attemptId = f.sql('SELECT id FROM school_attempts WHERE assignment_id=?', [assignmentId])[0].id;
+      const raw = JSON.stringify(initial), hash = sha(raw);
+      f.sql('INSERT INTO work_snapshots (attempt_id,revision,base_revision,request_key,project,content_hash) VALUES (?,1,0,?,?,?)',
+        [attemptId, 'initial-snapshot', raw, hash]);
+      const attempted = await ok(student.client.call('begin-attempt', { assignmentId }));
+      assert.equal(attempted.attempt.id, attemptId);
+      assert.equal(attempted.snapshot.contentHash, hash);
+      assert.deepEqual(attempted.snapshot.project, initial);
+      const request = { attemptId, expectedRevision: 1, requestKey: randomUUID() };
+      await denied(student.client.call('save-work', { ...request, project: initial }));
+      await denied(student.client.call('request-grade', request));
+      await denied(student.client.call('finish-attempt', { ...request, needsEvidence: true }));
+      await denied(student.client.call('finish-attempt', { ...request, word }));
+      for (const table of ['school_submissions', 'grading_jobs']) {
+        assert.equal(f.sql('SELECT COUNT(*) AS n FROM ' + table + ' WHERE attempt_id=?', [attemptId])[0].n, 0);
+      }
+
+      // Restore an earlier submitted revision with its real attachment bytes and a frozen grading report.
+      f.sql("UPDATE school_attempts SET status='locked' WHERE id=?", [attemptId]);
+      f.sql('INSERT INTO school_submissions (attempt_id,revision,request_key,snapshot_hash,task_version_id,rubric_hash) VALUES (?,1,?,?,?,?)',
+        [attemptId, request.requestKey, hash, versionId, versionHash]);
+      const submissionId = f.sql('SELECT id FROM school_submissions WHERE attempt_id=?', [attemptId])[0].id;
+      const bytes = Buffer.from(word.base64, 'base64');
+      f.sql('INSERT INTO collection_documents (submission_id,filename,sha256,byte_count,document) VALUES (?,?,?,?,UNHEX(?))',
+        [submissionId, word.name, sha(bytes), bytes.length, bytes.toString('hex')]);
+      f.sql("INSERT INTO grading_jobs (attempt_id,revision,request_key,checker_version,profile_id,rubric_hash,snapshot_hash,stimulus_seed,status,report) VALUES (?,1,?,?,?,?,?,?,'evaluated',?)",
+        [attemptId, randomUUID(), profile.checkerVersion, profile.id, versionHash, hash, sha('seed'), JSON.stringify({ points: 8 })]);
+      const archived = await ok(teacher.client.call('attempt&id=' + attemptId));
+      assert.equal(archived.attempt.status, 'locked');
+      assert.equal(archived.snapshot.contentHash, hash);
+      assert.deepEqual(archived.snapshot.project, initial);
+      assert.equal(archived.assignment.task.rubric.profileId, profile.id);
+      assert.equal(archived.submission.grading.points, 8);
+      assert.equal(archived.submission.word.sha256, sha(bytes));
+      const receipt = await ok(student.client.call('finish-attempt', { ...request, word }));
+      assert.equal(receipt.submission.id, submissionId);
+      const conflict = await ok(student.client.call('finish-attempt', { ...request, needsEvidence: true }), 409);
+      assert.equal(conflict.error.code, 'word_conflict');
+      await denied(teacher.client.call('reopen-attempt', { attemptId, submissionId, requestKey: randomUUID(), reason: 'Test arhive' }));
+      const history = await ok(student.client.call('attempt-history&id=' + attemptId));
+      assert.deepEqual(history.attempts.map(x => x.submission.id), [submissionId]);
+      const download = await teacher.client.download('submission-word&id=' + attemptId + '&revision=1');
+      assert.equal(download.status, 200);
+      assert.deepEqual(download.bytes, bytes);
+      assert.equal(f.sql('SELECT COUNT(*) AS n FROM work_snapshots WHERE attempt_id=?', [attemptId])[0].n, 1);
+      await ok(teacher.client.call('assignment-availability', { assignmentId, available: false }));
+      await denied(teacher.client.call('assignment-availability', { assignmentId, available: true }));
+      await ok(student.client.call('attempt&id=' + attemptId), 403);
+      const hidden = await ok(teacher.client.call('attempt&id=' + attemptId));
+      assert.deepEqual(hidden.submission, archived.submission);
+      assert.deepEqual(hidden.snapshot, archived.snapshot);
+    });
     for(const prior of priorR4){
       const saved=await ok(teacher.client.call('attempt&id='+prior.attemptId));
       assert.equal(saved.snapshot.revision,prior.revision);assert.equal(saved.snapshot.contentHash,prior.hash);

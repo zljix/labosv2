@@ -65,7 +65,7 @@ function finishAttempt(\PDO $pdo, array $actor, array $body): array
         }
         if ($row['status'] !== 'in_progress') fail(409, 'attempt_locked', 'Taj pokušaj više nije otvoren.');
         if ((int)$row['current_revision'] !== $revision) fail(409, 'revision_conflict', 'Rad je u međuvremenu spremljen u drugoj reviziji. Ponovno pregledaj završni sažetak.');
-        requireActivePlcTask($assignment['task']['definition']);
+        requireActivePlcTask($assignment['task']);
         $hash = query($pdo, 'SELECT content_hash FROM work_snapshots WHERE attempt_id=? AND revision=?', [$row['id'], $revision])->fetchColumn();
         query($pdo, 'INSERT INTO school_submissions (attempt_id,revision,request_key,snapshot_hash,task_version_id,rubric_hash) VALUES (?,?,?,?,?,?)',
             [$row['id'], $revision, $key, $hash, $assignment['task']['id'], $assignment['task']['contentHash']]);
@@ -97,7 +97,7 @@ function reopenAttempt(\PDO $pdo, array $actor, array $body): array
         $last = query($pdo, 'SELECT id, attempt_number FROM school_attempts WHERE assignment_id=? AND student_id=? ORDER BY attempt_number DESC LIMIT 1 FOR UPDATE', [$row['assignment_id'], $row['student_id']])->fetch();
         if ((int)$last['id'] !== (int)$row['id']) fail(409, 'newer_attempt', 'Postoji noviji pokušaj. Doradu dopusti za posljednju predaju.');
         $assignment = readAssignment($pdo, $actor, $row['assignment_id']);
-        requireActivePlcTask($assignment['task']['definition']);
+        requireActivePlcTask($assignment['task']);
         $p = json_decode(query($pdo, 'SELECT project FROM work_snapshots WHERE attempt_id=? AND revision=?', [$row['id'], $s['revision']])->fetchColumn(), false, 64, JSON_THROW_ON_ERROR);
         $student = query($pdo, 'SELECT display_name FROM users WHERE id=?', [$row['student_id']])->fetch();
         $document = newAttemptDocument($p, $assignment, $student['display_name']);

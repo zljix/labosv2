@@ -111,11 +111,13 @@ function beginAttempt(\PDO $pdo, array $actor, array $body): array
         $actor = lockActor($pdo, $actor);
         if ($actor['role'] !== 'student') fail(403, 'student_required', 'Rad je vezan uz učenički račun.');
         schoolClass($pdo, $actor, $assignment['classId'], false, true);
-        $assignment = readAssignment($pdo, $actor, $assignment['id'], true);
+        $assignment = readAssignment($pdo, $actor, $assignment['id']);
         $row = query($pdo, 'SELECT * FROM school_attempts WHERE assignment_id=? AND student_id=? ORDER BY attempt_number DESC LIMIT 1 FOR UPDATE', [$assignment['id'], $actor['id']])->fetch();
         if (!$row) {
-            requireActivePlcTask($assignment['task']['definition']);
+            requireActivePlcTask($assignment['task']);
             if (isset($assignment['task']['definition']['bench'])) fail(422, 'task_archived', 'Fizička postaja je arhivirana i nije dostupna za novi pokušaj.');
+            // Existing snapshots remain readable even when the starter has been retired.
+            $assignment = readAssignment($pdo, $actor, $assignment['id'], true);
             $p = json_decode(json_encode($assignment['starter'], JSON_THROW_ON_ERROR), false, 64, JSON_THROW_ON_ERROR);
             $document = newAttemptDocument($p, $assignment, $actor['display_name']);
             query($pdo, 'INSERT INTO school_attempts (assignment_id, student_id, current_revision) VALUES (?, ?, 1)', [$assignment['id'], $actor['id']]);
@@ -528,7 +530,7 @@ function saveAttempt(\PDO $pdo, array $actor, array $body): array
         $same = query($pdo, 'SELECT revision, base_revision, content_hash, created_at FROM work_snapshots WHERE attempt_id=? AND request_key=?', [$row['id'], $key])->fetch();
         if ($same && ((int)$same['base_revision'] !== $expected || !hash_equals($same['content_hash'], $hash))) fail(409, 'request_reused', 'Oznaka spremanja već je korištena za drugi sadržaj.');
         if (!$same) {
-            requireActivePlcTask($assignment['task']['definition']);
+            requireActivePlcTask($assignment['task']);
             if ($row['status'] !== 'in_progress') fail(409, 'attempt_locked', 'Ovaj rad je zaključan. Lokalni rad sačuvaj izvozom.');
             if ((int)$row['current_revision'] !== $expected) fail(409, 'revision_conflict', 'Na poslužitelju postoji novija revizija. Pregledaj obje verzije prije nastavka.');
             $revision = $expected + 1;

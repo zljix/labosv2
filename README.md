@@ -6,6 +6,19 @@ Sve aktivne vježbe izvode se isključivo u simulatorima. IoT 2 nudi 84, a US 2 
 
 Vježbe se izvode izravno u redovnoj nastavi, bez zasebnog učeničkog ili školskog pilota kao uvjeta objave. Prije objave provode se automatizirane tehničke provjere. Uočene poteškoće prijavljuju se s oznakom vježbe, korakom, inačicom aplikacije i porukom pogreške; prema potrebi prilaže se anonimizirana kopija projekta. Ranije predaje i bodovi ostaju sačuvani.
 
+## 30W · Upute za četvrti razred i arhiva PLC-a
+
+[Pregled svih 162 dvosata](docs/revizija-dvosata.md) povezuje svaku vježbu s dokazom i postojećom rubrikom. Učenik prije rada vidi potrebne pojmove. Odjeljak „Kako usporediti rezultate” prikazuje polazni pokus, kontroliranu promjenu i provjeru dokaza. Za zajedničke teme US 2 dodana je veza s ranijim vježbama. [Pregled grane 27E](docs/R4-27E.md) objašnjava podrijetlo provjera za R4.
+
+U obje aplikacije ostaje deset aktivnih vježbi R4. Arhivirani R5 ima zaseban pregled i izvoz. Spremljeni podaci i dotadašnje ocjene ostaju u evidenciji. Nema pretvorbe u R4 ni migracije baze.
+
+### Provjere prije objave
+
+- Uz Node 24 i Git pokreni `npm run test:review` za povezivanje plana, učeničkih uputa, pojedinačnih nalaza i bodova.
+- `npm run check:sync -- ../labosv2` uspoređuje predane revizije HEAD dviju lokalnih kopija. Iz LabosaV2 navedi putanju do Labosa. Ne čita nespremljene promjene.
+- GitHub Actions prije izgradnje školskog paketa i Pages izdanja uspoređuje Git stabla. Na PR-u traži istoimenu granu u drugom repozitoriju ili njegovu granu `main` ako par ne postoji. Na glavnoj grani uvijek uspoređuje s drugom glavnom granom. Za zajedničku promjenu pripremi obje istoimene grane prije otvaranja PR-ova. Ako se spajanja vremenski raziđu, nakon usklađivanja ponovi zaustavljenu provjeru.
+- Uspoređuju se putanje, sadržaj i način zapisa. Iznimke su generirani `dist/`, dokumentacija u `docs/` i `.github/workflows/pages.yml` zbog različitih početnih revizija za provjeru nadogradnje. Razlika ili nedostupan drugi repozitorij prekidaju izgradnju na CI-ju. Lokalna izgradnja i rad učenika ne ovise o toj mrežnoj provjeri.
+
 ## Labos 0.19.0-beta.27 · PLC panel R4
 
 U Labosu i školskom katalogu dostupan je samo panel R4. PLC-700 R5 ostaje u

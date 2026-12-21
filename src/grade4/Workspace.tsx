@@ -1,3 +1,5 @@
+import { StudyHelp } from './StudyHelp';
+import { studyFor } from './study';
 import {isWorkshop} from './iot/definitions';
 import {Workshop} from './iot/Workshop';
 import {BookSources} from './iot/BookSources';
@@ -281,6 +283,7 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
   if (!d) return <p role="status">Učitavanje spremljenog rada…</p>;
   const lesson=simulatorYear(path).find(l=>l.id===unit.id),special=isWorkshop(d.unit)||d.unit==='Z5.3'||isStation(d.unit)||isExtension(d.unit)||isPlanPilot(d.unit);
   const rubricVersion = schoolState?.rubric?.checkerVersion ?? context?.rubricVersion;
+  const guide = lesson && !(unit.id === 'Z2.2' && rubricVersion === '29C.1') ? studyFor(path, unit.id) : undefined;
   const graphLesson = isTemperatureGraphLesson(unit.id);
   const temperatureLesson = graphLesson || (unit.id === 'Z2.2' && rubricVersion !== '29C.1');
   const voiceLesson=isVoiceLesson(unit.id);
@@ -332,7 +335,9 @@ function StudentWork({ path, unit, context }: { path: PathId; unit: Unit; contex
       {lesson && <div ref={setSceneHost}/>}
       <section className="g4-panel g4-task">
         <h2 id="g4-zadatak" tabIndex={-1}>Što treba izvesti</h2>
+        {guide && <p className="g4-prerequisite"><strong>Prije pokusa</strong> · {guide.before}</p>}
         <p>{unit.task}</p>
+        {guide && <StudyHelp key={unit.id} guide={guide} id={unit.id} expanded={isWorkshop(unit.id)} />}
         {usLessons[unit.id] && <>
           <h3>Prvi školski sat · predviđanje i pokus A</h3>
           <ol><li><b>Predviđanje · 10 min.</b> {usLessons[unit.id].predict}</li>

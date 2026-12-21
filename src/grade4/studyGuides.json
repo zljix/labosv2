@@ -1,0 +1,872 @@
+{
+  "U1.1": {
+    "before": "Analogno-digitalni pretvornik (ADC) napon pretvara u broj. S 12 bitova dobivaš 4096 kodova od 0 do 4095. PWM određuje koliko je dugo izlaz uključen u svakom periodu.",
+    "a": "Za 0, 2048 i 4095 procijeni napon na skali do 3,3 V i iznos PWM-a na skali do 255.",
+    "b": "Dodaj 1024. Usporedi ga sa srednjom točkom, zatim provjeri vlastitu procjenu koda za 2,5 V.",
+    "check": "Jesu li napon u voltima i cijeli broj za PWM u odgovarajućim stupcima? Objasni zaokruživanje na primjeru 2048."
+  },
+  "U1.2": {
+    "before": "Zasićenje znači da vrijednost izvan radnog raspona ograničavamo na bližu granicu. Simulator dopušta takve ispitne brojeve iako ih ispravan 12-bitni ADC ne šalje.",
+    "a": "Očitaj napon i PWM za tri koda iz U1.1. U programu pronađi gdje se ograničava sirovi ulaz.",
+    "b": "Dodaj 4600, a u zasebnoj provjeri usporedi −1 s nulom. Pogledaj oba izlaza, pa se vrati na spremljenu usporedbu.",
+    "check": "Po čemu se razlikuju ulazni kod, ograničeni kod i izlaz? Navedi dokaz za gornju i donju granicu.",
+    "task": "Provjeri kako program skalira ulaz i ograničava izlaz. Usporedi tri valjana koda s ispitnom vrijednošću izvan raspona."
+  },
+  "U1.3": {
+    "before": "Referentni napon određuje koliki napon predstavlja jedan korak ADC-a. Kod dobiješ zaokruživanjem izraza 4095 × napon / referenca. Jedan volt ima 1000 mV.",
+    "a": "Za 0,5 V, 1,2 V i 2,4 V obradi oba kanala (3,3 V i 5 V). Početno pravilo za povratni izračun uvijek uzima 3,3 V. Procijeni broj redaka u kojima se zaokružena pogreška u mV razlikuje od referentne.",
+    "b": "Primijeni referencu svakog kanala, zadrži iste signale i pronađi prvu razliku. Potom izvedi neovisnu provjeru.",
+    "check": "Razlikuješ li malu pogrešku zbog zaokruživanja od pogreške nastale odabirom reference? Usporedi oba kanala za isti napon."
+  },
+  "U1.4": {
+    "before": "Cilj je tražena vrijednost PWM-a. Izlaz je trenutačna vrijednost. U jednom taktu smije se približiti cilju za najviše 32 jedinice, bez prelaska preko cilja.",
+    "a": "Kreni od nule. Prva naredba je 0, zatim osam puta 255 i osam puta 0. Usporedi trenutačni skok s dopuštenim korakom i predvidi broj odstupanja po taktovima.",
+    "b": "Ispitaj ograničeni korak. Posebno očitaj zadnji porast i prvi korak nakon obrata. Provjeri ponašanje s novom ciljnom vrijednošću.",
+    "check": "Jesu li tvoja dva očitanja iz sažetka, a prvi razlaz iz pojedinačnog takta? Objasni posljednji korak porasta."
+  },
+  "U2.1": {
+    "before": "Uzlazni brid je prelazak s 0 na 1. Titranje kontakta može pri jednom pritisku proizvesti više brzih promjena. Brojač obrađuje samo prihvaćene bridove.",
+    "a": "Promatraj stanja pri 100, 106, 110 i 180 ms. Uz svaki prijelaz označi je li riječ o novom bridu i je li ga filtar prihvatio.",
+    "b": "Nakon posljednjeg pritiska dodaj otpuštanje i novi pritisak. Usporedi završne brojeve i zasebno ispitaj držanje.",
+    "check": "Možeš li za svaki porast brojača pokazati prethodno stanje tipke i trenutak prihvaćanja?"
+  },
+  "U2.2": {
+    "before": "Filtar mjeri vrijeme od zadnjeg prihvaćenog brida. Prag je najmanji dopušteni razmak. To se razlikuje od čekanja da tipka ostane neprekidno pritisnuta.",
+    "a": "Uz prag 30 ms izračunaj razmak između pritisaka pri 100 i 110 ms. Zabilježi odluku i broj.",
+    "b": "Ponovi iste ulaze s 5 ms. Za samostalnu provjeru ispitaj točno 10 ms i usporedi s uvjetom u programu.",
+    "check": "Za koji je prag titranje promijenilo broj? Razdvoji nalaz osnovnog pokusa od dodatne usporedbe stabilnosti tipke."
+  },
+  "U2.3": {
+    "before": "Naredbu možeš vezati uz pritisak ili otpuštanje. Tek na otpuštanju znaš trajanje. Pritisak od najmanje 600 ms u ovoj vježbi smatra se dugim.",
+    "a": "Za 599, 600, 601 i 450 ms promatraj zasebno pritisak i otpuštanje. Očekuje se čekanje pri pritisku i jedna odluka pri otpuštanju. Predvidi koliko redaka odstupa.",
+    "b": "Odaberi odluku na otpuštanju. Ponovi sva četiri trajanja i potom neovisni skup.",
+    "check": "Usporedi obje faze pri točno 600 ms. U kojem trenutku vidiš prvi različiti izlaz?"
+  },
+  "U3.1": {
+    "before": "Oznaka identificira karticu, a rok valjanosti određuje kada je možeš prihvatiti. Servo je motor kojim model upravlja položajem zasuna.",
+    "a": "Za svako očitanje zabilježi vrijeme, odluku i kut. Razlikuj nepoznatu oznaku od koraka u kojem čitač nije poslao oznaku.",
+    "b": "Produlji valjanost do 6000 ms i usporedi kasno očitanje. Ispitaj kraj valjanosti i prvu milisekundu nakon njega.",
+    "check": "Možeš li iz retka razlikovati odbijenu karticu, istek valjanosti i izostanak novog očitanja?"
+  },
+  "U3.2": {
+    "before": "Nakon prihvata kartice započinje odbrojavanje do zaključavanja. Taj rok određuje trajanje otključavanja, ne valjanost kartice.",
+    "a": "Za očitanje u 100. ms i trajanje 800 ms usporedi položaj serva pri 899 i 900 ms. U međuvremenu nema novog očitanja.",
+    "b": "Promijeni samo trajanje na 1200 ms i očitaj stanja pri 1299 i 1300 ms. U dodatnom modelu vrata zasebno promatraj povratnu informaciju.",
+    "check": "Pokaži prvi redak zaključavanja za oba trajanja. Koji bi podatak potvrdio stvarni položaj vrata?"
+  },
+  "U3.3": {
+    "before": "Kontakt vrata zaseban je ulaz koji potvrđuje položaj. Naredba servu i potvrda kontakta mogu doći u različitim trenucima.",
+    "a": "Kontakt se javlja nakon 250, 500 ili 700 ms. Za prvu probu očitaj 0, 250 i 500 ms, a za druge dvije 0, 499 i 500 ms. Do roka čekaj potvrdu. Na roku prvo provjeri kontakt, zatim zastoj. Predvidi broj pogrešnih poruka.",
+    "b": "Usporedi početno pravilo koje vjeruje naredbi s pravilom koje čita kontakt. Ponovi s novim vremenom potvrde.",
+    "check": "Koja poruka odgovara kontaktu točno na roku? Označi prvi redak u kojem se poruke A i B razlikuju."
+  },
+  "U3.4": {
+    "before": "Novi dolazak je prijelaz iz odsutnosti u prisutnost. Dozvola vrijedi dok je trenutačno vrijeme strogo manje od vremena isteka.",
+    "a": "Kartica je prisutna pri 0, 450 i 800 ms, odsutna pri 900 ms, prisutna pri 1000 ms i odsutna pri 1800 ms. Za trajanje 800 ms usporedi obnavljanje pri svakom čitanju s obnavljanjem pri novom dolasku.",
+    "b": "Primijeni pravilo novog dolaska na isti niz i provjeri drugi skup bez izmjene pravila.",
+    "check": "Pronađi prvi različit redak i objasni što se događa pri isteku dok je kartica još prisutna."
+  },
+  "PLC01": {
+    "before": "PLC u ciklusu očitava ulaze, izvršava program i postavlja izlaze. Kontakt Q1 samo zatvara strujni krug. Lampici treba i povratni vod.",
+    "a": "Na virtualnom panelu uz S0 u položaju 0 složi pet vodova. Nakon uključenja prati I1, Q1 i H1 prije, tijekom i poslije pritiska.",
+    "b": "Sačuvaj ispravni spoj. Uz isključeni S0 prekini povrat lampice, ponovno uključi S0 i ponovi pritisak. Vrati spoj.",
+    "check": "Možeš li odvojeno dokazati stanje ulaza, naredbu izlaza i odziv lampice? Zapiši i priključnicu koju si promijenio."
+  },
+  "PLC02": {
+    "before": "Samodržanje pamti rad nakon otpuštanja START-a. Zatvoreni kontakt STOP u mirovanju propušta signal. LAD prikazuje kontakte i grane, a FBD povezane funkcijske blokove.",
+    "a": "Prema E-06 spoji sedam vodova. U zadanom jeziku prati I1, I2 i Q1 pri pokretanju, otpuštanju i zaustavljanju.",
+    "b": "Ispitaj i istodobni START i STOP. Usporedi ulogu povratne grane s ulazom za resetiranje bloka RS.",
+    "check": "Provjeri svih šest stanja iz plana. Možeš li u tragu pokazati kad se pamti rad i koja naredba ima prednost?"
+  },
+  "PLC03": {
+    "before": "Tablica istinitosti prikazuje izlaz za svaki par ulaza. AND traži oba uvjeta, OR barem jedan, a negacija obrće vrijednost jednog uvjeta.",
+    "a": "Zapiši predviđanja za 00, 01, 10 i 11. Potom provjeri sve tri lampice u svakom retku.",
+    "b": "U spremljenoj kopiji usporedi paralelni spoj za OR sa serijskim spojem. Ispitaj isti ulazni par u obje izvedbe.",
+    "check": "Koji par najjasnije razlikuje AND i OR? Provjeri i ovisi li H3 o I2. Vrati izvorni program prije predaje."
+  },
+  "PLC04": {
+    "before": "TON odgađa uključenje, a TOF isključenje. Proteklo vrijeme u ovoj vježbi očitavaš na virtualnom satu. Jedna sekunda iznosi 1000 ms.",
+    "a": "Za TON od 3000 ms i TOF od 2000 ms usporedi trenutke pritiska i otpuštanja s promjenama na H1 i H2.",
+    "b": "Ponovi s pritiskom kraćim od odgode uključenja. Za dodatnu provjeru izmijeni samo prag TON-a i usporedi prvi ciklus promjene.",
+    "check": "Od kojeg se događaja za svaki član mjeri vrijeme? Priloži redak prije prijelaza i prvi redak s novim stanjem."
+  },
+  "PLC05": {
+    "before": "Brojilo CTU pamti broj uzlaznih bridova. Poveži ih s prethodnim pokusom s tipkalom. Ulaz za resetiranje vraća brojač na početak.",
+    "a": "Izvedi tri odvojena pritiska S1 i prati brojilo te H1. Ispitaj S2 kao zasebnu naredbu.",
+    "b": "Ponovi s dugim zadržavanjem tipke. U dodatnom pokusu povećaj prag na četiri pa ponovi iste ulaze.",
+    "check": "Možeš li u tragu pokazati treći brid, interval držanja i zaseban reset? Vrati zadani prag za predaju."
+  },
+  "PLC10": {
+    "before": "U predlošku su ulazi već spojeni. TDE je tekstni zaslon s funkcijskim tipkama, BZ je zujalica. Razlikuj dozvolu za pokretanje, rad trake i alarm.",
+    "a": "Dopuni četiri izlazna voda i uvjete M6, Q1 i Q2. Provjeri ručni pomak pa uz SW1 ispitaj novu naredbu START nakon dvije sekunde prisutnosti kutije. Prati tri dolaska.",
+    "b": "Sačuvaj trag. Nakon ponovnog početka ukloni kutiju iza prvog komada. Isprobaj F1, F2 i novi START. Odvojeno provjeri što STOP mijenja na brojaču.",
+    "check": "Usporedi kraj serije i prekid. Izdvoji redak za traku, alarm, zvučnu potvrdu i pripremu nove serije."
+  },
+  "PLC11": {
+    "before": "Ulazna sonda pokazuje dolazi li signal u PLC. Izlazna sonda i lampica pokazuju dvije različite stvari. Uspoređuješ dvije pretpostavke o mjestu prekida.",
+    "a": "Za START redom pritisnut, otpušten i pritisnut provjeri pretpostavku o prekidu ulaza. Za svako stanje usporedi jedan redak za I i jedan za par Q i H1 s opažanjem u kojem I i Q prate START, a H1 je ugašena.",
+    "b": "Zadrži tri ista stanja i ispitaj prekid povrata H1. U neovisnoj provjeri prati oznake ciklusa.",
+    "check": "Koja sonda prva razlikuje pretpostavke? Za par Q i H1 broji se jedan redak, čak i kad pratiš dvije vrijednosti."
+  },
+  "PLC12": {
+    "before": "Procesna slika pamti ono što je PLC očitao na početku ciklusa. Stanje voda između očitanja može se promijeniti više puta.",
+    "a": "Ucrtaj očitanja pri 0, 100 i 200 ms. Predvidi što će PLC očitati za impuls koji počinje u 30. ms i traje 40 ms.",
+    "b": "Pomakni početak na 80 ms, zadrži trajanje pa usporedi procesne slike. U neovisnoj provjeri rub je točno na 100 ms.",
+    "check": "Očitaj oba stanja slike u 100. ms, označi prvi razlaz i objasni što ostaje zapamćeno do reseta u 300. ms."
+  },
+  "PLC13": {
+    "before": "Uz svaki novi dolazak vrijeme prisutnosti kreće od nule. Predmet treba biti neprekidno prisutan najmanje 300 ms, a broji se samo jednom.",
+    "a": "Redom ispitaj boravke od 50, 299, 300 i 650 ms. Za svaki prati dolazak, 299. i 300. ms ako su dosegnute te kraj. Isti trenutak promatraj samo jednom. Uspoređuj ukupni broj u svakom retku.",
+    "b": "Za iste boravke zamijeni brojanje na bridu potvrdom prisutnosti. Potom ispitaj neovisni skup.",
+    "check": "Usporedi 299 i 300 ms pa objasni zašto pri 650 ms moraš pratiti je li predmet već izbrojen. Razlikuj pogrešne retke od broja predmeta."
+  },
+  "PLC14": {
+    "before": "Naredbe 1, −1 i 0 označavaju naprijed, natrag i STOP. Neutralni ciklus znači da su oba izlaza isključena između dvaju suprotnih smjerova.",
+    "a": "Iz mirovanja prati zahtjeve 1, 1, −1, −1, 0, −1, 1, 1. Pri izravnom obratu usporedi trenutačnu promjenu s obveznim ciklusom mirovanja. Broji retke koji se razlikuju.",
+    "b": "Uključi pravilo neutralnog ciklusa i ponovi redoslijed. U neovisnoj provjeri usporedi izlaze prema zahtjevu, uz pomaknute oznake ciklusa.",
+    "check": "Gdje je promjena smjera izravna, a gdje joj prethodi STOP? Izdvoji par izlaza za svaki od tih slučajeva."
+  },
+  "PLC15": {
+    "before": "Dva programa uspoređuješ ciklus po ciklus iz istoga ugašenog stanja. Prioritet određuje koja naredba vrijedi kada su START i STOP istodobno aktivni.",
+    "a": "Parove (START, STOP) čitaj kao (1,0), (0,0), (1,1), (0,1). Prati što svaki program pamti nakon pojedinog para. Usporedi LAD s prednošću STOP-a i početni FBD.",
+    "b": "U FBD-u promijeni prednost, ponovi isti niz i provjeri drugi poredak naredbi bez dodatnih promjena.",
+    "check": "U kojem su se ciklusu programi prvi put razišli? Provjeri i ciklus bez naredbi kako bi dokazao što je pohranjeno."
+  },
+  "Z1.1": {
+    "before": "Piksel je jedna točka zaslona. Prvi broj u paru označava položaj udesno, a drugi prema dolje od gornjega lijevog kuta. Stanje releja pokazuje je li izlaz za svjetlo uključen.",
+    "a": "Za središte, rub i susjednu točku predvidi pripada li dodir tipki i što će relej pokazati nakon svakog dodira.",
+    "b": "Na isti trag dodaj još jedan dodir u središtu. Usporedi stanja releja neposredno prije obaju dodira u središtu.",
+    "check": "Možeš li za sva tri početna para navesti predviđanje i očitanje te objasniti zašto treba znati prethodno stanje releja?",
+    "us": "Kao u ciklusu PLC-a, čitaj isti redak slijeva nadesno. Utvrdi koji podatak ulazi u odluku i koji izlaz ostaje zapamćen.",
+    "task": "Na zaslonu pronađi središte tipke, desni rub i točku odmah izvan tipke. Za svaki dodir predvidi odluku i stanje releja pa ih usporedi s tragom."
+  },
+  "Z1.2": {
+    "before": "Desni rub je najveća dopuštena koordinata x. Na skici predviđaš zonu, a uvjet u programu određuje koje će točke uređaj prihvatiti.",
+    "a": "Nakon skice ostavi početni program nepromijenjen. Pri y = 100 usporedi odluke za x = 265 i x = 285.",
+    "b": "Promijeni samo desnu granicu u programu prema skici. Ponovi iste dodire te dodatno provjeri zadnji piksel zone i prvi iza njega.",
+    "check": "Vidi li se iz skice i dvaju redaka za istu točku koja se odluka promijenila i zašto?",
+    "us": "Prati oba uvjeta kao dva serijski spojena kontakta. Objasni što se događa s dodirom iznad tipke kada se pomakne samo desni rub.",
+    "proof": "Skica nove granice i usporedba odluka prije i nakon promjene za obje zadane točke."
+  },
+  "Z1.3": {
+    "before": "Zaslon crta sliku, a digitalizator očitava dodir. Oba koriste iste podatkovne vodove. Signal CS odabire sklop koji sudjeluje u razmjeni.",
+    "a": "Predvidi stiže li prvi dodir. Na početnoj shemi prati crtanje znaka + i tri dodira. Uz svaku pobudu očitaj odabrani sklop i sirove koordinate.",
+    "b": "Promijeni samo spoj TOUCH.CS u simulatoru pa ponovi niz. Usporedi prvi primljeni par i vidljivost znaka + u oba traga.",
+    "check": "Jesu li sačuvane obje sheme i sva tri očitanja iz B? Navedi prvi sirovi par iz B i vrijeme prvog razilaženja u milisekundama.",
+    "us": "Primijeni postupak iz PLC11. Odvojeno prati odabir sklopa i njegovo očitanje pa utvrdi na kojem koraku prestaje očekivani odziv."
+  },
+  "Z1.4": {
+    "before": "Kalibracijom pretvaraš sirove brojeve u položaj na zaslonu od 240 × 320 piksela. R1–R3 služe podešavanju, a K1 i K2 neovisnoj provjeri.",
+    "a": "Pomoću R1–R3 procijeni smjer svake osi. Upiši predviđene parove za K1 i K2 prije očitanja pa sačuvaj svih pet točaka.",
+    "b": "Promijeni samo smjer osi za koju trag pokazuje obrat. Ponovi pet dodira i usporedi apsolutna odstupanja po objema osima.",
+    "check": "Za svaki trag usporedi |Δx| i |Δy| na K1 i K2. Upiši najveću od četiriju vrijednosti. Na kojoj je točki u A? Jesu li odstupanja u B najviše 2 px?",
+    "us": "Usporedi kretanje od R1 do R2 pa od R1 do R3. Ova putanja ima vlastite točke i drukčiju orijentaciju senzora pa ponovno odredi smjer osi.",
+    "proof": "Predviđanja za K1 i K2, oba preslikavanja i tragovi svih pet dodira. Za A i B navedi najveće apsolutno odstupanje na kontrolnim točkama u pikselima."
+  },
+  "Z1.5": {
+    "before": "Uzorak je jedno očitanje stanja prsta. Gesta traje od početka dodira do otpuštanja i može obuhvatiti više uzoraka.",
+    "a": "Predvidi broj naredbi pri prvom držanju od četiri uzorka. U tragu zasebno pregledaj držanje, povlačenje izvan tipke i dva kratka dodira.",
+    "b": "Odaberi pravilo koje uzima u obzir gdje je gesta započela i završila. Iste geste usporedi prije neovisne provjere.",
+    "check": "Usporedi broj naredbi pri držanju u A i B. Označi prvi različiti redak iza sažetka i pronađi trenutak naredbe ili otkazivanja za svaku gestu.",
+    "us": "Prisjeti se razlike između dugog i kratkog pritiska iz U2.3. Ovdje uz trajanje prati i položaj prsta pri otpuštanju."
+  },
+  "Z2.1": {
+    "before": "Jedan redak daje vrijeme i temperaturu. Na grafu se vrijeme čita vodoravno, a temperatura okomito. Jedna sekunda traje 1000 milisekundi.",
+    "a": "Poveži tri od deset očitanja s grafom. Prije izbora maksimuma provjeri oznaku valjanosti svakog kandidata.",
+    "b": "Na kraj postojećeg niza dodaj 34 °C pri 11 000 ms. Usporedi najviše prihvaćene točke i vremena u oba grafa.",
+    "check": "Imaš li za svaki maksimum temperaturu u °C i vrijeme u ms iz istoga retka? Objasni oznaku na grafu pri 7000 ms.",
+    "us": "Poveži uzastopna očitanja s ciklusima uzorkovanja iz PLC12. Pokaži koji podatak u tablici određuje razmak dviju točaka na grafu."
+  },
+  "Z2.2": {
+    "before": "Izostanak znači da broj nije stigao. Nula je broj. Svaki primljeni broj usporedi s rasponom senzora od −40 do 85 °C, uključujući granice.",
+    "a": "Za prazno polje, 0, 120 i 82 °C poveži vrijeme, razlog odluke i prikaz na grafu. Zasebno ispitaj vrijednosti na granicama i uz njih.",
+    "b": "Ponovi spremljeni A zamjenjujući samo izostalo očitanje nulom. Provjeri podudaraju li se sva vremena i ostala očitanja.",
+    "check": "Koji redak mijenja izgled grafa? Možeš li objasniti zašto se za dva prekida u A razlozi mogu razlikovati?",
+    "us": "Usporedi izmjerenu nulu s izostankom para na sabirnici u Z1.3. Objasni kada uređaj ima podatak za daljnju obradu."
+  },
+  "Z2.3": {
+    "before": "Programski filtar određuje koje vrijednosti ulaze u izračun. Uvjet x ≤ granica uključuje i samu granicu.",
+    "a": "Uz početni filtar očitaj maksimum i njegovo vrijeme. Predvidi odluke za 60, 61, 82 i 120 °C nakon promjene filtra.",
+    "b": "Promijeni samo gornju granicu na 60 °C i ponovi ulaze iz A. Zabilježi vremena promijenjenih odluka i prebroji odbačena očitanja.",
+    "check": "Odgovaraju li broj odbačenih očitanja i oba maksimuma s vremenima spremljenim grafovima? Objasni razliku na dvjema susjednim temperaturama.",
+    "us": "Poveži granicu temperature s desnim rubom tipke iz Z1.2. Ispitaj pripada li sama granična vrijednost prihvaćenom području."
+  },
+  "Z2.4": {
+    "before": "Dva čvora mogu istom događaju pridružiti različita vremena. Razlika očitanja njihovih satova pri zajedničkom impulsu daje vremenski pomak.",
+    "a": "Na izvornim satovima usporedi prve impulse i predvidi stvarni poredak vrhova. Zapiši oba izvorna vremena vrhova.",
+    "b": "Odaberi korekciju drugog sata. Provjeri poravnanje na drugom impulsu pa usporedi vremena vrhova i u neovisnoj provjeri.",
+    "check": "Navedi izvorni i poravnani par vremena vrhova u sekundama. Usporedi razmake prvih impulsa u A i B te označi prvi različiti redak iza sažetka.",
+    "us": "Na vremenskoj crti razlikuj krug koji označuje impuls od trokuta koji označuje vrh. Provjeri možeš li oba ulaza usporediti na istom satu."
+  },
+  "Z2.5": {
+    "before": "U ovom modelu zadnja temperatura vrijedi do idućeg mjerenja. Duljina intervala je razlika završnog i početnog vremena.",
+    "a": "Za zadana četiri očitanja predvidi postotak uzoraka iznad 30 °C. Usporedi duljine triju intervala na grafu.",
+    "b": "Odaberi izračun prema trajanju. Zbroji trajanja intervala iznad praga pa podijeli ukupnim vremenom. Provjeri i niz s jednakim razmacima.",
+    "check": "Razlikuješ li broj uzoraka i trajanje u sekundama? Navedi oba postotka, prvi različiti redak iza sažetka i što pretpostavljaš između očitanja.",
+    "us": "Kao kod vremenskog člana PLC-a, odredi početak i kraj aktivnog uvjeta. Objasni zašto se pri nejednakim razmacima mora pratiti proteklo vrijeme.",
+    "proof": "Usporedi udio uzoraka i udio vremena iznad praga. Za oba udjela prikaži račun i objasni pretpostavku između dvaju očitanja."
+  },
+  "Z3.1": {
+    "before": "Prijepis je tekst koji program prima. Namjera je radnja koju iz njega prepozna. Sve primjere možeš izvesti unosom teksta bez mikrofona.",
+    "a": "Uz dvije poznate i jednu nepoznatu naredbu pročitaj namjeru, odgovor i stanje rasvjete. Zabilježi i stanje prije nepoznate naredbe.",
+    "b": "U novom tragu unesi „otvori prozor”, „UKLJUČI SVJETLO.” pa opet „otvori prozor”. Usporedi prvi i zadnji redak.",
+    "check": "Možeš li za oba ponavljanja istog prijepisa objasniti poruku i stanje izlaza na temelju prethodne naredbe?",
+    "us": "Usporedi nepoznatu naredbu s dodirom izvan zone. Prati mijenja li se izlaz čak i kada program vrati poruku korisniku."
+  },
+  "Z3.2": {
+    "before": "Sinonim je drugi izraz iste namjere. Pretvaranje teksta u mala slova i uklanjanje završne točke mijenja zapis izraza, ali ne proširuje rječnik.",
+    "a": "Pronađi „Upali svjetlo!” i „UKLJUČI SVJETLO.” u istom nizu. Prati koji tekst dolazi do uvjeta za uključivanje.",
+    "b": "Proširi samo uvjet za uključivanje pa ponovi naredbe iz A. Zasebno provjeri stari izraz, isključivanje i nepoznatu naredbu.",
+    "check": "Navedi vrijeme pojave sinonima te namjeru i stanje rasvjete u oba traga. Koji retci dokazuju da prethodne naredbe još rade?",
+    "us": "Prisjeti se logičkog ILI iz PLC03. Pokaži kako dva različita teksta mogu dovesti do jedne naredbe releju."
+  },
+  "Z3.3": {
+    "before": "Pouzdanost je procjena sustava od 0 do 1. Oznaka stvarne namjere služi za provjeru je li izvršena prava radnja.",
+    "a": "Pri pragu 0,60 vodi dva broja. Koliko je naredbi pogrešno izvršeno, a koliko je točnih vraćeno na ponavljanje?",
+    "b": "Promijeni samo prag na 0,80. U oba niza provjeri poznatu naredbu točno na granici i nepoznatu s visokom pouzdanošću.",
+    "check": "Za A i B usporedi obje vrste pogrešaka. Označi prvi različiti redak iza sažetka i potkrijepi posljedicu promjene praga jednim prijepisom.",
+    "us": "Tumači poznatost izraza i pouzdanost kao dva uvjeta upravljanja. U tragu pronađi slučaj koji zadovoljava samo jedan od njih."
+  },
+  "Z3.4": {
+    "before": "Potvrda primitka znači da je upravljač dobio naredbu. Povratno očitanje senzora pokazuje je li se svjetiljka doista uključila.",
+    "a": "Za trenutačni, odgođeni i izostali odziv usporedi vrijeme poruke s vremenom očitanja senzora. Predvidi broj neutemeljenih potvrda.",
+    "b": "Promijeni pravilo potvrde i ponovi sva tri odziva. U slučaju bez očitanja provjeri poruku na isteku roka od 2000 ms.",
+    "check": "Navedi broj pogrešnih potvrda u A i B, prvi različiti redak iza sažetka i vrijeme poruke za svaki odziv. Što se vidi kada u novoj probi kašnjenje bude drukčije?",
+    "us": "Primijeni razliku između naredbe servu i kontakta vrata iz U3.3. Odredi koji podatak ovdje potvrđuje stvarno stanje svjetiljke."
+  },
+  "Z3.5": {
+    "before": "Potpuna naredba imenuje radnju i zonu rasvjete. Svaka zona ima zaseban izlaz. Uspoređuj ih uvijek istim redoslijedom.",
+    "a": "Dopuni oba pravila za drugu zonu. Počni s ugašenim svjetlima i pošalji potpunu naredbu za tu zonu. Očitaj oba izlaza.",
+    "b": "Zadrži rječnik. Iz prvog prijepisa ukloni samo naziv zone, a potom pošalji istu punu naredbu. Prati i zaseban zahtjev od kojeg odustaješ.",
+    "check": "Računajući početno stanje kao prvi redak, gdje se prvi put razlikuju izlazi i što nedostaje u prijepisu? Očitaj i oba izlaza nakon odustajanja u novoj sceni.",
+    "us": "Prati izlaze redom Ploča pa Klupe. U predprovjeri usporedi dva dodira, izmjerenu nulu i izostalo očitanje T1. Zatim provjeri naziv zone u rječniku.",
+    "usTask": "Dopuni rječnik naredbi za Klupe. Ispitaj punu naredbu, zahtjev bez naziva zone, pojašnjenje i odustajanje. U novoj sceni provjeri Ploču.",
+    "task": "Dopuni rječnik za južnu gredicu. Ispitaj punu naredbu, zahtjev bez naziva zone, pojašnjenje i odustajanje. U novoj sceni provjeri sjevernu gredicu."
+  },
+  "Z4.1": {
+    "before": "Paket je skup podataka koji čvor šalje. Wi-Fi je bežična mreža, BLE je štedljiva veza kratkog dometa, a NB-IoT služi za male poruke preko mobilne mreže.",
+    "a": "Za paket T1 na 10 m usporedi sve tri veze uz dostupnu mrežu i pristupnik. Očitaj isporuku i energiju svakog pokušaja u milidžulima (mJ).",
+    "b": "Ponovi ista slanja na 120 m. Za svaku vezu poveži promjenu isporuke s dosegom iz tablice nastavnog modela.",
+    "check": "Vidi li se u tablici da se mijenjala samo udaljenost? Objasni kako računaš potrošnju ako paket nije stigao.",
+    "us": "Za svaku vezu izdvoji ulazne uvjete i izlaz „isporuka”. Ispitaj BLE na 15 i 16 m kao provjeru graničnog uvjeta."
+  },
+  "Z4.2": {
+    "before": "Pristupnik prima podatak s BLE veze i prosljeđuje ga mrežnoj usluzi. Doseg opisuje udaljenost do prve prijamne točke.",
+    "a": "Uz uključen pristupnik zabilježi isporuke na 10 i 120 m. Za BLE u oba retka očitaj razlog odluke.",
+    "b": "Isključi samo pristupnik pa ponovi svih šest slanja. Neovisno o tome usporedi Wi-Fi s dostupnom i nedostupnom mrežom na 10 m.",
+    "check": "Za svako mjesto izaberi vezu s najmanjom energijom među uspješnima uz dostupnu mrežu i pristupnik. Potkrijepi izbor retkom za to mjesto.",
+    "us": "Kao u dijagnostici prekida vodiča, odvoji put do prijamnika od puta do usluge. Za svaku prekinutu isporuku pročitaj sve prijavljene razloge."
+  },
+  "Z4.3": {
+    "before": "Za cijelu rutu raspolažeš s 40 mJ. Energiju po isporuci dobivaš dijeljenjem energije svih pokušaja brojem uspješnih isporuka.",
+    "a": "Prije slanja usporedi četiri udaljenosti s dosegom Wi-Fi veze. Zapiši predviđeni broj isporuka pa provjeri ukupan utrošak.",
+    "b": "Promijeni samo profil veze. Provjeri isporuku na svakoj točki i ukupnu potrošnju pa isti profil iskušaj na novoj ruti.",
+    "check": "Navedi broj isporuka za A i B i prvi različiti redak iza sažetka. Dokazuju li sve četiri isporuke i zbroj potrošnje da je odabir prihvatljiv?",
+    "us": "Usporedi broj pokretanja odašiljača s brojem isporuka kao dva zasebna brojila događaja. Odredi koje koristiš za ukupnu potrošnju.",
+    "proof": "Za obje veze prikaži broj isporuka, ukupnu energiju i energiju po isporuci. Obrazloži izbor i provjeri ga na novoj ruti."
+  },
+  "Z5.1": {
+    "before": "Čvor šalje mjerenje zahtjevom POST. Tijelo zahtjeva sadrži podatke, a odgovor usluge sadrži status obrade. ID je oznaka pojedinog uzorka.",
+    "a": "S P1 pošalji 22 °C i 55 % pri 1000 ms. Pri 2000 ms promijeni samo temperaturu. U dnevniku usporedi vrijeme, ID i obje vrijednosti.",
+    "b": "Pošalji vlagu 105 %. Usporedi broj spremljenih uzoraka prije i poslije tog pokušaja pa zatraži prvi prihvaćeni ID i oznaku odbijenog slanja.",
+    "check": "Koji redak objašnjava razliku između broja slanja i pohranjenih uzoraka? Upiši konačan broj spremljenih uzoraka.",
+    "us": "Prati put temperature od čvora do usluge. Odvoji dostupnost veze iz Z4 od odluke poslužitelja o primljenim podacima.",
+    "task": "S istoga čvora pošalji dva mjerenja u različitim trenucima. Promijeni samo jednu mjerenu veličinu. Potom ispitaj neprihvatljivu vlagu.",
+    "proof": "Dva prihvaćena zahtjeva s oznakama i jedinicama, odgovor za neprihvatljivu vlagu i konačan broj spremljenih uzoraka."
+  },
+  "Z5.2": {
+    "before": "Zahtjev GET čita spremljeno mjerenje prema ID-u. Status 404 znači da poslužitelj nije pronašao traženu oznaku.",
+    "a": "Pri istoj temperaturi pošalji različite vlage u dva trenutka. Zapiši oba ID-a pa nakon drugog upisa dohvati prvo mjerenje.",
+    "b": "Dohvati drugi pa prvi ID. Zatraži X-99 i zatim ponovi dohvat poznatog ID-a. Usporedi odgovore u dnevniku.",
+    "check": "Navedi ID pronađen nakon 404. Možeš li za jedan uzorak povezati izvor, vrijeme i vlagu u POST-u, odgovoru i pregledu nakon GET-a?",
+    "us": "Poveži ID s oznakom pojedinog događaja u tragu. Pokaži kako razlikuješ dva očitanja iste temperature bez oslanjanja na njihov redni broj.",
+    "proof": "Dnevnik s dvama različitim upisima, dohvatima obrnutim redom i uspješnim dohvatom nakon 404. Navedi pronađeni ID."
+  },
+  "Z5.3": {
+    "before": "Vrijednost vlage unosiš u postocima. Za svaki zahtjev zasebno predvidi status odgovora i ukupan broj zapisa nakon obrade.",
+    "a": "Pošalji 65 %, zatim ispitaj 0 % i 100 %. U dnevniku provjeri predviđanja i zabilježi ID ranijeg prihvaćenog uzorka.",
+    "b": "Ispitaj 101 % i negativnu vrijednost. Nakon odbijanja dohvati uzorak prema ranijem ID-u. Predvidi ishod i za taj dohvat.",
+    "check": "Usporedi broj zapisa prije i poslije odbijanja. Poveži prvi upis i kasniji dohvat istog ID-a te odaberi zaključak o starom zapisu.",
+    "us": "Kao pri ograničenju raspona u U1.2, ispitaj rubove i vrijednosti izvan granica. Usporedi ponašanje izlaza s odlukom o upisu."
+  },
+  "Z5.4": {
+    "before": "Vrijeme mjerenja bilježi čvor. Redni broj u dnevniku govori kojim je redom zahtjev stigao na poslužitelj.",
+    "a": "Pošalji P1 pri 1000 ms pa P2 pri 3000 ms. Napravi dva stupca za redoslijed primitka i vrijeme mjerenja.",
+    "b": "Treće pošalji mjerenje s P1 označeno vremenom 2000 ms. Dohvati ga prema ID-u pa poveži zahtjev, odgovor i prikaz.",
+    "check": "Upiši ID-eve prva tri prihvaćena uzorka po vremenu mjerenja. Koji redni brojevi u dnevniku pripadaju slanju i dohvatu zakašnjelog uzorka?",
+    "us": "U Z2.4 razlikovali su se satovi. Ovdje pretpostavi usklađene satove i objasni kako samo kašnjenje prijenosa može promijeniti poredak."
+  },
+  "Z5.5": {
+    "before": "Kad izostane potvrda slanja, čvor ne zna je li usluga spremila uzorak. Pri ponovnom slanju istog mjerenja čvor zadržava njegovu oznaku.",
+    "a": "Prati prva tri pokušaja P1 nakon gubitka potvrde za U1. Predvidi broj redaka poslije trećeg pokušaja pa usporedi dodijeljene ID-eve.",
+    "b": "Promijeni pravilo prepoznavanja ponavljanja. Provjeri još novu oznaku jednake vrijednosti te istu oznaku na drugom čvoru.",
+    "check": "Usporedi broj redaka nakon trećeg slanja u A i B i označi prvi različiti redak iza sažetka. Objasni dodjelu ID-eva i na novom nizu.",
+    "us": "Usporedi ponovljeno slanje s višestrukim očitanjem jednog pritiska. Pokaži koji podaci omogućuju da odvojiš jedan događaj od sljedećeg."
+  },
+  "Z5.6": {
+    "before": "ETag označuje inačicu zapisa. U zaglavlju If-None-Match klijent šalje oznaku svoje kopije kako bi usluga provjerila treba li poslati sadržaj.",
+    "a": "Nakon izmjene u prvom pregledniku prati dva obična dohvata drugoga. Prebroji odgovore koji nose tijelo poruke.",
+    "b": "Odaberi uvjetni GET i ponovi isti slijed. Za svaki dohvat usporedi poslanu oznaku, status, sadržaj odgovora i prikazanu inačicu.",
+    "check": "Zabilježi broj preuzetih tijela u A i B te prvi različiti redak iza sažetka. Koju kopiju klijent prikazuje nakon odgovora bez tijela?",
+    "us": "Tumači prikaz svakog klijenta kao zasebno zapamćeno stanje. Utvrdi koji događaj osvježava prikaz drugog klijenta.",
+    "task": "Prati dva preglednika s odvojenim kopijama istog zapisa. Nakon izmjene usporedi dva obična dohvata drugog preglednika s dva uvjetna dohvata uz If-None-Match."
+  },
+  "Z6.1": {
+    "before": "Analogno-digitalni pretvornik (ADC) daje broj koji predstavlja signal senzora. Dvije referentne vrijednosti povezuju taj broj s mokrim i suhim tlom.",
+    "a": "Poveži kodove 1000 i 3000 s referencama. Za kod 2000 ručno izračunaj vlagu prema formuli i provjeri je u tragu.",
+    "b": "Uz iste reference dodaj očitanje 1500. Provjeri račun pa u odvojenoj probi usporedi novu sredinu raspona 800–2800 s početnom.",
+    "check": "Možeš li iz tablice pročitati obje reference, izračun za međutočku i smjer u kojem se postotak mijenja s porastom ADC koda?",
+    "us": "U U1.1 pretvarao si ADC kod u napon. Ovdje odredi kako dvije referentne točke utječu na raspon i smjer prikazane vlage."
+  },
+  "Z6.2": {
+    "before": "Kalibracija pretvara ADC kod u vlagu, a prag određuje odluku alarma. Znak < označuje strogu nejednakost.",
+    "a": "Uz prag 25 % usporedi očitanja neposredno iznad praga, na njemu i ispod njega. Za prvi alarm očitaj vrijeme, ADC kod i vlagu.",
+    "b": "Postavi prag na 35 % pa ponovi iste ulaze iz A. Zadrži obje reference i usporedi trenutke prvog alarma.",
+    "check": "Za oba praga pokaži prvi redak uključenja. Provjeri pretvorbu ADC koda u postotak i objasni odluku pri jednakosti s pragom.",
+    "us": "Razdvoji račun pretvornika i usporedbu na izlazu. Provjeri može li ista vrijednost s ulaza uz promjenu praga proizvesti drugu odluku."
+  },
+  "Z6.3": {
+    "before": "Lokalni alarm koristi mjerenje čvora. Udaljeni prikaz može sadržavati ranije mjerenje. Vremenska oznaka otkriva kad je taj podatak nastao.",
+    "a": "Uz dostupnu vezu nađi prvi lokalni alarm i usporedi vlagu na čvoru i u pregledniku u istom retku.",
+    "b": "Ponovi niz s prekidom nakon prvog uzorka. U trećem i četvrtom retku usporedi stanje alarma s vremenom i vlagom na udaljenom prikazu.",
+    "check": "Navedi trenutak alarma i vrijeme zadnjeg primljenog uzorka. Kako iz dvaju redaka dokazuješ što je uređaj radio tijekom prekida?",
+    "us": "Usporedi lokalnu odluku s radom PLC-a koji čita ulaz u svakom ciklusu. Prati mijenja li se izlaz čak i bez nove poruke na zaslonu."
+  },
+  "Z6.4": {
+    "before": "Povratak veze i primitak novog mjerenja dva su događaja. Svježinu provjeravaš prema vremenu nastanka uzorka koji je trenutačno prikazan.",
+    "a": "U osnovnom nizu pronađi dvije lokalne promjene za vrijeme prekida. Za svaki trenutak zapiši ID, vrijeme i vlagu iz preglednika.",
+    "b": "U osnovnom nizu vrati vezu samo na zadnjem koraku. Usporedi zadnja dva retka i označi prvo novo mjerenje koje je stiglo.",
+    "check": "Navedi posljednji stari i prvi svježi ID, oba vremena i vlagu. Objasni što je s međumjerenjima i po čemu se stari prikaz razlikuje od praznog.",
+    "us": "U zasebnoj radionici P1 prati starost u 08:01 i 08:02. Za prvi novi uzorak poveži adresu iz odgovora na POST s dohvatom GET."
+  },
+  "Z6.5": {
+    "before": "Aritmetička sredina je zbroj podijeljen brojem očitanja. Medijan triju očitanja srednji je član nakon poretka po veličini. Razliku dvaju postotaka izrazi u postotnim bodovima.",
+    "a": "Izračunaj zasebne sredine mokrog i suhog niza. Za kod 2000 odredi apsolutno odstupanje od 50 % i zaokruži rezultat na dvije decimale.",
+    "b": "Za oba niza odaberi medijan. Ponovi pretvorbu istoga koda pa provjeri jesu li do preglednika stigli isti ID, vrijednost i jedinica.",
+    "check": "Navedi obje pogreške i prvi različiti redak iza sažetka. Koje očitanje najviše mijenja sredinu? U B i neovisnoj provjeri usporedi odstupanje s granicom od 2 postotna boda.",
+    "us": "Vrati se usporedbi pretvornika iz U1.3. Ovdje je kontrolni kod stalan pa objasni kako izbor referenci utječe na prikaz.",
+    "proof": "Usporedi apsolutne pogreške u postotnim bodovima i označi odstupajuće očitanje. Provjeri oznaku uzorka, vlagu i jedinicu u pregledniku."
+  },
+  "Z6.6": {
+    "before": "Za svaku poruku razlikuj vrijeme mjerenja od vremena dostave. Povijest sadrži primljene uzorke, a udaljeni zaslon prikazuje jedan od njih.",
+    "a": "Dostavi mjerenje iz 08:03 prije onoga iz 08:02. Uz pravilo posljednjeg dolaska prati ID i vrijeme na zaslonu nakon druge dostave.",
+    "b": "Ponovi isti promet uz odabir prema vremenu mjerenja. U neovisnoj probi prati novu dostavu iz 08:04 te starost uzorka pri 60 i 61 s.",
+    "check": "Uz koji primljeni ID prvi put vidiš razliku i koje vrijeme ostaje u B? Provjeri i broj zapisa u povijesti, vrijeme novog uzorka i lokalni alarm.",
+    "us": "Za čvor P1 usporedi lokalni alarm u istim trenucima obaju tragova. Izdvoji podatak koji se promijenio samo na udaljenom zaslonu."
+  },
+  "I1.1": {
+    "before": "Klasa opisuje zajednička svojstva uređaja. Objekt je jedan uređaj s vlastitim vrijednostima. ORM povezuje svojstva objekta sa stupcima tablice.",
+    "a": "Pročitaj uređaje i zabilježi njihove oznake (ID) i nazive prije dodavanja.",
+    "b": "Stvori P3 i poveži vraćeni objekt s retkom tablice uredaji. Zabilježi rezultat dok je u pokus.ts program za stvaranje P3.",
+    "check": "Pronađi isti ID u objektu i tablici. Koliko uređaja vidiš nakon ponovnog spremanja P3 s novim nazivom?",
+    "task": "U klasi Uredaj pronađi oznaku i naziv. Stvori treći uređaj i pokaži gdje su njegova svojstva spremljena u tablici."
+  },
+  "I1.2": {
+    "before": "Svako mjerenje ima vlastiti ID. Vezu s uređajem vidiš u objektu uredaj i u stupcu uredaj_id.",
+    "a": "Dodaj mjerenje za P1. Uz ID novog mjerenja zapiši oznaku uređaja.",
+    "b": "Dodaj mjerenje za P2 s istom temperaturom i vremenom. U oba zapisa pronađi oznaku vlasnika mjerenja.",
+    "check": "Možeš li za oba nova ID-a pokazati kojem uređaju pripadaju čak i kad su temperature jednake?"
+  },
+  "I2.1": {
+    "before": "Primarni ključ jednoznačno označava redak. Strani ključ sadrži vrijednost ključa povezanog retka druge tablice.",
+    "a": "Dohvati uređaje. U model.ts pronađi oznaku primary u opisu obiju tablica i predvidi koja mjerenja pripadaju P1.",
+    "b": "Dohvati mjerenja za P1. Poveži svaki uredaj_id s odgovarajućim id u tablici uredaji.",
+    "check": "Označi primarni ključ svake tablice i strani ključ u mjerenjima. Zašto se ista oznaka uređaja može pojaviti uz više mjerenja?",
+    "proof": "Označeni primarni ključevi obiju tablica, strani ključ i popis mjerenja uređaja P1."
+  },
+  "I2.2": {
+    "before": "Obvezna veza znači da svako mjerenje mora upućivati na postojeći uređaj. U početnom primjeru provjeri popis uređaja.",
+    "a": "Zapiši broj mjerenja. Odaberi „Provjeri vezu s P9”. Pokušaj spremiti mjerenje pa zabilježi poruku i broj redaka nakon pokušaja.",
+    "b": "Zadrži vrijednost i vrijeme te odaberi „Dodaj mjerenje za P1”. Zabilježi uspješni upis kao B i usporedi broj redaka.",
+    "check": "Pokaži u modelu gdje je veza obvezna. Na temelju dvaju brojanja objasni što se dogodilo pri svakom upisu.",
+    "task": "Usporedi upis mjerenja postojećeg i nepostojećeg uređaja. Protumači što baza provjerava pri spremanju."
+  },
+  "I2.3": {
+    "before": "Mapiranje povezuje ime svojstva u programu s imenom stupca u bazi. Migracija usklađuje postojeću tablicu s izmijenjenim modelom.",
+    "a": "Spremi mjerenje za P1 pa pronađi naziv stupca koji čuva broj. Zapiši ID i vrijednost.",
+    "b": "Promijeni mapiranje u model.ts. Pregledaj i primijeni migraciju pa ponovi upis. Zabilježi pokus s izmijenjenim modelom i upisom.",
+    "check": "Uz novi ID pokaži isti broj u rezultatu i preimenovanom stupcu. Otvori bazu ponovno i provjeri koji naziv rabi program."
+  },
+  "I2.4": {
+    "before": "Uređaj je roditeljski zapis. Njegova mjerenja upućuju na njega stranim ključem. Pripremljeno svojstvo aktivan određuje prikazuje li se uređaj u ponudi.",
+    "a": "Predvidi broj aktivnih uređaja nakon pokušaja brisanja P1. U tragu usporedi njegove stare ID-ove mjerenja s početnim popisom.",
+    "b": "Izmijeni postupak povlačenja tako da rabi postojeće svojstvo aktivan. Prati zasebno popis aktivnih uređaja i povijest mjerenja.",
+    "check": "Usporedi aktivne uređaje, sva mjerenja P1 i kontrolni P2. U neovisnoj provjeri prati uređaj zadan ulazom.",
+    "task": "Usporedi pokušaj brisanja povezanog uređaja s povlačenjem iz uporabe. U pokusu B prilagodi program koji koristi već mapirano svojstvo aktivan.",
+    "proof": "Broj i popis aktivnih uređaja u oba pokusa, sačuvani ID-ovi ranijih mjerenja te kontrolni zapisi drugog uređaja."
+  },
+  "I3.1": {
+    "before": "Repozitorij je dio programa preko kojeg se čitaju i spremaju objekti određene klase. Serija ovdje obuhvaća tri zasebna mjerenja.",
+    "a": "Pročitaj početne retke i izdvoji njihove ID-ove. U programu za seriju predvidi koji uređaj šalje svaki novi uzorak.",
+    "b": "Spremi seriju jednim pokretanjem. Usporedi vraćena tri ID-a s uređajima i vremenima u tablici.",
+    "check": "Dokaži da je dodano baš tri retka za dva uređaja. Po čemu novu seriju možeš razlikovati od prethodne?"
+  },
+  "I3.2": {
+    "before": "Filtar uređaja odabire retke prema vlasniku mjerenja. Učitana veza uredaj omogućuje provjeru vlasnika za svaki rezultat.",
+    "a": "Dohvati sva mjerenja za P1 i usporedi popis njihovih ID-ova s tablicom.",
+    "b": "Promijeni samo filtar na P2. Između dvaju dohvata zadrži iste retke u bazi.",
+    "check": "Provjeri pripada li svaki ID točno jednom popisu i sadrži li svaki rezultat povezani objekt uredaj."
+  },
+  "I3.3": {
+    "before": "Uključivi raspon obuhvaća i početak i kraj. Ovdje su vremena u milisekundama. U zasebnom knjiškom primjeru oznaka [od, do) isključuje kraj.",
+    "a": "Dodaj seriju prije usporedbe. Za P1 dohvati raspon 1000–2000 ms i izdvoji ID-ove na oba ruba.",
+    "b": "Na istoj bazi zatraži 3000–3500 ms. Pregledaj polje raspon i provjeri ima li u tablici za P1 uzoraka u tom intervalu.",
+    "check": "Za oba upita navedi uređaj, granice i ID-ove. Razlikuj rezultat u polju raspon od dodatne kontrole u polju prazan."
+  },
+  "I3.4": {
+    "before": "Trajnost podataka provjeravaš istim upitom nakon ponovnog otvaranja. Dvije izvedbe mogu imati jednak rezultat.",
+    "a": "Dodaj seriju samo jednom. Izvedi upit za P1 od 1000 do 2000 ms i zabilježi rezultat prije zatvaranja.",
+    "b": "Ponovno otvori bazu i izvedi isti upit bez dodatnog upisa. Zabilježi novi rezultat upita, a ne sam pregled baze.",
+    "check": "Usporedi uredaj, od, do, raspon i prazan. Podudaraju li se ID-ovi, njihov redoslijed i sadržaj nakon uvoza projekta?"
+  },
+  "I3.5": {
+    "before": "Stranica je dio uređenog popisa. Posljednji redak prethodne stranice daje mjesto za nastavak. Više mjerenja može imati isto vrijeme.",
+    "a": "Predvidi broj preskočenih ID-ova. Usporedi stranice s izvornim poretkom i označi par vrijeme i ID na kraju prve stranice.",
+    "b": "Prilagodi uvjet nastavka za retke istog vremena. Provjeri redoslijed čitavog obilaska, uključujući stranicu nakon zadnjeg retka.",
+    "check": "Za oba obilaska navedi preskočene i ponovljene ID-ove. Potvrdi zaključak na neovisnom skupu i označi prvi različiti detalj.",
+    "task": "Usporedi stranice od po dva retka s cijelim popisom istog uređaja. U već uređenom popisu doradi nastavak upita kad se više mjerenja podudara po vremenu."
+  },
+  "I4.1": {
+    "before": "Shema opisuje tablice, stupce i veze. SQL je jezik naredbi za rad s bazom. Plan migracije prikazuje predložene naredbe prije izvršavanja.",
+    "a": "Pročitaj postojeće uređaje prije promjene modela i zapiši stupce te ID jednog starog uređaja.",
+    "b": "Dodaj lokaciju u klasu i opis stupaca. Ponovno otvori bazu, pregledaj predložene naredbe i sačuvaj pregled prije primjene.",
+    "check": "Koji se stupac tek predlaže i što očekuješ za ranije spremljeni ID? Spremi projekt s još neprimijenjenom migracijom.",
+    "task": "U početnom primjeru pronađi postojeći redak. Dodaj tekstno svojstvo lokacija sa zadanom vrijednošću i prouči predloženu migraciju prije primjene."
+  },
+  "I4.2": {
+    "before": "Zadana vrijednost predviđena je za zapise kojima lokacija nije izričito upisana. Za početak trebaš projekt s pripremljenom migracijom.",
+    "a": "Učitaj projekt iz I4.1 ili početni primjer. Ponovno otvori bazu i zabilježi pregled dok se još nudi primjena migracije.",
+    "b": "Primijeni migraciju pa dodaj P3 s drugom lokacijom. Zabilježi rezultat tog programa s popisom uređaja.",
+    "check": "Provjeri stari ID i njegova mjerenja, lokacije starog i novog uređaja te preostale naredbe nakon ponovnog otvaranja."
+  },
+  "I4.3": {
+    "before": "Kopija omogućuje provjeru nove sheme uz očuvan izvornik. Karta povezuje ID uređaja sa zonom. Migracija kopije već je pripremljena.",
+    "a": "Predvidi broj pogodaka po zoni. U tragu pronađi dodani stupac i usporedi ID-ove starog upita prije i nakon migracije.",
+    "b": "Dopuni program koji iz karte popunjava zonu uređaja. Usporedi rezultate po zoni i starom vremenskom rasponu.",
+    "check": "Uz oba popisa ID-ova provjeri uređaj izvan karte, veze s mjerenjima i izvornu bazu. Ponovi provjeru za novu kartu.",
+    "task": "Prati kako pripremljena migracija kopije dodaje stupac zona. Provjeri stari vremenski upit i novi izvještaj po zoni. U drugom pokusu dopuni popunjavanje zone iz zadane karte uređaja."
+  },
+  "I5.1": {
+    "before": "Radna kopija je objekt učitan u memoriju programa. Novi dohvat čita stanje baze. Poziv save služi spremanju promjena.",
+    "a": "Pročitaj oba zapisa i zapiši njihove ID-ove i vrijednosti.",
+    "b": "Izmijeni vrijednost prve radne kopije bez poziva save. Usporedi polja kopija, pohranjeno i kontrola.",
+    "check": "Poveži oba prikaza prvog mjerenja s istim ID-om. Što vidiš nakon ponovnog otvaranja i čemu služi drugi zapis?"
+  },
+  "I5.2": {
+    "before": "Kontrolni redak ostavljaš neizmijenjenim kako bi provjerio utječe li spremanje na neodabrano mjerenje.",
+    "a": "Izmijeni kopiju prvog mjerenja bez spremanja i zabilježi očitanja za oba ID-a.",
+    "b": "Ponovi istu promjenu uz save. Zabilježi rezultat pokusa spremanja prije dodatnih čitanja.",
+    "check": "Nakon ponovnog otvaranja usporedi vrijednosti i pripadnost uređajima. Za predaju zadrži u pokus.ts program kojim je izveden B."
+  },
+  "I5.3": {
+    "before": "Snimka projekta u JSON-u prenosi program i stanje baze. Sadržaj snimke provjeravaš ponovnim učitavanjem i čitanjem poznatih zapisa.",
+    "a": "Pročitaj oba početna retka i zapiši za svaki ID, uređaj i vrijednost.",
+    "b": "Spremi promjenu jednoga mjerenja i zabilježi rezultat spremanja. Izvezi projekt s oba pokusa prije otvaranja drugog primjera.",
+    "check": "U učitanoj snimci provjeri oba ID-a i vrijednosti bez nove izmjene. Za I6.1 sačuvaj provjerenu snimku s izvornim programom pokusa B."
+  },
+  "I5.4": {
+    "before": "Transakcija povezuje više promjena u jednu cjelinu koja se potvrđuje ili poništava. U primjeru se ispravljaju dva povezana mjerenja.",
+    "a": "Predvidi broj promijenjenih redaka nakon prekida. Prati oba ID-a kad simulator prekine izvođenje između dvaju spremanja.",
+    "b": "Obuhvati oba ispravka jednom transakcijom. Na istim početnim vrijednostima usporedi prekinuti i dovršeni prolaz.",
+    "check": "Za svaki prolaz pokaži par vrijednosti nakon otvaranja. Provjeri izmijenjeni program na novim podacima i označi prvi razlaz u tragu.",
+    "task": "U tragu prati prekid nakon prvog spremanja i uredan završetak obaju ispravaka. Objedini ispravke u transakciju pa usporedi iste slučajeve na novim kopijama početne baze."
+  },
+  "I6.1": {
+    "before": "API je sučelje putem kojeg klijent šalje zahtjev usluzi. GET čita zapis, a POST ovdje dodaje novi. U JSON-u piši decimalni broj s točkom.",
+    "a": "Pronađi postojeći ID u prenesenoj bazi ili primjeru. Pošalji GET za pojedinačno mjerenje i zabilježi odgovor.",
+    "b": "Na /mjerenja pošalji POST s brojčanom temperaturom. Zabilježi odgovor na POST prije zasebnog čitanja novog ID-a.",
+    "check": "Ponovno dohvati stari i novi ID. Usporedi uređaje, vrijednosti, jedinice i vremena te provjeri koliko je redaka dodano."
+  },
+  "I6.2": {
+    "before": "Raščlamba provjerava je li zapis valjan JSON. Nakon toga usluga provjerava odgovara li tip primljene vrijednosti onome što očekuje.",
+    "a": "Predvidi ishode triju slanja. Za prvo pošalji broj 24.5 i zabilježi status, tijelo odgovora i broj redaka.",
+    "b": "Promijeni samo broj u tekst „24.5” i zabilježi odgovor. Zasebno pošalji nedovršen JSON i zapiši treći ishod.",
+    "check": "Za sva tri tijela usporedi statuse, objašnjenja i promjene u bazi. Po čemu prepoznaješ na kojem je koraku zahtjev odbijen?"
+  },
+  "I6.3": {
+    "before": "Okruženje je zasebna usluga s vlastitom bazom. Ista putanja može postojati u objema uslugama. Status sam po sebi ne određuje odredište.",
+    "a": "Predvidi gdje će završiti uzorak. Uz oznaku okruženja pročitaj putanju novog zapisa, rezultat GET-a i promjenu broja redaka u objema bazama.",
+    "b": "U programu promijeni samo odredište. Usporedi dohvat istog uzorka, odgovor na nedovršen JSON i promjene u objema bazama.",
+    "check": "Koja je baza primila novi redak? Potkrijepi odgovor odredištem i dohvatom. Ponovi neovisnu provjeru s novim uzorkom.",
+    "task": "Provjeri u kojoj je simuliranoj usluzi spremljen uzorak. Promijeni samo odredište klijenta pa usporedi isti niz zahtjeva u pokusnom i radnom okruženju.",
+    "proof": "Za svaki pokus navedi odredište, putanju i odgovor na GET, status za nedovršen JSON te promjenu broja redaka u objema bazama."
+  },
+  "I7.1": {
+    "before": "Kolekcija je skup mjerenja. Pojedinačni resurs je jedan zapis kojem pristupaš dodavanjem njegova ID-a na kraj putanje kolekcije.",
+    "a": "Pošalji POST na /mjerenja i zabilježi odgovor s dodijeljenim ID-om.",
+    "b": "U putanju za GET upiši upravo vraćeni ID i zabilježi odgovor. Zatim provjeri i ID kojeg nema u bazi.",
+    "check": "Usporedi ID i vrijednost iz upisa i čitanja. Što se mijenja u odgovoru kad istom metodom zatražiš nepoznati zapis?"
+  },
+  "I7.2": {
+    "before": "PUT u ovoj usluzi šalje podatke za izmjenu postojećeg zapisa. Putanja određuje koji se zapis mijenja.",
+    "a": "Pročitaj mjerenja 1 i 2. Zabilježi GET prvog zapisa i sačuvaj vrijednost drugoga za kontrolu.",
+    "b": "Pošalji izmijenjenu temperaturu metodom PUT na putanju prvog zapisa. Zabilježi odgovor pa ponovi čitanje obaju zapisa.",
+    "check": "Jesu li sačuvani isti ID-ovi, broj redaka i vrijednost kontrolnog mjerenja? Provjeri i PUT za nepoznati ID."
+  },
+  "I7.3": {
+    "before": "DELETE traži uklanjanje odabranog zapisa. Svojstvo affected javlja koliko je redaka zahvaćeno. Uspjeh bez tijela ima status 204, a nepoznati resurs 404.",
+    "a": "Na radnoj kopiji dohvati postojeći zapis 1 i zabilježi ga prije brisanja.",
+    "b": "U api.ts dovrši izbor statusa prema rezultatu brisanja. Zabilježi DELETE za isti ID pa ponovi GET na istoj putanji.",
+    "check": "Uz izvor obrade priloži slijed statusa. Kako se razlikuju prvi DELETE, GET nakon brisanja i ponovljeni DELETE?"
+  },
+  "I7.4": {
+    "before": "Životni ciklus prati stvaranje, čitanje, izmjenu i uklanjanje jednoga resursa. Metoda određuje radnju, a putanja odabire kolekciju ili zapis.",
+    "a": "Na čistoj kopiji stvori mjerenje i zabilježi POST. Pomoću vraćenog ID-a izvedi prvi GET.",
+    "b": "Za isti ID izvedi PUT i provjeri izmjenu GET-om. Zabilježi DELETE pa ponovi GET i zapiši završni status.",
+    "check": "Pokaži u dnevniku za svaki korak metodu, putanju i status. Uz čitanja prije i poslije izmjene navedi stvarne vrijednosti.",
+    "task": "Na čistoj kopiji samostalno izvedi POST, GET, PUT, GET, DELETE i završni GET. Prati novostvoreni ID kroz cijeli slijed."
+  },
+  "I7.5": {
+    "before": "Inačica označava stanje zapisa pri čitanju. U zaglavlju If-Match klijent šalje oznaku inačice na kojoj je temeljio svoju izmjenu.",
+    "a": "Predvidi status prvog pokušaja drugog klijenta. U tragu pronađi vrijednost i inačicu odmah nakon tog pokušaja.",
+    "b": "Dopuni provjeru inačice i ponovi isti slijed. Usporedi pokušaj sa starom oznakom i ponovni PUT nakon osvježavanja.",
+    "check": "Usporedi statuse, međuvrijednosti i završne inačice. Pokaži prvi različiti detalj i provjeri pravilo na novim vrijednostima."
+  },
+  "I8.1": {
+    "before": "Ugovor API-ja određuje koja polja zahtjev mora sadržavati, njihov tip i dopuštene vrijednosti. Navodnici u JSON-u pretvaraju broj u tekst.",
+    "a": "Zabilježi valjani POST. Zatim ispitaj tekst umjesto broja i tijelo bez jedinice. Može li se iz poruke utvrditi koje polje treba ispraviti?",
+    "b": "U api.ts razdvoji provjere i poruke. Provjeri i dopušteni raspon od −40 do 85 °C. Ponovi slučajeve i za B zabilježi odbijeni tekstni podatak.",
+    "check": "Za svaki slučaj usporedi status, poruku i broj redaka. Provjeri i 86 °C te pokaži jesu li nakon odbijanja ostali isti podaci.",
+    "task": "Ispitaj valjani broj, pogrešan tip, izostavljenu jedinicu i vrijednost izvan radnog raspona. Dopuni provjere i poruke pa ponovi zahtjeve."
+  },
+  "I8.2": {
+    "before": "Uključiva granica pripada dopuštenom rasponu. Razlikuj uvjet prihvaćanja od uvjeta kojim program odbija mjerenje.",
+    "a": "Pošalji 86 °C i spremi odgovor početnog programa. U prenesenom projektu najprije pročitaj trenutačni uvjet.",
+    "b": "Provjeri gornju granicu u api.ts. Ispitaj 84, 85 i 86 °C uz isti uređaj i vrijeme. Za B zabilježi odgovor za 85 °C.",
+    "check": "Usporedi tri susjedna slučaja. Provjeri i donju granicu od −40 °C pa za 85.1 u JSON-u obrazloži odluku prema svojem uvjetu."
+  },
+  "I8.3": {
+    "before": "Metoda i putanja određuju traženu radnju. Odvojeno provjeri postoji li traženi zapis i može li program pročitati poslano tijelo.",
+    "a": "Zabilježi GET za nepostojeći ID. Usporedi ga s POST-om koji šalje temperaturu kao tekst i s POST-om kojem nedostaje završna zagrada JSON-a.",
+    "b": "Ispravi samo ID u zahtjevu GET i zabilježi uspješan dohvat. Zatim ispravi svako tijelo zasebno i provjeri reakciju usluge.",
+    "check": "U dnevniku nađi odgovor za svaku od triju pogrešaka. Objasni zašto ispravak putanje ne rješava problem u tijelu zahtjeva.",
+    "task": "Razlikuj traženje nepostojećeg zapisa, pogrešan tip i nedovršen JSON. Za svaku pogrešku odredi što treba promijeniti i provjeri ispravak."
+  },
+  "I8.4": {
+    "before": "Dvije tablice mogu imati jednako mnogo redaka i različite vrijednosti. Usporedi svaki ID s njegovim sadržajem.",
+    "a": "Dohvati početni popis. Zabilježi uspješan POST pa označi jedini novi ID i vrijednost koju očekuješ uz njega.",
+    "b": "Pošalji pogrešan tip, tijelo bez jedinice i temperaturu iznad 85 °C. Za B zabilježi jedno odbijanje, a nakon svakog pokušaja ponovno pročitaj popis.",
+    "check": "Ponovi dva jednaka nevaljana zahtjeva zaredom. Navedi početne i završne ID-ove i pokaži koji je korak promijenio sadržaj."
+  },
+  "I8.5": {
+    "before": "Ispitni skup čini više provjera s očekivanim ishodom. Slaba provjera može propustiti pogrešku čak i kad točno očita status.",
+    "a": "Predvidi koliko će neispravnih usluga proći početni test. U tragu svake od triju inačica izdvoji status za sredinu, tip odgovora i status za rub.",
+    "b": "Dopuni test zasebnim uvjetima za granicu i tip primljene vrijednosti. Spremi B i pokreni neovisnu provjeru uz isti program.",
+    "check": "U tablici poveži svaku pogrešku s uvjetom koji je otkriva. Upiši oba broja iz sažetaka, označi prvi različiti redak i provjeri prolazi li ispravna usluga."
+  },
+  "I9.1": {
+    "before": "Ruta je kombinacija HTTP metode i putanje. Isti broj može predstavljati različite veličine pa uz njega provjeri i mjernu jedinicu.",
+    "a": "Na početnom programu pošalji 65 % na /vlaga. Zabilježi odgovor i provjeri je li zahtjev stigao do obrade postotaka.",
+    "b": "Dodaj obradu POST /vlaga prije odbijanja nepoznatih putanja. Ponovi 65 % i zabilježi odgovor. Zatim ispitaj 0, 100 i 110 %.",
+    "check": "Za svaku vrijednost poveži status s brojem novih redaka. Provjeri uređaj i jedinicu uz svaki prihvaćeni ID te sadržaj baze nakon odbijanja."
+  },
+  "I9.2": {
+    "before": "Jedna tablica može sadržavati više mjernih veličina. Filtar izdvaja retke koji ispunjavaju zadani uvjet.",
+    "a": "Učitaj projekt s ispravnim POST /vlaga ili početni primjer. Upiši vlagu i temperaturu pa zabilježi početni odgovor na GET /vlaga.",
+    "b": "Dodaj zaseban dohvat vlage i ponovi isti GET. Spremi odgovor pa dodaj temperaturu za P2 i ponovno pročitaj vlagu.",
+    "check": "Usporedi ID-ove iz popisa s recima u bazi. Provjeri jedinicu svakog rezultata i objasni učinak novog temperaturnog uzorka."
+  },
+  "I9.3": {
+    "before": "Regresijskom provjerom ponavljaš ranije uspješne radnje nakon promjene programa. Za rad pripremi vlastitu kopiju s objema rutama.",
+    "a": "Upiši po jedan uzorak temperature i vlage. Zabilježi GET /mjerenja te uz svaki ID provjeri jedinicu.",
+    "b": "Ako se popisi miješaju, doradi filtriranje i ponovi oba dohvata. Zabilježi GET /vlaga sa završnim programom.",
+    "check": "Prikaži oba upisa i oba dohvata. U radnoj kopiji ukloni samo novi temperaturni ID pa pokaži je li popis vlage ostao isti.",
+    "task": "U vlastitoj kopiji provjeri POST i GET za temperaturu i vlagu. Usporedi popise prije i nakon uklanjanja samo novoga temperaturnog zapisa."
+  },
+  "I9.4": {
+    "before": "Zajednička jedinica omogućuje usporedbu senzora. Hektopaskal ima 100 paskala. Prije računanja pročitaj jedinicu koju je čvor stvarno poslao.",
+    "a": "Predvidi prvi spremljeni broj. Pokreni predložak i u tragu poveži svaki čvor s izvornom jedinicom i spremljenom vrijednošću.",
+    "b": "Uredi pretvorbu u hPa i postupak za nepoznatu jedinicu. Ponovi ulaze pa neovisnom provjerom ispitaj druge vrijednosti.",
+    "check": "Usporedi oba sažetka i označi prvi različiti redak. Provjeri pripadnost čvoru, broj novih redaka nakon paketa u psi i dohvat stare temperature."
+  },
+  "I9.5": {
+    "before": "Inačica ugovora propisuje oblik odgovora. Ako klijent očekuje broj, provjeri što će pročitati kada na istome mjestu dobije objekt.",
+    "a": "Početni program već vraća objekt. Predvidi koliko klijenata može pročitati prvi zapis. Usporedi očekivani i primljeni oblik polja vrijednost.",
+    "b": "Prilagodi izlaz odabranoj inačici ugovora. Pokreni oba klijenta za oba zapisa i neovisnu provjeru s izmijenjenim podacima.",
+    "check": "Usporedi četiri čitanja prema ID-u i broju te provjeri jedinicu novog prikaza. Upiši sažetke i označi prvi redak koji se promijenio.",
+    "task": "Provjeri mogu li oba klijenta pročitati postojeći odgovor za isti ID. Prilagodi oblik odgovora inačici klijenta i ponovi provjeru na dvama zapisima."
+  },
+  "I10.1": {
+    "before": "ID mjerenja označava zapis, a oznaka čvora njegov izvor. Dva čvora mogu u istom trenutku poslati isti broj.",
+    "a": "Zabilježi POST za P1. Pronađi dodijeljeni ID u odgovoru i u tablici mjerenja pa provjeri vrijednost i vrijeme.",
+    "b": "Za P2 zadrži istu vrijednost i vrijeme kao za P1. Spremi drugi odgovor i dohvati oba zapisa prema vraćenim ID-ovima.",
+    "check": "Za svaki ID poveži tijelo zahtjeva, odgovor, redak i GET. Po kojem polju razlikuješ čvorove kada se očitanja podudaraju?"
+  },
+  "I10.2": {
+    "before": "Nova sesija otvara spremljeno stanje projekta. Za čitanje točno određenog mjerenja trebaš njegov ID iz odgovora na upis.",
+    "a": "Pošalji novo mjerenje i zabilježi POST. Zapiši ID, vrijednost i vrijeme pa izvezi projekt s tim zapisom i pokusom A u JSON.",
+    "b": "U drugoj kartici učitaj taj projekt. Izvedi GET prema zapisanom ID-u, a za B spremi dohvat kolekcije u kojoj si pronašao taj redak.",
+    "check": "Ponovno otvori bazu bez novog upisa. U dnevniku i tablici pokaži isti ID, vrijednost, uređaj, vrijeme i nepromijenjen broj redaka."
+  },
+  "I10.3": {
+    "before": "Potvrda je odgovor s dodijeljenim ID-om. Trajnost provjeravaš tako da nakon prekida drugi klijent zatraži zapis s tim ID-om.",
+    "a": "Predvidi koliko potvrđenih ID-ova neće biti dostupno nakon prvog prekida. Prati par koji čine potvrđeni ID i status naknadnog GET-a.",
+    "b": "Promijeni redoslijed koraka. Usporedi oba trenutka prekida s urednim prolazom te pokreni neovisnu provjeru.",
+    "check": "Upiši oba broja iz sažetaka i označi prvi različiti redak. Razlikuj izostanak potvrde od potvrde nakon koje zapis nije dostupan.",
+    "task": "Ispitaj odnos spremanja i potvrde. Simulator izvodi prekid nakon potvrde, prekid prije pohrane i uredan prolaz. Uredi redoslijed koraka pa usporedi ishode."
+  },
+  "I11.1": {
+    "before": "Ulazni DTO je objekt u koji usluga iz zahtjeva preuzima samo ugovorena polja. Usporedi popis tih polja s tijelom poruke.",
+    "a": "Zabilježi običan upis i izdvoji polja koja ulaze u DTO. Provjeri koji se ID i koja bilješka nalaze u spremljenom retku.",
+    "b": "Pošalji isti uzorak s predloženim ID-om i bilješkom. Usporedi ih sa spremljenim podacima pa za B zabilježi GET prema predloženom ID-u.",
+    "check": "Ponovi s drugim slobodnim ID-om. Za oba zahtjeva pokaži gdje je zapis stvarno spremljen i odakle dolazi servisna bilješka."
+  },
+  "I11.2": {
+    "before": "Izlazni DTO određuje polja koja klijent smije primiti. Interni redak može sadržavati podatke potrebne samo usluzi.",
+    "a": "Zabilježi GET postojećeg zapisa. Usporedi ključeve u JSON-u sa stupcima retka i provjeri kako je prikazan uređaj.",
+    "b": "U pojedinačnom GET-u primijeni izlazni DTO i ponovi zahtjev. Ako je preneseni projekt već koristio DTO, zabilježi B za drugi postojeći ID.",
+    "check": "Za oba ID-a provjeri oznaku uređaja, vrijednost, jedinicu i vrijeme. Usporedi prisutnost bilješke u tablici i javnom odgovoru."
+  },
+  "I11.3": {
+    "before": "Pojedinačni dohvat vraća jedan zapis, a skupni više zapisa. Za usporedbu prvo u oba odgovora pronađi isti ID.",
+    "a": "Pošalji mjerenje s dodatnim ID-om i bilješkom. Zabilježi GET za ID iz odgovora na upis i popiši javna polja.",
+    "b": "Zabilježi dohvat kolekcije pa usporedi odgovarajući element s pojedinačnim odgovorom. Ponovi usporedbu za drugi čvor.",
+    "check": "Provjeri polja primljena u DTO-u, spremljene vrijednosti i internu bilješku. Za isti ID pokaži slažu li se oba javna prikaza."
+  },
+  "I11.4": {
+    "before": "UTC je zajednička vremenska osnova. Oznaka Z uz vrijeme označava UTC. Lokalni prikaz ovisi o vremenskom pomaku klijenta.",
+    "a": "Predvidi razliku u sekundama kada oba klijenta isti tekst bez oznake zone protumače kao lokalno vrijeme. Usporedi dobivene milisekunde.",
+    "b": "Prilagodi prijenos vremena u DTO-u. Usporedi pojedinačni zapis s popisom pa pokreni neovisni slučaj blizu ponoći.",
+    "check": "Usporedi sažetke i označi prvi različiti redak. Za oba lokalna prikaza pokaži trenutak u UTC-u i provjeri slaže li se s bazom."
+  },
+  "I12.1": {
+    "before": "U JSON-u se objekt zapisuje unutar vitičastih zagrada, a niz unutar uglatih. Provjeri vanjske zagrade cijelog odgovora.",
+    "a": "Zabilježi GET jednog postojećeg mjerenja. Pronađi njegov ID i označi gdje počinje i završava objekt.",
+    "b": "Zabilježi GET kolekcije. U njoj pronađi taj ID pa suzi upit na jedan pogodak i ponovno pogledaj vanjske zagrade.",
+    "check": "Priloži odgovore za jedan ID i jedan pogodak u kolekciji. Kako bi klijent iz svakog oblika pročitao vrijednost istog mjerenja?"
+  },
+  "I12.2": {
+    "before": "U ovom WebLabu vremenski raspon uključuje oba ruba. Uz vrijeme u milisekundama svaki redak mora zadovoljiti i uvjet uređaja.",
+    "a": "Provjeri postoji li P1 pri 1000 ms. Dodaj P1 pri 2000 ms i P2 pri 1500 ms. Zabilježi GET bez filtra te predvidi ID-ove za P1.",
+    "b": "Zabilježi upit za P1 od 1000 do 2000 ms. Potom pomakni samo donji rub na 1001 ms i ponovno pročitaj popis.",
+    "check": "Uz svaki izostavljeni ID navedi koji uvjet nije ispunjen. Objasni odluku za oba ruba i za P2 unutar intervala."
+  },
+  "I12.3": {
+    "before": "HTTP status govori je li zahtjev uspio. Oblik tijela pokazuje je li klijent dobio objekt, niz s podacima ili prazan niz.",
+    "a": "Zabilježi GET jednog postojećeg mjerenja. Zatim zatraži nepostojeći ID i usporedi status, tijelo i poruku klijenta.",
+    "b": "Uredi poruke prikaza. Zabilježi dohvat za raspon bez pogodaka pa ponovi oba ranija zahtjeva i dohvati nepraznu kolekciju.",
+    "check": "Za svaku od četiri poruke navedi stvarni status i tijelo. Možeš li iz prikaza razlikovati prazan uspješan dohvat od pogreške?",
+    "proof": "Usporedi objekt, prazan niz i pogrešku prema statusu i tijelu odgovora. Dodaj kontrolnu poruku za niz s podacima."
+  },
+  "I12.4": {
+    "before": "Vrijeme mjerenja i redoslijed upisa mogu se razlikovati. U ovom se modelu redci samo dodaju pa veći ID označava kasniji upis.",
+    "a": "Predvidi broj naknadnih redaka u ponovljenom izvještaju. Prati isti čvor i interval prije i poslije zakašnjelog upisa.",
+    "b": "Pri ponavljanju uzmi u obzir granicu ID-a spremljenu pri zaključivanju. Usporedi rezultat s aktualnim upitom bez te granice i ispitaj novi slučaj.",
+    "check": "Usporedi redoslijed ID-ova na sva tri popisa. Upiši sažetke, označi prvo odstupanje između A i B i objasni mjesto kasnog upisa.",
+    "task": "Simulator poslije prvog izvještaja dodaje zakašnjeli redak u isti vremenski interval. Uredi odabir redaka tako da možeš ponoviti zaključeni izvještaj i dobiti aktualni popis."
+  },
+  "I13.1": {
+    "before": "DTO okuplja primljena polja. Usluga ih provjerava, a ORM povezuje objekt s retkom u tablici. Za upis treba postojati pripadni uređaj.",
+    "a": "Zabilježi valjani POST. Prati vrijednost iz tijela zahtjeva kroz DTO i spremanje do retka označenog vraćenim ID-om.",
+    "b": "Ponovi upis s drugom vrijednošću i vremenom. Zabilježi odgovor pa pojedinačnim GET-om pročitaj svaki novi ID.",
+    "check": "Usporedi oba odgovora 201 s odgovarajućim dohvatima. Provjeri tko određuje ID i ostaje li interna bilješka pod nadzorom usluge."
+  },
+  "I13.2": {
+    "before": "Za svaki rub raspona pripremi vrijednost na rubu i najbliži ispitni primjer s vanjske strane. Prati i status i promjenu broja redaka.",
+    "a": "Pošalji 86 °C početnom programu. Pregledaj oba uvjeta u api.ts. Za A zabilježi prihvat na donjem rubu uz zadani raspon.",
+    "b": "Ispitaj −41, −40, 85 i 86 °C uz isti uređaj. Nakon zadnje izmjene zabilježi za B rezultat za 86 °C.",
+    "check": "Uz svaki status upiši broj redaka prije i poslije. Provjeri i pola stupnja ispod donje granice te pronađi ID-ove prihvaćenih rubnih zapisa."
+  },
+  "I13.3": {
+    "before": "Provjera jedinice ispituje sadržaj poruke. Provjera uređaja traži odgovarajući zapis u bazi. Mijenjaj samo jedan uzrok pogreške odjednom.",
+    "a": "Zabilježi zahtjev za P1 s jedinicom K. Odvojeno ispitaj P9 s jedinicom °C i usporedi poruke i broj redaka.",
+    "b": "U svakom zahtjevu ispravi samo problematično polje. Zabilježi jedan uspješan upis pa prema vraćenim ID-ovima provjeri oba ispravka.",
+    "check": "Usporedi sadržaj tablice prije i poslije svakog odbijanja. Provjeri vrijedi li ista zaštita i za tekst umjesto broja te temperaturu izvan raspona."
+  },
+  "I13.4": {
+    "before": "Indeks označava mjesto u pošiljci i počinje od nule. ID označava spremljeni redak. U ovoj radionici svaka stavka dobiva zasebnu odluku.",
+    "a": "Predvidi broj spremljenih stavki prvog poretka. Prati koliko odluka nastaje kad obrada naiđe na prvu nevaljanu temperaturu.",
+    "b": "Prilagodi obradu svake stavke. U oba zadana poretka poveži indeks s odlukom i eventualnim ID-om. Pokreni neovisnu provjeru.",
+    "check": "Usporedi sažetke, označi prvi različiti redak i pokaži što se dogodilo sa stavkama iza pogreške u svakom poretku.",
+    "task": "Pokreni obradu pošiljke s dvama valjanim i jednim nevaljanim uzorkom. Uredi program da za svaku stavku vrati odluku. Provjeri oba zadana poretka."
+  },
+  "I14.1": {
+    "before": "Početni popis ID-ova služi kao osnova za usporedbu. Za svaki novi zapis poveži čvor, trenutak mjerenja, jedinicu i vrijednost.",
+    "a": "Zapiši postojeće ID-ove. Pošalji uzorak P1 i zabilježi odgovor. Pronađi taj ID u tablici i pojedinačnom dohvatu.",
+    "b": "Zabilježi upis za P2 s drugom vrijednošću i vremenom. Dohvati kolekciju prije i poslije dodatnog nevaljanog zahtjeva.",
+    "check": "Izdvoji samo nove ID-ove. Za oba čvora usporedi poslani i dohvaćeni sadržaj te pokaži što je ostalo sačuvano nakon odbijanja."
+  },
+  "I14.2": {
+    "before": "Prihvat projekta je provjera prema unaprijed zadanim uvjetima. Zapiši početne ID-ove i provjeri ima li već uzoraka od 6000 do 7000 ms.",
+    "a": "Zabilježi nefiltrirani početni popis. Dodaj samo dva dogovorena mjerenja, P1 pri 6000 ms i P2 pri 7000 ms, te zapiši vraćene ID-ove.",
+    "b": "Ponovno otvori bazu i zabilježi GET za prihvatni raspon. Izvezi i učitaj projekt pa ponovi isti dohvat bez novoga upisa.",
+    "check": "Razlikuj zatečene ID-ove od novih. Provjeri i filtar za jedan čvor te prazan interval. Priloži izvor, shemu, zahtjeve i oba čitanja."
+  },
+  "I14.3": {
+    "before": "Paket za primopredaju treba omogućiti drugoj smjeni ponavljanje rada iz prazne baze. Shema opisuje tablice, a početni skup njihovo polazno stanje.",
+    "a": "Predvidi koliko će ID-ova druga smjena moći pročitati. Izvezi početni paket i otvori ga u praznoj sesiji. Zabilježi što nedostaje.",
+    "b": "Dopuni paket i ponovi izvoz i otvaranje. Pokreni neovisnu provjeru pa prati vraćene ID-ove, očuvanje ranijih redaka i pokušaj upisa nepoznatog čvora.",
+    "check": "Usporedi oba sažetka i odaberi prvi različiti redak, odnosno sažetak ako nema usporedivih detalja. Provjeri sadržaj dohvata i starost prvog uzorka u 09:14 UTC."
+  },
+  "U4.1": {
+    "before": "Identitet odgovara na pitanje tko traži pristup. Ovlast određuje dopuštene radnje. Povjerenje u vezu znači da je model potvrdio drugu stranu.",
+    "a": "Prije izvođenja predvidi odluku za anonimno očitanje, naredbu čitatelja i naredbu upravitelja na nepotvrđenoj vezi.",
+    "b": "Ponovi sva tri zahtjeva uz potvrđeno povjerenje. Poveži promjene odluke s promjenama na releju.",
+    "check": "Za svaki slučaj navedi posljedicu, mjeru, vidljiv znak uspjeha i prioritet. Obrazloži koju bi mjeru uveo prvu."
+  },
+  "U5.1": {
+    "before": "Matrica ovlasti je tablica u kojoj za svaku ulogu i radnju bilježiš dopuštenje. Relej je izlaz čije stanje možeš očitati ili promijeniti.",
+    "a": "Na potvrđenoj vezi prati čitateljevo očitanje i naredbu, zatim uključenje upravitelja i pokušaj isključenja čitatelja.",
+    "b": "Ponovi isti slijed u ulozi upravitelja. Usporedi prvu promijenjenu odluku i stanje releja nakon zadnje naredbe.",
+    "check": "Možeš li za svaku ulogu pokazati što je zatraženo, što je dopušteno i što se stvarno dogodilo s izlazom?"
+  },
+  "U5.2": {
+    "before": "Certifikat je elektronička potvrda identiteta. U ovoj simulaciji oznaka povjerenja zamjenjuje provjeru certifikata. Stanje releja i podatak vraćen korisniku dva su različita polja.",
+    "a": "Za naredbu uključenja usporedi obje uloge na potvrđenoj i nepotvrđenoj vezi. U svakom retku pronađi fazu odluke.",
+    "b": "Za iste četiri kombinacije zatraži očitanje. Unutar svakog niza usporedi parove u kojima se mijenja samo uloga ili samo povjerenje.",
+    "check": "Pokaži gdje je zahtjev zaustavljen, je li se relej promijenio i je li korisnik dobio podatak o njegovu stanju.",
+    "task": "Ispitaj četiri kombinacije uloge i povjerenja najprije za uključenje, zatim za očitanje. Odredi u kojoj fazi model donosi odluku.",
+    "proof": "Dvije tablice po četiri zahtjeva s fazom odluke, stanjem releja prije i poslije te odgovorom korisniku."
+  },
+  "U5.3": {
+    "before": "Vrijeme je izraženo u minutama od ponoći. Početak smjene pripada smjeni, a trenutak završetka pripada sljedećoj. Gost nema dopuštenje.",
+    "a": "Za minute 479, 480, 959, 960 i 600 redom provjeri operatera i gosta. Predvidi koliko se odluka prema stalnoj ulozi razlikuje od rasporeda smjene.",
+    "b": "Primijeni ulogu u smjeni na istih deset zahtjeva. Zadrži to pravilo i za neovisnu provjeru.",
+    "check": "Usporedi oba broja odstupanja. Iza sažetka odaberi prvi različiti ishod i provjeri odluke s obje strane svake granice."
+  },
+  "U5.4": {
+    "before": "Korijen povjerenja je polazište za provjeru vjerodostojnosti certifikata. Model zasebno provjerava ime usluge, korijen, rok i ovlast korisnika.",
+    "a": "Zatraži otključavanje kao operater 12. listopada uz školski korijen i ime brava.skola.test. Prati sve faze od zaključane brave.",
+    "b": "Zamijeni samo ime s rasvjeta.skola.test. U neovisnoj provjeri vrati ime brave i poznati korijen te ispitaj istek i obje radnje čitatelja.",
+    "check": "Označi prvi različiti redak u oba traga, računajući početno stanje. Razlikuj preskočenu provjeru od odbijene radnje i navedi stanje brave.",
+    "task": "Najprije ispitaj drugi korijen povjerenja i zabilježi opažanje u zaključku. Za usporedbu A i B vrati školski korijen i mijenjaj samo ime usluge. Zatim provjeri rok i ovlasti čitatelja."
+  },
+  "U6.1": {
+    "before": "Politika pristupa skup je pravila za prihvaćanje zahtjeva. Početni dnevnik prikazuje rad zatečenog programa, koji uspoređuješ s očekivanim pravilima.",
+    "a": "Predvidi odluke za šest zahtjeva. Spremi početni niz i uz svaki redni broj usporedi očekivanje, odluku i relej. Posebno prouči treći zahtjev.",
+    "b": "U označeni uvjet programa uključi provjeru povjerenja i ponovi iste ulaze iz A. Zatim odvojeno ispitaj čitanje na potvrđenoj vezi.",
+    "check": "Izdvoji redak koji pokazuje izostavljenu provjeru i redak koji potvrđuje da ovlašteno upravljanje i dalje radi.",
+    "task": "Usporedi očekivane odluke s početnim dnevnikom. Dopuni označeni uvjet i ponovi zahtjeve kako bi provjerio uzrok razlike."
+  },
+  "U6.2": {
+    "before": "Dva dnevnika uspoređuješ uparivanjem istih zahtjeva. U glavnom nizu stanje releja prenosi se između koraka. U radionici svaka proba počinje sa zaključanom bravom.",
+    "a": "Spremi početni niz releja. U radionici brave predvidi odluke T1–T6 pa izvedi svih šest početnih proba.",
+    "b": "Dopuni uvjet povjerenja za relej i ponovi neizmijenjeni niz. U radionici izvedi T1–T6 s provjerama, zatim zasebno ponovi T6 s poznatim korijenom.",
+    "check": "Provjeri anonimnu i čitateljsku naredbu te dopušteno upravljanje. Za bravu označi prvu promjenu, usporedi T2 i T5 te odvoji odgovor T6 od položaja brave.",
+    "proof": "Spremljeni tragovi A i B za relej, usporedba proba T1–T6 za bravu i objašnjenje učinka promjene korijena u T6."
+  },
+  "U6.3": {
+    "before": "Kontrola nakon izmjene provjerava radi li i dalje dopušteni postupak. Potvrđena naredba ne mora promijeniti relej ako je već u traženom stanju.",
+    "a": "Prati početni slijed od četiriju zahtjeva. Usporedi dva uzastopna uključenja prema povjerenju, odluci i izlazu.",
+    "b": "Dodaj provjeru povjerenja pa ponovi i spremi isti slijed. Zasebno izvedi uključenje upravitelja, očitanje čitatelja i isključenje upravitelja na potvrđenoj vezi.",
+    "check": "Uz svaki od tri samostalna koraka zapiši ulogu, odluku i stanje releja. Usporedi ih s predviđanjem bez zamjene spremljenih pokusa.",
+    "task": "Najprije usporedi isti slijed prije i poslije izmjene politike. Zatim novim redoslijedom provjeri čitanje i upravljanje ovlaštenih korisnika.",
+    "proof": "Oba spremljena pokusa i u zaključku tri samostalna koraka s ulogom, odlukom i stanjem releja."
+  },
+  "U6.4": {
+    "before": "Upravitelj je u tragu označen kao operater. Obje uloge smiju čitati na potvrđenoj vezi, a upravljanje je tada dopušteno samo operateru.",
+    "a": "Na potvrđenoj, zatim nepotvrđenoj vezi za obje uloge razmotri uključenje i čitanje. Predvidi broj pogrešnih odluka ako se svako upravljanje odbije.",
+    "b": "Na istih osam zahtjeva provjeri vezu i ulogu. Ponovi provjeru kada se redoslijed radnji promijeni.",
+    "check": "Prepiši broj odstupanja iz svakog sažetka. Pronađi prvu razliku u odlukama i pokaži jednu dopuštenu i jednu odbijenu radnju."
+  },
+  "U6.5": {
+    "before": "ID je jedinstvena oznaka zahtjeva. Za provjeru odluke traži se zapis s ID-em, razlogom te stanjem releja prije i poslije zahtjeva.",
+    "a": "Relej je ugašen. U 500 ms uključenje traže prvo operater pa čitatelj. Procijeni koliko zapisa sa samim vremenom ne sadrži sve potrebne podatke.",
+    "b": "Uključi potpuni zapis. Na novom skupu prati što se mijenja kada čitatelj zatraži uključenje prije operatera.",
+    "check": "Usporedi brojeve nepotpunih zapisa, odaberi prvi različiti rezultat i prema ID-u obrazloži stanje prije i poslije odbijene naredbe u obama redoslijedima."
+  },
+  "U7.1": {
+    "before": "Osvijetljenost se mjeri u luksima (lx). Prag je granična vrijednost prema kojoj automatika odlučuje. Kriterij prihvata navodi ulaz, očekivani izlaz i rok.",
+    "a": "Za učionicu s pragom 200 lx usporedi prisutnost i odsutnost pri 180 lx. Pri 230 lx usporedi automatski način i ručno uključenje.",
+    "b": "Ponovi iste podražaje za skladište s pragom 150 lx. Usporedi retke jednakog osvjetljenja, prisutnosti i načina rada.",
+    "check": "Za odabrani prostor sastavi tri kriterija. Navedi dopušteno kašnjenje u ms i provjeri koliko precizno vremena uzoraka dopuštaju provjeru roka."
+  },
+  "U7.2": {
+    "before": "Pogrešku očitanja u luksima dobiješ kada od vrijednosti senzora oduzmeš osvijetljenost plohe. Predznak pokazuje smjer odstupanja.",
+    "a": "Ploha redom ima 80, 150 i 300 lx. Za položaj uz prozor uračunaj dodatnih 120 lx i predvidi koliko očitanja odstupa od vrijednosti plohe.",
+    "b": "Premjesti senzor uz radnu plohu i usporedi iste tri vrijednosti. Zatim provjeri novi niz s promijenjenim prvim ulazom.",
+    "check": "Za sva tri ulaza navedi pogrešku u lx. U sažecima očitaj broj odstupanja i označi prvi redak u kojem se pogreške razlikuju."
+  },
+  "U7.3": {
+    "before": "Uzorkovanje je ponavljano očitanje u pravilnim razmacima. Kašnjenje je vrijeme prvog očitanja nakon dolaska umanjeno za vrijeme dolaska.",
+    "a": "Za dolaske u 1, 101 i 499 ms pronađi sljedeća očitanja u mreži od 500 ms. Predvidi koliko kašnjenja odstupa od referentnog uzorkovanja svakih 100 ms.",
+    "b": "Ponovi dolaske s razmakom 100 ms. U neovisnoj provjeri ponovno izračunaj kašnjenja za pomaknute dolaske.",
+    "check": "Očitaj oba broja odstupanja i označi prvu razliku. Za svaki niz navedi najveće kašnjenje i usporedi ga s rokom od 100 ms."
+  },
+  "U8.1": {
+    "before": "Za odvojenu provjeru mijenjaš samo jedan ulaz. Osvijetljenost ima brojčanu vrijednost u lx, a prisutnost dva moguća stanja.",
+    "a": "Uz stalnu prisutnost prati relej pri 150, 250 i ponovno 150 lx. Usporedi prvi i zadnji redak.",
+    "b": "Uz stalnih 150 lx usporedi prisutnost i odsutnost. Provjeri što pokazuje relej pri ponavljanju istog ulaza.",
+    "check": "U objema tablicama označi koji je ulaz ostao stalan. Iz druge izdvoji dva retka koja pokazuju učinak prisutnosti."
+  },
+  "U8.2": {
+    "before": "Tablica stanja povezuje svaku kombinaciju ulaza s izlazom. U načinu AUTO program zajedno provjerava prisutnost i odnos osvijetljenosti prema pragu.",
+    "a": "Za 150 i 250 lx predvidi izlaz pri odsutnosti i prisutnosti. Izvedi sve četiri kombinacije uz prag 200 lx.",
+    "b": "Spusti prag na 100 lx i ponovi iste četiri kombinacije. Zasebno ispitaj očitanje jednako pragu.",
+    "check": "Usporedi retke jednakih ulaza pri dvama pragovima. U programu pronađi operator koji određuje što se događa pri jednakosti.",
+    "task": "Ispitaj kako pripremljeni program povezuje oba ulaza. Predvidi četiri izlaza, ponovi pokus s drugim pragom i objasni granični slučaj."
+  },
+  "U8.3": {
+    "before": "Prioritet određuje koja naredba vrijedi kada se ručna odluka razlikuje od automatske. AUTO označava povratak upravljanju prema ulazima.",
+    "a": "Pri 250 lx i stalnoj prisutnosti prati ručno uključenje i isključenje. Predvidi izlaz odmah nakon svakog povratka u AUTO.",
+    "b": "Ponovi oba povratka pri 100 lx. Zatim ispitaj ručno isključenje i povratak u AUTO pri točno 200 lx.",
+    "check": "Poveži svaki ručni izlaz s neposredno sljedećim automatskim izlazom. Objasni kada je automatika promijenila stanje releja.",
+    "task": "Ispitaj ručne naredbe u svijetlom i tamnom prostoru. Pri svakom povratku u AUTO usporedi izlaz s predviđanjem."
+  },
+  "U8.4": {
+    "before": "Povratna veza nastaje kada izlaz utječe na iduće očitanje. Cilj je da relej prati samo danje svjetlo u odnosu na prag 200 lx.",
+    "a": "Kreni s ugašenom svjetiljkom. Danje svjetlo redom iznosi 80, 80, 80, 280 i 280 lx. Za izloženi senzor pribroji 180 lx ako je svjetiljka prethodno bila upaljena.",
+    "b": "Zakloni senzor od svjetiljke i ponovi niz. Zadrži položaj senzora u neovisnoj provjeri s drukčijim početnim osvjetljenjem.",
+    "check": "Usporedi oba broja odstupanja. U prvom različitom retku poveži prethodni izlaz, očitanje i novu odluku. Provjeri i porast danjeg svjetla."
+  },
+  "U8.5": {
+    "before": "Impuls je kratka dojava pokreta. Rok označuje prvi trenutak bez produljene rasvjete. Svaki novi pokret trebao bi osigurati još 1000 ms svjetla.",
+    "a": "Pokreti stižu u 0 i 600 ms. Uz rok od prvog impulsa prati izlaz u tim trenucima te u 1000, 1599 i 1600 ms. Predvidi broj odstupanja.",
+    "b": "Računaj rok od posljednjeg impulsa. Na novom skupu pronađi pomaknuti drugi pokret prije nego što odrediš novi istek.",
+    "check": "Uz oba broja odstupanja označi prvi različiti izlaz. Usporedi relej milisekundu prije isteka i točno na isteku."
+  },
+  "U8.6": {
+    "before": "Prijelaz je promjena releja Q iz 0 u 1 ili obrnuto. Dvije odluke s istom vremenskom oznakom mogu otkriti međustanje, ali ne i njegovo trajanje.",
+    "a": "Predvidi učinak obrade svake poruke zasebno. Za oba redoslijeda smračenja i odlaska u 100 ms prati svaki Q, uključujući međukorak.",
+    "b": "Promijeni samo pravilo donošenja odluke. Nakon oba redoslijeda predvidi i provjeri što se događa s porukama u 100 i 200 ms.",
+    "check": "Za smračenje prije odlaska upiši ukupne prijelaze iz A i B. Označi prvi različiti Q i objasni utjecaj pravila obrade.",
+    "task": "Usporedi obradu nakon svake poruke sa zajedničkom odlukom za isti trenutak. Simulator u oba pokusa izvodi oba redoslijeda događaja."
+  },
+  "U8.7": {
+    "before": "Ručna naredba vrijedi do isteka. Prvi automatski korak treba uzeti u obzir trenutačnu prisutnost i osvijetljenost.",
+    "a": "Uz 80 lx promatraj zauzet pa prazan prostor u 999 i 1000 ms. Ručna naredba istječe u 1000 ms. Predvidi odstupanja ako regulator zadrži ručni izlaz.",
+    "b": "Na istim ulazima ponovno izračunaj AUTO pri isteku. U neovisnoj provjeri pronađi novi trenutak prestanka ručnog upravljanja.",
+    "check": "Prepiši oba broja odstupanja i odaberi prvi različiti izlaz. Pokaži kako prisutnost utječe na odluku točno na isteku."
+  },
+  "U9.1": {
+    "before": "Preklapanje je svaka promjena stanja releja. Kašnjenje mjeriš od početka trajnog zahtjeva u sedmom uzorku do prvog uključenog stanja od tog uzorka nadalje.",
+    "a": "Postavi poluširinu na 0 lx. Uz prag 200 lx i razmak 200 ms predvidi broj preklapanja pa izvedi i zabilježi niz.",
+    "b": "Zadrži poluširinu 0 lx i isti niz osvijetljenosti. Promijeni samo razmak uzoraka pa ponovi predviđanje i mjerenje.",
+    "check": "U tablici spremljenih nizova usporedi broj promjena i kašnjenje. Upiši kašnjenje posljednjeg niza bez histereze u ms.",
+    "task": "Bez histereze ispitaj isti niz oko praga 200 lx s dvama razmacima uzoraka. Usporedi broj promjena i vrijeme odziva.",
+    "proof": "Dva zabilježena niza s različitim razmacima, predviđeni i izmjereni broj preklapanja te kašnjenje posljednjeg osnovnog niza."
+  },
+  "U9.2": {
+    "before": "Poluširina daje udaljenost svake granice od 200 lx. Relej se uključuje ispod donje i isključuje na gornjoj granici ili iznad nje. Između njih pamti stanje.",
+    "a": "U osnovnom pokusu zabilježi niz s poluširinom 0 lx. Za svako pojavljivanje vrijednosti 198 lx uoči stanje prije očitanja i poslije njega.",
+    "b": "Uz isti razmak uzoraka postavi poluširinu 5 lx. Prije izvođenja predvidi broj promjena i ponovno prouči oba očitanja od 198 lx.",
+    "check": "Usporedi broj preklapanja i odziv. Upiši obje granice rastućim redom, odvojene razmakom. Objasni ulogu prethodnog stanja."
+  },
+  "U9.3": {
+    "before": "Za osnovni niz vrijedi rok od 400 ms. Uspoređuj postavke pri jednakom razmaku uzoraka. Dodatna radionica za učionicu ima vlastite pragove i rok od 2 s.",
+    "a": "Predvidi broj preklapanja za poluširinu 2 lx. Zabilježi niz uz razmak 200 ms, zatim očitaj broj promjena i kašnjenje.",
+    "b": "Zadrži razmak i ponovi postupak za 8 lx te za treću različitu poluširinu. U radionici za učionicu zasebno usporedi M, R-A, R-B i N.",
+    "check": "Među odzivima unutar roka odaberi najmanje preklapanja. Pri jednakom broju prednost daj manjem kašnjenju. Upiši poluširinu i obrazloži izbor.",
+    "task": "Ispitaj tri različite poluširine histereze na istom nizu i pri istom razmaku. Odaberi najstabilniju postavku koja zadovoljava rok od 400 ms.",
+    "proof": "Tri usporediva mjerenja s predviđanjima, brojem promjena i kašnjenjem te obrazložen izbor. Za radionicu priloži tragove M, R-A, R-B i N."
+  },
+  "U9.4": {
+    "before": "Snaga u vatima (W) govori kojom se brzinom troši energija. Energiju u vatsatima (Wh) dobiješ množenjem snage s ukupnim vremenom rada u sekundama i dijeljenjem s 3600.",
+    "a": "Za posjete od 10, 20 i 40 s računaj rad svjetiljke od 36 W uz još 60 s nakon odlaska. Usporedi s ciljem od 10 s odgode i osvijetljenim cijelim boravkom.",
+    "b": "Skrati odgodu na 10 s. Ponovi iste posjete pa ispitaj novi skup u kojem se mijenja trajanje drugog posjeta.",
+    "check": "Usporedi oba broja odstupanja i prvi različiti rezultat. Za svaki posjet odvojeno navedi Wh i sekunde boravka bez svjetla."
+  },
+  "U9.5": {
+    "before": "Broj prijelaza je zbroj svih promjena od početnog ugašenog stanja do promatranog retka. Ciljni regulator pali ispod 180 lx, a gasi na 230 lx i više.",
+    "a": "Za niz 150, 205, 195, 205, 195, 240 i 160 lx prati izlaz uz jedan prag od 200 lx. Za svako očitanje usporedi dotadašnji broj prijelaza s ciljnim.",
+    "b": "Primijeni pragove 180 i 230 lx. Na novom jutarnjem nizu ponovi isto pravilo i provjeri odziv pri izlasku iz pojasa.",
+    "check": "Razlikuj broj odstupanja iz sažetka od broja preklapanja svjetla. Označi prvu razliku i iz novog niza očitaj ukupni broj preklapanja."
+  },
+  "U9.6": {
+    "before": "Profil je spremljena postavka prostora. Radionica ima prag 180 lx, a prodavaonica 300 lx. Svjetlo se uključuje kada je očitanje strogo ispod praga.",
+    "a": "Za 150, 250, 300 i 340 lx predvidi koliko se izlaza profila radionice razlikuje od zahtjeva prodavaonice. Ispitaj profil radionice.",
+    "b": "Ponovi niz s profilom prodavaonice i izvedi neovisnu provjeru. Izvezi odabrani profil pa u novoj kartici iste vježbe učitaj njegovu datoteku.",
+    "check": "Usporedi sažetke i označi prvi različiti izlaz. U uvezenom tragu provjeri naziv prostora, prag i odluku pri točno 300 lx.",
+    "proof": "Tragovi obaju profila i neovisne provjere. U zaključku navedi učitani prostor, prag i izlaz druge smjene za granično očitanje."
+  }
+}

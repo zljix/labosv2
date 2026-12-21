@@ -51,7 +51,7 @@ export function Workshop({id,d,change,disabled,run}:{id:WorkshopId;d:Draft;chang
       {rows.length>1 && <label>Korak u prizoru · {position+1} / {rows.length}<input type="range" min="0" max={rows.length-1} value={position} onChange={e=>setPosition(+e.target.value)}/></label>}
     </Scene>}
     <section className="g4-panel"><h2 id="g4-pokus" tabIndex={-1}>Radionica · {id}</h2>
-      <p>0–10 min · Upoznaj prizor i predvidi ishod. 10–25 min · Istraži riješeni primjer. 25–50 min · Izvedi A i do 45. minute spremi prvi trag. 50–75 min · Promijeni jedno pravilo i izvedi B. 75–90 min · Provjeri novi slučaj i predaj zaključak.</p>
+      <p>0–10 min · Upoznaj prizor i predvidi ishod. 10–25 min · Istraži riješeni primjer. 25–45 min · Izvedi A i spremi prvi trag. 45–75 min · Promijeni jedno pravilo i izvedi B. 75–90 min · Provjeri novi slučaj i predaj zaključak.</p>
       {id.startsWith('I')&&<p>U knjizi C# i EF Core mapiraju objekt na redak. Ovdje TypeScript i TypeORM izvode isti postupak nad lokalnom bazom SQLite. Svako ponovno čitanje otvara spremljenu bazu.</p>}
       {id==='I4.3'&&<details><summary>Što će migracija promijeniti u kopiji?</summary>
         <p>Na objekt Uredaj dodajemo svojstvo zona. TypeORM u tablicu uredaji dodaje stupac s početnom vrijednošću za postojeće retke. U pokusu A primijeni tu promjenu i provjeri stupce, ID-eve i veze u tragu. U B dodaj popunjavanje iz karte.</p>
@@ -81,7 +81,7 @@ export function Workshop({id,d,change,disabled,run}:{id:WorkshopId;d:Draft;chang
         <label>Prvi različiti redak iza sažetka (ako ga nema, odaberi sažetak)<select value={w.selected??''} disabled={disabled} onChange={e=>update({selected:e.target.value===''?null:Number(e.target.value)})}><option value="">Odaberi redak</option>
           {w.captures.A.rows.map((r,i)=><option value={i} key={i}>{i+1} · {r.label}</option>)}</select></label>
       </>}
-      <details><summary>Kriteriji za 10 bodova</summary><ul>{criteriaFor(id).map(c=><li key={c.id}>{c.description} · {c.maxPoints} b.</li>)}</ul></details>
+      <details><summary>Kriteriji za 10 bodova</summary><ul>{criteriaFor(id).map(c=><li key={c.id}>{id === 'Z2.5' && c.id === 'ishod-1' && !w.captures.A ? 'Točno trajanje prekoračenja u početnom nizu.' : c.description} · {c.maxPoints} b.</li>)}</ul></details>
       {d.checks.length>0&&<p role="status">Samoprovjera · {d.checks.reduce((sum,c,i)=>sum+(c.pass?criteriaFor(id)[i].maxPoints:0),0)}/10 bodova</p>}
       <button disabled={disabled} onClick={score}>Provjeri rad prema rubrici</button>
     </section></>;

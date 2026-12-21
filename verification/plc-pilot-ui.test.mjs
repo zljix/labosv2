@@ -249,7 +249,7 @@ test('each mobile lesson and its Word report use the same 90-minute work plan', 
     assert.equal(headings.reduce((sum, heading) => sum + Number(/(\d+) min$/.exec(heading)[1]), 0), 90);
     assert.ok(headings.every((heading, k) => heading.startsWith((size === 1 ? '10' : number + '.' + (k + 1)) + ' · ')));
     assert.ok(await plan.evaluate((element) => element.getBoundingClientRect().right <= innerWidth));
-    if ([1, 6, 10].includes(number)) {
+    {
       await page.getByRole('button', { name: 'Trag i provjera', exact: true }).click();
       const pending = page.waitForEvent('download');
       await page.getByRole('button', { name: 'Preuzmi Word' }).click();

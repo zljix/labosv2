@@ -31,7 +31,7 @@ test('every frozen school starter opens as a new local project with its precise 
   }
   assert.equal(catalog.entries.filter((e:any)=>e.set==='plc-r4').length,10);
   assert.equal(catalog.entries.filter((e:any)=>e.set==='plc-r5').length,0);
-  assert.equal(readdirSync('.build/school-catalog').filter(name=>name.startsWith('R5-PLC')).length,0);
+  assert(readdirSync('.build/school-catalog').every(n=>!/^R5-PLC/.test(n)));
   for (const path of ['iot2','us2'] as const) {
     const keys=catalog.entries.filter((entry:any)=>entry.set===path).map((entry:any)=>entry.key).sort();
     assert.deepEqual(keys,activeAssignableUnits(path).map(unit=>path+'/'+unit.id).sort());
